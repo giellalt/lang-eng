@@ -160,6 +160,7 @@ LEXICON Root
 0   Nouns       ;
 0   ExtraNouns  ;
 0   ProperNouns ;
+0   WordnetNames ;
 0   Verbs       ;
 0   ExtraVerbs  ;
 0   Adjectives  ;

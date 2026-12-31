@@ -10,8 +10,7 @@
 ! Changes:     one entry per lemma and part of speech; inflection classes added;
 !              semantic classes and verb frames turned into GiellaLT tags.
 !
-! To generate, unpack the source and run, in devtools/oewn2lexc:
-!   cargo run --release -- <unpacked>/src/yaml ../../src/fst/morphology
+! README.md says how to generate it.
 
 LEXICON Verbs
 Agenise+V+Area/001+TV:Agenise V_BAKE ;

@@ -29,10 +29,11 @@ What the analyser covers
 ------------------------
 
 The nouns, verbs, adjectives and adverbs, about 136,000 of them, are generated from
-[Open English Wordnet](https://en-word.net), 2026 edition. Pronouns, determiners,
-prepositions, conjunctions, auxiliaries, numerals and contractions are written by
-hand, and so are words that Wordnet lacks, many from aircraft maintenance and
-software.
+[Open English Wordnet](https://en-word.net), 2026 edition. About 15,000 names of people,
+places, organisations, events and books come from its 2026+ edition, which has the same
+words and also names. Pronouns, determiners, prepositions, conjunctions, auxiliaries,
+numerals and contractions are written by hand, and so are words that Wordnet lacks, many
+from aircraft maintenance and software.
 
 There are three models. One lexicon has the words of both spellings, and the other two
 are filtered from it:
@@ -55,7 +56,12 @@ Known limits:
 - A word carries the semantic tags of all its senses, so common words have many.
 - Wordnet does not say which adjectives compare with *-er* and *-est*. The lexicon has some
   forms that nobody uses, such as *bronzer*.
-- Most names of people, places and companies are missing.
+- The names are those in an encyclopedia: *London*, *Thames*, *Albert Einstein*, *Einstein*.
+  Most other names are missing: small places, most companies and products, and given names
+  and surnames that no famous person has alone (*Brendan*).
+- Full names are not divided. *Marie Curie* and *Curie* are in the lexicon, *Marie* is not.
+- At the start of a sentence, a name that is also a word is taken as the word: *Reading*
+  in *Reading is a town*.
 
 Numbers, dates and symbols
 --------------------------
@@ -96,21 +102,29 @@ Add words to the files that are written by hand, in `src/fst/morphology/stems`:
 `nouns-extra.lexc`, `verbs-extra.lexc`, `adjectives-extra.lexc`, `adverbs-extra.lexc` and
 `propernouns.lexc`.
 
-`nouns.lexc`, `verbs.lexc`, `adjectives.lexc` and `adverbs.lexc` are generated; do not edit
-them. Change the generator in `devtools/oewn2lexc` instead, which needs
-[Rust](https://rustup.rs). Regional spelling is decided in its `area.rs` and `pairs.rs`. To
+`nouns.lexc`, `verbs.lexc`, `adjectives.lexc`, `adverbs.lexc` and
+`propernouns-wordnet.lexc` are generated; do not edit them. Change the generator in
+`devtools/oewn2lexc` instead, which needs [Rust](https://rustup.rs). Regional spelling is
+decided in its `area.rs` and `pairs.rs`, and names in `names.rs` and `instances.rs`. To
 generate the files again:
 
 ```sh
 curl -LO https://en-word.net/static/english-wordnet-2026-json.zip
+curl -LO https://en-word.net/static/english-wordnet-2026-plus-json.zip
 unzip english-wordnet-2026-json.zip -d /tmp/wordnet
+unzip english-wordnet-2026-plus-json.zip -d /tmp/wordnet-plus
 cd devtools/oewn2lexc
-cargo run --release -- /tmp/wordnet/src/yaml ../../src/fst/morphology
+cargo run --release -- /tmp/wordnet/src/yaml /tmp/wordnet-plus/src/yaml \
+    ../../src/fst/morphology
 ```
 
+From the 2026+ edition it takes only the names of individuals, those with a link
+`instance_hypernym`. The scientific names of animals and plants, which only that edition
+has, are left out.
+
 With `OEWN2LEXC_REPORT=report.tsv` it also writes down which words it treated differently
-from Wordnet's own labels, which spellings it added, and which capitalised nouns it could
-not place.
+from Wordnet's own labels, which spellings it added, which capitalised nouns it could
+not place, and which words for individuals it did not take as names.
 
 Proofing tools and keyboards
 ----------------------------

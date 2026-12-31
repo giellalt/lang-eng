@@ -57,14 +57,20 @@ struct RawSynset {
     definition: Vec<String>,
     #[serde(default)]
     hypernym: Vec<String>,
+    #[serde(default)]
+    instance_hypernym: Vec<String>,
     members: Vec<String>,
 }
 
+#[derive(Default)]
 pub struct Synset {
     pub lexfile: String,
+    pub definition: String,
     pub members: Vec<String>,
     pub hypernyms: Vec<String>,
-    used_in_plural: bool,
+    /// The classes of an individual: `city` for `London`. Only the plus edition has these.
+    pub instance_of: Vec<String>,
+    pub used_in_plural: bool,
 }
 
 /// One lemma in one part of speech, with all its homographs and senses merged.
@@ -140,15 +146,17 @@ impl Wordnet {
             } else if stem != "frames" {
                 let raw: HashMap<String, RawSynset> = serde_json::from_slice(&fs::read(&path)?)?;
                 synsets.extend(raw.into_iter().map(|(id, s)| {
-                    let used_in_plural = s.definition.first().is_some_and(|d| {
-                        d.starts_with("(plural)") || d.starts_with("(used in the plural)")
-                    });
+                    let definition = s.definition.into_iter().next().unwrap_or_default();
+                    let used_in_plural = definition.starts_with("(plural)")
+                        || definition.starts_with("(used in the plural)");
                     (
                         id,
                         Synset {
                             lexfile: stem.to_owned(),
+                            definition,
                             members: s.members,
                             hypernyms: s.hypernym,
+                            instance_of: s.instance_hypernym,
                             used_in_plural,
                         },
                     )

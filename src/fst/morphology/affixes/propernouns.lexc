@@ -5,4 +5,8 @@
 LEXICON PROP
 +N+Prop:   N_DOG ;
 
+LEXICON PROP_SG_S  !!= * @CODE@ names in the singular that end in s: *James's, James'*
+                   N_SG   ;
++Sg+Gen:%>'        # ;
+
 ! vim: set ft=xfst-lexc:

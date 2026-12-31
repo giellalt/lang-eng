@@ -1,0 +1,42 @@
+Config:
+  hfst:
+    Gen: ../../generator-gt-norm.hfst
+    Morph: ../../analyser-gt-norm.hfst
+
+Tests:
+
+  Names:
+    London+N+Prop+Sem/Plc+Sg+Nom: [London, LONDON]
+    London+N+Prop+Sem/Plc+Sg+Gen: London's
+    London+N+Prop+Sem/Plc+Sg+Nom+Contr+Clt/be: London's
+    James+N+Prop+Sem/Hum+Sg+Gen: [James's, James']
+    Bath+N+Prop+Sem/Plc+Sg+Nom: Bath
+
+  Not a name without its capital:
+    london+?: london
+    new york+?: new york
+    albert Einstein+?: albert Einstein
+    thames+?: thames
+
+  A word but not a name:
+    ~Nice+N+Prop+Sem/Plc+Sg+Nom: nice
+    nice+A: [nice, Nice]
+    ~Reading+N+Prop+Sem/Plc+Sg+Nom: reading
+    reading+N+Sg+Nom: [reading, Reading]
+    ~Bath+N+Prop+Sem/Plc+Sg+Nom: bath
+    bath+N+Sg+Nom: [bath, Bath]
+    ~Mobile+N+Prop+Sem/Plc+Sg+Nom: mobile
+    mobile+A: [mobile, Mobile]
+    ~Turkey+N+Prop+Sem/Plc+Sg+Nom: turkey
+    turkey+N+Sg+Nom: [turkey, Turkey]
+    ~Polish+N+Prop+Sem/Lang+Sg+Nom: polish
+    polish+N+Sg+Nom: [polish, Polish]
+
+  Names of one thing have no plural:
+    Londons+?: Londons
+    New Yorks+?: New Yorks
+    Thameses+?: Thameses
+
+  Words with a name among them are not names:
+    capital of Ireland+?: capital of Ireland
+    Irish capital+?: Irish capital

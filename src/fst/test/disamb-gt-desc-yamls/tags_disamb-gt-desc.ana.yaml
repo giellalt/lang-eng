@@ -18,5 +18,16 @@ Tests:
     US+N+Prop+Sem/Plc+Sg+Nom: US
     FAA+N+Prop+Sem/Org+Sg+Nom: FAA
 
+  Names from the 2026+ edition:
+    London+N+Prop+Sem/Plc+Sem/Hum+Sg+Nom: London
+    Waterloo+N+Prop+Sem/Plc+Sem/Event+Sg+Nom: Waterloo
+    James+N+Prop+Sem/Hum+Sem/Plc+Sem/Txt+Sg+Nom: James
+    Einstein+N+Prop+Sem/Hum+Sg+Nom: Einstein
+    Mars+N+Prop+Sem/Plc+Sem/Hum+Sg+Nom: Mars
+
+  Names in both editions keep the tags of the standard one:
+    Kansas+N+Prop+Sem/Hum+Sem/Lang+Sg+Nom: Kansas
+    ~Kansas+N+Prop+Sem/Plc+Sg+Nom: Kansas
+
   Not names:
     Allen wrench+N+Sem/Obj+Sg+Nom: Allen wrench

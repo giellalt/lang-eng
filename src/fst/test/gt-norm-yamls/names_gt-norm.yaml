@@ -1,0 +1,34 @@
+Config:
+  hfst:
+    Gen: ../../generator-gt-norm.hfst
+    Morph: ../../analyser-gt-norm.hfst
+
+Tests:
+
+  Names of one word:
+    Stockholm+N+Prop+Sem/Plc+Sg+Nom: Stockholm
+    Thames+N+Prop+Sem/Plc+Sg+Nom: Thames
+    Einstein+N+Prop+Sem/Hum+Sg+Nom: Einstein
+    Hamas+N+Prop+Sem/Org+Sg+Nom: Hamas
+
+  Names of several words:
+    New York+N+Prop+Sem/Plc+Sg+Nom: New York
+    Albert Einstein+N+Prop+Sem/Hum+Sg+Nom: Albert Einstein
+    Leonardo da Vinci+N+Prop+Sem/Hum+Sg+Nom: Leonardo da Vinci
+    University of Texas at Austin+N+Prop+Sem/Org+Sg+Nom: University of Texas at Austin
+    Battle of Waterloo+N+Prop+Sem/Event+Sg+Nom: Battle of Waterloo
+    Magna Carta+N+Prop+Sem/Txt+Sg+Nom: Magna Carta
+    St. Louis+N+Prop+Sem/Plc+Sg+Nom: St. Louis
+
+  Genitives:
+    Stockholm+N+Prop+Sem/Plc+Sg+Gen: Stockholm's
+    New York+N+Prop+Sem/Plc+Sg+Gen: New York's
+    Jones+N+Prop+Sem/Hum+Sg+Gen: [Jones's, Jones']
+    Thames+N+Prop+Sem/Plc+Sg+Gen: [Thames's, Thames']
+    Alps+N+Prop+Sem/Plc+Pl+Gen: Alps'
+
+  Plural names:
+    Alps+N+Prop+Sem/Plc+Pl+Nom: Alps
+    Rocky Mountains+N+Prop+Sem/Plc+Pl+Nom: Rocky Mountains
+    Philippines+N+Prop+Sem/Plc+Pl+Nom: Philippines
+    Philippines+N+Prop+Sem/Plc+Sg+Nom: Philippines

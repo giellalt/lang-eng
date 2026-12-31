@@ -464,6 +464,11 @@ impl<'a> Plurals<'a> {
         Plurals { nouns, known }
     }
 
+    /// `mountains`, `men`: the plural of a lower-case noun.
+    pub fn is_plural(&self, word: &str) -> bool {
+        self.known.contains(word)
+    }
+
     pub fn number(&self, lemma: &str) -> Number {
         let entry = self.nouns.get(lemma);
         let forms: Vec<String> = entry

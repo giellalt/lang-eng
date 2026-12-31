@@ -16,13 +16,15 @@ License, version 3 or later. The source of its word pairs is not recorded.
 Open English Wordnet
 --------------------
 
-src/fst/morphology/stems/nouns.lexc, verbs.lexc, adjectives.lexc and adverbs.lexc are
-generated from Open English Wordnet, 2026 edition (https://en-word.net), by the Open
-English Wordnet community. It is licensed under the Creative Commons Attribution 4.0
-International License (https://creativecommons.org/licenses/by/4.0/) and derived from
+In src/fst/morphology/stems, nouns.lexc, verbs.lexc, adjectives.lexc and adverbs.lexc are
+generated from Open English Wordnet, 2026 edition, and propernouns-wordnet.lexc from its
+2026+ edition ("2026 Plus"), which also has names (https://en-word.net). Both are by the
+Open English Wordnet community. Both are licensed under the Creative Commons Attribution
+4.0 International License (https://creativecommons.org/licenses/by/4.0/) and derived from
 Princeton WordNet (https://wordnet.princeton.edu), Copyright Princeton University, used
 under the WordNet License (https://wordnet.princeton.edu/license-and-commercial-use).
 
 The data was changed: one entry per word and part of speech, with inflection classes
 added, and semantic classes, verb frames and spelling labels turned into GiellaLT tags.
-Regional spellings missing from it were added.
+Regional spellings missing from it were added. Of the 2026+ edition only the names of
+individuals were used.

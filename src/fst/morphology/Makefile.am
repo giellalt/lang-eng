@@ -54,6 +54,7 @@ GT_LEXC_SRCS_L1_L2=\
 			 stems/particles.lexc     \
 			 stems/pronouns.lexc      \
 			 stems/propernouns.lexc   \
+			 stems/propernouns-wordnet.lexc \
 			 stems/verbs.lexc         \
 			 stems/verbs-extra.lexc
 
