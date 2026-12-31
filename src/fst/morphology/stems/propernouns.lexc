@@ -29,14 +29,23 @@ EASA+N+Prop+Sem/Org:EASA                      N_SG ;
 TCCA+N+Prop+Sem/Org:TCCA                      N_SG ;
 
 !! Software:
+Anthropic+N+Prop+Sem/Org:Anthropic                 N_SG ;
 Cargo+N+Prop+Sem/Obj:Cargo                         N_SG ;
 Deno+N+Prop+Sem/Obj:Deno                           N_SG ;
+Docker+N+Prop+Sem/Obj:Docker                       N_SG ;
 Git+N+Prop+Sem/Obj:Git                             N_SG ;
+GitHub+N+Prop+Sem/Obj:GitHub                       N_SG ;
+GitLab+N+Prop+Sem/Obj:GitLab                       N_SG ;
 JavaScript+N+Prop+Sem/Lang:JavaScript              N_SG ;
 Linux+N+Prop+Sem/Obj:Linux                         N_SG ;
+PostgreSQL+N+Prop+Sem/Obj:PostgreSQL               N_SG ;
 Rust+N+Prop+Sem/Lang:Rust                          N_SG ;
+SQLite+N+Prop+Sem/Obj:SQLite                       N_SG ;
+Styx+N+Prop+Sem/Lang:Styx                          N_SG ;
+Traefik+N+Prop+Sem/Obj:Traefik                     N_SG ;
 TypeScript+N+Prop+Sem/Lang:TypeScript              N_SG ;
 Unix+N+Prop+Sem/Obj:Unix                           N_SG ;
 Windows+N+Prop+Sem/Obj:Windows                     N_SG ;
+Zed+N+Prop+Sem/Obj:Zed                             N_SG ;
 
 ! vim: set ft=xfst-lexc:

@@ -53,6 +53,7 @@ configurable+A:configurable                        A ;
 cross-platform+A:cross-platform                    A ;
 customizable+A:customizable                        A ;
 customisable+A+Area/001:customisable               A ;
+default+A:default                                  A ;
 deprecated+A:deprecated                            A ;
 fault-tolerant+A:fault-tolerant                    A ;
 human-readable+A:human-readable                    A ;
