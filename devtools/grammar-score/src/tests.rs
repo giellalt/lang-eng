@@ -1,0 +1,158 @@
+//! The sentences that `make check` tests.
+//!
+//! ```text
+//! # A comment
+//! [agreement-verb]
+//! The pumps {is|are} hot.       the checker must say agreement-verb, and suggest "are"
+//! The pumps {is|} hot.          it must say agreement-verb; the suggestion does not matter
+//! The pump is hot.              it must say nothing
+//! ```
+
+use std::collections::BTreeMap;
+use std::path::Path;
+
+use crate::Result;
+use crate::checker::{Checker, Flag};
+use crate::report::SPELLING;
+
+#[derive(Debug, PartialEq, Eq)]
+struct Test {
+    id: String,
+    /// The text that goes to the checker.
+    text: String,
+    /// The text without the mistake, or nothing if there is no mistake.
+    right: Option<String>,
+    /// The mistake can have a different correction, or none.
+    any_suggestion: bool,
+    place: String,
+}
+
+fn read(path: &Path, text: &str) -> Result<Vec<Test>> {
+    let mut tests = Vec::new();
+    let mut id = None;
+    for (number, line) in text.lines().enumerate() {
+        let place = format!(
+            "{}:{}",
+            path.file_name().unwrap_or_default().display(),
+            number + 1
+        );
+        if line.trim().is_empty() || line.starts_with("# ") {
+            continue;
+        }
+        if let Some(name) = line.strip_prefix('[').and_then(|l| l.strip_suffix(']')) {
+            id = Some(name.to_owned());
+            continue;
+        }
+        let id = id.clone().ok_or(format!("{place}: no [error] before it"))?;
+        let mut test = Test {
+            id,
+            text: line.to_owned(),
+            right: None,
+            any_suggestion: false,
+            place,
+        };
+        if let Some((before, rest)) = line.split_once('{') {
+            let parts = rest.split_once('}').and_then(|(pair, after)| {
+                pair.split_once('|')
+                    .map(|(wrong, right)| (wrong, right, after))
+            });
+            let (wrong, right, after) =
+                parts.ok_or(format!("{}: no {{wrong|right}}", test.place))?;
+            test.text = format!("{before}{wrong}{after}");
+            test.right = Some(format!("{before}{right}{after}"));
+            test.any_suggestion = right.is_empty();
+        }
+        tests.push(test);
+    }
+    Ok(tests)
+}
+
+fn problem(test: &Test, flags: &[Flag]) -> Option<String> {
+    let show = |flags: &[&Flag]| {
+        let show = |flag: &&Flag| {
+            format!(
+                "{} on “{}” {:?}",
+                flag.id,
+                &test.text[flag.span.clone()],
+                flag.suggestions
+            )
+        };
+        flags.iter().map(show).collect::<Vec<_>>().join("; ")
+    };
+    let (own, others): (Vec<&Flag>, Vec<&Flag>) = flags
+        .iter()
+        .partition(|flag| test.right.is_some() && flag.id == test.id);
+    if !others.is_empty() {
+        return Some(format!("must not say {}", show(&others)));
+    }
+    let right = test.right.as_ref()?;
+    if own.is_empty() {
+        return Some(format!("must say {}", test.id));
+    }
+    let is_right = |flag: &&Flag| flag.corrected(&test.text).contains(right);
+    (!test.any_suggestion && !own.iter().any(is_right))
+        .then(|| format!("has a different suggestion: {}", show(&own)))
+}
+
+/// Runs the tests, and says which do not pass.
+pub fn check(checker: &Checker, paths: &[std::path::PathBuf]) -> Result<()> {
+    let mut tests = Vec::new();
+    for path in paths {
+        tests.extend(read(path, &std::fs::read_to_string(path)?)?);
+    }
+    let texts: Vec<&str> = tests.iter().map(|test| test.text.as_str()).collect();
+    let answers = checker.flags(&texts)?;
+    let mut failed = 0;
+    let mut counts: BTreeMap<&str, [usize; 2]> = BTreeMap::new();
+    for (test, flags) in tests.iter().zip(&answers) {
+        counts.entry(&test.id).or_default()[usize::from(test.right.is_none())] += 1;
+        // The words of a test need not be in the lexicon.
+        let flags: Vec<Flag> = flags
+            .iter()
+            .filter(|flag| flag.id != SPELLING || test.id == SPELLING)
+            .cloned()
+            .collect();
+        if let Some(problem) = problem(test, &flags) {
+            failed += 1;
+            println!("{}: {}\n    {problem}", test.place, test.text);
+        }
+    }
+    for (id, [wrong, correct]) in counts {
+        println!("{id:<22} {wrong:>3} wrong, {correct:>3} correct");
+    }
+    println!("{} sentences, {failed} failed", tests.len());
+    if failed == 0 {
+        Ok(())
+    } else {
+        Err("some sentences failed".into())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_line_has_the_wrong_and_the_right_text() {
+        let text = "[agreement-verb]\nThe pumps {is|are} hot.\nThe pump is hot.\n";
+        let tests = read(Path::new("t"), text).unwrap();
+        assert_eq!(tests[0].text, "The pumps is hot.");
+        assert_eq!(tests[0].right.as_deref(), Some("The pumps are hot."));
+        assert_eq!(tests[1].right, None);
+    }
+
+    #[test]
+    fn the_suggestion_must_give_the_right_text() {
+        let text = "[agreement-verb]\nThe pumps {is|are} hot.\n";
+        let test = &read(Path::new("t"), text).unwrap()[0];
+        let flag = |id: &str, suggestion: &str| Flag {
+            span: 10..12,
+            id: id.to_owned(),
+            suggestions: vec![suggestion.to_owned()],
+        };
+        assert_eq!(problem(test, &[flag("agreement-verb", "are")]), None);
+        assert!(problem(test, &[flag("agreement-verb", "were")]).is_some());
+        assert!(problem(test, &[flag("word-twice", "are")]).is_some());
+        assert!(problem(test, &[]).is_some());
+    }
+}

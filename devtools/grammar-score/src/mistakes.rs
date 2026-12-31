@@ -1,0 +1,783 @@
+//! Puts one known mistake into a correct sentence.
+
+use std::collections::HashMap;
+use std::ops::Range;
+
+use crate::corpus::hash;
+use crate::stream::Word;
+
+/// A correct sentence and its words.
+pub struct Sentence {
+    pub text: String,
+    pub words: Vec<Word>,
+}
+
+/// A wrong text, the correct one, and the place of the mistake in the wrong one.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Mistake {
+    pub wrong: String,
+    pub right: String,
+    pub span: Range<usize>,
+}
+
+impl Sentence {
+    /// The sentence with other text in place of a part of it.
+    fn with(&self, part: Range<usize>, text: &str) -> Mistake {
+        let mut wrong = self.text.clone();
+        wrong.replace_range(part.clone(), text);
+        Mistake {
+            wrong,
+            right: self.text.clone(),
+            span: part.start..part.start + text.len(),
+        }
+    }
+
+    /// The sentence with a different word at this place.
+    fn with_word(&self, index: usize, word: &str) -> Mistake {
+        let old = &self.words[index];
+        self.with(old.span.clone(), &like(&old.form, word))
+    }
+
+    fn word(&self, index: isize) -> Option<&Word> {
+        self.words.get(usize::try_from(index).ok()?)
+    }
+}
+
+/// The word with a capital if the other one has one.
+fn like(model: &str, word: &str) -> String {
+    let mut out = word.to_owned();
+    if model.starts_with(char::is_uppercase)
+        && model != "I"
+        && let Some(first) = word.chars().next()
+    {
+        out.replace_range(..first.len_utf8(), &first.to_uppercase().to_string());
+    }
+    out
+}
+
+/// The forms of the words in the corpus, from their analyses.
+#[derive(Default)]
+pub struct Forms(HashMap<(String, &'static str), String>);
+
+/// The forms that a mistake can need, by their tags.
+const KEYS: [(&str, &[&str]); 7] = [
+    ("sg", &["N", "Sg", "Nom"]),
+    ("pl", &["N", "Pl", "Nom"]),
+    ("inf", &["V", "Inf"]),
+    ("sg3", &["V", "Prs", "Sg3"]),
+    ("prt", &["V", "Prt"]),
+    ("prf", &["V", "PrfPrc"]),
+    ("ing", &["V", "PrsPrc"]),
+];
+
+impl Forms {
+    pub fn new(sentences: &[Sentence]) -> Self {
+        let mut forms = HashMap::new();
+        for word in sentences.iter().flat_map(|sentence| &sentence.words) {
+            if !word.form.bytes().all(|b| b.is_ascii_lowercase()) {
+                continue;
+            }
+            for reading in &word.readings {
+                for (key, tags) in KEYS {
+                    if reading.has(tags) && !reading.has(&["Prop"]) && !reading.has(&["ABBR"]) {
+                        let name = (reading.lemma.clone(), key);
+                        forms.entry(name).or_insert_with(|| word.form.clone());
+                    }
+                }
+            }
+        }
+        // A base form is its lemma, so it need not be in the corpus.
+        Self(forms)
+    }
+
+    /// The form of the word, if it is not the form that it has now.
+    fn other(&self, word: &Word, key: &'static str) -> Option<&str> {
+        let lemma = word.lemma();
+        let form = match self.0.get(&(lemma.to_owned(), key)) {
+            Some(form) => form,
+            None if key == "inf" || key == "sg" => {
+                &self
+                    .0
+                    .get_key_value(&(lemma.to_owned(), "sg3"))
+                    .or_else(|| self.0.get_key_value(&(lemma.to_owned(), "pl")))?
+                    .0
+                    .0
+            }
+            None => return None,
+        };
+        (!form.eq_ignore_ascii_case(&word.form)).then_some(form)
+    }
+}
+
+type Make = fn(&Sentence, &Forms) -> Vec<Mistake>;
+
+/// One kind of mistake, and the error that the checker must report for it.
+pub struct Kind {
+    pub name: &'static str,
+    pub id: &'static str,
+    pub make: Make,
+}
+
+pub const KINDS: &[Kind] = &[
+    Kind {
+        name: "were / where",
+        id: "word-were-where",
+        make: |s, _| swap(s, &[("were", "where"), ("where", "were")]),
+    },
+    Kind {
+        name: "their / there / they're",
+        id: "word-their-there",
+        make: |s, _| {
+            swap(
+                s,
+                &[
+                    ("their", "there"),
+                    ("their", "they're"),
+                    ("there", "their"),
+                    ("there", "they're"),
+                    ("they're", "their"),
+                    ("they're", "there"),
+                ],
+            )
+        },
+    },
+    Kind {
+        name: "your / you're",
+        id: "word-your-youre",
+        make: |s, _| swap(s, &[("your", "you're"), ("you're", "your")]),
+    },
+    Kind {
+        name: "its / it's",
+        id: "word-its-its",
+        make: |s, _| swap(s, &[("its", "it's"), ("it's", "its")]),
+    },
+    Kind {
+        name: "whose / who's",
+        id: "word-whose-whos",
+        make: |s, _| swap(s, &[("whose", "who's"), ("who's", "whose")]),
+    },
+    Kind {
+        name: "then / than",
+        id: "word-then-than",
+        make: |s, _| swap(s, &[("then", "than"), ("than", "then")]),
+    },
+    Kind {
+        name: "to / too",
+        id: "word-to-too",
+        make: |s, _| swap(s, &[("to", "too"), ("too", "to")]),
+    },
+    Kind {
+        name: "of / off",
+        id: "word-of-off",
+        make: |s, _| swap(s, &[("of", "off"), ("off", "of")]),
+    },
+    Kind {
+        name: "lose / loose",
+        id: "word-lose-loose",
+        make: |s, _| swap(s, &[("lose", "loose"), ("loose", "lose")]),
+    },
+    Kind {
+        name: "affect / effect",
+        id: "word-affect-effect",
+        make: |s, _| {
+            swap(
+                s,
+                &[
+                    ("affect", "effect"),
+                    ("effect", "affect"),
+                    ("affects", "effects"),
+                    ("effects", "affects"),
+                    ("affected", "effected"),
+                ],
+            )
+        },
+    },
+    Kind {
+        name: "accept / except",
+        id: "word-accept-except",
+        make: |s, _| {
+            swap(
+                s,
+                &[
+                    ("accept", "except"),
+                    ("except", "accept"),
+                    ("accepted", "excepted"),
+                ],
+            )
+        },
+    },
+    Kind {
+        name: "quiet / quite",
+        id: "word-quiet-quite",
+        make: |s, _| swap(s, &[("quiet", "quite"), ("quite", "quiet")]),
+    },
+    Kind {
+        name: "passed / past",
+        id: "word-passed-past",
+        make: |s, _| swap(s, &[("passed", "past"), ("past", "passed")]),
+    },
+    Kind {
+        name: "whether / weather",
+        id: "word-whether-weather",
+        make: |s, _| swap(s, &[("whether", "weather"), ("weather", "whether")]),
+    },
+    Kind {
+        name: "lead / led",
+        id: "word-lead-led",
+        make: |s, _| swap(s, &[("led", "lead"), ("lead", "led")]),
+    },
+    Kind {
+        name: "advice / advise",
+        id: "word-advice-advise",
+        make: |s, _| swap(s, &[("advice", "advise"), ("advise", "advice")]),
+    },
+    Kind {
+        name: "could of",
+        id: "word-could-of",
+        make: could_of,
+    },
+    Kind {
+        name: "be, have, do with the subject",
+        id: "agreement-verb",
+        make: |s, _| auxiliary(s),
+    },
+    Kind {
+        name: "other verbs with the subject",
+        id: "agreement-verb",
+        make: main_verb,
+    },
+    Kind {
+        name: "determiner with the noun",
+        id: "agreement-noun",
+        make: determiner,
+    },
+    Kind {
+        name: "a, much, many with the noun",
+        id: "mass-noun",
+        make: mass_noun,
+    },
+    Kind {
+        name: "a / an",
+        id: "article-a-an",
+        make: |s, _| swap(s, &[("a", "an"), ("an", "a")]),
+    },
+    Kind {
+        name: "verb after can, must",
+        id: "verb-after-modal",
+        make: after_modal,
+    },
+    Kind {
+        name: "verb after to",
+        id: "verb-after-to",
+        make: after_to,
+    },
+    Kind {
+        name: "verb after have",
+        id: "verb-after-have",
+        make: after_have,
+    },
+    Kind {
+        name: "verb after be",
+        id: "verb-after-be",
+        make: after_be,
+    },
+    Kind {
+        name: "verb after do, did",
+        id: "verb-after-do",
+        make: after_do,
+    },
+    Kind {
+        name: "the same word twice",
+        id: "word-twice",
+        make: |s, _| twice(s),
+    },
+    Kind {
+        name: "I / me, he / him",
+        id: "pronoun-case",
+        make: |s, _| pronoun_case(s),
+    },
+    Kind {
+        name: "more better",
+        id: "comparison-twice",
+        make: |s, _| comparison(s),
+    },
+    Kind {
+        name: "less / fewer",
+        id: "less-fewer",
+        make: |s, _| swap(s, &[("fewer", "less")]),
+    },
+    Kind {
+        name: "dont, cant",
+        id: "no-apostrophe",
+        make: |s, _| no_apostrophe(s),
+    },
+    Kind {
+        name: "space before a mark",
+        id: "space-before-mark",
+        make: |s, _| space_before(s),
+    },
+    Kind {
+        name: "no space after a mark",
+        id: "no-space-after-mark",
+        make: |s, _| space_after(s),
+    },
+    Kind {
+        name: "two spaces",
+        id: "two-spaces",
+        make: |s, _| two_spaces(s),
+    },
+    Kind {
+        name: "small letter at the start",
+        id: "capital-at-start",
+        make: |s, _| small_start(s),
+    },
+];
+
+/// One item of a list. The same item for the same sentence, each time.
+fn pick<T>(sentence: &Sentence, items: Vec<T>) -> Vec<T> {
+    let length = items.len().max(1) as u64;
+    let index = (hash(&sentence.text) / 7 % length) as usize;
+    items.into_iter().skip(index).take(1).collect()
+}
+
+fn swap(sentence: &Sentence, pairs: &[(&str, &str)]) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate() {
+        for (from, to) in pairs {
+            if word.is_form(&[from]) {
+                out.push(sentence.with_word(index, to));
+            }
+        }
+    }
+    out
+}
+
+fn could_of(sentence: &Sentence, _: &Forms) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, pair) in sentence.words.windows(2).enumerate() {
+        let [modal, have] = pair else { continue };
+        if modal.is_form(&["could", "would", "should", "might", "must"])
+            && have.is_form(&["have"])
+            && sentence
+                .words
+                .get(index + 2)
+                .is_some_and(|next| next.can_be(&["PrfPrc"]) || next.can_be(&["Adv"]))
+        {
+            out.push(sentence.with_word(index + 1, "of"));
+        }
+    }
+    out
+}
+
+const NUMBER_PAIRS: [(&str, &str); 7] = [
+    ("is", "are"),
+    ("was", "were"),
+    ("has", "have"),
+    ("does", "do"),
+    ("doesn't", "don't"),
+    ("isn't", "aren't"),
+    ("wasn't", "weren't"),
+];
+
+/// The subject can make the other form correct too: "if I were", "you", "the crew are".
+fn has_sure_subject(sentence: &Sentence, index: usize) -> bool {
+    let word = &sentence.words[index];
+    !sentence.words[..index].iter().any(|w| {
+        w.is_form(&[
+            "if", "wish", "though", "you", "I", "or", "nor", "none", "either", "neither",
+        ])
+    }) && word.is(&["V", "Ind"])
+}
+
+fn auxiliary(sentence: &Sentence) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate() {
+        if !has_sure_subject(sentence, index) {
+            continue;
+        }
+        for (one, many) in NUMBER_PAIRS {
+            if word.is_form(&[one]) {
+                out.push(sentence.with_word(index, many));
+            } else if word.is_form(&[many]) {
+                out.push(sentence.with_word(index, one));
+            }
+        }
+    }
+    pick(sentence, out)
+}
+
+const AUXILIARIES: [&str; 3] = ["be", "have", "do"];
+
+fn main_verb(sentence: &Sentence, forms: &Forms) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate() {
+        if !word.is(&["V", "Ind", "Prs"])
+            || word.can_be(&["Mod"])
+            || AUXILIARIES.contains(&word.lemma())
+            || !has_sure_subject(sentence, index)
+        {
+            continue;
+        }
+        let key = if word.is(&["Sg3"]) { "inf" } else { "sg3" };
+        if let Some(form) = forms.other(word, key) {
+            out.push(sentence.with_word(index, form));
+        }
+    }
+    pick(sentence, out)
+}
+
+fn determiner(sentence: &Sentence, forms: &Forms) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate() {
+        let is_one = word.is_form(&["a", "an", "this", "that", "each", "every", "another", "one"]);
+        let is_many = word.is_form(&[
+            "these", "those", "many", "several", "few", "both", "two", "three", "four",
+        ]);
+        if !(is_one || is_many) || !word.is(&["Det"]) && !word.is(&["Num"]) {
+            continue;
+        }
+        // The noun is after the determiner and its adjectives.
+        let mut at = index + 1;
+        while sentence.words.get(at).is_some_and(|w| w.is(&["A"])) {
+            at += 1;
+        }
+        let Some(noun) = sentence.words.get(at) else {
+            continue;
+        };
+        let is_last = sentence
+            .words
+            .get(at + 1)
+            .is_none_or(|next| !next.can_be(&["N"]) && !next.can_be(&["A"]));
+        if !is_last {
+            continue;
+        }
+        if is_one && noun.is(&["N", "Sg", "Nom"]) && !noun.can_be(&["Prop"]) {
+            out.extend(
+                forms
+                    .other(noun, "pl")
+                    .map(|form| sentence.with_word(at, form)),
+            );
+        }
+        if is_many && noun.is(&["N", "Pl", "Nom"]) && !noun.can_be(&["Prop"]) {
+            out.extend(
+                forms
+                    .other(noun, "sg")
+                    .map(|form| sentence.with_word(at, form)),
+            );
+        }
+        if noun.is(&["N"]) {
+            for (one, many) in [("this", "these"), ("that", "those")] {
+                if word.is_form(&[one]) {
+                    out.push(sentence.with_word(index, many));
+                } else if word.is_form(&[many]) {
+                    out.push(sentence.with_word(index, one));
+                }
+            }
+        }
+    }
+    pick(sentence, out)
+}
+
+const MASS_NOUNS: [&str; 16] = [
+    "information",
+    "advice",
+    "equipment",
+    "furniture",
+    "luggage",
+    "baggage",
+    "homework",
+    "knowledge",
+    "software",
+    "hardware",
+    "traffic",
+    "machinery",
+    "progress",
+    "evidence",
+    "money",
+    "research",
+];
+
+/// "Many information", "an information". Not the plural "informations": the speller has it.
+fn mass_noun(sentence: &Sentence, _: &Forms) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate() {
+        if !word.is_form(&MASS_NOUNS) {
+            continue;
+        }
+        let is_last = sentence
+            .words
+            .get(index + 1)
+            .is_none_or(|next| !next.can_be(&["N"]));
+        let Some(before) = sentence.word(index as isize - 1).filter(|_| is_last) else {
+            continue;
+        };
+        if before.is_form(&["much"]) {
+            out.push(sentence.with_word(index - 1, "many"));
+        } else if before.is_form(&["some", "any", "more"]) {
+            let vowel = word.form.starts_with(['i', 'a', 'e', 'o', 'u']);
+            out.push(sentence.with_word(index - 1, if vowel { "an" } else { "a" }));
+        } else if before.can_be(&["V"]) || before.is(&["Pr"]) {
+            let vowel = word.form.starts_with(['i', 'a', 'e', 'o', 'u']);
+            let article = if vowel { "an " } else { "a " };
+            let mut mistake = sentence.with(word.span.start..word.span.start, article);
+            mistake.span.end += word.form.len();
+            out.push(mistake);
+        }
+    }
+    pick(sentence, out)
+}
+
+/// The word after this one, if there is no more than an adverb between them.
+fn next_verb(sentence: &Sentence, index: usize) -> Option<usize> {
+    let mut at = index + 1;
+    while sentence
+        .words
+        .get(at)
+        .is_some_and(|w| w.is_form(&["not", "never", "also", "always", "only"]))
+    {
+        at += 1;
+    }
+    (at < sentence.words.len()).then_some(at)
+}
+
+fn wrong_forms(
+    sentence: &Sentence,
+    forms: &Forms,
+    at: usize,
+    keys: &[&'static str],
+) -> Vec<Mistake> {
+    let word = &sentence.words[at];
+    let other = keys.iter().filter_map(|key| forms.other(word, key));
+    // A form that is also the correct one is no mistake.
+    other.map(|form| sentence.with_word(at, form)).collect()
+}
+
+fn after_modal(sentence: &Sentence, forms: &Forms) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate() {
+        if !word.is(&["Mod"])
+            || word.lemma().contains(' ')
+            || word.is_form(&["need", "dare", "ought", "used", "has", "have", "had"])
+        {
+            continue;
+        }
+        if let Some(at) =
+            next_verb(sentence, index).filter(|&at| sentence.words[at].is(&["V", "Inf"]))
+        {
+            out.extend(wrong_forms(sentence, forms, at, &["sg3", "prt"]));
+            let mut mistake = sentence.with(
+                sentence.words[at].span.start..sentence.words[at].span.start,
+                "to ",
+            );
+            mistake.span.end += sentence.words[at].form.len();
+            out.push(mistake);
+        }
+    }
+    pick(sentence, out)
+}
+
+fn after_to(sentence: &Sentence, forms: &Forms) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate() {
+        if word.is(&["IM"])
+            && sentence
+                .words
+                .get(index + 1)
+                .is_some_and(|w| w.is(&["V", "Inf"]))
+        {
+            out.extend(wrong_forms(sentence, forms, index + 1, &["sg3", "prt"]));
+        }
+    }
+    pick(sentence, out)
+}
+
+fn after_have(sentence: &Sentence, forms: &Forms) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate() {
+        if word.lemma() != "have" || !word.is(&["Aux"]) {
+            continue;
+        }
+        if let Some(at) =
+            next_verb(sentence, index).filter(|&at| sentence.words[at].is(&["V", "PrfPrc"]))
+        {
+            out.extend(wrong_forms(sentence, forms, at, &["prt", "inf"]));
+        }
+    }
+    pick(sentence, out)
+}
+
+fn after_be(sentence: &Sentence, forms: &Forms) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate() {
+        if word.lemma() != "be" || !word.is(&["Aux"]) {
+            continue;
+        }
+        let Some(at) = next_verb(sentence, index) else {
+            continue;
+        };
+        if sentence.words[at].is(&["V", "PrsPrc"]) || sentence.words[at].is(&["V", "PrfPrc"]) {
+            let mut wrong = wrong_forms(sentence, forms, at, &["prt", "inf"]);
+            // "Is moved" for "is moving" is correct.
+            wrong.retain(|mistake| {
+                let form = mistake.wrong[mistake.span.clone()].to_lowercase();
+                forms.0.get(&(sentence.words[at].lemma().to_owned(), "prf")) != Some(&form)
+            });
+            out.extend(wrong);
+        }
+    }
+    pick(sentence, out)
+}
+
+fn after_do(sentence: &Sentence, forms: &Forms) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate() {
+        if word.lemma() != "do" || !word.is(&["Aux"]) {
+            continue;
+        }
+        let mut at = next_verb(sentence, index);
+        if let Some(subject) = at.filter(|&at| sentence.words[at].is(&["Pron", "Pers"])) {
+            at = Some(subject + 1).filter(|&at| at < sentence.words.len());
+        }
+        if let Some(at) = at.filter(|&at| sentence.words[at].is(&["V", "Inf"])) {
+            out.extend(wrong_forms(sentence, forms, at, &["prt", "sg3"]));
+        }
+    }
+    pick(sentence, out)
+}
+
+fn twice(sentence: &Sentence) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for pair in sentence.words.windows(2) {
+        let [word, next] = pair else { continue };
+        if word.form.bytes().all(|b| b.is_ascii_alphabetic())
+            && !next.form.eq_ignore_ascii_case(&word.form)
+        {
+            let twice = format!("{} {}", word.form, word.form.to_lowercase());
+            out.push(sentence.with(
+                word.span.clone(),
+                if word.form == "I" { "I I" } else { &twice },
+            ));
+        }
+    }
+    pick(sentence, out)
+}
+
+const CASES: [(&str, &str); 5] = [
+    ("I", "me"),
+    ("he", "him"),
+    ("she", "her"),
+    ("we", "us"),
+    ("they", "them"),
+];
+
+fn pronoun_case(sentence: &Sentence) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate() {
+        let before = sentence.word(index as isize - 1);
+        for (subject, object) in CASES {
+            let is_first = index == 0 && word.form.starts_with(char::is_uppercase);
+            if is_first
+                && word.is_form(&[subject])
+                && sentence.words.get(1).is_some_and(|w| w.is(&["V", "Ind"]))
+            {
+                out.push(sentence.with(word.span.clone(), &like("He", object)));
+            }
+            if word.is_form(&[object])
+                && word.is(&["Pron", "Acc"])
+                && before.is_some_and(|w| w.is(&["Pr"]))
+            {
+                out.push(sentence.with_word(index, subject));
+            }
+        }
+    }
+    pick(sentence, out)
+}
+
+fn comparison(sentence: &Sentence) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for word in &sentence.words {
+        for (tag, extra) in [("Comp", "more "), ("Superl", "most ")] {
+            if word.is(&["A", tag])
+                && word
+                    .form
+                    .ends_with(if tag == "Comp" { "er" } else { "est" })
+            {
+                let mut mistake = sentence.with(word.span.start..word.span.start, extra);
+                mistake.span.end += word.form.len();
+                out.push(mistake);
+            }
+        }
+    }
+    pick(sentence, out)
+}
+
+fn no_apostrophe(sentence: &Sentence) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate() {
+        let is_not = word.form.ends_with("n't") || word.form.ends_with("n’t");
+        let is_other = word.is_form(&[
+            "I'm", "I've", "you've", "they've", "we've", "that's", "there's", "what's",
+        ]);
+        // "Wont" and "cant" are words too, but nobody writes them any more.
+        if is_not || is_other {
+            out.push(sentence.with_word(index, &word.form.replace(['\'', '’'], "")));
+        }
+    }
+    pick(sentence, out)
+}
+
+fn space_before(sentence: &Sentence) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate().skip(1) {
+        let is_joined = sentence.words[index - 1].span.end == word.span.start;
+        if is_joined && [",", ".", "?", "!", ";", ":"].contains(&word.form.as_str()) {
+            out.push(sentence.with(word.span.clone(), &format!(" {}", word.form)));
+        }
+    }
+    pick(sentence, out)
+}
+
+fn space_after(sentence: &Sentence) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for pair in sentence.words.windows(2) {
+        let [mark, next] = pair else { continue };
+        let is_apart = next.span.start == mark.span.end + 1;
+        if is_apart && [",", ";", ":"].contains(&mark.form.as_str()) {
+            let mut mistake = sentence.with(mark.span.end..next.span.start, "");
+            mistake.span = mark.span.start..mark.span.end + next.form.len();
+            out.push(mistake);
+        }
+    }
+    pick(sentence, out)
+}
+
+fn two_spaces(sentence: &Sentence) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for pair in sentence.words.windows(2) {
+        let [word, next] = pair else { continue };
+        if next.span.start == word.span.end + 1 {
+            out.push(sentence.with(word.span.end..next.span.start, "  "));
+        }
+    }
+    pick(sentence, out)
+}
+
+/// A sentence with a small letter after a different sentence, in the same paragraph.
+fn small_start(sentence: &Sentence) -> Vec<Mistake> {
+    let Some(first) = sentence.words.first() else {
+        return Vec::new();
+    };
+    let is_word = first.form.is_ascii()
+        && first.form.len() > 1
+        && first.form[1..].bytes().all(|b| b.is_ascii_lowercase());
+    if !is_word || first.can_be(&["Prop"]) {
+        return Vec::new();
+    }
+    let before = "We did not know that. ";
+    let right = format!("{before}{}", sentence.text);
+    let place = before.len()..before.len() + 1;
+    let mut wrong = right.clone();
+    wrong.replace_range(place.clone(), &right[place.clone()].to_lowercase());
+    let span = place.start..place.start + first.form.len();
+    vec![Mistake { wrong, right, span }]
+}
