@@ -40,11 +40,14 @@ const CORRECTIONS: &[(&str, Pos, Option<Area>)] = &[
     ("archaeology", Pos::Noun, None),
     ("axe", Pos::Noun, None),
     ("axe", Pos::Verb, None),
+    ("balk", Pos::Verb, None),
     ("burned", Pos::Adjective, None),
+    ("burnt", Pos::Adjective, None),
     ("charivari", Pos::Noun, None),
     ("cipher", Pos::Noun, None),
     ("cipher", Pos::Verb, None),
     ("coincidentally", Pos::Adverb, None),
+    ("coincidently", Pos::Adverb, None),
     ("coordinate", Pos::Noun, None),
     ("demagogue", Pos::Noun, None),
     ("disc", Pos::Noun, None),
@@ -54,8 +57,11 @@ const CORRECTIONS: &[(&str, Pos, Option<Area>)] = &[
     ("encyclopedia", Pos::Noun, None),
     ("epilogue", Pos::Noun, None),
     ("fetus", Pos::Noun, None),
+    ("filet", Pos::Noun, None),
     ("fillet", Pos::Verb, None),
     ("glamour", Pos::Noun, None),
+    ("glycerin", Pos::Noun, None),
+    ("glycerine", Pos::Noun, None),
     ("guerilla", Pos::Noun, None),
     ("guerrilla", Pos::Noun, None),
     ("homeopathic", Pos::Adjective, None),
@@ -65,6 +71,7 @@ const CORRECTIONS: &[(&str, Pos, Option<Area>)] = &[
     ("jail", Pos::Verb, None),
     // American dictionaries list both spellings.
     ("judgement", Pos::Noun, None),
+    ("judgment", Pos::Noun, None),
     ("leucaemia", Pos::Noun, Some(Area::International)),
     ("license", Pos::Verb, None),
     ("lighted", Pos::Adjective, None),
@@ -75,8 +82,14 @@ const CORRECTIONS: &[(&str, Pos, Option<Area>)] = &[
     ("pedagogue", Pos::Noun, None),
     ("practise", Pos::Verb, Some(Area::International)),
     ("program", Pos::Verb, None),
+    ("publically", Pos::Adverb, None),
     ("satisfice", Pos::Verb, None),
     ("satisfise", Pos::Verb, None),
+    ("snicker", Pos::Noun, None),
+    ("snicker", Pos::Verb, None),
+    ("snigger", Pos::Noun, None),
+    ("snigger", Pos::Verb, None),
+    ("specialty", Pos::Noun, None),
     ("spoiled", Pos::Adjective, None),
     ("spoilt", Pos::Adjective, Some(Area::International)),
     ("timbre", Pos::Noun, None),
@@ -85,6 +98,18 @@ const CORRECTIONS: &[(&str, Pos, Option<Area>)] = &[
     ("usable", Pos::Adjective, None),
     ("useable", Pos::Adjective, None),
 ];
+
+/// Adjectives written with `-able` and `-eable` on both sides: `sizable`, `sizeable`.
+const EITHER_ABLE: &[&str] = &[
+    "blam", "dat", "fin", "immov", "lik", "liv", "lov", "mov", "rat", "sal", "shak", "siz", "tam",
+    "unlik", "unliv", "unsal",
+];
+
+fn is_either_able(lemma: &str) -> bool {
+    lemma
+        .strip_suffix("able")
+        .is_some_and(|stem| EITHER_ABLE.contains(&stem.strip_suffix('e').unwrap_or(stem)))
+}
 
 /// Words in `-ise` that have no other spelling.
 const ALWAYS_ISE: &[&str] = &["advertis", "appris", "improvis", "surpris"];
@@ -191,6 +216,9 @@ fn area_of(lexicon: &Lexicon, lemma: &str, pos: Pos, pairs: &FromPairs) -> (Opti
         .find(|(l, p, _)| *l == lemma && *p == pos)
     {
         return (*area, true);
+    }
+    if pos == Pos::Adjective && is_either_able(lemma) {
+        return (None, true);
     }
     if is_foreign(lemma, &lexicon[lemma]) {
         return (None, true);

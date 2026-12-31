@@ -199,6 +199,7 @@ const PATTERNS: &[Pattern] = &[
         ..pattern("grey", "gray", Split::Both)
     },
     pattern("sceptic", "skeptic", Split::Both),
+    pattern("meagre", "meager", Split::Both),
     pattern("mollusc", "mollusk", Split::Both),
     Pattern {
         before: &["", " ", "-"],
@@ -236,12 +237,14 @@ const PATTERNS: &[Pattern] = &[
     // Irregular pairs.
     pattern("aerofoil", "airfoil", Split::Both),
     pattern("aeroplane", "airplane", Split::Both),
+    // American English has both `catalog` and `catalogue`.
+    pattern("ogue", "og", Split::Us),
     pattern("ageing", "aging", Split::Both),
     pattern("aluminium", "aluminum", Split::Both),
     pattern("artefact", "artifact", Split::International),
     pattern("callipe", "calipe", Split::Both),
     pattern("callisthenic", "calisthenic", Split::Both),
-    pattern("cataloguer", "cataloger", Split::Both),
+    pattern("cataloguer", "cataloger", Split::Us),
     pattern("centred", "centered", Split::Both),
     pattern("centring", "centering", Split::Both),
     pattern("chequebook", "checkbook", Split::Both),
