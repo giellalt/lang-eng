@@ -33,6 +33,11 @@ Multichar_Symbols  !!≈ # Definitions for @CODE@
 !! The parts of speech are further split up into:
  +Prop +Pers +Dem +Interr +Refl +Recipr +Rel +Indef
 
+!! Regional spelling. Words both share have no tag. 001 is the UN M.49 code for the
+!! world, which BCP 47 allows as a region: spelling as in *colour*, not British words.
+ +Area/US     !!≈ * @CODE@ = American spelling only
+ +Area/001    !!≈ * @CODE@ = international spelling only
+
 !! The Usage extents are marked using following tags:
  +Err/Orth   
  +Use/-Spell 
@@ -148,6 +153,7 @@ LEXICON Root
 0   Nouns       ;
 0   Verbs       ;
 0   Adjectives  ;
+0   Adverbs     ;
 0   Pronouns    ;
 0   Numerals    ;
 0   Prefixes    ;
