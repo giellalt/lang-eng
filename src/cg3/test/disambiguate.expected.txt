@@ -294,3 +294,89 @@ the	"the" Det Art Def
 lever	"lever" N Sg Nom
 move back	"move back" V TV IV Inf
 .	"." CLB
+# The library, used by both tools, supports every format. Full network support remains open.
+The	"the" Det Art Def
+library	"library" N Sg Nom
+,	"," CLB
+used	"use" V TV IV PrfPrc | "used" A
+by	"by" Pr
+both	"both" Det Indef
+tools	"tool" N Pl Nom
+,	"," CLB
+supports	"support" V TV IV Ind Prs Sg3
+every	"every" Det Indef
+format	"format" N Sg Nom
+.	"." CLB
+Full	"full" A
+network	"network" N Sg Nom
+support	"support" N Sg Nom
+remains	"remain" V IV Ind Prs Sg3
+open	"open" A
+.	"." CLB
+# Builds that contain the change expose a retry button. The logs record each start.
+Builds	"build" N Pl Nom
+that	"that" Pron Rel
+contain	"contain" V TV Ind Prs
+the	"the" Det Art Def
+change	"change" N Sg Nom
+expose	"expose" V TV IV Ind Prs
+a	"a" Det Art Indef Sg
+retry	"retry" N Sg Nom
+button	"button" N Sg Nom
+.	"." CLB
+The	"the" Det Art Def
+logs	"log" N Pl Nom
+record	"record" V TV IV Ind Prs
+each	"each" Det Indef
+start	"start" N Sg Nom
+.	"." CLB
+# The test shows the pump is defective. The program reads the values and orders them.
+The	"the" Det Art Def
+test	"test" N Sg Nom
+shows	"show" V TV IV Ind Prs Sg3
+the	"the" Det Art Def
+pump	"pump" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+defective	"defective" A
+.	"." CLB
+The	"the" Det Art Def
+program	"program" N Sg Nom
+reads	"read" V TV IV Ind Prs Sg3
+the	"the" Det Art Def
+values	"value" N Pl Nom
+and	"and" CC
+orders	"order" V TV IV Ind Prs Sg3
+them	"they" Pron Pers Pl3 Acc
+.	"." CLB
+# If you accidentally spray oil on the tire, clean it.
+If	"if" CS
+you	"you" Pron Pers Sg2 Nom
+accidentally	"accidentally" Adv
+spray	"spray" V TV IV Ind Prs
+oil	"oil" N Sg Nom
+on	"on" Pr
+the	"the" Det Art Def
+tire	"tire" N Sg Nom
+,	"," CLB
+clean	"clean" V TV IV Imprt
+it	"it" Pron Pers Sg3 Neu Acc
+.	"." CLB
+# Ensure the seal fits the panel. Make sure the parts move freely. Make sure you close it.
+Ensure	"ensure" V TV IV Imprt
+the	"the" Det Art Def
+seal	"seal" N Sg Nom
+fits	"fit" V TV IV Ind Prs Sg3
+the	"the" Det Art Def
+panel	"panel" N Sg Nom
+.	"." CLB
+Make sure	"make sure" V IV Imprt
+the	"the" Det Art Def
+parts	"part" N Pl Nom
+move	"move" V TV IV Ind Prs
+freely	"freely" Adv
+.	"." CLB
+Make sure	"make sure" V IV Imprt
+you	"you" Pron Pers Sg2 Nom
+close	"close" V TV IV Ind Prs
+it	"it" Pron Pers Sg3 Neu Acc
+.	"." CLB

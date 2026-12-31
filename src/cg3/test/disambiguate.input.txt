@@ -21,3 +21,8 @@ More oil is necessary. The pump is more efficient. This causes leaks. This cause
 Someone is here. Nothing moves.
 Oil filter removal and installation
 Make sure that the display goes off. Turn the knob to make the lever move back.
+The library, used by both tools, supports every format. Full network support remains open.
+Builds that contain the change expose a retry button. The logs record each start.
+The test shows the pump is defective. The program reads the values and orders them.
+If you accidentally spray oil on the tire, clean it.
+Ensure the seal fits the panel. Make sure the parts move freely. Make sure you close it.
