@@ -1,0 +1,22 @@
+#!/bin/bash
+# The checker must find the mistakes in words.txt, agreement.txt, verbs.txt and other.txt, and
+# must say nothing about the correct sentences there. devtools/grammar-score describes the
+# format of the files.
+
+export DIVVUN_RUNTIME=@DIVVUN_RUNTIME@
+BUNDLE="@abs_builddir@/../bundle.drb"
+MANIFEST="@abs_top_srcdir@/devtools/grammar-score/Cargo.toml"
+
+if test "$DIVVUN_RUNTIME" = false || ! test -f "$BUNDLE" ; then
+    echo "divvun-runtime not found, or bundle.drb is not built"
+    exit 77
+fi
+if ! cargo fetch --quiet --locked --manifest-path "$MANIFEST" ; then
+    echo "cargo not found, or it cannot fetch the parts of grammar-score"
+    exit 77
+fi
+
+cd "@abs_srcdir@" || exit 1
+cargo run --release --quiet --locked --manifest-path "$MANIFEST" \
+    --target-dir "@abs_builddir@/grammar-score" -- \
+    --bundle "$BUNDLE" tests words.txt agreement.txt verbs.txt other.txt

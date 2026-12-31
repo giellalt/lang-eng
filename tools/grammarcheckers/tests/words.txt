@@ -1,0 +1,310 @@
+# A word that is written for a different word. grammar-score has the format of this file:
+# {wrong|right} is a mistake with its correction, and a sentence without it must get no flag.
+
+[word-were-where]
+We {where|were} late for the meeting.
+They {where|were} not ready.
+If you {where|were} here, you could help us.
+The old pumps {where|were} damaged.
+{Were|Where} are you going?
+This is the house {were|where} he lives.
+I do not know {were|where} to go.
+We were late for the meeting.
+Where were you?
+I know where they were.
+Use a new seal where possible.
+The room where the pumps were is empty.
+Were it not for him, we would be late.
+They, where necessary, were told.
+As they were tired, they went home.
+Tell me where he was.
+
+[word-their-there]
+{Their|There} is a problem with the pump.
+{Their|There} are two reasons.
+{Their|There} could be more of them.
+We went {their|there}.
+They sold {there|their} own car.
+The children did {there|their} homework.
+{There|Their} house is big.
+They came with {there|their} friends.
+{Their|They're} going to win.
+{There|They're} going to win the game.
+They lost {they're|their} keys.
+{They're|Their} house is big.
+{They're|There} is a problem.
+There is a problem with their pump.
+They're there with their friends.
+Is there water in the tank?
+Are there children in the house?
+Their own car is there.
+We stayed there three days.
+We went there yesterday.
+There they saw their friends.
+Their being late did not help.
+In there it is dark.
+They gave their all.
+
+[word-your-youre]
+{Your|You're} a good friend.
+{Your|You're} not alone.
+{Your|You're} welcome.
+If {your|you're} going to be late, call us.
+I think {your|you're} right.
+Is this {you're|your} car?
+{You're|Your} dog is in the garden.
+Close {you're|your} eyes.
+Put it in {you're|your} pocket.
+Do it on {you're|your} own.
+You're a good friend, and your dog is too.
+Turn to your right.
+You're home early.
+I know you're busy.
+If you're in the car, stop it.
+Your going there was a mistake.
+We need your help.
+You're people who care.
+Tell me when you're ready.
+Your very good health!
+
+[word-its-its]
+{Its|It's} a big problem.
+{Its|It's} not here.
+{Its|It's} been a long day.
+{Its|It's} important to know this.
+{Its|It's} going to rain.
+{Its|It's} my turn.
+I think {its|it's} too late.
+The dog lost {it's|its} collar.
+The pump is in {it's|its} place.
+Restore the house to {it's|its} original condition.
+{It's|Its} tail is long.
+It runs on {it's|its} own.
+It's a big problem.
+The dog lost its collar.
+It's its own fault.
+Its original colour was red.
+It's time to go.
+It's water.
+I hope it's sunny on Monday.
+The city and its people are old.
+Its running costs are low.
+The man it's for is here.
+It's Monday, and it's cold.
+
+[word-whose-whos]
+{Whose|Who's} going to the party?
+{Whose|Who's} there?
+{Whose|Who's} the new teacher?
+{Whose|Who's} to blame for this?
+{Who's|Whose} car is this?
+The man {who's|whose} car was stolen is here.
+Whose car is this?
+Who's there?
+The man who's going to the party is my brother.
+Whose is it?
+Who's next?
+Who's to blame?
+Who's happy with it?
+
+[word-then-than]
+This pump is bigger {then|than} that one.
+It costs more {then|than} ten dollars.
+I would rather {then|than} not.
+It is more expensive {then|than} the old one.
+She is older {then|than} me.
+Other {then|than} that, it is good.
+{Than|Then} he went home.
+If it rains, {than|then} we stay at home.
+We have lived here since {than|then}.
+This pump is bigger than that one.
+It was bigger then.
+If it is bigger, then stop.
+When it gets warmer, then the ice melts.
+We went home, and then we ate.
+More than ten people came.
+Then more people came.
+He was younger then, and faster.
+No sooner had he left than it rained.
+
+[word-to-too]
+It is {to|too} hot in here.
+There are {to|too} many people.
+This is much {to|too} big.
+He is {to|too} late to help.
+I want {too|to} go home.
+We went {too|to} the shop.
+She gave it {too|to} her brother.
+It is too hot to go to the shop.
+I want to go too.
+We too want to go.
+They went from good to bad.
+To many people, this is strange.
+It is up to you.
+He too must go.
+The plan is to stop.
+You, too, can win.
+It belongs to much of the group.
+It is close to midnight.
+
+[word-of-off]
+He switched {of|off} the light.
+Please turn {of|off} the pump.
+She fell {of|off} the horse.
+The book fell {of|off} the table.
+We stayed because {off|of} the rain.
+Use this one instead {off|of} that one.
+A number {off|of} people came.
+One {off|of} the best cars is here.
+This kind {off|of} pump is new.
+He switched off the light.
+The turn of the century was a good time.
+He took the cover off the pump.
+The lid of the box is red.
+What is it made of?
+The cost of living is high.
+Take a day off.
+I got off the bus.
+The house is just off the main road.
+Of course he could.
+
+[word-lose-loose]
+Do not {loose|lose} the key.
+You will {loose|lose} your job.
+They always {loose|lose} the first game.
+He is {loosing|losing} weight.
+The bolt is {lose|loose}.
+There is a {lose|loose} wire.
+The wheel came {lose|loose}.
+Do not lose the key.
+The bolt is loose.
+Loose bolts are dangerous.
+We lose time.
+He let the dogs loose.
+They loosed an arrow.
+Losing the game was hard.
+Tie up the loose ends.
+
+[word-affect-effect]
+It has no {affect|effect} on the result.
+The {affect|effect} of the change is small.
+This drug has side {affects|effects}.
+The law will take {affect|effect} in May.
+The noise will {effect|affect} the children.
+How does it {effect|affect} you?
+He was badly {effected|affected} by the news.
+It has no effect on the result.
+The noise will affect the children.
+They want to effect a change.
+The patient has a flat affect.
+Smoking affects your health.
+These effects are small.
+In effect, nothing changed.
+The new law comes into effect in May.
+
+[word-accept-except]
+I cannot {except|accept} this.
+Please {except|accept} my apology.
+We do not {except|accept} cash.
+They want to {except|accept} the offer.
+Everyone {accept|except} John came.
+Nobody {accept|except} me knows it.
+He has {excepted|accepted} the job.
+I cannot accept this.
+Everyone except John came.
+We all accept the offer.
+Does everyone accept this?
+They accept it, except on Sundays.
+Except for the noise, it is a good pump.
+Nothing except the cover is damaged.
+
+[word-quiet-quite]
+It is {quiet|quite} difficult.
+There are {quiet|quite} a few people here.
+That is {quiet|quite} good.
+He was not {quiet|quite} ready.
+Please be {quite|quiet}.
+We need a {quite|quiet} place.
+The baby was very {quite|quiet}.
+It is quite difficult.
+The house is quiet.
+The pump is quiet and clean.
+Not quite.
+It was quite a good day.
+Keep quiet a moment.
+It is quite a quiet place.
+She is quiet now.
+
+[word-passed-past]
+He walked {passed|past} the house.
+We drove {passed|past} it.
+In the {passed|past}, this was normal.
+It happened in the {passed|past} year.
+He has {past|passed} the exam.
+They {past|passed} the test.
+She {past|passed} away in May.
+He walked past the house.
+He passed the house.
+Ten minutes passed.
+The past year was hard.
+It is half past ten.
+We have past experience with this.
+The time has passed.
+Go past the bridge.
+
+[word-whether-weather]
+I do not know {weather|whether} he is here.
+Ask her {weather|whether} it works.
+{Weather|Whether} or not it works, stop the pump.
+We must decide {weather|whether} to go.
+The {whether|weather} is bad today.
+We had good {whether|weather} in May.
+I do not know whether he is here.
+The weather is bad today.
+In cold weather the pump stops.
+Whether it works is not important.
+We talked about the weather.
+Do not go out in this weather.
+Whether good or bad, it is ours.
+
+[word-lead-led]
+He {lead|led} the team last year.
+This has {lead|led} to many problems.
+The group was {lead|led} by a teacher.
+She {lead|led} us to the house.
+It will {led|lead} to problems.
+He led the team last year.
+The pipe is made of lead.
+They lead the team.
+This can lead to problems.
+The lead singer was ill.
+The stairs lead to the roof.
+He has lead pipes in his house.
+
+[word-advice-advise]
+Thank you for your {advise|advice}.
+He gave me some {advise|advice}.
+This is good {advise|advice}.
+I {advice|advise} you to stop.
+We {advice|advise} against it.
+They will {advice|advise} us.
+Thank you for your advice.
+I advise you to stop.
+We listened to advice.
+Our advice is to stop.
+They asked us to advise them.
+Doctors advise against it.
+
+[word-could-of]
+You could {of|have} told me.
+He should {of|have} been here.
+I would {of|have} gone.
+They must {of|have} seen it.
+It might {of|have} worked.
+You should not {of|have} done that.
+You could have told me.
+Of course you could.
+He could of course help us.
+The might of the army was known.
+We would, of necessity, stop.
+It is more than they could of themselves do.

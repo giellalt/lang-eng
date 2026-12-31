@@ -227,6 +227,9 @@ AC_CONFIG_FILES([tools/spellcheckers/test/never-suggested.sh], \
 AC_CONFIG_FILES([tools/spellcheckers/test/suggestion-scores.sh], \
       [chmod a+x tools/spellcheckers/test/suggestion-scores.sh])
 
+AC_CONFIG_FILES([tools/grammarcheckers/tests/sentences.sh], \
+      [chmod a+x tools/grammarcheckers/tests/sentences.sh])
+
 ############ END: Language-specific scripts. #############
 
 # This must be near the end of all configure.ac files:

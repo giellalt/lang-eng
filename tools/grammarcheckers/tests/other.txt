@@ -1,0 +1,141 @@
+[word-twice]
+Open {the the|the} valve.
+{The the|The} pump is hot.
+We went {to to|to} the shop.
+He is {in in|in} the house.
+It is {a a|a} good pump.
+Close the {valve valve|valve} now.
+They {have have|have} a car.
+Open the valve.
+He had had enough.
+I know that that pump is hot.
+What it is is a problem.
+It was very very hot.
+It is a long, long way.
+Bye bye!
+New York, New York is a song.
+She gave her her book.
+There, there, it is over.
+The log log plot is here.
+
+[pronoun-case]
+This is between you and {I|me}.
+He did it for John and {I|me}.
+The people came with my wife and {I|me}.
+{Him|He} went home.
+{Them|They} are here.
+{Me|I} and him went home.
+John and {me|I} went home.
+Come with {he|him}.
+This is between you and me.
+You and I are friends.
+It is me.
+He is taller than me.
+For you and I know that it is true.
+John and I went home.
+Me? I went home.
+Her car is here.
+Who did you see?
+To him it is new.
+The person I spoke with he knows.
+Everyone but me went home.
+
+[comparison-twice]
+This is {more better|better}.
+It is {more easier|easier} than that.
+He is the {most best|best}.
+This pump is {more bigger|bigger} than that one.
+It is the {most oldest|oldest} house.
+It gets {more worse|worse} each day.
+This is better.
+We need more older people.
+It gets more and more difficult.
+More clever people came.
+The most honest man won.
+It is more important than ever.
+Most smaller pumps are old.
+The more the better.
+
+[less-fewer]
+There are {less|fewer} pumps here.
+We have {less|fewer} problems now.
+{Less|Fewer} cars came today.
+{Less|Fewer} birds came this year.
+They made {less|fewer} mistakes.
+We need {less|fewer} meetings.
+There is less water here.
+It is less than five miles.
+It costs less.
+He cannot read letters, much less books.
+It takes less time.
+More or less pumps are the same.
+It is ten dollars less.
+
+[no-apostrophe]
+I {dont|don't} know.
+It {doesnt|doesn't} work.
+We {cant|can't} go.
+It {isnt|isn't} here.
+They {wont|won't} stop.
+{Im|I'm} here.
+{Youre|You're} late.
+{Thats|That's} good.
+{Lets|Let's} go home.
+I don't know.
+It can't stop.
+He did it, as is his wont.
+She lets us go.
+Let's go home.
+Lets you change the size.
+We were well.
+The shed is full.
+
+[space-before-mark]
+The pump is hot{ ,|,} and the valve is closed.
+The pump is hot{ .|.}
+Is the pump hot{ ?|?}
+Stop{ !|!}
+It is hot{ ;|;} stop the pump.
+The pump is hot, and the valve is closed.
+We use a .NET program.
+Wait ... and then stop.
+Is the pump hot?
+Open the .txt file.
+
+[no-space-after-mark]
+The pump is hot{,and|, and} the valve is closed.
+Red{,green|, green} and blue are here.
+It is hot{;stop|; stop} the pump.
+The pump is {hot.It|hot. It} must stop.
+If it is hot{,stop|, stop} the pump.
+It costs 1,000 dollars.
+See www.example.com for more.
+Version 1.2.3 is here.
+Use the i.e. form.
+Open file.txt now.
+It is hot, cold, and wet.
+
+[two-spaces]
+The{  | }pump is hot.
+The pump{  | }is hot.
+The pump is hot,{  | }and it is wet.
+Open the{  | }valve now.
+Close{  | }it.
+The pump is hot.
+The pump is hot.  It must stop.
+Open the valve now.
+Close it, and wait.
+Stop it now.
+
+[capital-at-start]
+The pump is hot. {the|The} valve is closed.
+He went home. {he|He} was late.
+We stopped. {it|It} was dark.
+They left. {there|There} was no time.
+The car is new. {this|This} one is old.
+The pump is hot. The valve is closed.
+Use approx. five of them.
+The company is called Smith Inc. and it is old.
+See fig. 3 for the pump.
+He has a dog, a cat, etc. and they are old.
+The file is called main.rs. It is new.

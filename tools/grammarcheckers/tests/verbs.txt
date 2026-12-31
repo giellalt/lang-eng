@@ -1,0 +1,92 @@
+[verb-after-modal]
+He can {runs|run} fast.
+She must {goes|go} home.
+They will {went|go} home.
+We should not {took|take} it.
+You must {to go|go} home.
+We should {to stop|stop} the pump.
+I can't {to find|find} it.
+He could {seen|see} the pump.
+He can run fast.
+All you can do is wait.
+What he can does not matter.
+Do all you can to help.
+The will to live is strong.
+He must needs go.
+We will need to go.
+The can holds water.
+As best he can, he helps them.
+You may have to go.
+
+[verb-after-to]
+He wants to {went|go} home.
+I have to {goes|go} now.
+They tried to {took|take} it.
+She likes to {writes|write} letters.
+We need to {stopped|stop} the pump.
+He used it to {gained|gain} the power.
+He wants to go home.
+It is due to increased demand.
+He went from rags to riches.
+We are used to stopped trains.
+It is close to frozen food.
+They reacted to perceived threats.
+It is subject to revised rules.
+According to reports the pump is hot.
+He came to me.
+We look forward to meetings.
+We have to lay low for a while.
+
+[verb-after-have]
+He has {went|gone} home.
+They have {took|taken} the car.
+We had {ate|eaten} the food.
+She has not {wrote|written} the letter.
+It has {be|been} a long day.
+He could have {went|gone} home.
+She has {give|given} it to me.
+He has gone home.
+What he had went to his son.
+The money he had went to his son.
+He had work to do.
+They have run a mile.
+Have you got a pump?
+We have to go.
+Those who have give to those who have not.
+He has put it there.
+I had him go home.
+
+[verb-after-be]
+He is {went|gone} home.
+The car was {took|taken} yesterday.
+The letter was {wrote|written} by hand.
+They are {make|making} a mess.
+She was {give|given} a book.
+The pump is not {contain|contained} in it.
+He is going home.
+All he did was take it.
+The next step is write a test.
+The car was taken yesterday.
+The window was broken.
+What it was became clear.
+To be is to do.
+He is come.
+The thing to do is wait.
+I am, like you, ready.
+
+[verb-after-do]
+He did not {went|go} home.
+She didn't {took|take} it.
+It doesn't {works|work}.
+They don't {knows|know} it.
+Did he {went|go} home?
+Does she {goes|go} to school?
+We did not {knew|know} it.
+He did not go home.
+Those who did not were late.
+He did it, and went home.
+What he did surprised me.
+Does it work?
+They did, went home, and slept.
+He doesn't put it there.
+Do the tests again.

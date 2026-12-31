@@ -1,0 +1,145 @@
+[agreement-verb]
+The pumps {is|are} hot.
+The old pumps {is|are} in the garden.
+When the pumps {is|are} hot, stop.
+The pumps {has|have} a filter.
+The pumps {contains|contain} oil.
+The pumps in the engine {is|are} hot.
+The pump {are|is} hot.
+This old pump {have|has} a filter.
+The pump {contain|contains} oil.
+He {don't|doesn't} know.
+She {have|has} a car.
+He {go|goes} to school.
+It {take|takes} a long time.
+We {was|were} late.
+They {is|are} here.
+You {was|were} right.
+I {is|am} late.
+They {has|have} a car.
+Everyone {are|is} here.
+These {is|are} good pumps.
+There {is|are} many problems.
+There {are|is} a problem with it.
+{Is|Are} they here?
+Why {do|does} he say that?
+{Does|Do} they know?
+The use of pumps {are|is} not permitted.
+The pumps are hot, and the valve is closed.
+The crew are on the aircraft.
+The crew is on the aircraft.
+The police are here.
+A number of people are here.
+The number of people is small.
+Five miles is a long way.
+Two and two is four.
+If he were here, he could help.
+I suggest that he go home.
+Did he have a car?
+Let it be.
+The news is good.
+The United States is large.
+You and I are friends.
+The man in the cars is my brother.
+The pump and the valve are hot.
+What he had was good.
+There is a pump and a valve.
+There are a lot of problems.
+There are a few people here.
+World War I was long.
+The best of them is here.
+Everyone knows that.
+Somebody help me!
+He can go.
+One of the pumps is hot.
+All the man needs is help.
+Ten dollars is a lot.
+Politics is hard.
+Neither of them is here.
+The people he knows are here.
+Each of the pumps has a filter.
+We ask because you guys know it.
+Communications is his field of study.
+
+[agreement-noun]
+This {pumps|pump} is hot.
+We saw a {pumps|pump}.
+Every {pumps|pump} has a filter.
+It is an old {pumps|pump}.
+Another {problems|problem} is the noise.
+These {pump|pumps} are hot.
+There are many {pump|pumps} here.
+We need two {pump|pumps}.
+It took three {year|years} of work.
+Both {pump|pumps} are hot.
+This sports car is fast.
+A goods train came past.
+These two pump housings are cracked.
+A few pumps are hot.
+Many a man has tried.
+This makes it hard.
+This means that you must stop.
+He is a systems analyst.
+A dozen eggs are in the box.
+These kinds of pumps are good.
+It is a two-year plan.
+Both pump and valve are hot.
+This species is rare.
+We saw two sheep and three aircraft.
+A series of tests is planned.
+Those present agreed.
+These people are here.
+One needs a filter.
+Give this water to the dog.
+
+[mass-noun]
+We need {an|some} information about it.
+He said that {an information|information} is missing.
+There is not {many|much} information.
+He gave me {an|some} advice.
+They bought {a|some} furniture.
+How {much|many} pumps are there?
+There is {few|little} evidence for it.
+We need some information about it.
+An information system is a good thing.
+It is an equipment list.
+Much information is missing.
+Many information systems are old.
+How many pumps are there?
+A good knowledge of English is important.
+Many thanks for the help.
+Ask how much customers must pay.
+There is a little evidence for it.
+
+[article-a-an]
+It takes {a|an} hour.
+She is {an|a} user of the system.
+It is {a|an} FAA rule.
+Use {a|an} 8-mm bolt.
+He ate {a|an} apple.
+This is {an|a} pump.
+It is {an|a} European law.
+He works for {an|a} NATO country.
+It is {a|an} honest answer.
+Open {a|an} XML file.
+Use {an|a} 10-mm bolt.
+It takes an hour.
+She is a user of the system.
+It is an FAA rule.
+Use an 8-mm bolt.
+It is a NASA report.
+A one-way street is here.
+It is a historic day.
+It is an historic day.
+He is an MP.
+It is a UN plan.
+A union was formed.
+It is an unusual pump.
+Take an umbrella.
+A European bought it.
+Give it an A or a B.
+Vitamin A is important.
+It is a useful thing.
+It was an 11-hour flight.
+Use an nginx server.
+It is a hotel.
