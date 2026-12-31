@@ -22,6 +22,6 @@ export function localTest_dev(entry: StringEntry): Command {
   x = cg3.vislcg3("mwe-dis", x, { model_path: "@../tokenisers/mwe-dis.cg3" });
   x = cg3.mwesplit("mwesplit", x);
   x = cg3.vislcg3("disamb", x, { model_path: "@../../src/cg3/disambiguator.cg3" });
-  x = cg3.vislcg3("functions", x, { model_path: "@../../../shared-smi/src/cg3/functions.cg3" });
-  return cg3.vislcg3("dependency", x, { model_path: "@../../../shared-smi/src/cg3/dependency.cg3" });
+  x = cg3.vislcg3("functions", x, { model_path: "@../../src/cg3/functions.cg3" });
+  return cg3.vislcg3("dependency", x, { model_path: "@../../src/cg3/dependency.cg3" });
 }
