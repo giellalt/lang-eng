@@ -68,6 +68,18 @@ endif # CAN_FOMA
 #################################################
 #### Add language-specific build rules here: ####
 
+# giella-core composes the capitals rule with every analyser except the regional ones,
+# so that "The" and "THE" had no analysis in en-US and en-001:
+.generated/analyser-gt-norm_%.hfst: .generated/analyser-gt-norm_%.tmp.hfst \
+					orthography/inituppercase.compose.hfst
+	$(AM_V_XFST_TOOL)$(PRINTF) "read regex \
+				@\"$<\" \
+			.o. @\"orthography/inituppercase.compose.hfst\" \
+			;\n\
+		 $(INVERT_HFST)\
+		 save stack $@\n\
+		 quit\n" | $(XFST_TOOL)
+
 ##################################################################
 #### END: Add local processing instructions ABOVE this line ######
 ##################################################################

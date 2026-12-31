@@ -17,9 +17,10 @@ Tests:
 # á é ó ú í à è ò ù ì ë ü ï â ê ô û î ã ý þ ñ ð ß ç
 # č ǩ ǯ ǧ ž đ ǥ ʒ š ŋ
 
-# This test sample should be replaced with real strings from
-# the language in question:
-  Optional Initial Upper:
-    oslo: [oslo, Oslo]
-    hAre: [hAre, HAre]
-    teST: [teST, TeST]
+  Initial capital or all capitals:
+    pump: [pump, Pump, PUMP]
+    circuit breaker: [circuit breaker, Circuit breaker, CIRCUIT BREAKER]
+    don't: [don't, Don't, DON'T]
+    O-ring: [O-ring, O-RING]
+    USA: USA
+    café: [café, Café, CAFÉ]
