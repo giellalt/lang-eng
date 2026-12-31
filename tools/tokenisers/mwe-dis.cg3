@@ -21,7 +21,7 @@
 # that the grammars after this one can see each of them (large number, in
 # operation, is on).
 
-DELIMITERS = "<.>" "<!>" "<?>" "<...>" "<¶>" List ;
+DELIMITERS = "<.>" "<!>" "<?>" "<...>" "¶" List ;
 
 SETS
 
