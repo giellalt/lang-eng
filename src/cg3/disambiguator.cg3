@@ -47,6 +47,8 @@ LIST Interj = Interj ;
 LIST Prop = Prop ;
 LIST ABBR = ABBR ;
 LIST Symbol = Symbol ;
+LIST UNKNOWN = \? ;
+LIST Guess = Guess ;
 
 LIST Aux = Aux ;
 LIST Mod = Mod ;
@@ -145,6 +147,10 @@ SECTION
 #   1  Never right, or only after an article
 # ==================================================================== #
 
+# A word that is not in the lexicon is most likely a name or a term, so the
+# rules treat it as a noun. The tag ? stays, for the grammars that report it.
+ADD:unknown (N Guess) TARGET UNKNOWN IF (NOT 0 Guess) ;
+
 # ---- Capitals ----
 
 # In a text in capitals an abbreviation is not more likely than the word: IT,
@@ -160,6 +166,8 @@ REMOVE:first-capital CAPITAL-LEMMA - ("I") IF (0 LOWER-LEMMA) (-1 BOS OR (CLB) O
 REMOVE:not-capital CAPITAL-LEMMA - ("I") IF (0 ("<[a-z].*>"r)) (0 LOWER-LEMMA) ;
 
 # ---- Two readings that say the same ----
+
+REMOVE:list-marker PUNCT IF (0 (List)) ;
 
 REMOVE:hyphen CmpHyph IF (0 (*) - CmpHyph) ;
 REMOVE:hyphen CmpHyph - N - A - PARTICIPLE ;
@@ -232,7 +240,7 @@ LIST NEVER-VERB = "must" "in" "on" "up" "down" "off" "out" "then" "there" "no" "
 # ---- Modal verbs and auxiliaries ----
 
 SELECT:modal Mod IF (0 ("can") OR ("will") OR ("may") OR ("might") OR ("must") OR ("could") OR ("would") OR ("should") OR ("shall"))
-    (NOT -1 DETERMINER OR (N Gen) OR IM) (NOT -1C A) ;
+    (NOT -1 DETERMINER OR (N Gen) OR IM) (NEGATE -1C A) ;
 SELECT:modal-inf Mod IF (0 Mod) (-1 Pron) (1 Inf) (NOT 0 ("need") OR ("dare")) ;
 SELECT:modal-inf Mod IF (0 Mod) (1C Inf OR NOT) (NOT 0 ("need") OR ("dare")) ;
 REMOVE:need Mod + ("need") IF (NOT 1 NOT OR Inf - N) ;
@@ -460,6 +468,9 @@ SELECT:after-relative Ind IF (-1C REL-WORD) (0 Ind) (1 Det OR Pr OR Adv OR CLB O
 
 # ---- The start of an instruction ----
 
+# What a subordinate clause or phrase starts with.
+SET SUBORDINATE-START = CS OR IM OR Pr OR Interr ;
+
 # What can stand before the verb of an instruction.
 LIST FRONT-ADVERB = "then" "immediately" "carefully" "always" "never" "also" "now" "first" "next" "again" "slowly"
     "please" "only" "if necessary" "finally" "gently" "lightly" "fully" "do not" "quickly" "manually" "temporarily"
@@ -471,6 +482,9 @@ SET INSTRUCTION-START = BOS OR (CLB) - COMMA OR LEFT-MARK ;
 
 # Heat causes damage: the first word is the subject.
 LIST CAUSES = "cause" "prevent" "give" "show" "contain" "include" "provide" "make" "require" "affect" ;
+# Memory, dispatch, and errors: in a list a word is not an instruction. An
+# instruction follows a comma only after a subordinate clause or an adverb.
+REMOVE:in-list Imprt IF (0 N OR A) (-1C COMMA) (NEGATE **-1 SUBORDINATE-START BARRIER CLB - COMMA LINK -1 BOS OR CLB) (NOT -2 Adv) (NEGATE *-2C Imprt BARRIER CLB - COMMA) ;
 SELECT:heat-causes N IF (0 V) (-1 INSTRUCTION-START) (1 V + Sg3 + CAUSES) (2 N OR A OR Det OR (Pron Acc) OR THAT) (NOT 0 Pron OR Det) ;
 # Test the pump. Clean it.
 SET OBJECT-START = Det OR (Pron Acc) OR (Pron Refl) OR (Pron Indef) OR Num - Ord OR THAT ;
@@ -478,7 +492,6 @@ SELECT:imperative Imprt IF (-1 INSTRUCTION-START) (1 OBJECT-START OR IM) (NEGATE
 SELECT:imperative Imprt IF (-1C Adv OR ("then")) (-1 FRONT-ADVERB OR Adv) (-2 INSTRUCTION-START OR COMMA) (1 OBJECT-START) (NOT 0 Det OR Pron OR CS OR Pr OR Adv) ;
 SELECT:imperative Imprt IF (-1C COMMA) (-2 Adv) (-3 INSTRUCTION-START) (1 OBJECT-START OR N OR A OR Adv OR IM) (NOT 0 Det OR Pron OR CS OR Pr) ;
 # If the light comes on, stop the test. To get access, remove the panel.
-SET SUBORDINATE-START = CS OR IM OR Pr OR Interr ;
 SELECT:imperative Imprt IF (-1C COMMA) (**-2 SUBORDINATE-START BARRIER CLB - COMMA LINK -1 BOS OR Adv OR CLB) (1 OBJECT-START) (NOT 0 Det OR Pron OR CS OR Pr) ;
 SELECT:imperative Imprt IF (-1C Adv) (-2C COMMA) (**-3 SUBORDINATE-START BARRIER CLB - COMMA LINK -1 BOS OR CLB) (1 OBJECT-START) (NOT 0 Det OR Pron OR CS OR Pr) ;
 # An unambiguous base form at the start of a sentence.
@@ -497,7 +510,7 @@ SELECT:only-verb Imprt IF (-1 INSTRUCTION-START) (1 A OR N OR Pr OR Adv OR IM) (
 SELECT:only-verb Imprt IF (-1C COMMA) (**-2 SUBORDINATE-START BARRIER CLB - COMMA LINK -1 BOS OR Adv OR CLB) (NEGATE *1 SURE-VERB-AFTER BARRIER HARD-BORDER) (NEGATE *1C V + Sg3 BARRIER HARD-BORDER) (NOT 1 COMMA OR CC) (NOT 0 Det OR Pron OR CS OR Pr OR Adv OR Num) (*-1 VFIN BARRIER CLB - COMMA) (NOT 0 NEVER-VERB) (NEGATE *1 (N Pl) BARRIER HARD-BORDER LINK 1 PLURAL-FORM LINK 1 Det) ;
 SELECT:only-verb Imprt IF (-1C COMMA) (**-2 IM BARRIER CLB - COMMA LINK -1 BOS OR CLB) (NEGATE *1 SURE-VERB-AFTER BARRIER HARD-BORDER) (NEGATE *1C V + Sg3 BARRIER HARD-BORDER) (NOT 1 COMMA OR CC) (NOT 0 Det OR Pron OR CS OR Pr OR Adv OR Num) (NOT 0 NEVER-VERB) (NEGATE *1 (N Pl) BARRIER HARD-BORDER LINK 1 PLURAL-FORM LINK 1 Det) ;
 # A first word with a sure finite verb after it is the subject.
-REMOVE:first-subject Imprt IF (0 N OR A OR PARTICIPLE) (-1 INSTRUCTION-START) (1 N OR SURE-FINITE OR Pr) (*1 SURE-VERB-AFTER BARRIER CLB OR CS OR REL-WORD OR CC) ;
+REMOVE:first-subject Imprt IF (0 N OR A OR PARTICIPLE) (-1 INSTRUCTION-START) (1 N OR SURE-FINITE OR Pr OR QUOTE OR LEFT-MARK) (*1 SURE-VERB-AFTER BARRIER CLB OR CS OR REL-WORD OR CC) ;
 REMOVE:first-subject Imprt IF (0 N) (1C SURE-FINITE) ;
 REMOVE:first-subject Imprt IF (0 N) (-1 INSTRUCTION-START) (1 N OR Pr OR Arab) (*1C Ind BARRIER CLB OR CS OR REL-WORD OR CC) ;
 
@@ -526,6 +539,9 @@ SELECT:whole-sentence Imprt IF (-1 BOS) (1 N OR A OR PARTICIPLE) (NEGATE *1 VFIN
 SELECT:let Inf IF (*-1 LET BARRIER CLB OR CS OR CC OR Pr OR IM) (-1C N OR (Pron Acc) OR Pron) (0 Inf) (1 CLB OR EOS OR Pr OR Adv OR CC OR Det OR A) (NEGATE *-1C VFIN - ("let") - ("help") BARRIER LET) ;
 # Let the temperature of the part decrease.
 SELECT:let-of Inf IF (*-1 LET BARRIER CLB OR CS OR CC OR IM OR MAINVERB - N) (-1 N) (0 Inf) (1 CLB OR EOS OR Pr OR Adv OR CC OR CS) ;
+# Make the nut fall, make the positions of the valves agree.
+SELECT:make-do Inf IF (0 Inf) (0C V) (-1 N OR (Pron Acc)) (*-1 ("make") BARRIER CLB OR CS OR CC OR IM OR Mod) (NOT 0 PARTICIPLE) ;
+SELECT:make-do Inf IF (0 Inf) (0 N) (-1C (N Sg) OR (Pron Acc)) (*-1 ("make") BARRIER CLB OR CS OR CC OR IM OR Mod OR A) (1 Pr OR Adv) (2 N OR Det OR OF) (NOT 1 OF OR ("for")) ;
 SELECT:let-inf Inf IF (*-1 LET BARRIER CLB OR CS OR IM) (0C V) (0 Inf) (-1 N OR Pron) ;
 
 # ---- After a transitive verb comes its object ----
@@ -562,8 +578,8 @@ SELECT:plural-subject Prs IF (0 NOUN-OR-VERB) (0 N) (NOT 0 Adv OR A OR Pr) (-1 (
     (NEGATE *-1C VFIN OR Mod OR IM OR LET BARRIER CLAUSE-BORDER) (NEGATE *1C VFIN BARRIER CLAUSE-BORDER) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA) (NEGATE *-1 Pr BARRIER NOT-IN-NP) ;
 SELECT:plural-stay Prs IF (0 NOUN-OR-VERB) (0 N) (-1C (N Pl)) (1 A OR PrfPrc) (NOT 1 N) (NEGATE *-1C VFIN BARRIER CLAUSE-BORDER) ;
 SELECT:causes-damage Sg3 IF (0 VERB-FIRST) (0 (N Pl)) (-1 (N Sg) OR (Pron Sg)) (1 N OR A OR Det OR (Pron Acc) OR THAT) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE -1 Imprt LINK -1 IM) ;
-SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (-1 (N Sg)) (NEGATE -1 Imprt - NEVER-VERB LINK -1 BOS) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER OR COMMA) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA) (NEGATE *-1 Pr BARRIER NOT-IN-NP LINK -1 BOS) (NEGATE 0 (*) LINK NOT 0 VERB-FIRST LINK 1 NOUN-OR-VERB LINK 0 N LINK NOT 0 Adv OR A OR Pr) ;
-SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (-1 (N Sg) OR (Pron Sg)) (1 Det OR Adv OR (Pron Acc) OR A) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NOT 1 ("and")) (NEGATE *-1 Pr BARRIER NOT-IN-NP LINK -1 BOS) (NEGATE 0 (*) LINK NOT 0 VERB-FIRST LINK 1 NOUN-OR-VERB LINK 0 N LINK NOT 0 Adv OR A OR Pr) ;
+SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (NOT -1 A) (-1 (N Sg)) (NEGATE -1 Imprt - NEVER-VERB LINK -1 BOS) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER OR COMMA) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA) (NEGATE *-1 Pr BARRIER NOT-IN-NP LINK -1 BOS OR COMMA OR CLB) (NEGATE 0 (*) LINK NOT 0 VERB-FIRST LINK 1 NOUN-OR-VERB LINK 0 N LINK NOT 0 Adv OR A OR Pr) ;
+SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (NOT -1 A) (-1 (N Sg) OR (Pron Sg)) (1 Det OR Adv OR (Pron Acc) OR A) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NOT 1 ("and")) (NEGATE *-1 Pr BARRIER NOT-IN-NP LINK -1 BOS OR COMMA OR CLB) (NEGATE 0 (*) LINK NOT 0 VERB-FIRST LINK 1 NOUN-OR-VERB LINK 0 N LINK NOT 0 Adv OR A OR Pr) ;
 SELECT:plural-verb Prs IF (0 V + Prs) (0 N) (-1C (N Pl)) (NEGATE *1 VFIN BARRIER CLAUSE-BORDER) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA) ;
 SELECT:plural-verb Prs IF (0C V) (0 Prs) (-1 (N Pl)) (NEGATE *-1 IM OR Mod OR Imprt BARRIER CLAUSE-BORDER) ;
 # An adverb stands before the verb, not before a plural: only applies to.
@@ -687,8 +703,8 @@ SELECT:plus Pr IF (0 ("plus") OR ("minus") OR ("versus") OR ("per")) (1 Num OR C
 SELECT:position-adjective A IF (0 Adv OR Pr) (0 A) (-1C Det OR A) (1C N) (NOT 0 Det) ;
 
 SELECT:pr-question Pr IF (0 Adv OR A) (1 ("how") OR ("what") OR ("which") OR ("whether") OR ("who")) ;
-SELECT:pr-object Pr IF (0 Adv OR A) (1C Det OR Num OR (Pron Acc) OR N OR Ger OR Symbol) (NOT 0 CS) (NOT -1 Det) (NOT -1C A) (NOT 1 ("that") OR Comp) ;
-SELECT:pr-object Pr IF (0 Adv OR A) (1 Det OR Num OR (Pron Acc) OR N OR A OR Ger OR LEFT-MARK) (NOT 0 CS OR Det) (NOT -1 Det) (NOT -1C A) (NOT 1 Pr OR CS OR CC) (NOT 1 V + Ind - N) ;
+SELECT:pr-object Pr IF (0 Adv OR A) (1C Det OR Num OR (Pron Acc) OR N OR Ger OR Symbol) (NOT 0 CS) (NOT -1 Det) (NEGATE -1C A) (NOT 1 ("that") OR Comp) ;
+SELECT:pr-object Pr IF (0 Adv OR A) (1 Det OR Num OR (Pron Acc) OR N OR A OR Ger OR LEFT-MARK) (NOT 0 CS OR Det) (NOT -1 Det) (NEGATE -1C A) (NOT 1 Pr OR CS OR CC) (NOT 1 V + Ind - N) ;
 REMOVE:adv-no-object Pr IF (0 Adv OR A) (1C CLB OR CC OR CS OR EOS OR VFIN OR IM) (NEGATE *-1 REL-WORD OR PrfPrc BARRIER CLB) ;
 REMOVE:adv-no-object Pr IF (0 Adv OR A) (1C Pr) ;
 REMOVE:adv-no-object Pr IF (0 Adv) (1C Adv OR A) (NOT 1 Num OR N) (NOT 2 N) ;
@@ -734,7 +750,7 @@ SELECT:more-adverb Adv IF (0 ("more") OR ("less") OR ("most") OR ("least")) (1C 
 SELECT:more-det Det IF (0 ("more") OR ("less") OR ("most") OR ("many") OR ("much") OR ("few") OR ("little") OR ("enough") OR ("all") OR ("some") OR ("any") OR ("no") OR ("each") OR ("other") OR ("same") OR ("such") OR ("half") OR ("both") OR ("several") OR ("another") OR ("either") OR ("neither")) (1C N) ;
 SELECT:more-det Det IF (0 Det) (0 Adv) (1 N OR A) (NOT 1 VFIN - N) (NOT 0 ("more") OR ("less") OR ("most") OR ("much") OR ("little")) ;
 SELECT:all-the Det IF (0 ("all") OR ("both") OR ("half")) (1 Det) ;
-SELECT:more-than Adv IF (0 ("more") OR ("less")) (1 ("than")) (2 Num OR Det) (NOT -1C V) ;
+SELECT:more-than Adv IF (0 ("more") OR ("less")) (1 ("than")) (2 Num OR Det) (NEGATE -1C V) ;
 SELECT:more-pronoun Pron IF (0 Det) (0 Adv) (1C CLB OR V OR EOS OR Pr) (-1 V OR Pr OR BOS) (NOT 0 ("more") OR ("less") OR ("much") OR ("little") OR ("most")) ;
 SELECT:only-adjective A IF (0 ("only")) (-1C Det) ;
 SELECT:only-adverb Adv IF (0 ("only")) ;
