@@ -57,14 +57,11 @@ pub struct Regular {
 /// Past and participle equal the base form.
 const INVARIANT: &[&str] = &[
     "beset",
-    "broadcast",
     "burst",
     "cast",
     "clear-cut",
-    "cost",
     "crosscut",
     "cut",
-    "forecast",
     "hit",
     "hurt",
     "inset",
@@ -74,11 +71,9 @@ const INVARIANT: &[&str] = &[
     "offset",
     "overcast",
     "overspread",
-    "podcast",
     "proofread",
     "put",
     "read",
-    "rebroadcast",
     "recast",
     "reset",
     "roughcast",
@@ -88,12 +83,10 @@ const INVARIANT: &[&str] = &[
     "shut",
     "sight-read",
     "sightread",
-    "simulcast",
     "slit",
     "split",
     "spread",
     "sublet",
-    "telecast",
     "thrust",
     "typecast",
     "typeset",
@@ -104,19 +97,40 @@ const INVARIANT: &[&str] = &[
 
 /// Past and participle equal the base form, or take `-ed`.
 const INVARIANT_OR_REGULAR: &[&str] = &[
-    "bet", "bust", "fit", "input", "knit", "output", "quit", "refit", "rid", "sweat", "wed", "wet",
+    "bet",
+    "broadcast",
+    "bust",
+    "cost",
+    "fit",
+    "forecast",
+    "input",
+    "knit",
+    "output",
+    "podcast",
+    "quit",
+    "rebroadcast",
+    "refit",
+    "rid",
+    "simulcast",
+    "sweat",
+    "telecast",
+    "wed",
+    "wet",
 ];
 
-/// The listed form is one of two current forms; the regular one is the other.
+/// The listed form is one of two current forms; the regular one is the other. Some have
+/// one form for each meaning: a rope is `wound`, a runner `winded`.
 const REGULAR_TOO: &[&str] = &[
     "abide",
     "arc",
     "honey",
     "plead",
     "talc",
+    "beseech",
     "bless",
     "burn",
     "clothe",
+    "creep",
     "dream",
     "dwell",
     "floodlight",
@@ -131,8 +145,11 @@ const REGULAR_TOO: &[&str] = &[
     "learn",
     "light",
     "misspell",
+    "outshine",
     "reave",
+    "reeve",
     "shine",
+    "shoe",
     "smell",
     "sneak",
     "speed",
@@ -145,6 +162,7 @@ const REGULAR_TOO: &[&str] = &[
     "undergird",
     "unlearn",
     "upheave",
+    "wind",
     "work",
 ];
 
@@ -181,7 +199,8 @@ const PARTICIPLE_IS_BASE: &[&str] = &[
     "become", "come", "outrun", "overcome", "overrun", "rerun", "run",
 ];
 
-/// Lemma, past forms, participle forms.
+/// Lemma, past forms, participle forms. Verbs that are regular in one of their meanings
+/// have both sets: people `lied`, the parts `lay` on the bench.
 const DECIDED: &[(&str, &[&str], &[&str])] = &[
     ("bear", &["bore"], &["borne", "born"]),
     ("beat", &["beat"], &["beaten"]),
@@ -197,24 +216,41 @@ const DECIDED: &[(&str, &[&str], &[&str])] = &[
         &["cleaved", "cleft", "clove"],
         &["cleaved", "cleft", "cloven"],
     ),
+    ("fly", &["flew", "flied"], &["flown", "flied"]),
     ("forbid", &["forbade", "forbad"], &["forbidden"]),
     ("get", &["got"], &["gotten", "got"]),
+    ("lie", &["lay", "lied"], &["lain", "lied"]),
     ("gin", &["ginned"], &["ginned"]),
     ("grip", &["gripped"], &["gripped"]),
     ("overflow", &["overflowed"], &["overflowed"]),
     ("outbid", &["outbid"], &["outbid", "outbidden"]),
     ("overbid", &["overbid"], &["overbid", "overbidden"]),
     ("pen", &["penned"], &["penned"]),
+    (
+        "retread",
+        &["retreaded", "retrod"],
+        &["retreaded", "retrodden"],
+    ),
+    ("ring", &["rang", "ringed"], &["rung", "ringed"]),
+    ("shear", &["sheared"], &["sheared", "shorn"]),
     ("shit", &["shat", "shit"], &["shat", "shit"]),
+    ("shrive", &["shrived", "shrove"], &["shriven", "shrived"]),
     ("shrink", &["shrank", "shrunk"], &["shrunk", "shrunken"]),
     ("sink", &["sank", "sunk"], &["sunk", "sunken"]),
     ("sled", &["sledded"], &["sledded"]),
     ("slide", &["slid"], &["slid", "slidden"]),
     ("smite", &["smote"], &["smitten"]),
-    ("spit", &["spat", "spit"], &["spat", "spit"]),
+    (
+        "spit",
+        &["spat", "spit", "spitted"],
+        &["spat", "spit", "spitted"],
+    ),
     ("strive", &["strove", "strived"], &["striven", "strived"]),
+    ("tear", &["tore", "teared"], &["torn", "teared"]),
     ("thrive", &["thrived", "throve"], &["thrived", "thriven"]),
     ("tread", &["trod"], &["trodden", "trod"]),
+    ("unweave", &["unwove"], &["unwoven"]),
+    ("weave", &["wove", "weaved"], &["woven", "weaved"]),
 ];
 
 /// Listed forms that belong to another spelling of the lemma, are archaic, or are wrong.
@@ -272,7 +308,6 @@ const LIKE: &[(&str, &str)] = &[
     ("relearn", "learn"),
     ("resell", "sell"),
     ("reshoot", "shoot"),
-    ("retread", "tread"),
     ("sharpshoot", "shoot"),
     ("sightsing", "sing"),
     ("sunburn", "burn"),
@@ -282,7 +317,6 @@ const LIKE: &[(&str, &str)] = &[
     ("underspend", "spend"),
     ("unlade", "lade"),
     ("unsee", "see"),
-    ("unweave", "weave"),
 ];
 
 /// Final stress, so the l doubles in American spelling too.
@@ -497,6 +531,20 @@ fn is_a_u_pair(past: &str, participle: &str) -> bool {
 
 fn looks_like_participle(form: &str) -> bool {
     form.ends_with('n') || form.ends_with("ne")
+}
+
+/// The regular past of a verb whose paradigm does not have it, with the forms it has
+/// instead. `gived` is rightly missing, but `lied` was once lost the same way.
+pub fn dropped_regular_past(lemma: &str, verbs: &Lexicon) -> Option<(String, Vec<String>)> {
+    let regular = class_of(lemma, verbs).past;
+    let p = paradigm(lemma, verbs);
+    let kept: Vec<String> = p
+        .past
+        .into_iter()
+        .chain(p.participle)
+        .map(|f| f.text)
+        .collect();
+    (!kept.contains(&regular)).then_some((regular, kept))
 }
 
 /// Every form of a verb, except the person forms of `be`.
@@ -801,7 +849,37 @@ mod tests {
         check(
             "cost",
             &[],
-            [&["costs"], &["cost"], &["cost"], &["costing"]],
+            [
+                &["costs"],
+                &["cost", "costed"],
+                &["cost", "costed"],
+                &["costing"],
+            ],
+        );
+        check(
+            "cut",
+            &["cutting"],
+            [&["cuts"], &["cut"], &["cut"], &["cutting"]],
+        );
+        check(
+            "wind",
+            &["wound"],
+            [
+                &["winds"],
+                &["winded", "wound"],
+                &["winded", "wound"],
+                &["winding"],
+            ],
+        );
+        check(
+            "retread",
+            &[],
+            [
+                &["retreads"],
+                &["retreaded", "retrod"],
+                &["retreaded", "retrodden"],
+                &["retreading"],
+            ],
         );
         check(
             "run",
@@ -811,7 +889,7 @@ mod tests {
         check(
             "lie",
             &["lain", "lay", "lying"],
-            [&["lies"], &["lay"], &["lain"], &["lying"]],
+            [&["lies"], &["lay", "lied"], &["lain", "lied"], &["lying"]],
         );
         check(
             "quiz",

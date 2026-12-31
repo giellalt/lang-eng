@@ -44,6 +44,19 @@ Tests:
     take off+V+TV+IV+Ind+Prs+Sg3: takes off
     take off+V+TV+IV+Ind+Prt: took off
 
+  Verbs with two sets of forms:
+    lie+V+TV+IV+Ind+Prt: [lay, lied]
+    lie+V+TV+IV+PrfPrc: [lain, lied]
+    wind+V+TV+IV+Ind+Prt: [wound, winded]
+    weave+V+TV+IV+PrfPrc: [woven, weaved]
+    tear+V+TV+IV+Ind+Prt: [tore, teared]
+    ring+V+TV+IV+Ind+Prt: [rang, ringed]
+    hang+V+TV+IV+PrfPrc: [hung, hanged]
+    shine+V+TV+IV+Ind+Prt: [shone, shined]
+    cost+V+TV+Ind+Prt: [cost, costed]
+    retread+V+TV+Ind+Prt: [retreaded, retrod]
+    retread+V+TV+PrfPrc: [retreaded, retrodden]
+
   Comparison:
     slow+A+Comp: slower
     big+A+Superl: biggest

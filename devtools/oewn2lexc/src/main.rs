@@ -349,8 +349,8 @@ fn count_areas(wordnet: &Wordnet) {
     }
 }
 
-/// One word per line, for reading through what the area rules decided.
-fn area_report(report: &area::Report, names: &names::Report) -> String {
+/// One word per line, for reading through what the rules decided.
+fn full_report(wordnet: &Wordnet, report: &area::Report, names: &names::Report) -> String {
     let mut out = String::new();
     let name = |a: Option<Area>| a.map_or("shared", Area::tag);
     for (pos, lemma, area) in &report.against_labels {
@@ -361,6 +361,16 @@ fn area_report(report: &area::Report, names: &names::Report) -> String {
     }
     for (pos, lemma, area) in &report.added {
         writeln!(out, "added\t{pos:?}\t{lemma}\t{}", name(*area)).expect("write to string");
+    }
+    for lemma in wordnet.verbs.keys().filter(|l| !l.contains(' ')) {
+        if let Some((regular, kept)) = verbs::dropped_regular_past(lemma, &wordnet.verbs) {
+            writeln!(
+                out,
+                "no regular past\t{lemma}\t{regular}\t{}",
+                kept.join(" ")
+            )
+            .expect("write to string");
+        }
     }
     for lemma in &names.undecided {
         writeln!(out, "undecided name\t{lemma}").expect("write to string");
@@ -400,9 +410,15 @@ fn run() -> Result<(), Box<dyn Error>> {
         names.people_and_species,
         names.undecided.len()
     );
+    let irregular = wordnet
+        .verbs
+        .keys()
+        .filter(|l| !l.contains(' ') && verbs::dropped_regular_past(l, &wordnet.verbs).is_some())
+        .count();
+    println!("verbs left without a regular past: {irregular}, listed in OEWN2LEXC_REPORT");
     count_areas(&wordnet);
     if let Some(path) = env::var_os("OEWN2LEXC_REPORT") {
-        fs::write(path, area_report(&report, &names))?;
+        fs::write(path, full_report(&wordnet, &report, &names))?;
     }
     Ok(())
 }
