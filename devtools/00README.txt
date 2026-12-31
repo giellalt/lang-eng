@@ -1,17 +1,30 @@
-This directory should contain tools used by the linguists and developers of each
-language. The idea is that it should contain tools useful during the development
-of the linguistic resources, while at the same time not being automatisable as
-per the Autotools requirements.
+This directory has tools for the people who work on the English models. They are not
+part of the build. Run them from the top directory of the repository.
 
-Initially it contains shell scripts to generate selected word forms for lemmas
-for each continuation lexicon in the given source file. To generate other word
-forms, just edit the files. To cover other source files, just copy one of the
-existing files, and change it as needed.
+generate-noun-wordforms.sh, generate-prop-wordforms.sh, generate-adj-wordforms.sh and
+generate-verb-wordforms.sh make a table with the forms of some words from each
+continuation lexicon, and open it in the browser. To get other forms, change
+morf_codes in the script. The nouns, adjectives and verbs are the ones that are
+generated from Open English Wordnet, and the names are those in propernouns.lexc.
 
-generate-err-testdata.sh generates spellchecker test data from lexicalised
-+Err/-tagged entries in the open word classes (nouns, adjectives, verbs,
-adverbs). It must be run manually, and the resulting file should be reviewed
-and committed to tools/spellcheckers/test/ under a suitable name. Edit the
-USER Variables section of the script to point to your language's stem files,
-paradigms, generator and disambiguating analyser. The language-independent
-logic lives in giella-core/devtools/generate-err-testdata.py.
+generate-noun-lemmas.sh, generate-prop-lemmas.sh, generate-adj-lemmas.sh and
+generate-verb-lemmas.sh check that the models give the basic form of each word in the
+stem files.
+
+check_analysis_regressions.sh compares the analysis of the sentences in
+tools/analysers/test/corpus.txt with an earlier one.
+
+test_grammar_checker.sh, test_ospell-office_suggestions.sh and
+test_voikkospell_suggestions.sh test the grammar checker and the spellers.
+
+generate-err-testdata.sh makes test data for the spellers from the entries of the
+lexicon with an +Err/ tag. English has no such entries yet, and no paradigm files in
+src/fst/morphology/test. Read the result before you commit it to
+tools/spellcheckers/test. The part that is the same for all languages is
+giella-core/devtools/generate-err-testdata.py.
+
+oewn2lexc makes nouns.lexc, verbs.lexc, adjectives.lexc and adverbs.lexc from Open
+English Wordnet. README.md in the top directory says how. It needs Rust.
+
+cg-pos-score counts how often the disambiguator keeps the right part of speech. It
+needs Rust.

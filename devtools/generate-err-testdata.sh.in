@@ -4,7 +4,7 @@
 # +Err/-tagged entries in the LEXC stem/affix files of the open word
 # classes.
 #
-# Run manually after configuring and building, e.g. from bygg/rett:
+# Run manually after configuring and building:
 #
 #   devtools/generate-err-testdata.sh
 #
@@ -29,13 +29,13 @@ disamb_analyser=$top_builddir/src/fst/analyser-disamb-gt-desc.hfstol
 speller_analyser=$top_builddir/tools/spellcheckers/analyser-desktopspeller-gt-norm.hfst
 
 # Open word classes with inflection: LEXC stem file + paradigm file of
-# tag suffixes to test (from src/fst/morphology/test/), pluss POS-prefix
+# tag suffixes to test (from src/fst/morphology/test/), plus the POS prefix
 # already present in the LEXC analyses (only needed when it differs from
-# the default "+CLASS"), pluss affiksfila der Err/Orth-taggar òg kan
-# finnast (på leksikon som lemma i stem-fila kan peika til):
+# the default "+CLASS"), plus the affix file, which can have Err/Orth tags too
+# (on the lexicons that the lemmas in the stem file point to):
 lexc_and_paradigms=(
     "N=$top_srcdir/src/fst/morphology/stems/nouns.lexc:$top_srcdir/src/fst/morphology/test/testnounparadigm.txt::$top_srcdir/src/fst/morphology/affixes/nouns.lexc"
-    "Prop=$top_srcdir/src/fst/morphology/stems/eng-propernouns.lexc:$top_srcdir/src/fst/morphology/test/testpropparadigm.txt:+N+Prop:$top_srcdir/src/fst/morphology/affixes/propernouns.lexc"
+    "Prop=$top_srcdir/src/fst/morphology/stems/propernouns.lexc:$top_srcdir/src/fst/morphology/test/testpropparadigm.txt:+N+Prop:$top_srcdir/src/fst/morphology/affixes/propernouns.lexc"
     "A=$top_srcdir/src/fst/morphology/stems/adjectives.lexc:$top_srcdir/src/fst/morphology/test/testadjparadigm.txt::$top_srcdir/src/fst/morphology/affixes/adjectives.lexc"
     "V=$top_srcdir/src/fst/morphology/stems/verbs.lexc:$top_srcdir/src/fst/morphology/test/testverbparadigm.txt::$top_srcdir/src/fst/morphology/affixes/verbs.lexc"
 )

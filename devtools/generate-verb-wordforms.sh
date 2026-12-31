@@ -21,9 +21,9 @@ fi
 # Codes for the word forms to be generated - list as many or few as needed:
 morf_codes="+V+Inf \
             +V+Ind+Prs+Sg3 \
-            +V+Ind+Prt+Pl1 \
-            +V+ConNeg \
-            +V+PrfPrc"
+            +V+Ind+Prt \
+            +V+PrfPrc \
+            +V+PrsPrc"
 
 # Lexicon source file for lexicons and lemmas:
 source_file=src/fst/morphology/stems/verbs.lexc
