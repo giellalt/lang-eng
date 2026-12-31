@@ -51,6 +51,7 @@ struct Tally {
 
 #[derive(Default)]
 struct Set {
+    texts: usize,
     absent: usize,
     without_class: usize,
     classes: BTreeMap<Class, Tally>,
@@ -76,6 +77,7 @@ pub fn score(examples: &[Example], before: &[Vec<Cohort>], after: &[Vec<Cohort>]
         } else {
             &mut report.open
         };
+        set.texts += 1;
         for (old, new) in before.iter().zip(after).filter(|(old, _)| old.is_word()) {
             set.words += 1;
             set.readings_before += old.readings.len();
@@ -213,8 +215,8 @@ impl fmt::Display for Report {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(
             f,
-            "Open set\n{}\nHeld-out set\n{}",
-            self.open, self.held_out
+            "Open set, {} texts\n{}\nHeld-out set, {} texts\n{}",
+            self.open.texts, self.open, self.held_out.texts, self.held_out
         )
     }
 }

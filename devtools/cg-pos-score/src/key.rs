@@ -1,6 +1,8 @@
 //! The answer key: example sentences and the words in them whose part of
 //! speech the dictionary gives.
 
+use std::collections::{HashMap, HashSet};
+
 use serde::Deserialize;
 
 #[derive(Deserialize)]
@@ -88,6 +90,17 @@ pub struct Example {
     pub held_out: bool,
 }
 
+impl Example {
+    /// Adds a word, once.
+    fn add(&mut self, target: Target) {
+        let same = |have: &&mut Target| have.lemma == target.lemma && have.class == target.class;
+        match self.targets.iter_mut().find(same) {
+            Some(have) => have.forms.extend(target.forms),
+            None => self.targets.push(target),
+        }
+    }
+}
+
 /// One entry in this many is held out.
 const HELD_OUT: usize = 5;
 
@@ -99,7 +112,8 @@ fn target(word: &str, class: Option<&str>, forms: &[String]) -> Option<Target> {
     })
 }
 
-/// Every example of the dictionary in `json`, with the words it shows.
+/// The examples of the dictionary in `json`, each text once, with the words it
+/// shows.
 pub fn examples(json: &str) -> Result<Vec<Example>, serde_json::Error> {
     let Dictionary { dictionary } = serde_json::from_str(json)?;
     let mut examples = Vec::new();
@@ -133,7 +147,41 @@ pub fn examples(json: &str) -> Result<Vec<Example>, serde_json::Error> {
             }
         }
     }
-    Ok(examples)
+    Ok(distinct(examples))
+}
+
+/// Gives each text once, with all the words that its entries show in it. Many
+/// entries share a text: one that a held-out entry has is not in the open set,
+/// where it would be listed among the failures.
+fn distinct(examples: Vec<Example>) -> Vec<Example> {
+    let held_out: HashSet<String> = (examples.iter())
+        .filter(|example| example.held_out)
+        .map(|example| plain(&example.text))
+        .collect();
+    let mut places = HashMap::new();
+    let mut kept: Vec<Example> = Vec::new();
+    for mut example in examples {
+        let text = plain(&example.text);
+        if !example.held_out && held_out.contains(&text) {
+            continue;
+        }
+        let targets = std::mem::take(&mut example.targets);
+        let place = *places.entry(text).or_insert(kept.len());
+        if place == kept.len() {
+            kept.push(example);
+        }
+        for target in targets {
+            kept[place].add(target);
+        }
+    }
+    kept
+}
+
+/// The text without what does not make it a different text: the case of its
+/// letters and the space between its words.
+fn plain(text: &str) -> String {
+    let words: Vec<&str> = text.split_whitespace().collect();
+    words.join(" ").to_lowercase()
 }
 
 /// The words of an approved alternative.
@@ -146,4 +194,43 @@ fn shown(alternative: &Alternative) -> Vec<Target> {
     let words = (alternative.words.iter())
         .filter_map(|word| target(&word.text, word.part_of_speech.as_deref(), &[]));
     whole.into_iter().chain(words).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn example(text: &str, word: &str, held_out: bool) -> Example {
+        Example {
+            text: text.into(),
+            targets: target(word, Some("v"), &[]).into_iter().collect(),
+            held_out,
+        }
+    }
+
+    #[test]
+    fn a_held_out_text_is_not_in_the_open_set() {
+        let kept = distinct(vec![
+            example("Open the valve.", "open", false),
+            example("OPEN THE\nVALVE.", "open", true),
+            example("Close the valve.", "close", false),
+        ]);
+        let left: Vec<_> = kept.iter().map(|e| (e.text.as_str(), e.held_out)).collect();
+        assert_eq!(
+            left,
+            [("OPEN THE\nVALVE.", true), ("Close the valve.", false)]
+        );
+    }
+
+    #[test]
+    fn a_text_and_a_word_count_once() {
+        let kept = distinct(vec![
+            example("Stop and clean the pump.", "stop", false),
+            example("Stop and clean the pump.", "clean", false),
+            example("Stop and clean the pump.", "stop", false),
+        ]);
+        assert_eq!(kept.len(), 1);
+        let words: Vec<_> = kept[0].targets.iter().map(|t| t.lemma.as_str()).collect();
+        assert_eq!(words, ["stop", "clean"]);
+    }
 }
