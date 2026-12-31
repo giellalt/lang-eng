@@ -1,35 +1,11 @@
-# Skolt Saami #SoMe spellrelax file.
+# On a phone it is easier to leave out an accent. The mobile dictionary accepts the letters
+# of the lexicon without one.
 
-đ (->)  d ,
-ŋ (->)  n ,
-á (->)  a ,
-Á (->)  A ,
-ä (->)  æ ,
-Ä (->)  Æ ,
-ö (->)  ø ,
-Ö (->)  Ø ,
-â (->)  a ,
-Â (->)  A ,
-õ (->)  o ,
-Õ (->)  O ,
-č (->)  c ,
-Č (->)  C ,
-ǯ (->)  z ,
-Ǯ (->)  Z ,
-ǧ (->)  g ,
-Ǧ (->)  G ,
-ǥ (->)  g ,
-Ǥ (->)  G ,
-ǩ (->)  k ,
-Ǩ (->)  K ,
-š (->)  s ,
-Š (->)  S ,
-ž (->)  z ,
-Ž (->)  Z ;
+ç (->) c ,
+é (->) e ,
+ê (->) e ,
+ï (->) i ,
+ñ (->) n ,
+ò (->) o ;
 
-
-# Explanation:
-# lexical side (->) input 
-# Or, in other words:
-# correct (->) in use out there
-
+# lexical side (->) input
