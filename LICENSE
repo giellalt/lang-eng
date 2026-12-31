@@ -1,18 +1,21 @@
-It is of extreme importance that you fill in this file with copyright
-information about the morphology contained in this directory.
+MIT License
 
-__FIXME__
+Copyright (c) 2026 Brendan Molloy
 
-Third-party data
-----------------
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-src/fst/morphology/stems/nouns.lexc, verbs.lexc, adjectives.lexc and adverbs.lexc are
-generated from Open English Wordnet, 2026 edition (https://en-word.net), by the Open
-English Wordnet community. It is licensed under the Creative Commons Attribution 4.0
-International License (https://creativecommons.org/licenses/by/4.0/) and derived from
-Princeton WordNet (https://wordnet.princeton.edu), Copyright Princeton University, used
-under the WordNet License (https://wordnet.princeton.edu/license-and-commercial-use).
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-The data was changed: one entry per word and part of speech, with inflection classes
-added, and semantic classes, verb frames and spelling labels turned into GiellaLT tags.
-Regional spellings missing from it were added.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

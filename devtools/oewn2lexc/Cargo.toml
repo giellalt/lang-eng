@@ -2,7 +2,7 @@
 name = "oewn2lexc"
 version = "0.1.0"
 edition = "2024"
-license = "GPL-3.0-or-later"
+license = "MIT"
 description = "Generates the lang-eng lexc stem files from the Open English Wordnet JSON release"
 
 [dependencies]

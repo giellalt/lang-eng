@@ -21,11 +21,10 @@ This repository contains finite state source files for the English language,
 for building morphological analysers, proofing tools
 and dictionaries.
 
-The source files that have a licence in their header are under the GNU General Public
-License, version 3 or later. The stems that are generated from Open English Wordnet are
-under the Creative Commons Attribution 4.0 International License. No licence has been
-chosen for the repository as a whole yet: see
-[LICENSE](https://github.com/giellalt/lang-eng/blob/main/LICENSE).
+The repository is under the [MIT License](LICENSE). Two parts have their own terms, listed
+in [NOTICE](NOTICE): files with a licence in their header, most of them under the GNU
+General Public License, version 3 or later, and the stems that are generated from Open
+English Wordnet, under the Creative Commons Attribution 4.0 International License.
 
 What the analyser covers
 ------------------------

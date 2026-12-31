@@ -2,7 +2,7 @@
 name = "cg-pos-score"
 version = "0.1.0"
 edition = "2024"
-license = "GPL-3.0-or-later"
+license = "MIT"
 description = "Scores the English tokeniser and disambiguator against a dictionary whose examples show words with a known part of speech"
 
 [dependencies]
