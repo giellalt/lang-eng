@@ -22,3 +22,4 @@ The|White House|is|white|.|THE|WHITE HOUSE|IS|WHITE|.|The|white|house|is|white|.
 THIS|IS|THE|GROUP|ID|.|FIND|THE|CENTER OF MASS|.|Stop|.
 Pratt & Whitney|and|AT&T|make|engines|and|telephones|.|The|Boeing 737 MAX|flew|to|São Paulo|.|SÃO PAULO|IS|LARGE|.
 It|is|in|C++|and|Objective-C|.|Windows 10|runs|Visual Studio Code|.|He|read|the|New York Times|in|Côte d'Ivoire|.|Ask|Apple Inc.|The|end|.
+Restore|the|house|to|it's|original|condition|.|The|dog|lost|it's|collar|.|Take|the|pump's|cover|off|,|the|circuit breaker's|label|too|.

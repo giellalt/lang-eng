@@ -66,7 +66,10 @@ Define severaldotted [ [ ?* "." ] .o. anyseveral ] ;
 Define nodot       [ [ ?* [ ? - "." ] ] .o. oneword ] ;
 Define punctuation [ punctchar+ .o. lexmorph ] ;
 
-Define word [ Ins(nodot) | Ins(severalwords) ] LC([blank | #]) RC([blank | #]) ;
+!! An entry of several words ends before a short form: *to it's place* is *to*
+!! and *it's*, and not the entry *to it* with *'s* after it.
+Define word [ Ins(nodot) | [ Ins(severalwords) NRC([ "'" | "’" ] letter) ] ]
+            LC([blank | #]) RC([blank | #]) ;
 
 ! ---- Numbers and units ----
 
