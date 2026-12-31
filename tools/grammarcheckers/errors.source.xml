@@ -12,4 +12,319 @@
     </body>
   </error>
 
+  <error id="word-were-where">
+    <header>
+      <title xml:lang="en">“Were” or “where”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Were” is a form of “be”: they were here. “Where” is about a place: where they are. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-their-there">
+    <header>
+      <title xml:lang="en">“Their”, “there” or “they’re”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Their” shows who owns something, “there” is a place or starts “there is”, and “they’re” is “they are”. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-your-youre">
+    <header>
+      <title xml:lang="en">“Your” or “you’re”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Your” shows who owns something, and “you’re” is “you are”. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-its-its">
+    <header>
+      <title xml:lang="en">“Its” or “it’s”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Its” shows what owns something, and “it’s” is “it is” or “it has”. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-whose-whos">
+    <header>
+      <title xml:lang="en">“Whose” or “who’s”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Whose” shows who owns something, and “who’s” is “who is” or “who has”. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-then-than">
+    <header>
+      <title xml:lang="en">“Then” or “than”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Than” compares: bigger than. “Then” is about time or a result. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-to-too">
+    <header>
+      <title xml:lang="en">“To” or “too”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Too” means “more than is good” or “also”: too hot. All other uses are “to”. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-of-off">
+    <header>
+      <title xml:lang="en">“Of” or “off”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Off” is the opposite of “on”: switch it off. “Of” connects two words: a part of the pump. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-lose-loose">
+    <header>
+      <title xml:lang="en">“Lose” or “loose”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Lose” is what you do when you cannot find something. “Loose” is the opposite of “tight”. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-affect-effect">
+    <header>
+      <title xml:lang="en">“Affect” or “effect”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Affect” is usually the verb: it affects the result. “Effect” is usually the noun: it has an effect. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-accept-except">
+    <header>
+      <title xml:lang="en">“Accept” or “except”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Accept” means “take what is offered”. “Except” means “but not”. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-quiet-quite">
+    <header>
+      <title xml:lang="en">“Quiet” or “quite”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Quiet” means “with little noise”. “Quite” means “rather” or “fully”. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-passed-past">
+    <header>
+      <title xml:lang="en">“Passed” or “past”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Passed” is a form of the verb “pass”. “Past” is a place or a time: past the door, in the past. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-whether-weather">
+    <header>
+      <title xml:lang="en">“Whether” or “weather”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Weather” is rain and sun. “Whether” starts a question in a sentence: ask whether it works. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-lead-led">
+    <header>
+      <title xml:lang="en">“Lead” or “led”</title>
+    </header>
+    <body>
+      <description xml:lang="en">The past of the verb “lead” is “led”. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-advice-advise">
+    <header>
+      <title xml:lang="en">“Advice” or “advise”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Advice” is the noun: give advice. “Advise” is the verb: advise them. Write “€1” here.</description>
+    </body>
+  </error>
+
+  <error id="word-could-of">
+    <header>
+      <title xml:lang="en">“Of” for “have”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Could of” sounds like “could’ve”, but it is written “could have”.</description>
+    </body>
+  </error>
+
+  <error id="agreement-verb">
+    <header>
+      <title xml:lang="en">The verb does not agree with the subject</title>
+    </header>
+    <body>
+      <description xml:lang="en">“$1” does not go with this subject. One thing “is” or “has”, and more than one “are” or “have”.</description>
+    </body>
+  </error>
+
+  <error id="agreement-noun">
+    <header>
+      <title xml:lang="en">Singular or plural</title>
+    </header>
+    <body>
+      <description xml:lang="en">“$1” does not agree with the word before it. Write “a” and “this” with one thing, and “these” and “many” with more than one.</description>
+    </body>
+  </error>
+
+  <error id="mass-noun">
+    <header>
+      <title xml:lang="en">A noun that cannot be counted</title>
+    </header>
+    <body>
+      <description xml:lang="en">This noun has no plural, and no “a” or “many” before it. Write, for example, “some information” or “much information”.</description>
+    </body>
+  </error>
+
+  <error id="article-a-an">
+    <header>
+      <title xml:lang="en">“A” or “an”</title>
+    </header>
+    <body>
+      <description xml:lang="en">Write “an” before a vowel sound, and “a” before all other sounds. The sound decides, not the letter: an hour, a user.</description>
+    </body>
+  </error>
+
+  <error id="verb-after-modal">
+    <header>
+      <title xml:lang="en">Wrong verb form after “can”, “will” or “must”</title>
+    </header>
+    <body>
+      <description xml:lang="en">After “can”, “will”, “must” and words like them comes the form without an ending and without “to”.</description>
+    </body>
+  </error>
+
+  <error id="verb-after-to">
+    <header>
+      <title xml:lang="en">Wrong verb form after “to”</title>
+    </header>
+    <body>
+      <description xml:lang="en">After “to” comes the form without an ending: to go, and not “to goes” or “to went”.</description>
+    </body>
+  </error>
+
+  <error id="verb-after-have">
+    <header>
+      <title xml:lang="en">Wrong verb form after “have”</title>
+    </header>
+    <body>
+      <description xml:lang="en">After “have” comes the past participle: has gone, and not “has went” or “has go”.</description>
+    </body>
+  </error>
+
+  <error id="verb-after-be">
+    <header>
+      <title xml:lang="en">Wrong verb form after “be”</title>
+    </header>
+    <body>
+      <description xml:lang="en">After “be” comes the form with “-ing” or the past participle: is going, is taken.</description>
+    </body>
+  </error>
+
+  <error id="verb-after-do">
+    <header>
+      <title xml:lang="en">Wrong verb form after “do”</title>
+    </header>
+    <body>
+      <description xml:lang="en">After “do”, “does” and “did” comes the form without an ending: did not go, and not “did not went”.</description>
+    </body>
+  </error>
+
+  <error id="word-twice">
+    <header>
+      <title xml:lang="en">The same word twice</title>
+    </header>
+    <body>
+      <description xml:lang="en">“$1” is there twice. Remove one of them.</description>
+    </body>
+  </error>
+
+  <error id="pronoun-case">
+    <header>
+      <title xml:lang="en">Wrong form of the pronoun</title>
+    </header>
+    <body>
+      <description xml:lang="en">“I”, “he” and “they” are the subject. After a verb or a word like “between”, write “me”, “him” and “them”.</description>
+    </body>
+  </error>
+
+  <error id="comparison-twice">
+    <header>
+      <title xml:lang="en">“More” with a word that already compares</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Better” and words with “-er” already mean “more”, and words with “-est” already mean “most”. Remove “more” or “most”.</description>
+    </body>
+  </error>
+
+  <error id="less-fewer">
+    <header>
+      <title xml:lang="en">“Less” or “fewer”</title>
+    </header>
+    <body>
+      <description xml:lang="en">Write “fewer” with things that you can count: fewer pumps, less water.</description>
+    </body>
+  </error>
+
+  <error id="no-apostrophe">
+    <header>
+      <title xml:lang="en">Missing apostrophe</title>
+    </header>
+    <body>
+      <description xml:lang="en">This short form has an apostrophe: “€1”.</description>
+    </body>
+  </error>
+
+  <error id="space-before-mark">
+    <header>
+      <title xml:lang="en">Space before a mark</title>
+    </header>
+    <body>
+      <description xml:lang="en">English has no space before this mark.</description>
+    </body>
+  </error>
+
+  <error id="no-space-after-mark">
+    <header>
+      <title xml:lang="en">No space after a mark</title>
+    </header>
+    <body>
+      <description xml:lang="en">Put a space after this mark.</description>
+    </body>
+  </error>
+
+  <error id="two-spaces">
+    <header>
+      <title xml:lang="en">Two spaces</title>
+    </header>
+    <body>
+      <description xml:lang="en">There are two spaces between these words. Write one.</description>
+    </body>
+  </error>
+
+  <error id="capital-at-start">
+    <header>
+      <title xml:lang="en">Small letter at the start of a sentence</title>
+    </header>
+    <body>
+      <description xml:lang="en">A sentence starts with a capital letter.</description>
+    </body>
+  </error>
+
 </errors>

@@ -3,5 +3,180 @@
     {
       "id": "typo"
     }
+  ],
+  "word-were-where": [
+    {
+      "id": "word-were-where"
+    }
+  ],
+  "word-their-there": [
+    {
+      "id": "word-their-there"
+    }
+  ],
+  "word-your-youre": [
+    {
+      "id": "word-your-youre"
+    }
+  ],
+  "word-its-its": [
+    {
+      "id": "word-its-its"
+    }
+  ],
+  "word-whose-whos": [
+    {
+      "id": "word-whose-whos"
+    }
+  ],
+  "word-then-than": [
+    {
+      "id": "word-then-than"
+    }
+  ],
+  "word-to-too": [
+    {
+      "id": "word-to-too"
+    }
+  ],
+  "word-of-off": [
+    {
+      "id": "word-of-off"
+    }
+  ],
+  "word-lose-loose": [
+    {
+      "id": "word-lose-loose"
+    }
+  ],
+  "word-affect-effect": [
+    {
+      "id": "word-affect-effect"
+    }
+  ],
+  "word-accept-except": [
+    {
+      "id": "word-accept-except"
+    }
+  ],
+  "word-quiet-quite": [
+    {
+      "id": "word-quiet-quite"
+    }
+  ],
+  "word-passed-past": [
+    {
+      "id": "word-passed-past"
+    }
+  ],
+  "word-whether-weather": [
+    {
+      "id": "word-whether-weather"
+    }
+  ],
+  "word-lead-led": [
+    {
+      "id": "word-lead-led"
+    }
+  ],
+  "word-advice-advise": [
+    {
+      "id": "word-advice-advise"
+    }
+  ],
+  "word-could-of": [
+    {
+      "id": "word-could-of"
+    }
+  ],
+  "agreement-verb": [
+    {
+      "id": "agreement-verb"
+    }
+  ],
+  "agreement-noun": [
+    {
+      "id": "agreement-noun"
+    }
+  ],
+  "mass-noun": [
+    {
+      "id": "mass-noun"
+    }
+  ],
+  "article-a-an": [
+    {
+      "id": "article-a-an"
+    }
+  ],
+  "verb-after-modal": [
+    {
+      "id": "verb-after-modal"
+    }
+  ],
+  "verb-after-to": [
+    {
+      "id": "verb-after-to"
+    }
+  ],
+  "verb-after-have": [
+    {
+      "id": "verb-after-have"
+    }
+  ],
+  "verb-after-be": [
+    {
+      "id": "verb-after-be"
+    }
+  ],
+  "verb-after-do": [
+    {
+      "id": "verb-after-do"
+    }
+  ],
+  "word-twice": [
+    {
+      "id": "word-twice"
+    }
+  ],
+  "pronoun-case": [
+    {
+      "id": "pronoun-case"
+    }
+  ],
+  "comparison-twice": [
+    {
+      "id": "comparison-twice"
+    }
+  ],
+  "less-fewer": [
+    {
+      "id": "less-fewer"
+    }
+  ],
+  "no-apostrophe": [
+    {
+      "id": "no-apostrophe"
+    }
+  ],
+  "space-before-mark": [
+    {
+      "id": "space-before-mark"
+    }
+  ],
+  "no-space-after-mark": [
+    {
+      "id": "no-space-after-mark"
+    }
+  ],
+  "two-spaces": [
+    {
+      "id": "two-spaces"
+    }
+  ],
+  "capital-at-start": [
+    {
+      "id": "capital-at-start"
+    }
   ]
 }

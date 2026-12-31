@@ -7,30 +7,1027 @@
 
 #!! # English grammar checker
 
-#!! English has no grammar rules here yet: the checker reports only the words that
-#!! the speller does not know.
+#!! The rules find words that are written for other words (*their* for *there*), words that do
+#!! not agree (*the pumps is*), wrong forms of verbs (*can runs*) and words that are written
+#!! twice. README.md has the list, and says how good they are.
 #
-# Input: the output of disambiguator.cg3 and spellchecker.cg3. See pipeline.ts.
+# Input: the output of readings.cg3, the speller, disambiguator.cg3 and spellchecker.cg3. See
+# pipeline.ts.
 #
 #   ./configure --enable-tokenisers --enable-grammarchecker && make
-#   cd tools/grammarcheckers && divvun-runtime run -P localTest_dev
+#   cd tools/grammarcheckers && echo "The pumps is hot." | divvun-runtime run -p bundle.drb
+#   make check -C tests
 #
-# A rule adds the name of the error to a reading. errors.json and errors-en.ftl have
-# the messages:
+# How the file is built:
 #
-#   ADD:a-name (&a-name) TARGET ... IF ... ;
+#   1  the sets
+#   2  the rules. Each adds the name of an error, &agreement-verb, to a word. The name has a
+#      message in errors-en.ftl (.drb) and in errors.source.xml (.zcheck).
+#   3  the suggestions. For each error they make a reading with SUGGEST, and the generator
+#      makes the word from its tags. LEFT and RIGHT make the marked text longer, and DELETE
+#      takes a word away.
 #
-# It can also copy the reading, with other tags and &SUGGEST, and the generator makes
-# the suggested form from that:
+# A false alarm is worse than a mistake that nobody finds, so a rule needs a context that is
+# certain. Most English words can be more than one part of speech, and the disambiguator, which
+# is made for correct text, can take the wrong one just where there is a mistake. Two things
+# help:
 #
-#   COPY:a-name (Pl &SUGGEST) EXCEPT (Sg) TARGET (&a-name) ;
+#   - Words that have only one reading, or a list of words, are certain. So is a C after the
+#     place: (1C N) is "the next word is a noun and nothing else".
+#   - readings.cg3 marks a word with all that it can be. (NOT 1 <may-n-pl>) is "the next word
+#     can never be a noun in the plural", whatever the disambiguator says.
+#
+# To see why a rule does or does not fire, look at the readings:
+#
+#   echo "The pumps is hot." | divvun-runtime run -p bundle.drb --break-after gramcheck
 
 DELIMITERS = "<.>" "<!>" "<?>" "<...>" "¶" List CLBfinal ;
 SOFT-DELIMITERS = "<;>" ;
 
 MAPPING-PREFIX = & ;
 
-SECTION
+SETS
 
-# Every suggestion of the speller goes to the user:
-ADD:spell-it-all (&typo &SUGGESTWF) (<spelled>) ;
+# ==================================================================== #
+#   1  Sets
+# ==================================================================== #
+
+LIST BOS = (>>>) ;
+LIST CLB = CLB ;
+LIST PUNCT = PUNCT ;
+LIST COMMA = "," ;
+LIST RIGHT-MARK = ")" "]" "”" "\"" "’" "»" ;
+LIST LEFT-MARK = "(" "[" "“" "«" "‘" ;
+LIST QUOTE = "“" "”" "\"" "‘" "’" "'" ;
+# Before the first word of a sentence there is one of these.
+SET START = BOS OR (CLB) - COMMA OR LEFT-MARK ;
+# (NEGATE 1 WORD): the next thing is a mark, or there is none.
+SET WORD = (*) - CLB - RIGHT-MARK ;
+# The end of a sentence, and not of a line in a table or a list.
+LIST SENTENCE-END = "<.>" "<!>" "<?>" ;
+
+# ---- Parts of speech ----
+#
+# The speller gives a word that it does not know the readings of its suggestions. They say
+# nothing about the sentence, so no set has them.
+
+LIST TYPO = <spelled> ;
+SET N = (N) - TYPO ;
+SET N-SG = (N Sg) - TYPO - (Gen) ;
+SET N-PL = (N Pl) - TYPO - (Gen) ;
+SET A = (A) - TYPO ;
+SET ADV = (Adv) - TYPO ;
+SET V = (V) - TYPO ;
+SET FINITE = (V Ind) - TYPO OR (Clt/be) OR (Clt/have) OR (Clt/will) OR (Clt/would) ;
+LIST PR = Pr ;
+LIST DET = Det ;
+LIST PRON = Pron ;
+LIST SUBJECT = (Pron Pers Nom) ;
+LIST OBJECT = (Pron Pers Acc) ;
+LIST NUM = Num ;
+LIST CC = CC ;
+LIST CS = CS ;
+LIST IM = IM ;
+LIST MOD = Mod ;
+LIST REL = Rel ;
+LIST PROP = Prop ;
+LIST DONE = PrfPrc ;
+LIST ING = PrsPrc Ger ;
+
+# What a word can be: see readings.cg3.
+LIST MAY-N = <may-n-sg> <may-n-pl> ;
+LIST MAY-N-SG = <may-n-sg> ;
+LIST MAY-N-PL = <may-n-pl> ;
+LIST MAY-A = <may-a> ;
+LIST MAY-ADV = <may-adv> ;
+LIST MAY-PR = <may-pr> ;
+LIST MAY-NAME = <may-name> ;
+LIST MAY-V-BASE = <may-v-base> ;
+LIST MAY-V-S = <may-v-s> ;
+LIST MAY-V-PAST = <may-v-past> ;
+LIST MAY-V-DONE = <may-v-done> ;
+LIST MAY-V-ING = <may-v-ing> ;
+LIST MAY-V = <may-v-base> <may-v-s> <may-v-past> <may-v-done> <may-v-ing> ;
+LIST UNKNOWN = <unknown> \? <spelled> ;
+LIST CAPITAL = "<[A-Z].*>"r ;
+LIST LOWER = "<[a-z]+>"r ;
+
+# ---- Words ----
+
+LIST BE = "be" ;
+LIST HAVE = "have" ;
+LIST DO = "do" ;
+SET BE-HAVE-DO = BE OR HAVE OR DO ;
+LIST NOT = "not" "never" ;
+LIST CANT = "<cant>"i "<wont>"i ;
+LIST THE = "<the>"i ;
+LIST A-AN = "<a>"i "<an>"i ;
+SET ARTICLE = THE OR A-AN ;
+LIST POSSESSIVE = "<my>"i "<your>"i "<his>"i "<our>"i "<their>"i "<its>"i ;
+LIST I-HE = "<i>"i "<he>"i "<she>"i "<we>"i "<they>"i ;
+LIST BE-FORM = "<is>"i "<are>"i "<was>"i "<were>"i "<isn't>"i "<aren't>"i "<wasn't>"i "<weren't>"i ;
+LIST BE-HAVE = "<is>"i "<are>"i "<was>"i "<were>"i "<isn't>"i "<aren't>"i "<wasn't>"i "<weren't>"i "<has>"i "<hasn't>"i ;
+# Prepositions that are never a conjunction or, after a verb, an adverb.
+LIST PURE-PR = "<of>"i "<at>"i "<for>"i "<from>"i "<with>"i "<into>"i "<onto>"i "<upon>"i "<during>"i "<against>"i
+    "<among>"i "<between>"i "<towards>"i "<toward>"i "<beneath>"i "<beside>"i "<without>"i ;
+# Conjunctions that start a clause, and are nothing else.
+LIST PURE-CS = "<if>"i "<when>"i "<because>"i "<while>"i "<although>"i "<though>"i "<unless>"i "<whether>"i "<whenever>"i "<once>"i ;
+LIST WH = "<what>"i "<who>"i "<how>"i "<why>"i "<where>"i "<when>"i ;
+# What people own, and what is not a predicate: "your car", but not "you're car".
+LIST OWNED = "address" "account" "age" "arm" "back" "bag" "bank" "bike" "body" "book" "boss" "boyfriend" "brain" "brother" "browser"
+    "building" "business" "car" "career" "chair" "child" "city" "class" "clothes" "company" "computer" "country" "dad"
+    "daughter" "desk" "dog" "door" "dream" "ear" "email" "employer" "eye" "face" "family" "father" "feeling" "file" "finger"
+    "foot" "friend" "garden" "girlfriend" "goal" "hair" "hand" "hat" "head" "health" "heart" "home" "homework" "hotel" "house"
+    "husband" "idea" "job" "key" "kid" "knee" "laptop" "leg" "letter" "life" "machine" "message" "mind" "mom" "money" "mother"
+    "mouth" "mum" "name" "neighbor" "neighbour" "neck" "nose" "number" "office" "opinion" "parent" "partner" "passport"
+    "password" "pet" "phone" "place" "plan" "pocket" "problem" "project" "question" "relationship" "room" "school" "server" "shirt"
+    "shoe" "shop" "shoulder" "sister" "skin" "son" "team" "teacher" "teeth" "time" "tooth" "town" "turn" "username" "voice" "wallet"
+    "way" "website" "wife" "work" "worker" "own" "owner" "tail" "surface" "contents" "size" "color" "colour" "weight" "origin"
+    "purpose" "value" "wing" "engine" "crew" "leader" "staff" "customer" "user" "reputation" "appearance" "shape" "wheel" "roof" ;
+
+LIST VERY = "<very>"i "<too>"i "<so>"i "<really>"i "<quite>"i "<always>"i "<probably>"i "<all>"i "<still>"i "<already>"i "<just>"i "<also>"i ;
+# An adjective that can stand after "is", and that is not part of "their first" or "their own".
+SET PREDICATE = A - ("own") - (Superl) - (Comp) - ("<first>"i) - ("<last>"i) - ("<only>"i) - ("<former>"i) - ("<latter>"i) - ("<original>"i) ;
+# After these verbs a clause can come without "that": I think you're right.
+LIST CLAUSE-VERB = "say" "think" "know" "hope" "guess" "believe" "suppose" "tell" "see" "feel" "mean" "bet" "wish" "find" "show" "notice" "understand" "realize" "realise" "hear" "imagine" "assume" "swear"
+    "claim" "admit" "agree" "decide" "remember" "forget" "pretend" "fear" "trust" "doubt" "suspect" "figure" "reckon" "promise" "warn" "ensure" "make sure" "find out" "worry" "relax" "matter" "seem" "appear"
+    "conclude" "prove" "argue" "insist" "suggest" "report" "announce" "declare" "explain" "complain" "confirm" "deny" "expect" "learn" "discover" "sense" "judge" "gather" "write" "come" "go" "add" "note" "reply" "answer" "love" "like" "hate" "care" "ask" "wonder" "happen" "look" "sound" "let" ;
+# Prepositions that can also start a clause: after you're home, as it's Monday.
+LIST PR-OR-CS = "<after>"i "<as>"i "<before>"i "<since>"i "<until>"i "<till>"i "<than>"i "<like>"i "<so>"i "<but>"i "<except>"i "<for>"i "<because>"i "<though>"i "<although>"i "<if>"i "<while>"i "<when>"i "<once>"i "<where>"i "<whereas>"i ;
+LIST I-HE-VERB = "wish" ;
+LIST ALL-THERE = "<all>"i "<everything>"i "<that>"i "<nothing>"i ;
+LIST SOMEONE = "<everyone>"i "<everybody>"i "<everything>"i "<someone>"i "<somebody>"i "<something>"i "<anyone>"i "<anybody>"i "<anything>"i "<nobody>"i "<no one>"i "<nothing>"i ;
+LIST TV-VERB = TV ;
+# An infinitive comes after these: want to go.
+LIST WANTS = "want" "need" "have" "have to" "try" "like" "go" "able" "ready" "order" "decide" "wish" "hope" "plan" "begin" "start" "continue" "seem" "used"
+    "ought" "attempt" "refuse" "agree" "learn" "expect" "intend" "prefer" "manage" "fail" "failure" "tend" "happen" "unable" "easy" "difficult" "hard" "possible" "enable" "allow" "help" "chance" "effort" "nature"
+    "impossible" "necessary" "important" "suppose" "how" "forget" "remember" "promise" "threaten" "love" "hate" "willing" "eager" "happy" "how" "where" "what" "when" ;
+
+# ---- One and many ----
+
+# Verb forms for one and for many. "Were" is also "if he were", so it has its own rules.
+LIST FOR-ONE = "<is>"i "<was>"i "<has>"i "<does>"i "<isn't>"i "<wasn't>"i "<hasn't>"i "<doesn't>"i "<isn’t>"i "<wasn’t>"i "<hasn’t>"i "<doesn’t>"i ;
+LIST FOR-MANY = "<are>"i "<have>"i "<aren't>"i "<haven't>"i "<don't>"i "<aren’t>"i "<haven’t>"i "<don’t>"i ;
+SET ONE-OR-MANY = FOR-ONE OR FOR-MANY OR (V Ind Prs Sg3) - TYPO OR ("<were>"i) OR MOD ;
+LIST CROWD = Sem/Group ;
+LIST AMOUNT = Sem/Measr Sem/Time ;
+# Many or one: the crew is, the crew are, five miles is, a number of people are.
+LIST QUANTITY = "number" "lot" "majority" "minority" "couple" "pair" "range" "series" "variety" "set" "handful" "group" "rest" "remainder" "half" "part" "percentage" "percent" "per cent" "proportion"
+    "quarter" "third" "bunch" "dozen" "hundred" "thousand" "million" "total" "host" "array" "collection" "score" "multitude" "ton" "heap" "load" "plenty" "abundance" "bit" "combination" "mixture" "type" "kind" "sort"
+    "pound" "dollar" "cent" "euro" "mile" "means" "odds" "remains" "whereabouts" "headquarters" "works" "barracks" "police" "people" "data" "media" "staff" "crew" "team" "faculty" "cattle" "poultry" "clergy"
+    "public" "press" "youth" "audience" "enemy" "government" "company" "family" "committee" "police force" "band" "opposition" "management" "council" "army" "navy" "board" "club" "gang" "jury" "choir" "orchestra" "class"
+    "party" "firm" "department" "ministry" "church" "nobility" "aristocracy" "folk" "kin" "offspring" "personnel" "livestock" "vermin" "gentry" "majority" "side" "cast" "elite" "population" "generation" "race" "herd" "flock"
+    "news" "politics" "aircraft" "spacecraft" "criteria" "bacteria" "phenomena" "statistics" "scissors" "trousers" "sport" "sports" "bellows" "gallows" "series" "species" "innings" "crossroads" "times" "emoji" "dice" "communication" ;
+# The pumps is hot. When the pumps is hot.
+SET NP-BEGIN = THE OR POSSESSIVE OR ("<these>"i) OR ("<those>"i) OR ("<some>"i) OR ("<all>"i) OR ("<both>"i) OR ("<many>"i) OR ("<several>"i) OR ("<most>"i) ;
+SET MANY-THINGS = N-PL - MAY-N-SG - PROP - QUANTITY - AMOUNT ;
+SET ONE-THING = N-SG - MAY-N-PL - PROP - CROWD - QUANTITY - AMOUNT - (".*ics"r) - UNKNOWN ;
+SET NP-BEGIN-ONE = THE OR POSSESSIVE OR A-AN OR ("<this>"i) OR ("<each>"i) OR ("<every>"i) OR ("<another>"i) ;
+
+# Every rule runs once. In a SECTION they would run again for each section after it.
+BEFORE-SECTIONS
+
+# ==================================================================== #
+#   2.1  A word for a different word
+# ==================================================================== #
+
+# ---- were, where ----
+
+LIST WHERE = "<where>"i ;
+LIST WERE = "<were>"i ;
+# After "where" a clause must come: a finite verb, or "where possible".
+LIST WHERE-POSSIBLE = "<possible>"i "<necessary>"i "<appropriate>"i "<applicable>"i "<needed>"i "<required>"i "<available>"i "<practical>"i "<practicable>"i "<feasible>"i "<used>"i "<noted>"i "<indicated>"i "<shown>"i "<relevant>"i "<permitted>"i "<else>"i ;
+# We where late. They where not here.
+ADD:where-were (&word-were-where) TARGET WHERE IF (-1 ("<we>"i) OR ("<they>"i)) (1 WORD) ;
+ADD:where-were (&word-were-where) TARGET WHERE IF (-1 I-HE OR ("<it>"i)) (-2 I-HE-VERB OR START OR PURE-CS OR COMMA OR ("<that>"i)) (1 WORD) (NEGATE *1 FINITE) ;
+# If you where here; you where right.
+ADD:where-were (&word-were-where) TARGET WHERE IF (-1 ("<you>"i)) (-2 START OR PURE-CS OR COMMA OR CC) (1 WORD) (NEGATE *1 FINITE BARRIER CLB) ;
+ADD:where-were (&word-were-where) TARGET WHERE IF (-1 ("<you>"i)) (-2 PURE-CS) (1 WORD) (NOT 1 SUBJECT) ;
+# There where many people.
+ADD:where-were (&word-were-where) TARGET WHERE IF (-1 ("<there>"i)) (1 WORD) (NEGATE *1 FINITE) ;
+# The pumps where damaged. The layers that where damaged.
+ADD:where-were (&word-were-where) TARGET WHERE IF (-1 N-PL OR SOMEONE) (1 WORD) (NOT 1 WHERE-POSSIBLE OR SUBJECT OR IM) (NEGATE *-1 FINITE OR (V Imprt) BARRIER CLB OR CS OR CC) (NEGATE *2 FINITE BARRIER CS OR CC OR COMMA) (NOT 1 (V Ind)) ;
+ADD:where-were (&word-were-where) TARGET WHERE IF (-1 N-PL OR SOMEONE) (1 (V Ind)) (1 MAY-V-DONE) (NEGATE *-1 FINITE OR (V Imprt) BARRIER CLB OR CS OR CC) (NEGATE *2 FINITE BARRIER CS OR CC OR COMMA) ;
+ADD:where-were (&word-were-where) TARGET WHERE IF (-1C ("<that>"i) OR ("<which>"i) OR ("<who>"i)) (-2 N) (1 DONE OR ING OR A OR NOT) (NEGATE *1 FINITE BARRIER CLB) ;
+# Were are you going? Were is it?
+ADD:were-where (&word-were-where) TARGET WERE IF (-1 START) (1 BE-FORM OR ("<did>"i) OR ("<does>"i) OR ("<do>"i) OR ("<can>"i) OR ("<has>"i) OR ("<have>"i)) ;
+# The place were he lives; from were I stand.
+ADD:were-where (&word-were-where) TARGET WERE IF (1 I-HE OR ("<it>"i)) (2C V) (2 FINITE) (NOT -1 COMMA OR CC OR ADV OR SUBJECT OR CLB OR BOS OR ("<as>"i) OR ("<than>"i) OR ("<so>"i) OR ("<though>"i)) (NOT -1 PRON)
+    (NOT 2 MAY-V-DONE - MAY-V-PAST) ;
+LIST KNOW-WHERE = "know" "see" "show" "tell" "ask" "wonder" "remember" "forget" "find" "learn" "understand" "guess" "decide" "matter" ;
+ADD:were-where (&word-were-where) TARGET WERE IF (-1 KNOW-WHERE) (-1 V) (1 IM OR ARTICLE OR POSSESSIVE OR SUBJECT) (NOT -1 (DONE)) (NEGATE *-1 REL BARRIER CLB) ;
+ADD:were-where (&word-were-where) TARGET WERE IF (-1 ("<from>"i)) (1 SUBJECT OR ARTICLE OR POSSESSIVE) (NEGATE *-1 REL OR WH OR ("<that>"i)) ;
+ADD:were-where (&word-were-where) TARGET WERE IF (-1 ("<is>"i) OR ("<was>"i)) (1 DET OR PRON) (*1 FINITE) (NEGATE *-1 WH OR ALL-THERE) ;
+LIST PLACE = "place" "situation" "area" "room" "house" "city" "town" "country" "point" "position" "world" "case" "school" "region" "location" "spot" "village" "street" "corner" "building" ;
+ADD:were-where (&word-were-where) TARGET WERE IF (-1C PLACE + (N Sg)) (1 WORD) (*1 FINITE BARRIER CLB OR CS OR CC OR REL) (NEGATE *-1 ("<if>"i) OR ("<though>"i) OR ("wish") OR ("suppose")) (NOT 1 DONE OR ING OR ADV OR NOT) ;
+
+# ---- their, there, they're ----
+
+LIST THEIR = "<their>"i ;
+LIST THERE = "<there>"i ;
+LIST THEYRE = "<they're>"i "<they’re>"i ;
+# Their is a problem. Their could be more.
+ADD:their-there (&word-their-there <there>) TARGET THEIR IF (1 BE-HAVE - ("<has>"i)) ;
+ADD:their-there (&word-their-there <there>) TARGET THEIR IF (1 ("<has>"i) OR ("<have>"i)) (2 ("<been>"i)) ;
+ADD:their-there (&word-their-there <there>) TARGET THEIR IF (1 MOD) (2 ("<be>"i)) ;
+# We went their. It is their but not here.
+ADD:their-there (&word-their-there <there>) TARGET THEIR IF (1 SENTENCE-END OR COMMA) (-1 V OR N OR ADV OR PR OR OBJECT) ;
+ADD:their-there (&word-their-there <there>) TARGET THEIR IF (-1 V OR ADV) (1 ("<but>"i) OR ("<because>"i) OR ("<when>"i) OR ("<until>"i) OR ("<if>"i)) ;
+# We went their to see it.
+ADD:their-there (&word-their-there <there>) TARGET THEIR IF (1 ("<to>"i)) (2 MAY-V-BASE) (NOT 2 MAY-N OR MAY-A) ;
+# With there own car; in there house; without there support.
+ADD:there-their (&word-their-there <their>) TARGET THERE IF (1 ("own")) (NOT -1 BE) (NOT 2 ("<goal>"i) OR ("<goals>"i)) ;
+SET THERE-NOUN = N - PROP - AMOUNT - ("people") - ("today") - ("home") - ("tonight") ;
+ADD:there-their (&word-their-there <their>) TARGET THERE IF (-1 PURE-PR OR ("<in>"i) OR ("<on>"i) OR ("<to>"i) OR ("<by>"i) OR ("<through>"i) OR ("<within>"i)) (NOT -1 ("<from>"i) OR IM) (1C THERE-NOUN OR A) (*1C THERE-NOUN BARRIER (*) - A) (NOT 1 UNKNOWN OR MAY-V-ING OR MAY-ADV) (NEGATE *1 THERE-NOUN BARRIER (*) - A LINK 1C FINITE) ;
+ADD:there-their (&word-their-there <their>) TARGET THERE IF (-1 ("<from>"i) OR ("<over>"i) OR ("<around>"i)) (1C THERE-NOUN) (1 OWNED) (NOT 1 MAY-V-S OR MAY-ADV) (NEGATE 2C FINITE) ;
+LIST STAY = "be" "go" "come" "live" "stay" "remain" "exist" "stand" "sit" "lie" "arrive" "get" "work" "stop" "travel" "die" "sleep" "wait" "return" "happen" "eat" "drive" "walk" "run" "fly" "move" "play" "rest" "meet" "look" "turn" "spend" "find" "do" "study" "teach" ;
+ADD:there-their (&word-their-there <their>) TARGET THERE IF (-1 V) (NOT -1 (N)) (-1 TV-VERB) (NOT -1 STAY OR MOD) (1C THERE-NOUN OR A) (*1C THERE-NOUN BARRIER (*) - A) (NOT 1 UNKNOWN OR MAY-ADV) (NEGATE *1 THERE-NOUN BARRIER (*) - A LINK 1C FINITE) ;
+ADD:there-their (&word-their-there <their>) TARGET THERE IF (-1 V) (NOT -1 (N)) (NOT -1 BE OR ("go") OR ("come") OR ("live") OR ("stay")) (1C N) (1 OWNED) (NOT 1 ("people") OR ("time") OR ("place") OR ("work") OR ("money") OR ("home") OR MAY-ADV) (NEGATE 2 WORD - PR - CC - ADV) ;
+# There house is big. There loyalty exceeds it.
+ADD:there-their (&word-their-there <their>) TARGET THERE IF (-1 START OR PURE-CS OR COMMA) (1C THERE-NOUN) (2C ONE-OR-MANY) (NOT 2 MAY-N) ;
+# Their going to win: they're.
+ADD:their-theyre (&word-their-there <theyre>) TARGET THEIR IF (1 ("<going>"i)) (2 ("<to>"i)) (3 MAY-V-BASE) ;
+ADD:their-theyre (&word-their-there <theyre>) TARGET THEIR IF (1 ARTICLE) ;
+ADD:their-theyre (&word-their-there <theyre>) TARGET THEIR IF (1 ("not")) (2 ARTICLE OR ("<sure>"i) OR ("<going>"i) OR ("<allowed>"i) OR ("<able>"i) OR ("<here>"i) OR ("<ready>"i) OR ("<very>"i)) ;
+ADD:their-theyre (&word-their-there <theyre>) TARGET THEIR IF (1 VERY) (2C PREDICATE) (NOT 2 MAY-N) (NEGATE 3 WORD) ;
+ADD:their-theyre (&word-their-there <theyre>) TARGET THEIR IF (-1 START OR PURE-CS OR ("<think>"i) OR ("<that>"i)) (1C PREDICATE) (NOT 1 MAY-N) (NEGATE 2 WORD) ;
+# There going to win. There happy. Not "are there going to be".
+ADD:there-theyre (&word-their-there <theyre>) TARGET THERE IF (-1 START OR PURE-CS OR CC OR COMMA OR ("<think>"i) OR ("<know>"i) OR ("<that>"i)) (1 ("<going>"i) OR ("<trying>"i) OR ("<planning>"i) OR ("<supposed>"i)) (2 ("<to>"i)) (3 MAY-V-BASE) (NOT 3 BE) ;
+ADD:there-theyre (&word-their-there <theyre>) TARGET THERE IF (-1 START) (1 ("not")) (2 ("<going>"i) OR ("<sure>"i) OR ("<allowed>"i) OR ("<ready>"i) OR ("<able>"i) OR ("<very>"i)) ;
+ADD:there-theyre (&word-their-there <theyre>) TARGET THERE IF (-1 START) (1 ("<happy>"i) OR ("<ready>"i) OR ("<sure>"i) OR ("<right>"i) OR ("<wrong>"i) OR ("<good>"i) OR ("<very>"i) OR ("<too>"i) OR ("<so>"i)) (NEGATE *1 FINITE BARRIER CC OR CLB) (NOT 1 N) ;
+# They're house is big; in they're house; they lost they're keys; they're own.
+ADD:theyre-their (&word-their-there <their>) TARGET THEYRE IF (1 ("own")) (NOT 2 THE) ;
+ADD:theyre-their (&word-their-there <their>) TARGET THEYRE IF (1 N) (NOT 1 ING OR DONE OR UNKNOWN) (2C ONE-OR-MANY) (NOT 2 MAY-N) (NEGATE *-1 REL OR WH OR ("<that>"i) OR ("<how>"i) OR ("<way>"i)) ;
+ADD:theyre-their (&word-their-there <their>) TARGET THEYRE IF (-1 PR) (NOT -1 PR-OR-CS) (*1 N BARRIER (*) - A) (NOT 1 ING OR DONE OR ADV) (NEGATE *-1 REL OR WH OR ("<that>"i) OR ("<whatever>"i)) ;
+ADD:theyre-their (&word-their-there <their>) TARGET THEYRE IF (-1 V) (NOT -1 (N)) (NOT -1 CLAUSE-VERB OR BE) (*1 N BARRIER (*) - A) (NOT 1 ING OR DONE OR ADV) (NEGATE *-1 WH OR REL OR PURE-CS OR ("<that>"i) OR ("<whatever>"i)) ;
+ADD:theyre-their (&word-their-there <their>) TARGET THEYRE IF (-1 V) (NOT -1 (N)) (NOT -1 CLAUSE-VERB OR BE) (1C N) (1 OWNED) (NOT 1 ("home") OR ("family")) ;
+# They're is a problem; it was they're.
+ADD:theyre-there (&word-their-there <there>) TARGET THEYRE IF (1 BE-HAVE OR MOD) ;
+ADD:theyre-there (&word-their-there <there>) TARGET THEYRE IF (1 SENTENCE-END) (-1 WORD) ;
+
+# ---- your, you're ----
+
+LIST YOUR = "<your>"i ;
+LIST YOURE = "<you're>"i "<you’re>"i ;
+ADD:youre-your (&word-your-youre) TARGET YOURE IF (1 ("own")) (NOT 2 THE) ;
+ADD:youre-your (&word-your-youre) TARGET YOURE IF (1 N) (NOT 1 ING OR DONE OR UNKNOWN) (2C ONE-OR-MANY) (NOT 2 MAY-N) (NEGATE *-1 REL OR WH OR ("<that>"i) OR ("<how>"i) OR ("<way>"i)) ;
+ADD:youre-your (&word-your-youre) TARGET YOURE IF (-1 PR) (NOT -1 PR-OR-CS) (*1 N BARRIER (*) - A) (NOT 1 ING OR DONE OR ADV) (NEGATE *-1 REL OR WH OR ("<that>"i) OR ("<whatever>"i)) ;
+ADD:youre-your (&word-your-youre) TARGET YOURE IF (-1 V) (NOT -1 (N)) (NOT -1 CLAUSE-VERB OR BE) (*1 N BARRIER (*) - A) (NOT 1 ING OR DONE OR ADV OR ("home") OR ("welcome")) (NEGATE *-1 WH OR REL OR PURE-CS OR ("<that>"i) OR ("<whatever>"i)) ;
+ADD:youre-your (&word-your-youre) TARGET YOURE IF (-1 V) (NOT -1 (N)) (NOT -1 CLAUSE-VERB OR BE) (1C N) (1 OWNED) (NOT 1 ("home") OR ("family")) ;
+ADD:youre-your (&word-your-youre) TARGET YOURE IF (-1 OBJECT) (-2C V) (NOT -2 CLAUSE-VERB OR BE) (1C N) (1 OWNED) (NOT 1 ("home") OR ("family")) (NEGATE *-1 PURE-CS OR WH) ;
+# This is you're car: nobody is a car.
+LIST A-THING = "car" "computer" "phone" "email" "password" "house" "room" "hand" "head" "eye" "hair" "name" "account" "file" "bag" "body" "job" "address" "browser" "desk" "door" "life" "mind" "money" "office" "passport" "wallet" "shoe" "shirt" "face" "arm" "leg" "question" "idea" "opinion" "letter" "key" "glasses" "book" "coat" "hat" ;
+ADD:youre-your (&word-your-youre) TARGET YOURE IF (1C A-THING + (N)) (NOT 2 N OR UNKNOWN OR ("-")) ;
+# Close you're eyes.
+ADD:youre-your (&word-your-youre) TARGET YOURE IF (-1 MAY-V-BASE) (NOT -1 CLAUSE-VERB OR BE) (-2 START OR ("<not>"i) OR ("<don't>"i) OR ("<please>"i)) (1C N) (NOT 1 ("home") OR ("family") OR MAY-A) ;
+# Your a good friend. If your going to be late. Your welcome.
+ADD:your-youre (&word-your-youre) TARGET YOUR IF (1 ("<a>") OR ("<an>") OR ("<the>")) ;
+ADD:your-youre (&word-your-youre) TARGET YOUR IF (1 ("not")) (2 WORD) ;
+ADD:your-youre (&word-your-youre) TARGET YOUR IF (1 ("<going>"i)) (2 ("<to>"i)) (3 MAY-V-BASE) ;
+ADD:your-youre (&word-your-youre) TARGET YOUR IF (1 VERY) (2C PREDICATE) (NOT 2 MAY-N) (NEGATE 3 WORD) ;
+ADD:your-youre (&word-your-youre) TARGET YOUR IF (-1 START OR PURE-CS OR ("<that>"i) OR ("<think>"i) OR ("<sure>"i) OR ("<hope>"i) OR ("<afraid>"i)) (1C PREDICATE) (NOT 1 MAY-N) (NEGATE 2 WORD) ;
+ADD:your-youre (&word-your-youre) TARGET YOUR IF (-1 START OR PURE-CS OR ("<think>"i) OR ("<sure>"i) OR ("<hope>"i) OR ("<afraid>"i)) (1 ("<right>"i) OR ("<wrong>"i) OR ("<welcome>"i) OR ("<late>"i) OR ("<early>"i) OR ("<ready>"i) OR ("<sick>"i) OR ("<fired>"i) OR ("<here>"i) OR ("<there>"i) OR ("<out>"i)) (NEGATE 2 WORD - ("<to>"i)) ;
+ADD:your-youre (&word-your-youre) TARGET YOUR IF (-1 START OR PURE-CS OR WH) (1 MAY-V-ING) (NOT 1 MAY-N OR MAY-A) (NEGATE *1 FINITE BARRIER CLB OR CS OR CC) ;
+ADD:your-youre (&word-your-youre) TARGET YOUR IF (-1 START OR PURE-CS OR WH) (1 ("<looking>"i) OR ("<trying>"i) OR ("<using>"i) OR ("<doing>"i) OR ("<talking>"i) OR ("<saying>"i) OR ("<asking>"i) OR ("<getting>"i) OR ("<taking>"i) OR ("<making>"i) OR ("<kidding>"i) OR ("<joking>"i)) (NEGATE *1 FINITE BARRIER CLB OR CS OR CC) ;
+
+# ---- its, it's ----
+
+LIST ITS = "<its>"i ;
+LIST IT-S = "<it's>"i "<it’s>"i ;
+ADD:it-s-its (&word-its-its) TARGET IT-S IF (1 ("own")) (NOT 2 ("<goal>"i)) ;
+# On it's own, in it's place, with it's old engine.
+ADD:it-s-its (&word-its-its) TARGET IT-S IF (-1 PR) (NOT -1 PR-OR-CS OR ("<except>"i)) (*1 N BARRIER (*) - A - ("<very>"i) - ("<own>"i)) (NOT 1 ING OR DONE OR MAY-NAME) (NEGATE *-1 REL OR WH OR ("<that>"i) OR ("<whatever>"i)) (NEGATE 1 ADV LINK NOT 0 ("<very>"i)) ;
+# It's tail is long.
+ADD:it-s-its (&word-its-its) TARGET IT-S IF (1C N) (1 N-SG OR N-PL) (NOT 1 MAY-A OR MAY-ADV OR MAY-NAME) (2C FINITE) (2 V) (NOT 2 DONE) (NOT 1 ("time") OR ("people")) (NEGATE *-1 WH OR ("<that>"i)) ;
+# The dog lost it's collar. The house had it's windows open.
+ADD:it-s-its (&word-its-its) TARGET IT-S IF (-1 V) (NOT -1 (N)) (NOT -1 CLAUSE-VERB OR BE) (*1 N BARRIER (*) - A) (NOT 1 ING OR DONE OR ADV OR MAY-NAME) (NEGATE *-1 WH OR REL OR PURE-CS OR ("<that>"i) OR ("<whatever>"i)) ;
+ADD:it-s-its (&word-its-its) TARGET IT-S IF (-1 CC) (1C N) (1 OWNED OR ("consequence") OR ("effect") OR ("part") OR ("use") OR ("history") OR ("result") OR ("component") OR ("member")) (NEGATE 2 WORD - PR - V) ;
+# Its a dog. Its not here. Its been a long time. Its important to know.
+ADD:its-it-s (&word-its-its) TARGET ITS IF (1 ("<a>") OR ("<an>") OR ("<the>")) ;
+ADD:its-it-s (&word-its-its) TARGET ITS IF (1 ("not") OR ("<been>"i) OR ("<because>"i)) ;
+ADD:its-it-s (&word-its-its) TARGET ITS IF (1 POSSESSIVE OR SUBJECT OR ("<what>"i) OR ("<who>"i) OR ("<where>"i) OR ("<why>"i) OR ("<when>"i) OR ("<everyone>"i) OR ("<everything>"i) OR ("<nothing>"i) OR ("<something>"i)) ;
+ADD:its-it-s (&word-its-its) TARGET ITS IF (1C PREDICATE) (NOT 1 MAY-N) (2 IM OR ("<that>"i) OR PURE-CS OR ("<for>"i) OR ("<enough>"i)) ;
+ADD:its-it-s (&word-its-its) TARGET ITS IF (-1 START OR PURE-CS OR COMMA OR CC) (1 ("<good>"i) OR ("<hard>"i) OR ("<easy>"i) OR ("<important>"i) OR ("<possible>"i) OR ("<true>"i) OR ("<clear>"i)) (2 IM OR ("<that>"i) OR PURE-CS OR ("<for>"i) OR ("<enough>"i)) ;
+ADD:its-it-s (&word-its-its) TARGET ITS IF (1C PREDICATE) (NOT 1 MAY-N) (NEGATE 2 WORD) (NEGATE 2 COMMA LINK 1 A OR CC) ;
+ADD:its-it-s (&word-its-its) TARGET ITS IF (1 VERY) (2C PREDICATE) (NOT 2 MAY-N) (NEGATE 3 WORD - IM - ("<that>"i) - PURE-CS - ("<for>"i)) ;
+ADD:its-it-s (&word-its-its) TARGET ITS IF (-1 START OR ("<think>"i) OR ("<know>"i)) (1 ("<time>"i)) (2 ("<to>"i) OR ("<for>"i) OR SUBJECT OR ("<we>"i)) ;
+ADD:its-it-s (&word-its-its) TARGET ITS IF (1 ("<a .*>"r) OR ("<none>"i) OR ("<in>"i) OR ("<no>"i)) ;
+ADD:its-it-s (&word-its-its) TARGET ITS IF (-1 START OR PURE-CS OR ("—") OR ("-")) (1 MAY-V-ING) (NOT 1 MAY-A) (NEGATE *1 FINITE BARRIER CLB) (NOT 2 FINITE) (NEGATE 1 MAY-N LINK NOT 1 CLB OR IM OR ADV) (NOT 2 N OR A) ;
+ADD:its-it-s (&word-its-its) TARGET ITS IF (1 ("<going>"i) OR ("<quite>"i) OR ("<starting>"i) OR ("<getting>"i)) (2 WORD) (NEGATE *1 FINITE BARRIER CLB) ;
+ADD:its-it-s (&word-its-its) TARGET ITS IF (-1 ("<when>"i) OR ("<if>"i) OR ("<once>"i) OR ("<because>"i)) (1 MAY-V-DONE) (NOT 1 MAY-N) (NEGATE 2 WORD) ;
+
+# ---- whose, who's ----
+
+LIST WHOSE = "<whose>"i ;
+LIST WHO-S = "<who's>"i "<who’s>"i ;
+ADD:who-s-whose (&word-whose-whos) TARGET WHO-S IF (1 N) (NOT 1 MAY-A OR MAY-ADV OR ING) (2 FINITE OR SUBJECT) (NOT 2 ("<who>"i)) (NEGATE 1 ("boss") OR ("home")) ;
+ADD:who-s-whose (&word-whose-whos) TARGET WHO-S IF (*1C N BARRIER (*) - A LINK 1C ONE-OR-MANY LINK NOT 0 MAY-N) ;
+ADD:who-s-whose (&word-whose-whos) TARGET WHO-S IF (1C N) (1 OWNED) (NOT 1 ("boss") OR ("home") OR ("father") OR ("mother") OR ("friend") OR ("family")) ;
+ADD:whose-who-s (&word-whose-whos) TARGET WHOSE IF (1 ARTICLE OR POSSESSIVE OR IM OR ("not") OR ("<been>"i) OR ("<going>"i) OR ("<coming>"i) OR ("<got>"i) OR ("<there>"i) OR ("<here>"i)) ;
+ADD:whose-who-s (&word-whose-whos) TARGET WHOSE IF (1 MAY-V-ING) (NOT 1 MAY-N OR MAY-A) ;
+ADD:whose-who-s (&word-whose-whos) TARGET WHOSE IF (1C PREDICATE) (NOT 1 MAY-N) (NEGATE 2 WORD) ;
+
+# ---- then, than ----
+
+LIST THEN = "<then>"i ;
+LIST THAN = "<than>"i ;
+LIST IF-WHEN = "<if>"i "<when>"i "<once>"i "<after>"i "<until>"i "<while>"i "<before>"i "<and>"i ;
+LIST MORE = "<more>"i "<less>"i "<fewer>"i ;
+LIST BETTER = "<better>"i "<worse>"i "<sooner>"i "<later>"i "<earlier>"i "<longer>"i "<further>"i "<farther>"i "<faster>"i "<higher>"i "<lower>"i "<larger>"i "<greater>"i "<smaller>"i "<older>"i "<younger>"i "<easier>"i ;
+SET COMPARATIVE = (A Comp) OR (Adv Comp) OR MORE OR BETTER ;
+# Bigger then the pump. Not "it was bigger then", and not "if it is bigger, then".
+ADD:then-than (&word-then-than) TARGET THEN IF (-1 COMPARATIVE) (1 WORD - CC - FINITE) (NEGATE *-1 IF-WHEN BARRIER CLB) ;
+ADD:then-than (&word-then-than) TARGET THEN IF (-1 COMPARATIVE) (1 CC) (2 ("equal")) ;
+ADD:then-than (&word-then-than) TARGET THEN IF (-1 ("<rather>"i)) (1 WORD) (NOT -2 ("<or>"i)) ;
+ADD:then-than (&word-then-than) TARGET THEN IF (-1 ("<other>"i)) (1 WORD) (NOT 1 V) (NEGATE *-1 IF-WHEN) (NOT -2 THE OR ("<each>"i)) ;
+# More expensive then this one. In worse shape then it was. A gentler disposition then a mule.
+ADD:then-than (&word-then-than) TARGET THEN IF (-1 A OR N OR ADV OR (V Inf) OR DONE) (*-2 COMPARATIVE BARRIER FINITE OR CLB) (1 WORD - CC - FINITE - (V Imprt)) (NEGATE *-1 IF-WHEN BARRIER CLB) ;
+SET COMPARED = COMPARATIVE OR (Comp) OR ("rather") OR ("other") OR ("else") OR ("different") OR ("differently") OR ("otherwise") OR ("same") OR ("prefer") OR ("preferable") OR ("elsewhere")
+    OR ("superior") OR ("inferior") OR ("hardly") OR ("scarcely") OR ("barely") OR ("nothing") OR ("no") OR ("[^<].*er"r) OR UNKNOWN OR ("much") OR ("little") ;
+# If it rains, than we stay. Than he left. He than left.
+ADD:than-then (&word-then-than) TARGET THAN IF (-1 COMMA OR CC OR START) (1 SUBJECT OR DET OR A OR N OR (V Imprt) OR ("<there>"i)) (NEGATE *-1 COMPARED) (NEGATE *1 COMPARED) ;
+ADD:than-then (&word-then-than) TARGET THAN IF (-1 CC OR SUBJECT OR ("<since>"i) OR ("<until>"i) OR ("<back>"i) OR ("<by>"i)) (NEGATE *-1 COMPARED) (NEGATE *1 COMPARED) ;
+ADD:than-then (&word-then-than) TARGET THAN IF (NEGATE 1 WORD) (NEGATE *-1 COMPARED) (-1 WORD) ;
+
+# ---- to, too ----
+
+LIST TO = "<to>"i ;
+LIST TOO = "<too>"i ;
+LIST MUCH = "<much>"i "<many>"i "<few>"i "<little>"i ;
+# It is to hot. There are to many. Much to big. Decidedly to expensive.
+ADD:to-too (&word-to-too) TARGET TO IF (-1 BE) (1C PREDICATE) (NOT 1 MAY-V OR MAY-N OR MAY-ADV) (NEGATE 2 WORD - IM - ("<for>"i) - CC - ADV - PR - ("<in>"i)) ;
+ADD:to-too (&word-to-too) TARGET TO IF (-1 BE) (1 ("<late>"i) OR ("<early>"i) OR ("<high>"i) OR ("<low>"i) OR ("<big>"i) OR ("<small>"i) OR ("<good>"i) OR ("<hard>"i)) (NEGATE 2 WORD - IM - ("<for>"i) - CC - ADV) ;
+ADD:to-too (&word-to-too) TARGET TO IF (-1 BE OR ("<far>"i) OR ("<way>"i)) (1 MUCH) (NOT -1 CS) ;
+ADD:to-too (&word-to-too) TARGET TO IF (-1 ("<much>"i) OR ("<far>"i)) (1C A OR ADV) (NOT 1 MAY-V OR MAY-N) (NEGATE 2 WORD - IM - ("<for>"i)) ;
+ADD:to-too (&word-to-too) TARGET TO IF (-1 ("[a-z]+ly"r Adv) OR ("<not>"i) OR ("<all>"i)) (-2 BE OR ("seem") OR ("become") OR ("look")) (1C PREDICATE) (NOT 1 MAY-V OR MAY-N) (NEGATE 2 WORD - IM - ("<for>"i)) ;
+ADD:to-too (&word-to-too) TARGET TO IF (-1 ("drink") OR ("eat") OR ("spend") OR ("cost") OR ("smoke") OR ("talk") OR ("worry") OR ("ask")) (1 ("<much>"i) OR ("<many>"i)) (NEGATE 2 N LINK 1 FINITE) ;
+ADD:to-too (&word-to-too) TARGET TO IF (-1 COMMA) (NEGATE 1 WORD) ;
+# I want too go. Not "we too want", "you too".
+SET VERB-ONLY-BASE = MAY-V-BASE - MAY-N - MAY-A - MAY-ADV - MAY-PR - UNKNOWN ;
+ADD:too-to (&word-to-too) TARGET TOO IF (1 VERB-ONLY-BASE) (NOT -1 COMMA OR SUBJECT OR N-PL OR PROP OR UNKNOWN OR BOS OR CLB OR ("<you>"i)) ;
+LIST GO-BE = "<have>"i "<be>"i "<go>"i "<do>"i "<get>"i "<make>"i "<see>"i "<take>"i "<know>"i "<give>"i "<help>"i "<use>"i ;
+ADD:too-to (&word-to-too) TARGET TOO IF (1 GO-BE) (-1 N-SG OR A) (NOT -1 COMMA OR SUBJECT OR PROP OR CAPITAL) ;
+ADD:too-to (&word-to-too) TARGET TOO IF (-1 OBJECT) (-2 V) (1 (Det Poss) OR THE) (2 N OR A) (NOT -2 BE) ;
+ADD:too-to (&word-to-too) TARGET TOO IF (-1 WANTS) (NOT -1 COMMA) (1 MAY-V-BASE) (NOT 1 MAY-A OR MAY-ADV) ;
+ADD:too-to (&word-to-too) TARGET TOO IF (-1C V) (NOT -1 BE) (1 MAY-V-BASE) (NOT 1 MAY-A OR MAY-ADV) (2 DET OR OBJECT OR PRON OR PR) ;
+# It went too the shop; subject too erosion.
+ADD:too-to (&word-to-too) TARGET TOO IF (-1 V OR N OR A OR ADV) (NOT -1 COMMA OR BE OR PROP) (1 THE OR POSSESSIVE OR ("<this>"i) OR ("<these>"i) OR ("<those>"i) OR OBJECT OR A-AN OR ("<all>"i) OR ("<each>"i) OR ("<another>"i)) (2 WORD) (NEGATE *1 FINITE LINK NEGATE *-2 FINITE) ;
+ADD:too-to (&word-to-too) TARGET TOO IF (-1 ("subject") OR ("attributable") OR ("due") OR ("according") OR ("close") OR ("next") OR ("similar") OR ("related") OR ("equal") OR ("resemblance") OR ("limited") OR ("addition") OR ("access") OR ("exposure") OR ("belong") OR ("contribute") OR ("respond") OR ("listen") OR ("refer")) (1 N OR A OR DET) ;
+
+# ---- of, off ----
+
+LIST OF = "<of>"i ;
+LIST OFF = "<off>"i ;
+LIST GOES-OFF = "switch" "turn" "shut" "log" "cut" "fall" "jump" "get" "put" "take" "drop" "peel" "wipe" "knock" "pull" "push" "lift" "break" "call" "sign" "kick" "show" "lay" "pay" "blow" "fly" "hop" "rip" ;
+ADD:of-off (&word-of-off) TARGET OF IF (-1C GOES-OFF + (V)) (NOT -1 (PrfPrc)) (NEGATE -1 MAY-N LINK NOT 0 ("<fell>"i)) (NEGATE *-1 REL OR WH OR ("<that>"i)) ;
+ADD:of-off (&word-of-off) TARGET OF IF (-1C GOES-OFF + (V PrfPrc)) (-1 ("switch") OR ("turn") OR ("shut") OR ("log") OR ("fall") OR ("lay") OR ("sign") OR ("break")) (NOT -1 MAY-N OR MAY-A) ;
+ADD:of-off (&word-of-off) TARGET OF IF (-1 GOES-OFF) (-2 IM OR MOD OR ("<don't>"i) OR ("not") OR ("<please>"i)) (NOT -1 (N)) ;
+ADD:of-off (&word-of-off) TARGET OF IF (-1 ("<turn>"i) OR ("<switch>"i) OR ("<shut>"i)) (-2 ("<please>"i) OR IM OR ("<not>"i)) (1 THE OR POSSESSIVE) ;
+ADD:of-off (&word-of-off) TARGET OF IF (-1C ("<turn>"i) OR ("<switch>"i) OR ("<take>"i) OR ("<shut>"i)) (-2 START) (1 THE OR POSSESSIVE) (NOT 2 ("century") OR ("year") OR ("month") OR ("season") OR ("millennium") OR ("decade") OR ("screw") OR ("tide") OR ("phrase") OR ("card") OR ("event") OR ("wheel")) ;
+ADD:of-off (&word-of-off) TARGET OF IF (-1 BE) (NEGATE 1 WORD) (NEGATE *-1 WH OR REL OR DONE) ;
+# A few days of from work.
+ADD:of-off (&word-of-off) TARGET OF IF (-1 ("day") OR ("week") OR ("hour") OR ("time")) (1 ("<from>"i)) ;
+# Because off the rain, instead off that, a lot off people.
+ADD:off-of (&word-of-off) TARGET OFF IF (-1 ("<because>"i) OR ("<instead>"i) OR ("<regardless>"i) OR ("<capable>"i) OR ("<aware>"i) OR ("<afraid>"i) OR ("<lots>"i) OR ("<plenty>"i) OR ("<ahead>"i) OR ("<front>"i) OR ("<full>"i) OR ("<proud>"i)) (1 WORD) ;
+# Nouns that take "of" and that nothing comes off.
+LIST OF-NOUN = "kind" "sort" "type" "number" "couple" "lack" "amount" "variety" "majority" "series" "example" "result" "group" "member" "list" "set" "use"
+    "beginning" "center" "centre" "middle" "state" "loss" "version" "president" "king" "capital" "history" "study" "sense" "act" "risk" "rest" "cost" "level" "source" "cause"
+    "victim" "manner" "production" "depth" "point" "concept" "impression" "content" "life" "chance" "existence" "wealth" "thought" "rate" "account" "movement" "view" "design" "case" "form" "idea" "effect"
+    "process" "method" "quality" "quantity" "value" "size" "shape" "color" "colour" "name" "title" "author" "leader" "head" "nature" "power" "role" "structure" "system" "theory" "analysis" "development" "growth" "increase" "decrease" "reduction" "degree" "kingdom" "spirit" "feeling" "knowledge" "understanding" "definition" "description" "discussion" "treatment" "collection" "range" "period" "moment" "end" "purpose" "aim" "goal" "meaning" "origin" "victory" "fear" "love" "hope" "sign" "symptom" "part" "army" "pair" "danger" "possibility" "probability" "reason" "advantage" "disadvantage" "matter" "department" "ministry" "university" "government" "removal" "transfer" "application" "function" "presence" "absence" "importance" "length" "width" "height" "weight" "age" "attempt" "bunch" "handful"
+    "shortage" "platoon" "sound" "rotation" "rendition" "empire" "posture" "compass" "beauty" "surface" "sum" "summary" "stage" "standard" "style" "succession" "supply" "term" "text" "tone" "touch" "trace" "tradition" "train" "unit" "violation" "voice" "volume" "work" "world"
+    "birth" "death" "breach" "burst" "cluster" "combination" "composition" "consequence" "consideration" "control" "course" "cup" "date" "demand" "evidence" "expression" "fact" "failure" "figure" "flow" "force" "gift" "glass" "guarantee" "image" "layer" "leadership" "letter" "map" "measure" "memory" "mixture" "model" "music" "object" "order" "pattern" "peak" "phase" "philosophy" "pile" "play" "principle" "problem" "product" "proof" "property" "protection" "pursuit" "question" "record" "relief" "right" "sale" "scene" "science" "season" "secret" "shadow" "share" "side" "spread" "story" "stream" "strength" "subject" "success" ;
+ADD:off-of (&word-of-off) TARGET OFF IF (-1 OF-NOUN + (N)) (NOT -1 V) (1 N OR DET OR NUM OR PRON OR A OR ING) (NEGATE *-1 GOES-OFF OR ("come") OR ("go") OR ("keep") OR ("live") OR ("scrape") OR ("wash") OR ("clean") OR ("strip") OR ("remove") OR ("shave") OR ("chop") OR ("slice") OR ("bite") OR ("tear") OR ("throw") OR ("write") OR ("read") OR ("start") OR ("run") OR ("feed") OR ("scare") OR ("base") OR ("set") BARRIER CLB OR CS) (NOT 1 ("<limits>"i) OR ("<guard>"i) OR ("<balance>"i) OR ("<course>"i) OR ("<duty>"i) OR ("<season>"i)) ;
+ADD:off-of (&word-of-off) TARGET OFF IF (-1 ("<one>"i) OR ("<some>"i) OR ("<many>"i) OR ("<most>"i) OR ("<none>"i) OR ("<each>"i) OR ("<both>"i) OR ("<all>"i) OR ("<any>"i) OR ("<that>"i) OR ("<those>"i)) (1 THE OR POSSESSIVE OR ("<these>"i) OR ("<those>"i) OR ("<them>"i) OR ("<us>"i) OR PROP) (NEGATE *-1 V - BE BARRIER CLB OR CS) ;
+# The victim off a crime was: a noun phrase at the start, before the verb.
+LIST THING = "lid" "cover" "cap" "hat" "top" "roof" "road" "exit" "island" "coast" "street" "path" "alley" "room" "shore" "discount" "percent" "light" "button" "bus" "kick" "shoe" "coat" "house" "man" "woman" "person" "boat" "ship" "plane" "door" "power" "switch" "engine" "motor" "edge" "corner" "step" "way" "place" "restaurant" "shop" "cafe" "turn" "town" "village" "drop" "fall" "jump" "ride" "bounce" "reflection" "glare" "square" "hallway" "corridor" "passage" "leg" "skin" "paint" "one" "chip" "piece" "slice" ;
+ADD:off-of (&word-of-off) TARGET OFF IF (-1C N) (NOT -1 PROP OR MAY-NAME OR AMOUNT) (NOT -1 THING) (-1 (N Sg)) (*-1 THE OR A-AN BARRIER (*) - N - A LINK -1 START) (1 N OR DET OR A) (NOT 1 ("<limits>"i) OR ("<guard>"i) OR ("<balance>"i) OR ("<course>"i) OR ("<duty>"i) OR ("<season>"i) OR ("<shore>"i)) ;
+
+# ---- lose, loose ----
+
+LIST LOSE = "<lose>"i ;
+LIST LOOSE = "<loose>"i ;
+LIST SHOT = "arrow" "dog" "hound" "bowels" "knot" "string" "rope" "horse" "bolt" "bow" "volley" "hair" ;
+# You will loose the key. Not "to loose an arrow".
+ADD:loose-lose (&word-lose-loose) TARGET LOOSE IF (-1 IM OR MOD OR ("<to>"i) OR ("<don't>"i) OR ("<didn't>"i) OR ("<doesn't>"i) OR ("<not>"i)) (1 DET OR PRON OR N OR A OR NUM OR ("<out>"i) OR ("<again>"i)) (NOT 1 ("<on>"i)) (NEGATE *1 SHOT BARRIER (*) - DET - A - N) ;
+ADD:loose-lose (&word-lose-loose) TARGET LOOSE IF (-1 ("<I>") OR ("<we>"i) OR ("<they>"i) OR ("<you>"i)) (-2 START OR PURE-CS OR COMMA OR CC OR ("<that>"i) OR ("<what>"i)) (1 DET OR PRON OR N OR NUM) (NEGATE *1 SHOT BARRIER (*) - DET - A - N) ;
+ADD:loose-lose (&word-lose-loose) TARGET LOOSE IF (-1C ADV) (-2 ("<I>") OR ("<we>"i) OR ("<they>"i) OR ("<you>"i)) (1 DET) (NEGATE *1 SHOT BARRIER (*) - DET - A - N) ;
+ADD:loose-lose (&word-lose-loose) TARGET ("<looses>"i) OR ("<loosing>"i) IF (1 WORD) (NEGATE *1 SHOT BARRIER (*) - DET - A - N) ;
+ADD:lose-loose (&word-lose-loose) TARGET LOSE IF (-1 A-AN OR THE OR POSSESSIVE OR ("<this>"i) OR ("<some>"i) OR ("<these>"i)) ;
+ADD:lose-loose (&word-lose-loose) TARGET LOSE IF (-1 BE OR ("come") OR ("break") OR ("shake") OR ("hang") OR ("feel") OR ("too") OR ("very") OR ("work") OR ("cut") OR ("wear") OR ("avoid")) (NOT 1 OBJECT) ;
+
+# ---- affect, effect ----
+
+LIST AFFECT = "<affect>"i "<affects>"i ;
+# As a noun, "affect" is only a word of psychology: flat affect, negative affect.
+LIST PSYCHOLOGY = "flat" "negative" "positive" "blunted" "blunt" "inappropriate" "affect" "mood" "constricted" "labile" ;
+ADD:affect-effect (&word-affect-effect) TARGET AFFECT IF (1 ("<on>"i) OR ("<upon>"i)) ;
+ADD:affect-effect (&word-affect-effect) TARGET AFFECT IF (-1 THE OR A-AN OR ("<no>"i) OR ("<any>"i) OR ("<this>"i) OR ("<such>"i) OR ("<every>"i) OR ("<same>"i) OR POSSESSIVE) ;
+ADD:affect-effect (&word-affect-effect) TARGET AFFECT IF (-1 A OR ING) (NOT -1 PSYCHOLOGY) (*-2 THE OR A-AN OR ("<no>"i) OR ("<any>"i) OR ("<some>"i) OR POSSESSIVE OR PR BARRIER (*) - A - ING - COMMA) ;
+ADD:affect-effect (&word-affect-effect) TARGET AFFECT IF (-1 A OR ING) (NOT -1 PSYCHOLOGY) (1 ("<of>"i) OR ("<that>"i)) ;
+ADD:affect-effect (&word-affect-effect) TARGET AFFECT IF (-1 ("<side>"i) OR ("<special>"i) OR ("<adverse>"i) OR ("<greenhouse>"i) OR ("<sound>"i) OR ("<harmful>"i) OR ("<opposite>"i) OR ("<desired>"i) OR ("<little>"i)) (NOT -2 IM OR MOD) ;
+ADD:affect-effect (&word-affect-effect) TARGET AFFECT IF (-1 ("take") OR ("<into>"i)) ;
+# It will effect the result. Not "effect a change".
+LIST EFFECT = "<effect>"i ;
+LIST CHANGE = "change" "repair" "cure" "transition" "transformation" "reform" "reconciliation" "compromise" "escape" "rescue" "entry" "improvement" "sale" "transfer" "payment"
+    "settlement" "release" "removal" "solution" "union" "translation" "revolution" "delivery" "arrest" "purchase" "treaty" "merger" "peace" "return" "separation" "policy" "plan" "reduction" "arrangement" "exchange" "agreement" "conversion" "adjustment" "decision" ;
+ADD:effect-affect (&word-affect-effect) TARGET EFFECT IF (-1 IM OR MOD OR ("<don't>"i) OR ("<doesn't>"i) OR ("<didn't>"i) OR ("<can't>"i) OR ("<not>"i)) (1 DET OR PRON OR N-PL) (NEGATE *1 CHANGE BARRIER CLB) ;
+ADD:effect-affect (&word-affect-effect) TARGET EFFECT OR ("<effects>"i) IF (1 OBJECT) (NOT 1 ("<her>"i)) (NOT -1 PR OR DET OR A) ;
+ADD:effect-affect (&word-affect-effect) TARGET ("<effects>"i) IF (-1 ("<it>"i) OR ("<which>"i) OR ("<he>"i) OR ("<she>"i)) (NOT -1 PR) (1 DET OR PRON) (NEGATE *1 CHANGE BARRIER CLB) ;
+ADD:effect-affect (&word-affect-effect) TARGET ("<effected>"i) IF (-1 ("<badly>"i) OR ("<severely>"i) OR ("<adversely>"i) OR ("<greatly>"i) OR ("<deeply>"i) OR ("<negatively>"i) OR ("<strongly>"i) OR ("<seriously>"i) OR ("<directly>"i) OR ("<most>"i)) ;
+
+# ---- accept, except ----
+
+LIST ACCEPT = "<accept>"i ;
+LIST EXCEPT = "<except>"i ;
+ADD:except-accept (&word-accept-except) TARGET EXCEPT IF (-1 IM OR MOD OR ("<please>"i) OR ("<to>"i) OR ("<don't>"i) OR ("<didn't>"i) OR ("<doesn't>"i) OR ("<can't>"i) OR ("<won't>"i)) ;
+ADD:except-accept (&word-accept-except) TARGET EXCEPT IF (-1 ("not")) (-2 MOD OR DO) (1 DET OR PRON OR N OR A) ;
+ADD:except-accept (&word-accept-except) TARGET EXCEPT IF (-1 I-HE) (-2 START OR PURE-CS OR COMMA OR ("<that>"i)) (1 DET OR PRON OR N) (NEGATE *1 FINITE) ;
+ADD:except-accept (&word-accept-except) TARGET EXCEPT IF (-1 ("[a-z]+ly"r Adv)) (*-2 SUBJECT BARRIER (*) - ADV) (NEGATE *1 FINITE) ;
+ADD:except-accept (&word-accept-except) TARGET ("<excepted>"i) IF (-1 HAVE OR I-HE OR ("<was>"i) OR ("<were>"i) OR ("<been>"i) OR ("<be>"i) OR ("<not>"i) OR ("<is>"i) OR ("<are>"i) OR ("<widely>"i) OR ("<generally>"i) OR THE OR OBJECT) ;
+ADD:except-accept (&word-accept-except) TARGET ("<excepted>"i) IF (1 DET OR (N Pl)) (NOT -1 N) ;
+LIST EVERYONE = "<everyone>"i "<everybody>"i "<everything>"i "<no one>"i "<nobody>"i "<nothing>"i "<anyone>"i "<anybody>"i "<anything>"i "<everywhere>"i ;
+ADD:accept-except (&word-accept-except) TARGET ACCEPT IF (-1 EVERYONE) (NEGATE *-1 MOD OR DO OR ("let") OR ("make") OR ("have") OR ("help") OR ("that")) ;
+ADD:accept-except (&word-accept-except) TARGET ACCEPT IF (1 PR) (NOT 1 ("<as>"i) OR ("<to>"i)) (NOT -1 IM OR MOD OR SUBJECT OR N-PL OR NOT OR BOS OR DO OR ("<please>"i)) (NEGATE *-1 MOD OR DO BARRIER CLB) ;
+ADD:accept-except (&word-accept-except) TARGET ACCEPT IF (-1C ("<valuable>"i) OR N-SG) (*-1 ("<every>"i) OR ("<any>"i) OR ("<no>"i) OR ("<everything>"i) OR ("<all>"i) BARRIER CLB) (1 N OR DET OR PRON OR PROP) (NEGATE *-1 MOD OR DO OR ("let") OR ("make") OR ("have") OR ("help") OR ("that") LINK *-1 EVERYONE) (*-1 FINITE) ;
+
+# ---- quiet, quite ----
+
+LIST QUIET = "<quiet>"i ;
+LIST QUITE = "<quite>"i ;
+LIST KEEP = "keep" "stay" "remain" "go" ;
+ADD:quiet-quite (&word-quiet-quite) TARGET QUIET IF (1 A-AN) (2 ("<few>"i) OR ("<bit>"i) OR ("<number>"i) OR ("<lot>"i) OR ("<affair>"i)) ;
+ADD:quiet-quite (&word-quiet-quite) TARGET QUIET IF (1 ("<a few>"i) OR ("<a bit>"i)) ;
+ADD:quiet-quite (&word-quiet-quite) TARGET QUIET IF (-1 BE OR ("not") OR ("look") OR ("seem") OR ("feel")) (1 ("<good>"i) OR ("<nice>"i) OR ("<hard>"i) OR ("<easy>"i) OR ("<big>"i) OR ("<sure>"i) OR ("<right>"i) OR ("<clear>"i) OR ("<common>"i) OR ("<old>"i) OR ("<long>"i) OR ("<late>"i) OR ("<cold>"i) OR ("<simple>"i) OR ("<ready>"i)) (NOT 2 N) ;
+ADD:quiet-quite (&word-quiet-quite) TARGET QUIET IF (1 A-AN) (NOT -1 BE OR KEEP) (2 WORD) ;
+SET NOT-AFTER-QUIET = ("<enough>"i) OR ("<now>"i) OR ("<again>"i) OR ("<here>"i) OR ("<there>"i) OR ("<then>"i) OR ("<today>"i) OR ("<tonight>"i) OR ("<too>"i) OR ("<as>"i) OR ("<so>"i) OR ("<about>"i) OR ("<yesterday>"i) OR ("<only>"i) OR ("<once>"i) OR ("<lately>"i) OR ("<suddenly>"i) OR ("<recently>"i) OR ("<just>"i) ;
+ADD:quiet-quite (&word-quiet-quite) TARGET QUIET IF (-1 BE OR ("not") OR ("look") OR ("seem") OR ("feel") OR ADV OR COMMA OR START OR N OR OBJECT) (1C A OR ADV) (NOT 1 MAY-N OR NOT-AFTER-QUIET) (NOT 2 N) (NOT -1 KEEP) ;
+ADD:quiet-quite (&word-quiet-quite) TARGET QUIET IF (-1 BE OR ("not") OR ("being")) (1 A OR DONE) (NOT 1 N OR NOT-AFTER-QUIET) (NEGATE 2 WORD - IM - PR - ("<that>"i)) ;
+ADD:quiet-quite (&word-quiet-quite) TARGET QUIET IF (1 ("<so>"i)) (NEGATE 2 WORD) ;
+ADD:quite-quiet (&word-quiet-quite) TARGET QUITE IF (-1 A-AN OR THE OR POSSESSIVE) (1C N) (NOT 1 MAY-A OR MAY-ADV OR UNKNOWN) ;
+ADD:quite-quiet (&word-quiet-quite) TARGET QUITE IF (-1 KEEP OR ("<very>"i) OR ("<so>"i) OR ("<too>"i) OR ("<be>"i) OR ("<more>"i)) (NEGATE 1 WORD - CC - PR - ("<while>"i)) (NOT 1 ("<so>"i)) ;
+ADD:quite-quiet (&word-quiet-quite) TARGET QUITE IF (-1 BE OR ("[a-z]+ly"r Adv) OR CC OR COMMA) (NEGATE 1 WORD) (NEGATE *-1 NOT) ;
+ADD:quite-quiet (&word-quiet-quite) TARGET QUITE IF (-1 BE OR ("[a-z]+ly"r Adv)) (1 ("<in>"i) OR ("<during>"i) OR ("<for>"i) OR ("<at>"i)) (NEGATE *-1 NOT) (NOT 2 ("<agreement>"i) OR ("<some>"i)) ;
+ADD:quite-quiet (&word-quiet-quite) TARGET QUITE IF (-1 ("<as>"i)) (1 ("<as>"i)) ;
+
+# ---- passed, past ----
+
+LIST PASSED = "<passed>"i ;
+LIST PAST = "<past>"i ;
+LIST GO = "walk" "drive" "run" "go" "fly" "ride" "sail" "march" "rush" "move" "get" "come" "cycle" "swim" "slip" "flow" "jog" "hurry" "race" "slide" "speed" "stroll" "push" "squeeze" "sneak" "look" "buzz" "snap" "whistle" "whizz" ;
+ADD:passed-past (&word-passed-past) TARGET PASSED IF (-1C GO + (V)) (1 DET OR PRON OR N OR PROP) (NOT -1 BE) ;
+ADD:passed-past (&word-passed-past) TARGET PASSED IF (-1 THE OR POSSESSIVE OR ("<a>"i) OR ("<this>"i)) (NOT 1 ("<over>"i)) ;
+ADD:passed-past (&word-passed-past) TARGET PASSED IF (-1 A) (-2 THE OR A-AN OR POSSESSIVE) (NOT -1 MAY-N) ;
+ADD:passed-past (&word-passed-past) TARGET PASSED IF (-1 PURE-PR) (1C N) (NOT -1 ("<of>"i)) ;
+ADD:passed-past (&word-passed-past) TARGET PASSED IF (-1 OBJECT) (-2 GO OR ("carry") OR ("drive") OR ("take") OR ("push")) (1 DET OR PRON) ;
+ADD:passed-past (&word-passed-past) TARGET PASSED IF (-1 ("<half>"i) OR ("<quarter>"i)) (1 NUM OR DET) ;
+ADD:past-passed (&word-passed-past) TARGET PAST IF (-1 HAVE - ("<having>"i)) (1 THE OR POSSESSIVE OR ("<a>"i) OR ("<by>"i) OR ("<away>"i) OR ("<out>"i) OR ("<since>"i) OR ("<over>"i) OR ("<through>"i)) ;
+ADD:past-passed (&word-passed-past) TARGET PAST IF (-1 HAVE) (NEGATE 1 WORD) (NEGATE -1 ("<have>"i) LINK -1 IM) ;
+ADD:past-passed (&word-passed-past) TARGET PAST IF (-1 I-HE) (1 DET OR PRON OR ADV OR ("<by>"i) OR ("<away>"i) OR ("<out>"i)) ;
+ADD:past-passed (&word-passed-past) TARGET PAST IF (-1 ("<was>"i) OR ("<were>"i) OR ("<been>"i) OR ("<be>"i)) (1 ("<down>"i) OR ("<around>"i) OR ("<by>"i) OR ("<on>"i) OR ("<unanimously>"i) OR ("<to>"i) OR ("<over>"i)) ;
+ADD:past-passed (&word-passed-past) TARGET PAST IF (1 ("<away>"i)) ;
+# The car past the truck: there is no other verb.
+ADD:past-passed (&word-passed-past) TARGET PAST IF (-1C N) (*-1 THE BARRIER (*) - A - N LINK -1 START) (1 DET OR OBJECT) (NEGATE *1 FINITE OR MAY-V-S OR MAY-V-PAST) (NEGATE *-1 FINITE) ;
+
+# ---- whether, weather ----
+
+LIST WHETHER = "<whether>"i ;
+LIST WEATHER = "<weather>"i ;
+ADD:weather-whether (&word-whether-weather) TARGET WEATHER IF (1 ("<or>"i)) (2 ("not")) ;
+LIST ASK-WHETHER = "ask" "know" "wonder" "decide" "check" "see" "tell" "determine" "sure" "question" "doubt" "matter" "about" "say" "consider" "discuss" "test" "find out" "certain" "unclear" "clear" "as to"
+    "doubtful" "debate" "dispute" "disagree" "argue" "over" "on" "of" "dubitable" "toss-up" "investigate" "examine" "verify" "understand" "guess" "learn" "remember" "establish" "uncertain" ;
+ADD:weather-whether (&word-whether-weather) TARGET WEATHER IF (-1 WORD OR START) (NOT -1 DET OR A - ASK-WHETHER) (1 SUBJECT) (2 FINITE) ;
+ADD:weather-whether (&word-whether-weather) TARGET WEATHER IF (-1 OBJECT) (1 SUBJECT OR DET) ;
+ADD:weather-whether (&word-whether-weather) TARGET WEATHER IF (-1 OBJECT OR ASK-WHETHER) (NOT -1 PR) (1 ("<it>"i) OR ("<you>"i)) (2 MAY-V-S OR FINITE OR MOD) ;
+ADD:weather-whether (&word-whether-weather) TARGET WEATHER IF (-1 ASK-WHETHER) (NOT -1 PR) (1 DET OR IM OR ("<there>"i) OR N) ;
+ADD:weather-whether (&word-whether-weather) TARGET WEATHER IF (*1 ("<or>"i) BARRIER CLB OR FINITE) (-1 N-PL OR COMMA) (1 A OR N) ;
+# Bad whether. The whether is bad. All kinds of whether.
+LIST SKY = "bad" "good" "cold" "hot" "nice" "wet" "dry" "fine" "warm" "stormy" "terrible" "severe" "sunny" "rainy" "cool" "beautiful" "awful" "windy" "winter" "summer" "lovely" "foul" "mild" "freezing" ;
+ADD:whether-weather (&word-whether-weather) TARGET WHETHER IF (-1 THE OR SKY OR ("<this>"i) OR ("<our>"i)) ;
+ADD:whether-weather (&word-whether-weather) TARGET WHETHER IF (1 SENTENCE-END) (-1 WORD) ;
+ADD:whether-weather (&word-whether-weather) TARGET WHETHER IF (-1 A) (NOT -1 ASK-WHETHER OR MAY-N OR MAY-V) (-2 START) (1 WORD) (NOT 1 IM OR SUBJECT OR DET) (NEGATE *1 ("<or>"i)) ;
+
+# ---- lead, led ----
+
+LIST LEAD = "<lead>"i ;
+ADD:lead-led (&word-lead-led) TARGET LEAD IF (-1C HAVE) (1 TO OR ("<by>"i) OR THE OR A-AN OR OBJECT OR POSSESSIVE) (NOT 2 ("<it>"i)) (NEGATE -1 ("<have>"i) LINK -1 IM) ;
+ADD:lead-led (&word-lead-led) TARGET LEAD IF (-1C HAVE) (1 N) (NOT 1 ("pipe") OR ("paint") OR ("singer") OR ("time") OR ("role") OR ("content")) ;
+ADD:lead-led (&word-lead-led) TARGET LEAD IF (-1 BE) (1 ("<by>"i) OR ("<to>"i)) (NOT -1 ("<is>"i)) ;
+ADD:lead-led (&word-lead-led) TARGET LEAD IF (-1 BE) (1 ("<by>"i)) ;
+ADD:lead-led (&word-lead-led) TARGET LEAD IF (1 ("<by>"i)) (-1 N) ;
+ADD:lead-led (&word-lead-led) TARGET LEAD IF (-1 ("<he>"i) OR ("<she>"i) OR ("<it>"i)) (-2 START OR PURE-CS OR COMMA OR ("<that>"i)) (1 TO OR DET OR OBJECT OR PROP) (NEGATE *-1 MOD OR DO OR ("let")) ;
+ADD:lead-led (&word-lead-led) TARGET LEAD IF (-1 ("<this>"i) OR ("<which>"i)) (1 TO) (2 DET) (NEGATE *1 FINITE) (NOT -1 (N)) (-2 START OR COMMA) ;
+# The search lead to nothing.
+ADD:lead-led (&word-lead-led) TARGET LEAD IF (-1C ONE-THING) (*-1 NP-BEGIN-ONE BARRIER (*) - A - N LINK -1 START) (1 TO OR OBJECT) (NEGATE *1 FINITE) (NEGATE *-1 FINITE) ;
+ADD:lead-led (&word-lead-led) TARGET LEAD IF (-1C ONE-THING) (*-1 NP-BEGIN-ONE BARRIER (*) - A - N LINK -1 START) (1 DET) (NEGATE *1 FINITE) ;
+ADD:led-lead (&word-lead-led) TARGET ("<led>"i) IF (-1 IM OR MOD OR ("<to>"i) OR ("<don't>"i) OR ("<doesn't>"i) OR ("<didn't>"i) OR ("<can't>"i)) (1 WORD) ;
+ADD:led-lead (&word-lead-led) TARGET ("<led>"i) IF (-1 THE OR A-AN OR POSSESSIVE) (NOT -2 CC) (NEGATE 1 ("light") OR ("lamp") OR ("bulb") OR ("display") OR ("screen") OR ("strip") OR ("indicator")) ;
+
+# ---- advice, advise ----
+
+LIST ADVICE = "<advice>"i ;
+LIST ADVISE = "<advise>"i ;
+ADD:advise-advice (&word-advice-advise) TARGET ADVISE IF (-1 A-AN OR THE OR POSSESSIVE OR ("<some>"i) OR ("<any>"i) OR ("<no>"i) OR A OR ("<much>"i) OR ("<more>"i)) ;
+ADD:advise-advice (&word-advice-advise) TARGET ADVISE IF (-1 PURE-PR OR ("<on>"i)) ;
+ADD:advise-advice (&word-advice-advise) TARGET ADVISE IF (-1 (N Gen)) ;
+LIST PRF-AFTER = "<given>"i "<unasked>"i ;
+ADD:advise-advice (&word-advice-advise) TARGET ADVISE IF (-1 START) (1 FINITE OR PRF-AFTER) (NEGATE 1 MAY-N) ;
+ADD:advise-advice (&word-advice-advise) TARGET ADVISE IF (-1 ("give") OR ("offer") OR ("seek") OR ("take") OR ("follow") OR ("ignore") OR ("need")) (NOT -1 MOD) ;
+ADD:advise-advice (&word-advice-advise) TARGET ADVISE IF (-1 OBJECT) (-2 ("give") OR ("offer") OR ("send")) ;
+ADD:advice-advise (&word-advice-advise) TARGET ADVICE IF (-1 MOD OR ("<I>") OR ("<we>"i) OR ("<they>"i)) ;
+ADD:advice-advise (&word-advice-advise) TARGET ADVICE IF (-1 ("not") OR ("<don't>"i) OR ("<to>"i)) (1 OBJECT OR ("<you>"i) OR ("<against>"i) OR ("<that>"i) OR DET) (NEGATE -1 TO LINK -1 ("listen") OR ("according") OR ("add")) ;
+
+# ---- could of ----
+
+LIST COULD = "<could>"i "<would>"i "<should>"i "<might>"i "<must>"i "<couldn't>"i "<wouldn't>"i "<shouldn't>"i ;
+ADD:could-of (&word-could-of) TARGET OF IF (-1 COULD) (NOT -1 (N)) (1 MAY-V-DONE) ;
+ADD:could-of (&word-could-of) TARGET OF IF (-1 COULD) (NOT -1 (N)) (1 ADV OR ("not")) (2 MAY-V-DONE) (NOT 1 MAY-N OR ("<course>"i)) ;
+ADD:could-of (&word-could-of) TARGET OF IF (-1 ("not")) (-2 COULD) (1 MAY-V-DONE) ;
+
+# ==================================================================== #
+#   2.2  Agreement
+# ==================================================================== #
+
+# ---- The subject and the verb ----
+
+# After these an infinitive or a subjunctive can come: did he go, let it go, I suggest he go.
+LIST NO-ENDING = "let" "make" "help" "see" "hear" "watch" "feel" "have" "suggest" "suggestion" "recommend" "recommendation" "insist" "insistence" "demand" "require" "requirement" "request" "ask" "propose" "proposal" "order"
+    "important" "essential" "necessary" "vital" "imperative" "crucial" "lest" "wish" "suppose" "supposing" "command" "urge" "desire" "desirable" "prefer" "advise" "better" "rather" "until" "till" "ere" "bid" "beg" "notice" "observe" "though" "if" "unless" "whether" "condition" "stipulate" "mandate" ;
+SET BEFORE-BASE = MOD OR DO OR NO-ENDING ;
+# "If he were" and "I wish he were" are correct.
+LIST NOT-REAL = "<if>"i "<though>"i "<wish>"i "<wishes>"i "<wished>"i "<whether>"i "<unless>"i "<suppose>"i "<supposing>"i "<as>"i "<than>"i "<would>"i "<rather>"i "<lest>"i "<imagine>"i "<even>"i "<only>"i "<were>"i "<that>"i "<god>"i "<till>"i "<until>"i "<be>"i ;
+
+# He don't, she have, it are, he were.
+LIST HE-SHE = "<he>"i "<she>"i ;
+ADD:he-dont (&agreement-verb <sg3>) TARGET FOR-MANY - ("<have>"i) IF (-1 HE-SHE OR ("<it>"i)) (NOT -2 CC OR PR OR V OR N) ;
+ADD:he-have (&agreement-verb <sg3>) TARGET ("<have>"i) IF (-1 HE-SHE) (NOT -2 CC OR V) (NEGATE *-1 BEFORE-BASE) ;
+ADD:it-have (&agreement-verb <sg3>) TARGET ("<have>"i) IF (-1 ("<it>"i)) (-2 START) ;
+ADD:he-were (&agreement-verb <sg3>) TARGET ("<were>"i) OR ("<weren't>"i) IF (-1 HE-SHE) (NOT -2 CC OR V - ("know") - ("think") - ("say") - ("find")) (NEGATE *-1 NOT-REAL) ;
+ADD:it-were (&agreement-verb <sg3>) TARGET ("<were>"i) OR ("<weren't>"i) IF (-1 ("<it>"i)) (-2 START OR PURE-CS) (NEGATE *-1 NOT-REAL) ;
+# He go, she run: the form of the infinitive.
+SET BASE-VERB = (V Ind Prs) + MAY-V-BASE - (Sg3) - BE-HAVE-DO - MOD - TYPO OR (V Inf) - BE-HAVE-DO - TYPO OR (V Imprt) - BE-HAVE-DO - TYPO ;
+ADD:he-go (&agreement-verb <sg3>) TARGET BASE-VERB IF (-1 HE-SHE) (NOT 0 MAY-V-PAST OR MAY-NAME OR LEAD OR CANT) (NOT -2 CC OR V) (NEGATE *-1 BEFORE-BASE OR HAVE) ;
+ADD:he-go (&agreement-verb <sg3>) TARGET BASE-VERB IF (-1C ADV) (-2 HE-SHE) (NOT 0 MAY-V-PAST OR MAY-NAME OR LEAD OR MAY-ADV) (NOT -3 CC OR V) (NEGATE *-1 BEFORE-BASE OR HAVE) ;
+ADD:it-go (&agreement-verb <sg3>) TARGET BASE-VERB IF (-1 ("<it>"i)) (-2 START OR PURE-CS OR ("<since>"i)) (NOT 0 MAY-V-PAST OR MAY-NAME OR MAY-ADV OR LEAD OR CANT) (NEGATE *-1 BEFORE-BASE - ("if") - ("unless") - ("though")) (NEGATE 0 MAY-A LINK NOT 1 DET OR IM OR OBJECT) (NEGATE 0 ("need") LINK 1 NOT) ;
+# They is, we has, you was. Not "all of them and you is", "the reason for you is".
+ADD:they-is (&agreement-verb <pl>) TARGET FOR-ONE IF (-1 ("<we>"i) OR ("<they>"i)) ;
+ADD:they-is (&agreement-verb <pl>) TARGET FOR-ONE IF (-1C ADV) (-2 ("<we>"i) OR ("<they>"i)) ;
+ADD:you-is (&agreement-verb <pl>) TARGET FOR-ONE IF (-1 ("<you>"i)) (-2 START OR PURE-CS) ;
+ADD:they-goes (&agreement-verb <pl>) TARGET (V Ind Prs Sg3) - BE-HAVE-DO IF (-1 ("<we>"i) OR ("<they>"i)) (NOT -2 V) ;
+ADD:they-goes (&agreement-verb <pl> <cut-s>) TARGET (N Pl) - TYPO IF (0 MAY-V-S) (-1 ("<we>"i) OR ("<they>"i)) (NOT -2 V) ;
+ADD:you-goes (&agreement-verb <pl>) TARGET (V Ind Prs Sg3) - BE-HAVE-DO IF (-1 ("<you>"i)) (-2 START OR PURE-CS) (NOT 0 MAY-N) ;
+# I is, I has, I goes. Not "Type I is".
+ADD:I-is (&agreement-verb <am>) TARGET ("<is>"i) OR ("<are>"i) IF (-1 ("<I>")) (-2 START OR PURE-CS) ;
+ADD:I-has (&agreement-verb <pl>) TARGET ("<has>"i) OR ("<does>"i) OR ("<doesn't>"i) OR ("<hasn't>"i) OR (V Ind Prs Sg3) - BE IF (-1 ("<I>")) (-2 START OR PURE-CS) ;
+# This are, these is, everyone are.
+ADD:this-are (&agreement-verb <sg3>) TARGET FOR-MANY IF (-1 ("<this>"i)) (-1C PRON OR DET) (-2 START OR ("<all>"i)) (NOT 0 ("<have>"i)) ;
+ADD:these-is (&agreement-verb <pl>) TARGET FOR-ONE IF (-1 ("<these>"i) OR ("<those>"i)) (-2 START OR PURE-CS OR COMMA) ;
+ADD:everyone-are (&agreement-verb <sg3>) TARGET FOR-MANY OR ("<were>"i) IF (-1 SOMEONE) (-2 START) ;
+
+# ---- A noun as the subject ----
+#
+# The subject is certain when it is at the start of the sentence, or after a word like "when",
+# with nothing in it but adjectives and nouns.
+
+SET IN-NP = A OR N OR ADV OR (Cmp/Hyph) OR DONE OR ING ;
+SET NOT-IN-NP = (*) - IN-NP - NUM ;
+# "The enemy at the gates has": nothing is certain after a comma or "and".
+# The pumps is hot. When the pumps is hot. The pumps always is hot.
+ADD:pumps-is (&agreement-verb <pl>) TARGET FOR-ONE
+    IF (-1C MANY-THINGS) (NOT -1 CAPITAL OR MAY-NAME) (*-1 NP-BEGIN BARRIER NOT-IN-NP LINK -1 START OR PURE-CS) (NEGATE *-1 CAPITAL LINK 0 PROP) (NEGATE -1 MAY-V-S LINK NOT -1 NP-BEGIN OR A LINK *-1 PURE-CS) ;
+ADD:pumps-is (&agreement-verb <pl>) TARGET FOR-ONE
+    IF (-1C ADV) (-2C MANY-THINGS) (NOT -2 CAPITAL OR MAY-NAME) (*-2 NP-BEGIN BARRIER NOT-IN-NP LINK -1 START OR PURE-CS) (NEGATE *-1 CAPITAL LINK 0 PROP) ;
+# Pumps is hot. Concrete pumps is hot.
+ADD:pumps-is (&agreement-verb <pl>) TARGET FOR-ONE
+    IF (-1C MANY-THINGS) (NOT -1 MAY-V-S OR MAY-NAME) (*-1 START OR PURE-CS BARRIER (*) - A - N - CAPITAL LINK 1 A OR N LINK NOT 0 MAY-V OR UNKNOWN OR MAY-NAME) ;
+# The pumps contains oil. The verb cannot be a noun.
+ADD:pumps-runs (&agreement-verb <pl>) TARGET (V Ind Prs Sg3) - FOR-ONE - TYPO
+    IF (NOT 0 MAY-N) (-1C MANY-THINGS) (NOT -1 CAPITAL OR MAY-NAME) (*-1 NP-BEGIN BARRIER NOT-IN-NP LINK -1 START OR PURE-CS) (NEGATE -1 MAY-V-S LINK NOT -1 NP-BEGIN OR A LINK *-1 PURE-CS) ;
+# The pumps needs a filter. The verb has an object, and there is no other one.
+ADD:pumps-needs (&agreement-verb <pl> <cut-s>) TARGET (N Pl) + MAY-V-S - TYPO OR (V Ind Prs Sg3) + MAY-N - FOR-ONE - TYPO
+    IF (1 ARTICLE OR POSSESSIVE OR OBJECT OR IM) (-1C MANY-THINGS) (NOT -1 CAPITAL OR MAY-NAME) (*-1 NP-BEGIN BARRIER NOT-IN-NP LINK -1 START OR PURE-CS) (NEGATE *1 FINITE) (NEGATE -1 MAY-V-S LINK NOT -1 NP-BEGIN OR A LINK *-1 PURE-CS) ;
+# The pump are hot. The pump have a filter.
+SET MAKES-BASE = NO-ENDING - ("if") - ("though") - ("unless") - ("whether") ;
+ADD:pump-are (&agreement-verb <sg3>) TARGET FOR-MANY
+    IF (-1C ONE-THING) (NOT -1 CAPITAL OR MAY-A OR MAY-NAME) (*-1 NP-BEGIN-ONE BARRIER NOT-IN-NP LINK -1 START OR PURE-CS) (NEGATE 0 ("<have>"i) LINK *-1 MAKES-BASE) ;
+ADD:pump-were (&agreement-verb <sg3>) TARGET ("<were>"i) OR ("<weren't>"i)
+    IF (-1C ONE-THING) (NOT -1 CAPITAL OR MAY-A OR MAY-NAME) (*-1 NP-BEGIN-ONE BARRIER NOT-IN-NP LINK -1 START) ;
+# Violence are, blind jealousy are.
+ADD:violence-are (&agreement-verb <sg3>) TARGET FOR-MANY - ("<have>"i) - ("<don't>"i) OR ("<were>"i)
+    IF (-1C ONE-THING) (NOT -1 MAY-A OR MAY-NAME) (*-1 START BARRIER (*) - A - N - CAPITAL LINK 1 A OR N LINK NOT 0 MAY-V OR UNKNOWN OR MAY-NAME) ;
+# The pump contain oil. The market always frustrate him.
+SET ONLY-VERB = BASE-VERB + LOWER - MAY-N - MAY-A - MAY-ADV - MAY-PR - MAY-V-PAST ;
+SET SUBJECT-NOUN = ONE-THING - CAPITAL - MAY-A - MAY-NAME - ("will") - ("can") - ("may") - ("must") - ("might") - ("need") ;
+ADD:pump-run (&agreement-verb <sg3>) TARGET ONLY-VERB IF (-1C ONE-THING) (-1 SUBJECT-NOUN) (*-1 NP-BEGIN-ONE BARRIER NOT-IN-NP LINK -1 START) (NOT 1 MAY-V-PAST OR MAY-V-S OR CC) (NEGATE *1 FINITE BARRIER CC OR CLB OR CS OR REL) ;
+ADD:pump-run (&agreement-verb <sg3>) TARGET ONLY-VERB IF (-1C ADV) (-2C ONE-THING) (-2 SUBJECT-NOUN) (*-2 NP-BEGIN-ONE BARRIER NOT-IN-NP LINK -1 START) (NOT 1 MAY-V-PAST OR MAY-V-S OR CC) (NEGATE *1 FINITE BARRIER CC OR CLB OR CS OR REL) ;
+# The amplifier drive the tube: the verb has an object, and there is no other one.
+ADD:pump-drive (&agreement-verb <sg3>) TARGET BASE-VERB + LOWER - MAY-V-PAST IF (0 MAY-N OR MAY-A) (-1C ONE-THING) (-1 SUBJECT-NOUN) (*-1 NP-BEGIN-ONE BARRIER NOT-IN-NP LINK -1 START) (1 DET OR OBJECT OR IM) (NEGATE *1 FINITE) ;
+ADD:pump-drive (&agreement-verb <sg3> <add-s>) TARGET (N Sg) + MAY-V-BASE + LOWER - TYPO - MAY-V-PAST - MAY-NAME IF (-1C ONE-THING) (-1 SUBJECT-NOUN) (*-1 NP-BEGIN-ONE BARRIER NOT-IN-NP LINK -1 START) (1 ARTICLE OR POSSESSIVE OR OBJECT) (NEGATE *1 FINITE) ;
+
+# The pumps in the engine is hot.
+LIST OF-IN = "<of>"i "<in>"i "<on>"i "<for>"i "<from>"i "<with>"i "<at>"i "<between>"i ;
+ADD:pumps-in-it-is (&agreement-verb <pl>) TARGET FOR-ONE
+    IF (-1C N-SG) (NOT -1 MAY-V) (*-1 OF-IN BARRIER (*) - IN-NP - DET LINK -1C MANY-THINGS LINK NOT 0 CAPITAL LINK *-1 THE OR ("<these>"i) OR ("<those>"i) OR POSSESSIVE BARRIER (*) - IN-NP LINK -1 START OR PURE-CS) ;
+# The use of pumps are good.
+ADD:use-of-pumps-are (&agreement-verb <sg3>) TARGET ("<are>"i) OR ("<aren't>"i)
+    IF (-1C N-PL) (NOT -1 MAY-N-SG) (*-1 ("<of>"i) BARRIER (*) - A - N - DET LINK -1C ONE-THING LINK NOT 0 CAPITAL OR MAY-A LINK *-1 THE OR A-AN OR POSSESSIVE BARRIER (*) - IN-NP LINK -1 START OR PURE-CS) ;
+
+# There is many pumps. There was bars. There are a pump.
+SET THERE-IS = ("<is>"i) OR ("<was>"i) OR ("<isn't>"i) OR ("<wasn't>"i) ;
+ADD:there-is (&agreement-verb <pl>) TARGET THERE-IS IF (-1 ("<there>"i)) (1 ("<many>"i) OR ("<several>"i) OR ("<these>"i) OR ("<those>"i)) (NOT 2 A-AN) ;
+ADD:there-is (&agreement-verb <pl>) TARGET THERE-IS IF (-1 ("<there>"i)) (1 ("<two>"i) OR ("<three>"i) OR ("<four>"i) OR ("<five>"i) OR ("<six>"i) OR ("<some>"i) OR ("<no>"i) OR ("<any>"i) OR A) (*1C N-PL BARRIER (*) - A - DET - NUM) (NEGATE *1 AMOUNT OR QUANTITY BARRIER CLB) (*1 MANY-THINGS BARRIER (*) - A - DET - NUM LINK NOT 1 N OR A) ;
+ADD:there-is (&agreement-verb <pl>) TARGET THERE-IS IF (-1 ("<there>"i)) (1C MANY-THINGS) (NOT 1 MAY-V OR MAY-NAME) (NOT 2 N OR A) ;
+ADD:there-is (&agreement-verb <pl>) TARGET THERE-IS IF (-1 ("<there>"i)) (*1 (Num Arab) - ("1") BARRIER (*) - ("<only>"i) - ("<about>"i) LINK 1C MANY-THINGS LINK NOT 1 N OR A) ;
+ADD:there-are (&agreement-verb <sg3>) TARGET ("<are>"i) OR ("<were>"i) IF (-1 ("<there>"i)) (NOT -2 V) (1 A-AN) (*1C ONE-THING BARRIER (*) - A - DET) (NEGATE *1 QUANTITY OR CROWD OR CC OR COMMA OR ("<few>"i) OR ("<many>"i)) ;
+
+# ---- Questions ----
+
+LIST ASKS = "<what>"i "<why>"i "<how>"i "<where>"i "<when>"i "<who>"i ;
+ADD:is-they (&agreement-verb <pl>) TARGET THERE-IS OR ("<does>"i) OR ("<has>"i) OR ("<doesn't>"i) OR ("<hasn't>"i) IF (-1 START OR ASKS) (1 ("<we>"i) OR ("<they>"i)) ;
+ADD:does-you (&agreement-verb <pl>) TARGET ("<does>"i) OR ("<doesn't>"i) OR ("<is>"i) OR ("<was>"i) IF (-1 START OR ASKS) (1 ("<you>"i)) (2 V OR A OR ADV) (NOT -1 ("<who>"i) OR ("<what>"i)) ;
+ADD:do-he (&agreement-verb <sg3>) TARGET ("<do>"i) OR ("<don't>"i) OR ("<have>"i) OR ("<are>"i) OR ("<aren't>"i) OR ("<haven't>"i) IF (-1 START OR ASKS) (1 HE-SHE) ;
+ADD:do-it (&agreement-verb <sg3>) TARGET ("<do>"i) OR ("<are>"i) IF (-1 ASKS) (1 ("<it>"i)) (2 V OR A) ;
+ADD:does-the-pumps (&agreement-verb <pl>) TARGET ("<is>"i) OR ("<was>"i) OR ("<does>"i) OR ("<has>"i) IF (-1 START OR ASKS) (1 THE OR POSSESSIVE OR ("<these>"i) OR ("<those>"i)) (*1C MANY-THINGS BARRIER (*) - A) (*1 MANY-THINGS BARRIER (*) - A LINK NOT 0 CAPITAL OR MAY-V-S LINK NOT 1 N OR A OR CC OR COMMA LINK 1 V) ;
+# What are the meaning of this?
+ADD:what-are-the (&agreement-verb <sg3>) TARGET ("<are>"i) OR ("<were>"i) IF (-1 ("<what>"i) OR ("<where>"i) OR ("<how>"i)) (-2 START) (1 THE OR POSSESSIVE OR ("<this>"i) OR A-AN) (*1C ONE-THING BARRIER (*) - A) (*1 ONE-THING BARRIER (*) - A LINK NOT 0 MAY-A OR CAPITAL LINK 1 ("<of>"i) OR ("<for>"i) OR ("<in>"i) OR CLB LINK NOT 0 COMMA) (NEGATE *1 CC BARRIER CLB) ;
+
+# ---- The determiner and the noun ----
+
+# "A headache pills" can be right in a list, but the noun of "a" is the last one.
+SET ONLY-PL = N-PL - MAY-N-SG - PROP ;
+SET ONLY-SG = N-SG - MAY-N-PL - PROP ;
+SET MORE-NOUN = N OR A OR DONE OR ING OR UNKNOWN OR ("-") ;
+LIST ODD-PL = "way" "time" "ways" "mean" ;
+LIST AMOUNT-ADJ = "many" "few" "dozen" "mere" "further" "good" "great" "full" "whole" "whopping" "total" "record" "additional" "estimated" "solid" "scant" "staggering" "cool" "nice" ;
+SET ONE-DET = A-AN OR ("<another>"i) OR ("<every>"i) OR ("<each>"i) OR ("<this>"i) ;
+# A pumps, this pumps, another old pumps, one pumps.
+ADD:a-pumps (&agreement-noun <sg>) TARGET ONLY-PL + LOWER - ODD-PL IF (0C ONLY-PL) (NOT 0 MAY-A OR MAY-NAME) (*-1C ONE-DET - ("<this>"i) OR ("<one>"i) BARRIER (*) - A LINK NOT 1 AMOUNT-ADJ) (NEGATE 1 MORE-NOUN OR MAY-N OR MAY-A) (NEGATE 0 MAY-V LINK 1 DET OR OBJECT) (NEGATE 0 MAY-V LINK 1 FINITE LINK NOT -2 ONE-DET) (NEGATE *-1 NUM - ("<one>"i)) (NOT 0 QUANTITY) (NEGATE -1 ("<one>"i) LINK -1 ("or") OR ("no")) (NEGATE 0 MAY-V LINK -1 ("<one>"i)) ;
+ADD:this-pumps (&agreement-noun <sg>) TARGET ONLY-PL + LOWER IF (0C ONLY-PL) (NOT 0 MAY-V OR MAY-A OR MAY-NAME) (*-1C ("<this>"i) BARRIER (*) - A LINK 0 DET) (NEGATE 1 MORE-NOUN) ;
+ADD:this-pumps (&agreement-noun <sg>) TARGET ONLY-PL + LOWER IF (0C ONLY-PL) (NOT 0 MAY-A OR MAY-NAME) (-1 ("<this>"i)) (-2 PR) (NEGATE 1 MORE-NOUN OR DET) ;
+ADD:this-pumps (&agreement-noun <sg>) TARGET ONLY-PL + LOWER IF (0C ONLY-PL) (NOT 0 MAY-NAME) (-1 ("<this>"i)) (1 FOR-MANY OR FOR-ONE OR MOD) (-2 START) ;
+ADD:that-pumps (&agreement-noun <sg>) TARGET ONLY-PL + LOWER IF (0C ONLY-PL) (NOT 0 MAY-V OR MAY-A OR MAY-NAME) (-1 ("<that>"i)) (-2 ("<at>"i) OR ("<of>"i) OR ("<for>"i) OR ("<with>"i) OR ("<from>"i) OR ("<to>"i) OR ("<on>"i)) (NEGATE 1 MORE-NOUN OR V) ;
+# These pump; many pump; two pump.
+SET COUNTED = ONLY-SG + LOWER - CROWD - AMOUNT - QUANTITY - (".*ics"r) - ("[^<].* .*"r) ;
+LIST TIME-NOUN = "year" "month" "week" "day" "hour" "minute" "century" "decade" "man" "woman" "person" "child" "game" "team" "house" "school" ;
+SET COUNTED-TIME = ONLY-SG + LOWER + TIME-NOUN ;
+ADD:these-pump (&agreement-noun <pl>) TARGET COUNTED IF (0C ONLY-SG) (NOT 0 MAY-V OR MAY-A OR MAY-ADV OR MAY-NAME) (*-1C ("<these>"i) OR ("<those>"i) OR ("<many>"i) OR ("<several>"i) OR ("<various>"i) BARRIER (*) - A) (NEGATE 1 MORE-NOUN OR CC) (NOT 1 MAY-N) ;
+ADD:these-pump (&agreement-noun <pl>) TARGET COUNTED IF (0C ONLY-SG) (NOT 0 MAY-A OR MAY-ADV OR MAY-NAME) (*-1C ("<these>"i) OR ("<those>"i) OR ("<many>"i) OR ("<several>"i) BARRIER (*) - A) (1 FINITE OR PURE-PR OR CLB OR ADV) (NOT 1 COMMA) (NEGATE 1 MAY-N LINK NOT 0 ADV) (NEGATE -1 (Pron)) ;
+LIST TWO = "<two>"i "<three>"i "<four>"i "<five>"i "<six>"i "<seven>"i "<eight>"i "<nine>"i "<ten>"i "<both>"i "<twelve>"i "<twenty>"i ;
+ADD:two-pump (&agreement-noun <pl>) TARGET COUNTED IF (0C ONLY-SG) (NOT 0 MAY-V OR MAY-A OR MAY-ADV OR MAY-NAME) (*-1 TWO BARRIER (*) - A LINK NOT -1 N OR NUM OR ("<or>"i)) (NEGATE 1 MORE-NOUN OR CC OR NUM) (NOT 1 MAY-N) (NEGATE *-1 ("<both>"i) BARRIER (*) - A LINK *1 CC) ;
+ADD:two-pump (&agreement-noun <pl>) TARGET COUNTED IF (0C ONLY-SG) (NOT 0 MAY-A OR MAY-ADV OR MAY-NAME) (-1 TWO) (NEGATE -1 ("<both>"i) LINK *1 ("<and>"i)) (NOT -2 N OR NUM OR THE OR POSSESSIVE OR ("<or>"i)) (1 FINITE OR PURE-PR OR CLB) (NOT 1 COMMA OR MAY-N) ;
+ADD:two-years (&agreement-noun <pl>) TARGET COUNTED-TIME IF (-1 TWO OR ("<these>"i) OR ("<those>"i) OR ("<many>"i) OR ("<several>"i)) (NEGATE -1 TWO LINK -1 N OR NUM OR ("<or>"i)) (1 PR OR CLB OR FINITE) (NOT 1 COMMA OR ("<to>"i)) ;
+
+# ---- Nouns without a plural ----
+
+LIST MASS = "information" "equipment" "advice" "furniture" "luggage" "baggage" "homework" "housework" "knowledge" "software" "hardware" "traffic" "machinery" "evidence" "money" "research"
+    "progress" "feedback" "electricity" "luck" "rubbish" "garbage" "footwear" "cutlery" "jewelry" "jewellery" "scenery" "weather" "bread" "music" "news" ;
+ADD:many-information (&mass-noun <much>) TARGET ("<many>"i) IF (*1C MASS + (N) BARRIER (*) - A) (*1 MASS + (N) BARRIER (*) - A LINK NOT 1 N OR A OR ING OR ("-")) ;
+ADD:many-information (&mass-noun <little>) TARGET ("<few>"i) IF (NOT -1 ("<a>"i)) (1C MASS + (N)) (NOT 2 N OR A OR ING OR ("-")) ;
+ADD:an-information (&mass-noun <some>) TARGET A-AN IF (1C MASS + (N)) (NEGATE 1 ("knowledge") LINK 1 ("<of>"i)) (NOT 2 MORE-NOUN OR MAY-N OR NUM) ;
+ADD:much-pumps (&mass-noun <many>) TARGET ("<much>"i) IF (1C ONLY-PL) (NEGATE 1 MAY-V LINK NOT -2 ("<how>"i)) (NEGATE -1 ("<how>"i) LINK 3 (V) - BE) (NOT 1 MAY-A OR AMOUNT OR ("thanks") OR QUANTITY) (NOT 2 N) ;
+
+# ---- a, an ----
+#
+# The sound decides, not the letter: an hour, a user, an FAA rule, a NASA report.
+
+LIST VOWEL = "<[aeiou].*>"ri ;
+LIST CONSONANT = "<[bcdfghjklmnpqrstvwxyz].*>"ri ;
+# These sound like "you" or "won".
+LIST YOU-SOUND = "<ui>"i "<uis>"i "<ux>"i "<oneshot.*>"ri "<one[a-m].*>"ri "<onei.*>"ri "<uni[^nmdgr].*>"ri "<unid[ai]r.*>"ri "<unim[o].*>"ri "<uninom.*>"ri "<unis>"i "<u[bktv][aeiou].*>"ri "<us[aeiu].*>"ri "<uni>"i "<eu.*>"ri "<ewe.*>"ri "<ewer.*>"ri "<one>"i "<ones>"i "<one[-'’].*>"ri "<oneself>"i "<once.*>"ri "<oneness>"i "<unar.*>"ri "<unani.*>"ri "<ura[a-z]*>"ri "<uro.*>"ri "<uru.*>"ri "<ure.*>"ri "<uri.*>"ri "<ug[aeiou].*>"ri "<u>"i "<u-.*>"ri "<ouija>"i "<ufo.*>"ri "<yt.*>"ri "<upsilon>"i "<ululat.*>"ri "<uuid.*>"ri ;
+# These start with a vowel sound: uninteresting, usher.
+LIST NOT-YOU-SOUND = "<uvul.*>"ri "<uke.*>"ri "<unar[mrgt].*>"ri "<unill.*>"ri "<unimp.*>"ri "<unissued>"i "<unisol.*>"ri "<uns.*>"ri "<untouch.*>"ri "<unint.*>"ri "<uninf.*>"ri "<uninh.*>"ri "<uninv.*>"ri "<uninsp.*>"ri "<uninstall.*>"ri "<unident.*>"ri "<unidea.*>"ri ;
+LIST SILENT-H = "<hour.*>"ri "<hourglass.*>"ri "<honest.*>"ri "<honou?r.*>"ri "<heirs?>"ri "<heir[^a-z].*>"ri "<heiress.*>"ri "<heirloom.*>"ri "<honorari.*>"ri ;
+# Some say the h, and some do not.
+LIST SOME-H = "<histor.*>"ri "<hotel.*>"ri "<habitu.*>"ri "<halluc.*>"ri "<harmon.*>"ri "<heredit.*>"ri "<hero.*>"ri "<hilar.*>"ri "<horri.*>"ri "<hypo.*>"ri "<hyst.*>"ri "<herb.*>"ri "<hibisc.*>"ri "<hexag.*>"ri "<hyper.*>"ri "<homage>"i "<hono.*>"ri "<herein.*>"ri "<human.*>"ri "<humble.*>"ri "<hundred.*>"ri "<habil.*>"ri "<hibern.*>"ri "<hypn.*>"ri "<humongous>"i "<hot>"i ;
+# Letters that are read one by one start with a vowel: an F, an LED, an XML file.
+LIST CAPITALS = "<[A-Z][A-Z0-9&-]*s?>"r ;
+LIST ONE-LETTER = "<[A-Z]>"r "<[A-Z]-.*>"r ;
+# No word can start like this, so the letters are read: FBI, XML, HTML, NGO.
+LIST SPELLED = "<[AEFHILMNORSX]>"r "<[AEFHILMNORSX]-.*>"r "<F[BCDFGHJKMNPQSTVWXZ][A-Z0-9]*s?>"r "<H[BCDFGHJKLMNPQRSTVWXZ][A-Z0-9]*s?>"r "<L[BCDFGHJKLMNPQRSTVWXZ][A-Z0-9]*s?>"r "<M[BCDFGHJKLMNPQRSTVWXZ][A-Z0-9]*s?>"r
+    "<N[BCDFGHJKLMNPQRSTVWXZ][A-Z0-9]*s?>"r "<R[BCDFGHJKLMNPQRSTVWXZ][A-Z0-9]*s?>"r "<S[BDFGJRSVXZ][A-Z0-9]*s?>"r "<X[A-Z][A-Z0-9]*s?>"r "<[FHLMNRSX][0-9].*>"r "<FAA>" "<FAQs?>"r "<HIV>" "<SUVs?>"r "<SOS>" "<MIT>" "<RAF>" "<RAAF>" "<MEP>" "<MP>" "<MPs?>"r "<NAACP>" "<LAPD>" "<NIH>" "<MOT>" "<LED>" "<LEDs>" ;
+LIST CONSONANT-LETTER = "<[BCDGJKPQTUVWYZ].*>"r ;
+LIST NOT-A-NOUN = "<or>"i "<and>"i "<is>"i "<in>"i "<are>"i "<as>"i "<at>"i "<of>"i "<on>"i "<if>"i "<it>"i "<i>"i "<am>"i "<off>"i "<into>"i "<or>"i "<a>"i "<an>"i "<us>"i "<un>"i "<una>"i "<au>"i "<were>"i "<was>"i "<has>"i "<to>"i "<for>"i "<from>"i "<with>"i "<by>"i "<be>"i "<the>"i "<that>"i "<than>"i "<then>"i ;
+# 8, 11, 18, 80: eight, eleven, eighteen, eighty.
+LIST AN-NUMBER = "<8.*>"r "<11>"r "<18>"r "<1[18][^0-9,].*>"r "<1[18],[0-9][0-9][0-9]([^0-9].*)?>"r ;
+LIST A-NUMBER = "<[2-79].*>"r "<1>"r "<1[02-79].*>"r "<1[^0-9].*>"r "<1[18][0-9]>"r "<1[18][0-9][^0-9,].*>"r ;
+
+LIST ARTICLE-A = "<a>" "<A>" ;
+LIST ARTICLE-AN = "<an>"i ;
+LIST EITHER = "<unioni[sz].*>"ri "<umask.*>"i "<urls?>"ri ;
+# Names of programs that are read letter by letter: an nginx server, an npm package, an xpointer.
+LIST SPELLED-SMALL = "<(ng|fs|ht|nf|ns|np|nv|sd|sf|sg|x[^aeiouy]|m[bcdfgkpqrstvx]|l[bcdfgkmnpqrstvx]|r[bcdfgkmnpqrstvx]|f[bcdfgkmnpqstvx]).*>"r ;
+SET AN-WORD = VOWEL - CAPITALS - YOU-SOUND - EITHER OR NOT-YOU-SOUND OR SILENT-H OR SPELLED OR AN-NUMBER ;
+# These are read as words: a NATO country.
+LIST SPOKEN = "<NATO>" "<NASA>" "<NAFTA>" "<RAM>" "<ROM>" "<LAN>" "<SIM>" "<RADAR>" "<SONAR>" "<RAID>" "<MIDI>" ;
+SET A-WORD = CONSONANT - CAPITALS - SILENT-H - SOME-H - ("<[a-z]>"ri) - ONE-LETTER - ("<[a-z]-.*>"ri) - ("<[a-z][^aeiouy]+>"ri) - SPELLED-SMALL OR YOU-SOUND - NOT-YOU-SOUND - CAPITALS - EITHER OR CAPITALS + CONSONANT-LETTER OR A-NUMBER OR SPOKEN ;
+ADD:a-an (&article-a-an) TARGET ARTICLE-A IF (1 AN-WORD) (NOT 1 NOT-A-NOUN OR CLB OR PUNCT OR (<textBefore>)) (NEGATE 1 UNKNOWN LINK NOT 0 CAPITALS) (NEGATE 0 ("<A>") LINK 1 CAPITALS LINK NOT 0 ONE-LETTER) (NEGATE 0 ("<A>") LINK NOT -1 START OR ("“") OR ("\"")) (NOT -1 ("<vitamin>"i) OR ("<type>"i) OR ("<option>"i) OR ("<group>"i) OR ("<step>"i) OR ("<section>"i) OR ("<figure>"i)) ;
+ADD:an-a (&article-a-an) TARGET ARTICLE-AN IF (1 A-WORD) (NOT 1 NOT-A-NOUN OR CLB OR PUNCT OR (<textBefore>)) (NEGATE 1 UNKNOWN LINK NOT 0 CAPITALS) (NEGATE 0 ("<AN>")) ;
+
+# ==================================================================== #
+#   2.3  Verb forms
+# ==================================================================== #
+
+SET NOT-VERB-ONLY = MAY-N OR MAY-A OR MAY-ADV OR MAY-PR OR MAY-NAME OR UNKNOWN OR TYPO ;
+# Went, took, saw: the past, and no other form of the verb. Is, has, goes, contains.
+SET PAST-ONLY = (V Prt) - MAY-V-DONE - MAY-V-BASE - TYPO - MOD - ("lie low") ;
+SET ED-FORM = (V Prt) - MAY-V-BASE - TYPO - MOD OR (PrfPrc) - MAY-V-BASE - TYPO ;
+SET ONLY-DONE = (PrfPrc) - MAY-V-PAST - MAY-V-BASE - TYPO ;
+SET S-FORM = (V Prs Sg3) - MAY-V-BASE - TYPO ;
+SET BASE-ONLY = (V Inf) - MAY-V-DONE - MAY-V-PAST - TYPO OR (V Ind Prs) - (Sg3) - MAY-V-DONE - MAY-V-PAST - TYPO - MOD OR (V Imprt) - MAY-V-DONE - MAY-V-PAST - TYPO ;
+# "What he had", "all you can", "the money that she had": the verb after such a clause belongs
+# to the sentence, so "had went" and "can is" can be correct there.
+LIST HEADLESS = "<all>"i "<what>"i "<whatever>"i "<everything>"i "<anything>"i "<best>"i "<most>"i "<much>"i "<who>"i "<those>"i "<which>"i "<nothing>"i "<something>"i "<whom>"i "<whoever>"i "<way>"i ;
+LIST NT = Neg ;
+
+# ---- After can, will, must ----
+
+SET MODAL = MOD - ("need") - ("dare") - ("ought") - ("use") - ("[^<].* .*"r) ;
+LIST AS-CAN = "<as>"i "<than>"i "<how>"i "<wherever>"i "<that>"i ;
+ADD:can-runs (&verb-after-modal <base>) TARGET S-FORM - ("<needs>"i) IF (-1C MODAL) (NOT -1 (N)) (NEGATE *-1 HEADLESS OR AS-CAN) (NEGATE 0 BE LINK NEGATE -2 SUBJECT OR N) ;
+ADD:can-went (&verb-after-modal <base>) TARGET ED-FORM OR ONLY-DONE IF (-1C MODAL) (NOT 0 MAY-A OR MAY-N OR ("<led>"i)) (NEGATE *-1 HEADLESS OR AS-CAN) ;
+ADD:can-walked (&verb-after-modal <base>) TARGET ED-FORM IF (-1C MODAL) (0 MAY-A) (NOT 0 MAY-N) (-2 SUBJECT OR N) (NEGATE *-1 HEADLESS OR AS-CAN) (1 DET OR OBJECT) ;
+ADD:can-not-went (&verb-after-modal <base>) TARGET S-FORM OR ED-FORM OR ONLY-DONE IF (-1 NOT OR ("<only>"i) OR ("<also>"i) OR ("<always>"i)) (-2C MODAL) (NEGATE *-1 HEADLESS OR AS-CAN) (NOT 0 ("<led>"i)) ;
+ADD:can-he-went (&verb-after-modal <base>) TARGET S-FORM - BE OR ED-FORM - BE OR ONLY-DONE - BE IF (-1C SUBJECT) (-2C MODAL) (-3 START OR ASKS) (NOT 0 MAY-A OR ("<led>"i)) ;
+# Must to go. Not "the best you can to help".
+ADD:must-to-go (&verb-after-modal <no-to>) TARGET (V Inf) - TYPO IF (-1 TO) (-2C MODAL + V) (NEGATE -2 ("<will>"i) LINK NOT -1 SUBJECT) (NOT -2 (N)) (-3 SUBJECT OR N OR NOT) (NEGATE *-2 HEADLESS OR AS-CAN) ;
+ADD:must-to-go (&verb-after-modal <no-to>) TARGET (V Inf) - TYPO IF (-1 TO) (-2 ("<can't>"i) OR ("<cannot>"i) OR ("<won't>"i) OR ("<shouldn't>"i) OR ("<couldn't>"i) OR ("<wouldn't>"i) OR ("<mustn't>"i)) (NEGATE *-2 HEADLESS OR AS-CAN) ;
+ADD:must-to-go (&verb-after-modal <no-to>) TARGET (V Inf) - TYPO IF (-1 TO) (-2 NOT) (-3C MODAL + V) (NEGATE *-2 HEADLESS OR AS-CAN) ;
+
+# ---- After to ----
+
+ADD:to-goes (&verb-after-to <base>) TARGET ("<goes>"i V) OR ("<does>"i V) IF (-1 TO) (-2 WANTS) ;
+ADD:to-went (&verb-after-to <base>) TARGET PAST-ONLY OR S-FORM IF (-1 TO) (NOT 0 NOT-VERB-ONLY OR ("<led>"i)) ;
+ADD:to-went (&verb-after-to <base>) TARGET PAST-ONLY OR S-FORM IF (-1 ("<.+ to>"ri) + (V)) (NOT 0 MAY-A OR ("<led>"i)) ;
+ADD:to-walked (&verb-after-to <base>) TARGET ED-FORM IF (-1 TO) (NOT 0 NOT-VERB-ONLY OR ("<led>"i) OR BE) (NEGATE 1 WORD - DET - OBJECT - PR - IM - (Refl)) (NOT 1 COMMA) (NEGATE -2 PR) ;
+ADD:to-walked (&verb-after-to <base>) TARGET ED-FORM IF (-1 TO) (0 MAY-A OR MAY-N) (NOT 0 ("<led>"i) OR BE) (1 OBJECT OR ARTICLE OR POSSESSIVE OR (Refl)) (NOT -2 PR) ;
+ADD:to-runs (&verb-after-to <base> <cut-s>) TARGET (N Pl) - TYPO OR (V Prs Sg3) - TYPO IF (0 MAY-V-S) (0 MAY-N) (-1 TO) (NOT 0 MAY-V-BASE OR MAY-A OR MAY-NAME) (1 OBJECT OR POSSESSIVE OR A-AN OR (Refl)) (NOT 1 ("<you>"i) OR ("<it>"i)) ;
+ADD:to-runs (&verb-after-to <base> <cut-s>) TARGET (N Pl) - TYPO OR (V Prs Sg3) - TYPO IF (0 MAY-V-S) (0 MAY-N) (-1 TO) (-2 WANTS) (NOT -2 ("go") OR ("what") OR ("where") OR ("when") OR ("happen") OR ("chance") OR ("important") OR ("nature") OR ("seem")) (NOT 0 MAY-V-BASE OR MAY-A OR MAY-NAME) (1 DET OR OBJECT) ;
+
+# ---- After have ----
+
+SET HAVE-AUX = HAVE + (V) - ("<having>"i) ;
+LIST ADVERB = "<already>"i "<just>"i "<also>"i "<always>"i "<never>"i "<not>"i "<ever>"i "<recently>"i ;
+# "The money he had went to them." "The money that he had went to them."
+SET WHOSE-CLAUSE = N OR PRON OR A - ("sure") - ("glad") - ("certain") - ("aware") - ("afraid") - ("true") - ("possible") ;
+ADD:has-went (&verb-after-have <done>) TARGET PAST-ONLY - DO IF (-1 HAVE-AUX) (NOT 0 MAY-N OR MAY-A) (NEGATE 0 BE LINK NOT -2 SUBJECT) (NEGATE *-1 HEADLESS OR REL - ("<that>"i)) (NEGATE *-1 ("<that>"i) LINK -1 WHOSE-CLAUSE) (NEGATE -2 SUBJECT LINK -1 WHOSE-CLAUSE) (NEGATE *-1 FINITE LINK *-1 FINITE BARRIER CS OR CC OR CLB) ;
+ADD:has-not-went (&verb-after-have <done>) TARGET PAST-ONLY - DO IF (-1 ADVERB OR HAVE-AUX + NT) (*-1 HAVE-AUX BARRIER (*) - ADVERB) (NOT 0 MAY-N OR MAY-A) (NEGATE *-1 HEADLESS OR REL - ("<that>"i)) (NEGATE *-1 ("<that>"i) LINK -1 WHOSE-CLAUSE) ;
+ADD:have-went (&verb-after-have <done>) TARGET PAST-ONLY - DO IF (-1 ("<have>"i) OR ("<should've>"i) OR ("<could've>"i) OR ("<would've>"i)) (-2 MOD OR IM OR NOT) (NOT 0 MAY-N) (NEGATE *-1 HEADLESS OR REL - ("<that>"i)) (NEGATE *-1 ("<that>"i) LINK -1 WHOSE-CLAUSE) ;
+# Has go, has be, has give. Not "I have work", "we had help".
+SET BASE-NOT-NOUN = BASE-ONLY - MAY-N - MAY-A - MAY-ADV - MAY-PR - LOSE - EXCEPT - ADVISE ;
+# A dictionary has a noun for these too, but "has give" is a mistake.
+LIST SURE-VERB = "<give>"i "<take>"i "<make>"i "<go>"i "<do>"i "<be>"i "<get>"i "<see>"i "<say>"i "<find>"i "<know>"i "<bring>"i "<write>"i "<eat>"i "<begin>"i "<choose>"i "<happen>"i "<send>"i ;
+SET BASE-SURE = BASE-NOT-NOUN OR (V) + SURE-VERB - TYPO ;
+ADD:has-go (&verb-after-have <done>) TARGET BASE-SURE IF (-1 HAVE-AUX) (NEGATE *-1 HEADLESS OR REL - ("<that>"i)) (NEGATE *-1 ("<that>"i) LINK -1 WHOSE-CLAUSE) (NEGATE -2 SUBJECT LINK -1 WHOSE-CLAUSE) (NOT -2 START) ;
+ADD:has-not-go (&verb-after-have <done>) TARGET BASE-SURE IF (-1 ADVERB OR HAVE-AUX + NT) (*-1 HAVE-AUX BARRIER (*) - ADVERB) (NEGATE *-1 HEADLESS OR REL - ("<that>"i)) (NEGATE *-1 ("<that>"i) LINK -1 WHOSE-CLAUSE) ;
+
+# ---- After be ----
+
+LIST BE-WORD = "<is>"i "<are>"i "<was>"i "<were>"i "<been>"i "<be>"i "<being>"i "<am>"i "<isn't>"i "<wasn't>"i "<aren't>"i "<weren't>"i ;
+# "All they did was take it." "The next step is write a test."
+LIST PLAN = "thing" "goal" "aim" "plan" "idea" "job" "task" "trick" "way" "choice" "purpose" "option" "point" "solution" "best" "rule" "step" "duty" "objective" "advice" "answer" "secret" "mistake" "response" "reaction" "method" "move" "tip" "approach" "alternative" "next" "first" "last" "least" ;
+SET BE-GUARD = HEADLESS OR DO OR PLAN ;
+ADD:is-went (&verb-after-be <ing-done>) TARGET PAST-ONLY - BE-HAVE-DO IF (-1 BE-WORD) (NOT 0 MAY-N OR MAY-A) (NEGATE *-1 HEADLESS OR REL) (NEGATE -2 SUBJECT LINK -1 N) (NEGATE *-2 FINITE BARRIER CS OR CC OR CLB) ;
+ADD:is-not-went (&verb-after-be <ing-done>) TARGET PAST-ONLY - BE-HAVE-DO IF (-1 NOT OR ("<also>"i) OR ("<always>"i)) (-2 BE-WORD) (NOT 0 MAY-N OR MAY-A) (NEGATE *-1 HEADLESS OR REL) ;
+ADD:is-broke (&verb-after-be <done>) TARGET PAST-ONLY - BE-HAVE-DO IF (-1 BE-WORD) (0 MAY-N OR MAY-A) (1 ("<by>"i)) (NOT 0 ("<left>"i)) ;
+# He is go. The stimuli were present by hand.
+ADD:is-go (&verb-after-be <ing-done>) TARGET BASE-SURE - BE-HAVE-DO IF (-1 BE-WORD) (NEGATE *-1 BE-GUARD) (NEGATE *-1 ("<to>"i) LINK 1 (V Inf) - BE) (NOT -2 START OR ASKS) ;
+ADD:is-go (&verb-after-be <ing-done>) TARGET BASE-SURE - BE-HAVE-DO IF (-1 NOT OR ("<also>"i) OR ("<always>"i)) (-2 BE-WORD) (NEGATE *-1 BE-GUARD) (NOT -3 START OR ASKS) ;
+
+# ---- After do ----
+
+LIST DO-NT = "<don't>"i "<doesn't>"i "<didn't>"i "<don’t>"i "<doesn’t>"i "<didn’t>"i ;
+ADD:didnt-went (&verb-after-do <base>) TARGET ED-FORM OR S-FORM OR ONLY-DONE IF (-1 DO-NT) (NOT 0 ("<led>"i)) ;
+ADD:didnt-works (&verb-after-do <base> <cut-s>) TARGET (*) - TYPO IF (0 MAY-V-S) (-1 DO-NT) (NOT 0 MAY-V-BASE OR S-FORM) ;
+ADD:did-not-went (&verb-after-do <base>) TARGET ED-FORM - BE OR S-FORM - BE OR ONLY-DONE - BE IF (-1 NOT OR ("<really>"i) OR ("<even>"i) OR ("<always>"i)) (*-1 ("<do>"i) OR ("<does>"i) OR ("<did>"i) OR DO-NT BARRIER (*) - ADV - NOT) (NOT 0 ("<led>"i)) (NEGATE *-1 HEADLESS OR REL) (NOT -1 COMMA) ;
+ADD:did-he-went (&verb-after-do <base>) TARGET ED-FORM - BE OR S-FORM - BE OR ONLY-DONE - BE IF (-1C SUBJECT) (-2 ("<do>"i) OR ("<does>"i) OR ("<did>"i) OR DO-NT) (-3 START OR ASKS OR COMMA) (NOT 0 ("<led>"i)) ;
+
+# ==================================================================== #
+#   2.4  The same word twice
+# ==================================================================== #
+#
+# "Had had", "that that", "is is" and "very very" can be correct. These cannot.
+
+LIST NOT-TWICE = "<the>"i "<a>"i "<an>"i "<of>"i "<and>"i "<to>"i "<for>"i "<with>"i "<from>"i "<at>"i "<by>"i "<or>"i "<but>"i "<be>"i "<are>"i "<were>"i "<this>"i
+    "<their>"i "<my>"i "<your>"i "<his>"i "<its>"i "<our>"i "<they>"i "<he>"i "<she>"i "<we>"i "<i>"i "<if>"i "<when>"i "<not>"i "<has>"i "<been>"i "<could>"i "<would>"i
+    "<should>"i "<must>"i "<which>"i "<because>"i "<into>"i "<than>"i "<then>"i "<these>"i "<those>"i "<such>"i "<as>"i "<in>"i "<it>"i "<can>"i "<will>"i "<may>"i
+    "<have>"i "<was>"i "<any>"i "<some>"i "<each>"i "<every>"i "<other>"i "<also>"i "<only>"i "<while>"i "<until>"i "<between>"i "<after>"i "<before>"i "<during>"i "<under>"i
+    "<through>"i "<without>"i "<within>"i "<about>"i "<against>"i "<who>"i "<what>"i "<where>"i "<you>"i "<him>"i "<them>"i "<us>"i "<me>"i "<on>"i "<most>"i ;
+# Said twice on purpose, or a word of a child or a sound: many, many years; bye bye; choo choo.
+LIST SAID-TWICE = "<very>"i "<really>"i "<much>"i "<many>"i "<long>"i "<far>"i "<well>"i "<never>"i "<more>"i "<there>"i "<yes>"i "<now>"i "<here>"i "<knock>"i "<blah>"i "<hear>"i "<big>"i "<old>"i "<bye>"i "<boo>"i "<tut>"i "<cha>"i
+    "<night>"i "<chop>"i "<hush>"i "<goody>"i "<pretty>"i "<quite>"i "<just>"i "<extra>"i "<super>"i "<deep>"i "<slowly>"i "<please>"i "<that>"i "<had>"i "<did>"i "<does>"i "<fifty>"i "<half>"i "<choo>"i "<yum>"i "<ding>"i "<dong>"i "<tick>"i "<log>"i "<beep>"i "<woof>"i "<wild>"i "<whole>"i "<same>"i "<good>"i "<bad>"i "<sad>"i "<go>"i "<run>"i "<come>"i "<work>"i "<again>"i "<over>"i "<her>"i ;
+ADD:twice (&word-twice DELETE) TARGET ("<(.*)>"r) IF (0 NOT-TWICE) (-1 ("<$1>"vi)) (NOT 0 (<textBefore>)) ;
+ADD:twice (&word-twice DELETE) TARGET ("<([a-z][a-z]+[a-z])>"r) - TYPO - UNKNOWN - NOT-TWICE - SAID-TWICE - (Interj) - NUM IF (-1 ("<$1>"vi)) (NOT 0 (<textBefore>)) ;
+
+# ==================================================================== #
+#   2.5  Pronouns, comparison, less and fewer, apostrophes
+# ==================================================================== #
+
+# ---- I, me ----
+#
+# "It is me" and "taller than me" are correct English, and so is "who" for "whom".
+
+LIST CASE-PR = "<between>"i "<for>"i "<to>"i "<with>"i "<from>"i "<of>"i "<about>"i "<by>"i "<at>"i "<against>"i "<behind>"i "<near>"i "<without>"i "<among>"i "<beside>"i "<around>"i "<toward>"i "<towards>"i "<on>"i "<into>"i ;
+SET I-HE-CASE = ("<I>") OR ("<he>"i) OR ("<she>"i) OR ("<we>"i) OR ("<they>"i) ;
+# Between you and I; for John and I. Not "for you and I know that".
+ADD:you-and-I (&pronoun-case <acc>) TARGET I-HE-CASE IF (-1 ("<and>"i) OR ("<or>"i)) (-2 OBJECT OR ("<you>"i) OR PROP OR N) (-3 CASE-PR) (NOT 1 V OR ADV) (NEGATE *1 FINITE BARRIER CLB OR CS OR CC OR REL) (NEGATE 1 PR LINK -3 N) ;
+ADD:you-and-I (&pronoun-case <acc>) TARGET I-HE-CASE IF (-1 ("<and>"i)) (-2 OBJECT OR ("<you>"i) OR PROP OR N) (-3 ("<between>"i)) ;
+ADD:you-and-I (&pronoun-case <acc>) TARGET I-HE-CASE IF (-1 ("<and>"i)) (-2 N) (-3 POSSESSIVE) (-4 CASE-PR) (NOT 1 V OR ADV) (NEGATE *1 FINITE BARRIER CLB OR CS OR CC OR REL) ;
+# With he, of they.
+ADD:with-he (&pronoun-case <acc>) TARGET I-HE-CASE IF (-1 CASE-PR) (NEGATE 1 WORD - PR - IM - CC) (NEGATE *-1 REL OR WH OR ("<that>"i)) (NOT 1 QUOTE) (NEGATE 0 ("<I>") LINK 1 (".")) ;
+# Me and him went. Him went. Them are good. My wife and me are here.
+SET ME-HIM = ("<me>"i) OR ("<him>"i) OR ("<them>"i) OR ("<us>"i) ;
+SET HE-VERB = (V Ind) - TYPO - MAY-N - MAY-A ;
+ADD:me-and (&pronoun-case <nom>) TARGET ME-HIM OR ("<her>"i) IF (-1 START) (1 ("<and>"i)) (2 PROP OR OBJECT OR (Det Poss)) (*3 FINITE BARRIER CLB OR CS OR CC) ;
+ADD:and-me (&pronoun-case <nom>) TARGET ME-HIM OR ("<her>"i) IF (-1 ("<and>"i)) (1C HE-VERB) (*-2 START BARRIER (*) - N - PROP - DET - PRON - A) (NOT -2 START) ;
+ADD:him-went (&pronoun-case <nom>) TARGET ME-HIM IF (-1 START) (1 MAY-V-PAST OR MAY-V-S OR MOD OR FOR-MANY) (1 (V)) (NOT 1 ("<thinks>"i) OR (Inf)) ;
+ADD:them-need (&pronoun-case <nom>) TARGET ("<them>"i) OR ("<us>"i) IF (-1 START) (1 MAY-V-BASE) (1 (V)) (NOT 1 MAY-A OR MAY-ADV OR TYPO) ;
+ADD:her-went (&pronoun-case <nom>) TARGET ("<her>"i) IF (-1 START) (1C HE-VERB) (1 BE-HAVE OR MOD OR (V Prt)) (NOT 1 MAY-V-DONE) ;
+
+# ---- More better ----
+#
+# Not "more older people", which can be more people that are older.
+
+ADD:more-better (&comparison-twice) TARGET (A Comp) - TYPO OR (Adv Comp) - TYPO IF (-1 ("<more>"i)) (0 ("<.+er>"ri) OR ("<worse>"i)) (NOT 1 N OR A OR ("<and>"i)) (NOT -2 ("<no>"i) OR ("<and>"i)) (NEGATE 0 MAY-N LINK NOT 1 ("<than>"i)) ;
+ADD:more-better (&comparison-twice) TARGET ("<better>"i) OR ("<worse>"i) OR ("<easier>"i) OR ("<cheaper>"i) OR ("<bigger>"i) OR ("<faster>"i) IF (-1 ("<more>"i)) (NOT -2 ("<and>"i) OR ("<the>"i) OR ("<no>"i)) (NOT 1 N OR ("<and>"i)) ;
+ADD:most-best (&comparison-twice) TARGET (A Superl) - TYPO OR (Adv Superl) - TYPO IF (-1 ("<most>"i)) (0 ("<.+est>"ri) OR ("<worst>"i)) (NOT 0 MAY-N) (NOT -2 PR) ;
+ADD:most-best (&comparison-twice) TARGET ("<best>"i) OR ("<worst>"i) IF (-1 ("<most>"i)) (-2 THE OR POSSESSIVE) ;
+
+# ---- Less, fewer ----
+#
+# Less than; five miles less; he cannot walk, much less run.
+
+LIST LESS = "<less>"i ;
+ADD:less-pumps (&less-fewer) TARGET LESS IF (1C MANY-THINGS OR ("people")) (NOT 1 MAY-A OR MAY-NAME) (NEGATE 1 MAY-V LINK NOT 1 CLB OR ADV OR PR OR FINITE) (NOT 2 N OR A) (NOT -1 ("<much>"i) OR ("<still>"i) OR ("<even>"i) OR ("<no>"i) OR CC OR COMMA OR NUM OR ("<any>"i) OR N) ;
+ADD:less-pumps (&less-fewer) TARGET LESS IF (1 ("people") + (N)) (NOT -1 ("<much>"i) OR ("<still>"i) OR ("<even>"i) OR ("<no>"i) OR CC OR COMMA OR NUM) ;
+
+# ---- Dont, cant, im ----
+#
+# The speller cannot be sure of these: its suggestion for "dont" can be "donut".
+
+# spellchecker.cg3 has the same list, and leaves these words to this rule.
+LIST NO-APOSTROPHE = "<(does|did|is|are|was|were|has|have|had|would|could|should|must|need|do)nt>"ri "<(you|they)(re|ve)>"ri "<(we|i)ve>"ri "<im>" "<Im>" "<(that|what|there|he|she|here|where|how|who)s>"ri ;
+ADD:dont (&no-apostrophe) TARGET NO-APOSTROPHE IF (0 UNKNOWN OR TYPO) (NEGATE 0 ("<im>") LINK -1 START) ;
+ADD:cant (&no-apostrophe) TARGET CANT IF (1 MAY-V-BASE OR SUBJECT) (NOT -1 DET OR A) (NOT 1 IM) ;
+ADD:cant (&no-apostrophe) TARGET CANT IF (-1 SUBJECT) (1 ADV OR CLB) ;
+ADD:lets (&no-apostrophe) TARGET ("<lets>"i) IF (-1 START OR ("<so>"i) OR ("<please>"i)) (1 MAY-V-BASE) (NOT 1 MAY-N) ;
+ADD:lets (&no-apostrophe <lets-go>) TARGET ("<lets (go|see)>"ri) IF (-1 START OR ("<so>"i)) ;
+ADD:lets (&no-apostrophe) TARGET ("<lets>"i) IF (-1 START OR ("<so>"i)) (1 ("<go>"i) OR ("<look>"i) OR ("<see>"i) OR ("<take>"i) OR ("<try>"i) OR ("<start>"i) OR ("<talk>"i) OR ("<call>"i) OR ("<hope>"i) OR ("<add>"i)) ;
+
+# ==================================================================== #
+#   2.6  Marks, spaces and capitals
+# ==================================================================== #
+#
+# The whitespace grammar, analyser-gt-whitespace.regex, says what is between the words.
+
+LIST LETTERS = "<[A-Za-z][A-Za-z '’-]*[a-z]>"r "<[aAI]>"r ;
+LIST SPACE-BEFORE = <SpaceBeforePunctMark> ;
+LIST NO-SPACE-AFTER = <noSpaceAfterMark> ;
+# The pump , the valve. Not "a .NET program" and not "...".
+ADD:space-before (&space-before-mark) TARGET (",") OR (".") OR ("?") OR ("!") OR (";") IF (0 SPACE-BEFORE) (-1 LETTERS OR RIGHT-MARK) (NEGATE 0 NO-SPACE-AFTER LINK 1 (*)) (NOT 1 CLB) (NOT 0 (<textBefore>)) (NEGATE 1 (*) LINK NOT 0 CLB LINK 0 ("<[a-z0-9]+>"r) LINK 0 (<textBefore>)) ;
+# The pump,the valve.
+ADD:no-space-after (&no-space-after-mark) TARGET (",") OR (";") IF (0 NO-SPACE-AFTER) (-1 LETTERS) (1 LETTERS) (NOT -1 UNKNOWN) (NOT 1 UNKNOWN OR (<textBefore>)) (NOT -2 ("/") OR ("\\")) ;
+# It is hot.It is dry: one word for the tokeniser.
+ADD:no-space-after (&no-space-after-mark <stop>) TARGET ("<([a-z][a-z]+)\\.((?:The|It|This|That|These|Those|He|She|We|They|You|There|When|If|However|Also|After|Before|Because|My|His|Her|Our|Their|Its|Your|What|Why|Where|But)\\W?)>"r) IF (0 UNKNOWN OR TYPO) ;
+# Two spaces between words. After a full stop they are a style.
+ADD:two-spaces (&two-spaces) TARGET LETTERS IF (0 (<twoSpacesBefore>)) (-1 LETTERS OR COMMA) (NOT 0 UNKNOWN) (NOT -1 UNKNOWN OR BOS) (NEGATE *1 (<twoSpacesBefore>) LINK *1 (<twoSpacesBefore>)) ;
+# We did not know. the pump was hot.
+LIST SENTENCE-WORD = "<the>" "<this>" "<these>" "<those>" "<he>" "<she>" "<we>" "<they>" "<you>" "<it>" "<there>" "<if>" "<when>" "<however>" "<my>" "<his>" "<her>" "<our>" "<their>" "<then>" "<that>" "<what>" "<how>" "<why>" ;
+ADD:small-start (&capital-at-start) TARGET SENTENCE-WORD IF (-1 BOS) (-2W ("<.>") LINK NOT 0 NO-SPACE-AFTER LINK -1 LETTERS LINK NOT 0 (ABBR)) (-2W ("<.>") LINK *-1 FINITE) (NOT 0 (<firstWordOfParagraph>)) (NOT 1 CLB) ;
+
+AFTER-SECTIONS
+
+# ==================================================================== #
+#   3  Suggestions
+# ==================================================================== #
+
+# ---- A word for a different word ----
+
+APPEND:s ("be" V Aux Ind Prt Pl &word-were-where SUGGEST) TARGET WHERE IF (0 (&word-were-where)) ;
+APPEND:s ("where" CS &word-were-where SUGGEST) TARGET WERE IF (0 (&word-were-where)) ;
+APPEND:s ("there" Adv &word-their-there SUGGEST) TARGET (*) IF (0 (&word-their-there)) (0 (<there>)) ;
+APPEND:s ("their" Det Poss Pl3 &word-their-there SUGGEST) TARGET (*) IF (0 (&word-their-there)) (0 (<their>)) ;
+APPEND:s ("they" Pron Pers Pl3 Nom Contr Clt/be &word-their-there SUGGEST) TARGET (*) IF (0 (&word-their-there)) (0 (<theyre>)) ;
+APPEND:s ("your" Det Poss Sg2 &word-your-youre SUGGEST) TARGET YOURE IF (0 (&word-your-youre)) ;
+APPEND:s ("you" Pron Pers Sg2 Nom Contr Clt/be &word-your-youre SUGGEST) TARGET YOUR IF (0 (&word-your-youre)) ;
+APPEND:s ("its" Det Poss Sg3 Neu &word-its-its SUGGEST) TARGET IT-S IF (0 (&word-its-its)) ;
+APPEND:s ("it" Pron Pers Sg3 Neu Nom Contr Clt/be &word-its-its SUGGEST) TARGET ITS IF (0 (&word-its-its)) ;
+APPEND:s ("whose" Det Interr &word-whose-whos SUGGEST) TARGET WHO-S IF (0 (&word-whose-whos)) ;
+APPEND:s ("who" Pron Interr Nom Contr Clt/be &word-whose-whos SUGGEST) TARGET WHOSE IF (0 (&word-whose-whos)) ;
+APPEND:s ("than" CS &word-then-than SUGGEST) TARGET THEN IF (0 (&word-then-than)) ;
+APPEND:s ("then" Adv &word-then-than SUGGEST) TARGET THAN IF (0 (&word-then-than)) ;
+APPEND:s ("too" Adv &word-to-too SUGGEST) TARGET TO IF (0 (&word-to-too)) ;
+APPEND:s ("to" Pr &word-to-too SUGGEST) TARGET TOO IF (0 (&word-to-too)) ;
+APPEND:s ("off" Adv &word-of-off SUGGEST) TARGET OF IF (0 (&word-of-off)) ;
+APPEND:s ("of" Pr &word-of-off SUGGEST) TARGET OFF IF (0 (&word-of-off)) ;
+APPEND:s ("lose" V TV IV Inf &word-lose-loose SUGGEST) TARGET LOOSE IF (0 (&word-lose-loose)) ;
+APPEND:s ("lose" V TV IV Ind Prs Sg3 &word-lose-loose SUGGEST) TARGET ("<looses>"i) IF (0 (&word-lose-loose)) ;
+APPEND:s ("lose" V TV IV PrsPrc &word-lose-loose SUGGEST) TARGET ("<loosing>"i) IF (0 (&word-lose-loose)) ;
+APPEND:s ("loose" A &word-lose-loose SUGGEST) TARGET LOSE IF (0 (&word-lose-loose)) ;
+APPEND:s ("effect" N Sg Nom &word-affect-effect SUGGEST) TARGET ("<affect>"i) IF (0 (&word-affect-effect)) ;
+APPEND:s ("effect" N Pl Nom &word-affect-effect SUGGEST) TARGET ("<affects>"i) IF (0 (&word-affect-effect)) ;
+APPEND:s ("affect" V TV IV Inf &word-affect-effect SUGGEST) TARGET ("<effect>"i) IF (0 (&word-affect-effect)) ;
+APPEND:s ("affect" V TV IV Ind Prs Sg3 &word-affect-effect SUGGEST) TARGET ("<effects>"i) IF (0 (&word-affect-effect)) ;
+APPEND:s ("affect" V TV IV PrfPrc &word-affect-effect SUGGEST) TARGET ("<effected>"i) IF (0 (&word-affect-effect)) ;
+APPEND:s ("accept" V TV IV Inf &word-accept-except SUGGEST) TARGET EXCEPT IF (0 (&word-accept-except)) ;
+APPEND:s ("accept" V TV IV PrfPrc &word-accept-except SUGGEST) TARGET ("<excepted>"i) IF (0 (&word-accept-except)) ;
+APPEND:s ("except" Pr &word-accept-except SUGGEST) TARGET ACCEPT IF (0 (&word-accept-except)) ;
+APPEND:s ("quite" Adv &word-quiet-quite SUGGEST) TARGET QUIET IF (0 (&word-quiet-quite)) ;
+APPEND:s ("quiet" A &word-quiet-quite SUGGEST) TARGET QUITE IF (0 (&word-quiet-quite)) ;
+APPEND:s ("past" Pr &word-passed-past SUGGEST) TARGET PASSED IF (0 (&word-passed-past)) ;
+APPEND:s ("pass" V TV IV PrfPrc &word-passed-past SUGGEST) TARGET PAST IF (0 (&word-passed-past)) ;
+APPEND:s ("whether" CS &word-whether-weather SUGGEST) TARGET WEATHER IF (0 (&word-whether-weather)) ;
+APPEND:s ("weather" N Sg Nom &word-whether-weather SUGGEST) TARGET WHETHER IF (0 (&word-whether-weather)) ;
+APPEND:s ("lead" V TV IV PrfPrc &word-lead-led SUGGEST) TARGET LEAD IF (0 (&word-lead-led)) ;
+APPEND:s ("lead" V TV IV Inf &word-lead-led SUGGEST) TARGET ("<led>"i) IF (0 (&word-lead-led)) ;
+APPEND:s ("advice" N Sg Nom &word-advice-advise SUGGEST) TARGET ADVISE IF (0 (&word-advice-advise)) ;
+APPEND:s ("advise" V TV IV Inf &word-advice-advise SUGGEST) TARGET ADVICE IF (0 (&word-advice-advise)) ;
+APPEND:s ("have" V Aux Inf &word-could-of SUGGEST) TARGET OF IF (0 (&word-could-of)) ;
+
+# ---- Agreement ----
+
+# Is and are, was and were.
+APPEND:s ("be" V Aux Ind Prs Sg3 &agreement-verb SUGGEST) TARGET ("<are>"i) IF (0 (&agreement-verb)) (0 (<sg3>)) ;
+APPEND:s ("be" V Aux Ind Prs Sg3 Neg Contr &agreement-verb SUGGEST) TARGET ("<aren't>"i) IF (0 (&agreement-verb)) (0 (<sg3>)) ;
+APPEND:s ("be" V Aux Ind Prt Sg3 &agreement-verb SUGGEST) TARGET ("<were>"i) IF (0 (&agreement-verb)) (0 (<sg3>)) ;
+APPEND:s ("be" V Aux Ind Prt Sg3 Neg Contr &agreement-verb SUGGEST) TARGET ("<weren't>"i) IF (0 (&agreement-verb)) (0 (<sg3>)) ;
+APPEND:s ("have" V Aux Ind Prs Sg3 &agreement-verb SUGGEST) TARGET ("<have>"i) IF (0 (&agreement-verb)) (0 (<sg3>)) ;
+APPEND:s ("have" V Aux Ind Prs Sg3 Neg Contr &agreement-verb SUGGEST) TARGET ("<haven't>"i) IF (0 (&agreement-verb)) (0 (<sg3>)) ;
+APPEND:s ("do" V Aux Ind Prs Sg3 &agreement-verb SUGGEST) TARGET ("<do>"i) IF (0 (&agreement-verb)) (0 (<sg3>)) ;
+APPEND:s ("do" V Aux Ind Prs Sg3 Neg Contr &agreement-verb SUGGEST) TARGET ("<don't>"i) IF (0 (&agreement-verb)) (0 (<sg3>)) ;
+APPEND:s ("be" V Aux Ind Prs Pl &agreement-verb SUGGEST) TARGET ("<is>"i) IF (0 (&agreement-verb)) (0 (<pl>)) ;
+APPEND:s ("be" V Aux Ind Prs Pl Neg Contr &agreement-verb SUGGEST) TARGET ("<isn't>"i) IF (0 (&agreement-verb)) (0 (<pl>)) ;
+APPEND:s ("be" V Aux Ind Prt Pl &agreement-verb SUGGEST) TARGET ("<was>"i) IF (0 (&agreement-verb)) (0 (<pl>)) ;
+APPEND:s ("be" V Aux Ind Prt Pl Neg Contr &agreement-verb SUGGEST) TARGET ("<wasn't>"i) IF (0 (&agreement-verb)) (0 (<pl>)) ;
+APPEND:s ("have" V Aux Inf &agreement-verb SUGGEST) TARGET ("<has>"i) IF (0 (&agreement-verb)) (0 (<pl>)) ;
+APPEND:s ("have" V Aux Ind Prs Neg Contr &agreement-verb SUGGEST) TARGET ("<hasn't>"i) IF (0 (&agreement-verb)) (0 (<pl>)) ;
+APPEND:s ("do" V Aux Inf &agreement-verb SUGGEST) TARGET ("<does>"i) IF (0 (&agreement-verb)) (0 (<pl>)) ;
+APPEND:s ("do" V Aux Ind Prs Neg Contr &agreement-verb SUGGEST) TARGET ("<doesn't>"i) IF (0 (&agreement-verb)) (0 (<pl>)) ;
+APPEND:s ("be" V Aux Ind Prs Sg1 &agreement-verb SUGGEST) TARGET (*) IF (0 (&agreement-verb)) (0 (<am>)) ;
+# All other verbs.
+LIST OTHER-FORM = Inf Imprt Ind Prs Prt Sg1 Sg2 Sg3 Pl PrfPrc PrsPrc Ger <sg3> <pl> <base> <done> <ing-done> <no-to> ;
+
+COPY:s (Ind Prs Sg3 SUGGEST) EXCEPT OTHER-FORM TARGET (V &agreement-verb <sg3>) - BE-HAVE-DO - (<add-s>) ;
+COPY:s (Inf SUGGEST) EXCEPT OTHER-FORM TARGET (V &agreement-verb <pl>) - BE-HAVE-DO - (<cut-s>) ;
+
+# The disambiguator can take the verb for a noun: they needs, the amplifier drive the tube.
+LIST AS-NOUN = <cut-s> <add-s> ;
+COPY:s (SUGGESTWF VSTR:"$1y"S) EXCEPT AS-NOUN TARGET ("<(.+)ies>"ri <cut-s>) - (<add-s>) ;
+COPY:s (SUGGESTWF VSTR:"$1"S) EXCEPT AS-NOUN TARGET ("<(.+(?:s|x|z|ch|sh))es>"ri <cut-s>) ;
+COPY:s (SUGGESTWF VSTR:"$1"S) EXCEPT AS-NOUN TARGET ("<(.+[^s])s>"ri <cut-s>) - ("<.+ies>"ri) - ("<.+(?:s|x|z|ch|sh)es>"ri) ;
+COPY:s (SUGGESTWF VSTR:"$1ies"S) EXCEPT AS-NOUN TARGET ("<(.+[^aeiou])y>"ri <add-s>) ;
+COPY:s (SUGGESTWF VSTR:"$1es"S) EXCEPT AS-NOUN TARGET ("<(.+(?:s|x|z|ch|sh))>"ri <add-s>) ;
+COPY:s (SUGGESTWF VSTR:"$1s"S) EXCEPT AS-NOUN TARGET ("<(.+)>"ri <add-s>) - ("<.+[^aeiou]y>"ri) - ("<.+(?:s|x|z|ch|sh)>"ri) ;
+
+LIST NUMBER-TAG = Sg Pl <sg> <pl> ;
+COPY:s (Sg SUGGEST) EXCEPT NUMBER-TAG BEFORE (Nom) TARGET (N &agreement-noun <sg>) ;
+COPY:s (Pl SUGGEST) EXCEPT NUMBER-TAG BEFORE (Nom) TARGET (N &agreement-noun <pl>) ;
+
+APPEND:s ("much" Det Indef &mass-noun SUGGEST) TARGET (*) IF (0 (&mass-noun)) (0 (<much>)) ;
+APPEND:s ("many" Det Indef &mass-noun SUGGEST) TARGET (*) IF (0 (&mass-noun)) (0 (<many>)) ;
+APPEND:s ("little" Det Indef &mass-noun SUGGEST) TARGET (*) IF (0 (&mass-noun)) (0 (<little>)) ;
+APPEND:s ("some" Det Indef &mass-noun SUGGEST) TARGET (*) IF (0 (&mass-noun)) (0 (<some>)) ;
+# "Information" without an article: the empty form takes the article away.
+APPEND:s ("some" Det Indef &mass-noun SUGGESTWF ""S) TARGET (*) IF (0 (&mass-noun)) (0 (<some>)) ;
+ADDRELATION:s (RIGHT) (&mass-noun <some>) TO (1 (*)) ;
+
+APPEND:s ("a" Det Art Indef Sg &article-a-an SUGGESTWF "an"S) TARGET ("<a>") IF (0 (&article-a-an)) ;
+APPEND:s ("a" Det Art Indef Sg &article-a-an SUGGESTWF "An"S) TARGET ("<A>") IF (0 (&article-a-an)) ;
+APPEND:s ("a" Det Art Indef Sg &article-a-an SUGGESTWF "a"S) TARGET ("<an>") IF (0 (&article-a-an)) ;
+APPEND:s ("a" Det Art Indef Sg &article-a-an SUGGESTWF "A"S) TARGET ("<An>") IF (0 (&article-a-an)) ;
+
+# ---- Verb forms ----
+
+LIST VERB-FORM-ERROR = &verb-after-modal &verb-after-to &verb-after-do &verb-after-have &verb-after-be ;
+COPY:s (Inf SUGGEST) EXCEPT OTHER-FORM TARGET (V <base>) + VERB-FORM-ERROR - (<cut-s>) ;
+COPY:s (PrfPrc SUGGEST) EXCEPT OTHER-FORM TARGET (V <done>) + VERB-FORM-ERROR ;
+COPY:s (PrsPrc SUGGEST) EXCEPT OTHER-FORM TARGET (V <ing-done>) + VERB-FORM-ERROR ;
+COPY:s (PrfPrc SUGGEST) EXCEPT OTHER-FORM TARGET (V <ing-done>) + VERB-FORM-ERROR ;
+# Must to go: the "to" goes away.
+ADDRELATION:s (DELETE1) (&verb-after-modal <no-to>) TO (-1 TO) ;
+
+# ---- The same word twice ----
+
+ADDRELATION:s (LEFT) (&word-twice) TO (-1 (*)) ;
+
+# ---- Pronouns, comparison, less, apostrophes ----
+
+COPY:s (Acc SUGGEST <fixedcase>) EXCEPT (Nom) TARGET (Pron Nom &pronoun-case <acc>) ;
+COPY:s (Nom SUGGEST) EXCEPT (Acc) TARGET (Pron Acc &pronoun-case <nom>) - (Sg1) ;
+COPY:s (Nom SUGGEST <fixedcase>) EXCEPT (Acc) TARGET (Pron Acc Sg1 &pronoun-case <nom>) ;
+ADDRELATION:s (DELETE1) (&comparison-twice) TO (-1 (*)) ;
+APPEND:s ("few" A Comp &less-fewer SUGGEST) TARGET LESS IF (0 (&less-fewer)) ;
+APPEND:s ("not" Adv &no-apostrophe SUGGESTWF VSTR:"$1n't"S) TARGET ("<([^ ]+)nt>"ri) IF (0 (&no-apostrophe)) ;
+APPEND:s ("be" V &no-apostrophe SUGGESTWF VSTR:"$1'$2"S) TARGET ("<(.+)(re|ve)>"ri) IF (0 (&no-apostrophe)) ;
+APPEND:s ("be" V &no-apostrophe SUGGESTWF "I'm"S) TARGET ("<im>"i) IF (0 (&no-apostrophe)) ;
+APPEND:s ("be" V &no-apostrophe SUGGESTWF VSTR:"$1's"S) TARGET ("<(.+)s>"ri) IF (0 (&no-apostrophe)) ;
+APPEND:s ("let" V &no-apostrophe SUGGESTWF VSTR:"$1's\ $2"S) TARGET ("<(let)s (.+)>"ri) IF (0 (&no-apostrophe)) ;
+
+# ---- Marks, spaces and capitals ----
+
+ADD:s (DROP-PRE-BLANK) TARGET (&space-before-mark) ;
+ADDRELATION:s (LEFT) (&space-before-mark) TO (-1 (*)) ;
+COPY:s (SUGGESTWF "\, "S) TARGET ("," &no-space-after-mark) ;
+COPY:s (SUGGESTWF "\; "S) TARGET (";" &no-space-after-mark) ;
+ADDRELATION:s (RIGHT) (&no-space-after-mark) - (<stop>) TO (1 (*)) ;
+COPY:s (SUGGESTWF VSTR:"$1.\ $2"S) TARGET ("<([^.]+)\\.(.+)>"r <stop>) ;
+ADDRELATION:s (LEFT) (&two-spaces) TO (-1 (*)) ;
+COPY:s (SUGGESTWF VSTR:"%u$1"S) TARGET ("<(.+)>"r &capital-at-start) ;

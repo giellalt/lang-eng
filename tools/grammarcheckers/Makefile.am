@@ -22,7 +22,7 @@ GIELLA_GC_VALENCY_SRC=
 
 # If there are additional, language specific files used in the GC archive,
 # specify here:
-LOCAL_GC_ZIP_FILES=
+LOCAL_GC_ZIP_FILES=readings.bin
 
 #### BEGIN: Local build targets: ####
 
@@ -31,3 +31,5 @@ LOCAL_GC_ZIP_FILES=
 #### Do NOT edit below here: ####
 include $(top_srcdir)/../giella-core/am-shared/tools-grammarcheckers-dir-include.am
 include $(top_srcdir)/../giella-core/am-shared/devtest-include.am
+
+EXTRA_DIST+=readings.cg3

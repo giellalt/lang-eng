@@ -18,6 +18,7 @@
     </blanktag>
     <cg><grammar n="mwe-dis.bin"/></cg>
     <mwesplit/>
+    <cg><grammar n="readings.bin"/></cg>
     <cg><grammar n="disambiguator.bin"/></cg>
     <cg><grammar n="grammarchecker.bin"/></cg>
     <suggest>
@@ -35,6 +36,7 @@
     </blanktag>
     <cg><grammar n="mwe-dis.bin"/></cg>
     <mwesplit/>
+    <cg><grammar n="readings.bin"/></cg>
     <cgspell>
       <lexicon n="acceptor.default.hfst"/>
       <errmodel n="errmodel.default.hfst"/>
@@ -55,6 +57,7 @@
     <tokenize><tokenizer n="tokeniser-gramcheck-gt-desc.pmhfst"/></tokenize>
     <cg><grammar n="mwe-dis.bin"/></cg>
     <mwesplit/>
+    <cg><grammar n="readings.bin"/></cg>
     <cgspell>
       <lexicon n="acceptor.default.hfst"/>
       <errmodel n="errmodel.default.hfst"/>

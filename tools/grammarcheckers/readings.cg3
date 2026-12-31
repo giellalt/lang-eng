@@ -1,0 +1,24 @@
+# What a word can be, before the disambiguator chooses.
+#
+# The disambiguator is made for correct text. In "the pumps is" and "can runs" it must
+# choose between readings that do not agree with the words beside them, so a reading that it
+# removes can be the one that shows the mistake. This grammar writes on each reading what all
+# readings of the word are. The rules in grammarchecker.cg3 can then ask two questions:
+# "what is this word here?" (N Sg) and "can it be anything else?" (<may-v>).
+
+DELIMITERS = "<.>" "<!>" "<?>" "<...>" "¶" List CLBfinal ;
+
+SECTION
+
+ADD:n-sg (<may-n-sg>) TARGET (*) IF (0 (N Sg)) ;
+ADD:n-pl (<may-n-pl>) TARGET (*) IF (0 (N Pl)) ;
+ADD:name (<may-name>) TARGET (*) IF (0 (Prop)) ;
+ADD:a (<may-a>) TARGET (*) IF (0 (A) - (Cmp/Hyph)) ;
+ADD:adv (<may-adv>) TARGET (*) IF (0 (Adv)) ;
+ADD:pr (<may-pr>) TARGET (*) IF (0 (Pr)) ;
+ADD:v-base (<may-v-base>) TARGET (*) IF (0 (V Inf)) ;
+ADD:v-s (<may-v-s>) TARGET (*) IF (0 (V Prs Sg3)) ;
+ADD:v-past (<may-v-past>) TARGET (*) IF (0 (V Prt)) ;
+ADD:v-done (<may-v-done>) TARGET (*) IF (0 (V PrfPrc)) ;
+ADD:v-ing (<may-v-ing>) TARGET (*) IF (0 (V PrsPrc)) ;
+ADD:unknown (<unknown>) TARGET (*) IF (0 (\?)) ;
