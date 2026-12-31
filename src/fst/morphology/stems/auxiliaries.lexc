@@ -1,0 +1,44 @@
+!! Auxiliary and modal verbs
+!  -------------------------
+!! *Be, have* and *do* as auxiliaries (+Aux) and the modal verbs (+Mod). As main
+!! verbs, *be, have* and *do* are in verbs.lexc.
+
+LEXICON Auxiliaries
+be+V+Aux:be        V_INF ;
+be+V+Aux:am        V_AM ;
+be+V+Aux:are       V_ARE ;
+be+V+Aux:is        V_SG3 ;
+be+V+Aux:was       V_WAS ;
+be+V+Aux:were      V_WERE ;
+be+V+Aux:been      V_PRFPRC ;
+be+V+Aux:being     V_ING ;
+have+V+Aux:have    V_BASE ;
+have+V+Aux:has     V_SG3 ;
+have+V+Aux:had     V_PAST ;
+have+V+Aux:having  V_ING ;
+do+V+Aux:do        V_BASE ;
+do+V+Aux:does      V_SG3 ;
+do+V+Aux:did       V_PRT ;
+
+can+V+Mod+Ind+Prs:can            # ;
+can+V+Mod+Ind+Prs+Neg:cannot     # ;
+can+V+Mod+Ind+Prt:could          # ;
+may+V+Mod+Ind+Prs:may            # ;
+may+V+Mod+Ind+Prt:might          # ;
+shall+V+Mod+Ind+Prs:shall        # ;
+shall+V+Mod+Ind+Prt:should       # ;
+will+V+Mod+Ind+Prs:will          # ;
+will+V+Mod+Ind+Prt:would         # ;
+must+V+Mod+Ind+Prs:must          # ;
+need+V+Mod+Ind+Prs:need          # ;
+dare+V+Mod+Ind+Prs:dare          # ;
+ought+V+Mod+Ind+Prs:ought        # ;
+
+ought% to+V+Mod+Ind+Prs:ought% to   # ;
+use% to+V+Mod+Ind+Prt:used% to      # ;
+have% to+V+Mod:have% to             V_BASE ;
+have% to+V+Mod:has% to              V_SG3 ;
+have% to+V+Mod:had% to              V_PAST ;
+have% to+V+Mod:having% to           V_ING ;
+
+! vim: set ft=xfst-lexc:

@@ -1,0 +1,62 @@
+!! Determiners
+!  -----------
+!! Articles, demonstratives, possessives and quantifiers before a noun. Most are
+!! pronouns too; see pronouns.lexc.
+
+LEXICON Determiners
+a+Det+Art+Indef+Sg:a            # ;
+a+Det+Art+Indef+Sg:an           # ;
+the+Det+Art+Def:the             # ;
+
+this+Det+Dem+Sg:this            # ;
+this+Det+Dem+Pl:these           # ;
+that+Det+Dem+Sg:that            # ;
+that+Det+Dem+Pl:those           # ;
+
+my+Det+Poss+Sg1:my              # ;
+your+Det+Poss+Sg2:your          # ;
+your+Det+Poss+Pl2:your          # ;
+his+Det+Poss+Sg3+Msc:his        # ;
+her+Det+Poss+Sg3+Fem:her        # ;
+its+Det+Poss+Sg3+Neu:its        # ;
+our+Det+Poss+Pl1:our            # ;
+their+Det+Poss+Pl3:their        # ;
+
+what+Det+Interr:what            # ;
+which+Det+Interr:which          # ;
+which+Det+Rel:which             # ;
+whose+Det+Interr:whose          # ;
+whose+Det+Rel:whose             # ;
+whatever+Det+Rel:whatever       # ;
+whichever+Det+Rel:whichever     # ;
+
+a% few+Det+Indef:a% few   # ;
+a% little+Det+Indef:a% little   # ;
+all+Det+Indef:all   # ;
+another+Det+Indef:another   # ;
+any+Det+Indef:any   # ;
+both+Det+Indef:both   # ;
+each+Det+Indef:each   # ;
+either+Det+Indef:either   # ;
+enough+Det+Indef:enough   # ;
+every+Det+Indef:every   # ;
+few+Det+Indef:few   # ;
+fewer+Det+Indef:fewer   # ;
+fewest+Det+Indef:fewest   # ;
+half+Det+Indef:half   # ;
+least+Det+Indef:least   # ;
+less+Det+Indef:less   # ;
+little+Det+Indef:little   # ;
+many+Det+Indef:many   # ;
+more+Det+Indef:more   # ;
+most+Det+Indef:most   # ;
+much+Det+Indef:much   # ;
+neither+Det+Indef:neither   # ;
+no+Det+Indef:no   # ;
+other+Det+Indef:other   # ;
+same+Det+Indef:same   # ;
+several+Det+Indef:several   # ;
+some+Det+Indef:some   # ;
+such+Det+Indef:such   # ;
+
+! vim: set ft=xfst-lexc:

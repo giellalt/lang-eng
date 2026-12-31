@@ -1,7 +1,148 @@
 !! Numerals
 !  --------
-!! Numerals in the English language are numbers.
+!! Number words, cardinal and ordinal, and numbers written with digits.
 
 LEXICON Numerals
+ CardinalWords ;
+ OrdinalWords ;
+ TensWithUnits ;
+ Digits ;
+
+LEXICON CardinalWords
+zero  CARDINAL ;
+one  CARDINAL ;
+two  CARDINAL ;
+three  CARDINAL ;
+four  CARDINAL ;
+five  CARDINAL ;
+six  CARDINAL ;
+seven  CARDINAL ;
+eight  CARDINAL ;
+nine  CARDINAL ;
+ten  CARDINAL ;
+eleven  CARDINAL ;
+twelve  CARDINAL ;
+thirteen  CARDINAL ;
+fourteen  CARDINAL ;
+fifteen  CARDINAL ;
+sixteen  CARDINAL ;
+seventeen  CARDINAL ;
+eighteen  CARDINAL ;
+nineteen  CARDINAL ;
+twenty  CARDINAL ;
+thirty  CARDINAL ;
+forty  CARDINAL ;
+fifty  CARDINAL ;
+sixty  CARDINAL ;
+seventy  CARDINAL ;
+eighty  CARDINAL ;
+ninety  CARDINAL ;
+hundred  CARDINAL ;
+thousand  CARDINAL ;
+million  CARDINAL ;
+billion  CARDINAL ;
+trillion  CARDINAL ;
+
+LEXICON OrdinalWords
+first  ORDINAL ;
+second  ORDINAL ;
+third  ORDINAL ;
+fourth  ORDINAL ;
+fifth  ORDINAL ;
+sixth  ORDINAL ;
+seventh  ORDINAL ;
+eighth  ORDINAL ;
+ninth  ORDINAL ;
+tenth  ORDINAL ;
+eleventh  ORDINAL ;
+twelfth  ORDINAL ;
+thirteenth  ORDINAL ;
+fourteenth  ORDINAL ;
+fifteenth  ORDINAL ;
+sixteenth  ORDINAL ;
+seventeenth  ORDINAL ;
+eighteenth  ORDINAL ;
+nineteenth  ORDINAL ;
+twentieth  ORDINAL ;
+thirtieth  ORDINAL ;
+fortieth  ORDINAL ;
+fiftieth  ORDINAL ;
+sixtieth  ORDINAL ;
+seventieth  ORDINAL ;
+eightieth  ORDINAL ;
+ninetieth  ORDINAL ;
+hundredth  ORDINAL ;
+thousandth  ORDINAL ;
+millionth  ORDINAL ;
+billionth  ORDINAL ;
+
+LEXICON TensWithUnits   !!= * @CODE@ *twenty-one, twenty-first*
+twenty-  Units ;
+thirty-  Units ;
+forty-  Units ;
+fifty-  Units ;
+sixty-  Units ;
+seventy-  Units ;
+eighty-  Units ;
+ninety-  Units ;
+
+LEXICON Units
+one  CARDINAL ;
+two  CARDINAL ;
+three  CARDINAL ;
+four  CARDINAL ;
+five  CARDINAL ;
+six  CARDINAL ;
+seven  CARDINAL ;
+eight  CARDINAL ;
+nine  CARDINAL ;
+first  ORDINAL ;
+second  ORDINAL ;
+third  ORDINAL ;
+fourth  ORDINAL ;
+fifth  ORDINAL ;
+sixth  ORDINAL ;
+seventh  ORDINAL ;
+eighth  ORDINAL ;
+ninth  ORDINAL ;
+
+LEXICON CARDINAL
++Num+Card:   # ;
+
+LEXICON ORDINAL
++Num+Ord:    # ;
+
+LEXICON Digits   !!= * @CODE@ *10, -0.5, 1,000, 1/2, 10-20, 3rd*
+   Integer ;
+ - Integer ;
+ − Integer ;
+ + Integer ;
+ ± Integer ;
+%. Integer ;
+
+LEXICON Integer
+%0 AfterDigit ;
+ 1 AfterDigit ;
+ 2 AfterDigit ;
+ 3 AfterDigit ;
+ 4 AfterDigit ;
+ 5 AfterDigit ;
+ 6 AfterDigit ;
+ 7 AfterDigit ;
+ 8 AfterDigit ;
+ 9 AfterDigit ;
+
+LEXICON AfterDigit
+             Integer ;
+%.           Integer ;
+,            Integer ;
+/            Integer ;
+-            Integer ;
+–            Integer ;
++Num+Arab:   # ;
+st+Num+Arab+Ord:st   # ;
+nd+Num+Arab+Ord:nd   # ;
+rd+Num+Arab+Ord:rd   # ;
+th+Num+Arab+Ord:th   # ;
 
 ! vim: set ft=xfst-lexc:

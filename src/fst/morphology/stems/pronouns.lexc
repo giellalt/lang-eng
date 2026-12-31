@@ -1,7 +1,128 @@
 !! Pronouns
 !  --------
-!! Pronouns in the English language are references to things.
+!! The closed class of English pronouns. Oblique forms have the nominative as
+!! lemma: *me* is *I*, *these* is *this*.
 
 LEXICON Pronouns
+ PersonalPronouns ;
+ PossessivePronouns ;
+ ReflexivePronouns ;
+ DemonstrativePronouns ;
+ QuestionPronouns ;
+ IndefinitePronouns ;
+
+LEXICON PersonalPronouns
+I+Pron+Pers+Sg1+Nom:I            # ;
+I+Pron+Pers+Sg1+Acc:me           # ;
+you+Pron+Pers+Sg2+Nom:you        # ;
+you+Pron+Pers+Sg2+Acc:you        # ;
+you+Pron+Pers+Pl2+Nom:you        # ;
+you+Pron+Pers+Pl2+Acc:you        # ;
+he+Pron+Pers+Sg3+Msc+Nom:he      # ;
+he+Pron+Pers+Sg3+Msc+Acc:him     # ;
+she+Pron+Pers+Sg3+Fem+Nom:she    # ;
+she+Pron+Pers+Sg3+Fem+Acc:her    # ;
+it+Pron+Pers+Sg3+Neu+Nom:it      # ;
+it+Pron+Pers+Sg3+Neu+Acc:it      # ;
+we+Pron+Pers+Pl1+Nom:we          # ;
+we+Pron+Pers+Pl1+Acc:us          # ;
+they+Pron+Pers+Pl3+Nom:they      # ;
+they+Pron+Pers+Pl3+Acc:them      # ;
+
+LEXICON PossessivePronouns
+mine+Pron+Poss+Sg1:mine          # ;
+yours+Pron+Poss+Sg2:yours        # ;
+yours+Pron+Poss+Pl2:yours        # ;
+his+Pron+Poss+Sg3+Msc:his        # ;
+hers+Pron+Poss+Sg3+Fem:hers      # ;
+its+Pron+Poss+Sg3+Neu:its        # ;
+ours+Pron+Poss+Pl1:ours          # ;
+theirs+Pron+Poss+Pl3:theirs      # ;
+
+LEXICON ReflexivePronouns
+myself+Pron+Refl+Sg1:myself          # ;
+yourself+Pron+Refl+Sg2:yourself      # ;
+himself+Pron+Refl+Sg3+Msc:himself    # ;
+herself+Pron+Refl+Sg3+Fem:herself    # ;
+itself+Pron+Refl+Sg3+Neu:itself      # ;
+oneself+Pron+Refl+Sg3:oneself        # ;
+ourselves+Pron+Refl+Pl1:ourselves    # ;
+yourselves+Pron+Refl+Pl2:yourselves  # ;
+themselves+Pron+Refl+Pl3:themselves  # ;
+each% other+Pron+Recipr:each% other      PRON ;
+one% another+Pron+Recipr:one% another    PRON ;
+
+LEXICON DemonstrativePronouns
+this+Pron+Dem+Sg:this    # ;
+this+Pron+Dem+Pl:these   # ;
+that+Pron+Dem+Sg:that    # ;
+that+Pron+Dem+Pl:those   # ;
+
+LEXICON QuestionPronouns
+who+Pron+Interr+Nom:who              # ;
+who+Pron+Interr+Acc:whom             # ;
+who+Pron+Rel+Nom:who                 # ;
+who+Pron+Rel+Acc:whom                # ;
+whose+Pron+Interr+Gen:whose          # ;
+whose+Pron+Rel+Gen:whose             # ;
+which+Pron+Interr:which              # ;
+which+Pron+Rel:which                 # ;
+what+Pron+Interr:what                # ;
+what+Pron+Rel:what                   # ;
+that+Pron+Rel:that                   # ;
+whoever+Pron+Rel+Nom:whoever         # ;
+whoever+Pron+Rel+Acc:whomever        # ;
+whichever+Pron+Rel:whichever         # ;
+whatever+Pron+Rel:whatever           # ;
+
+LEXICON IndefinitePronouns
+anybody+Pron+Indef+Sg:anybody   PRON ;
+anyone+Pron+Indef+Sg:anyone   PRON ;
+anything+Pron+Indef+Sg:anything   PRON ;
+everybody+Pron+Indef+Sg:everybody   PRON ;
+everyone+Pron+Indef+Sg:everyone   PRON ;
+everything+Pron+Indef+Sg:everything   PRON ;
+nobody+Pron+Indef+Sg:nobody   PRON ;
+no% one+Pron+Indef+Sg:no% one   PRON ;
+nothing+Pron+Indef+Sg:nothing   PRON ;
+somebody+Pron+Indef+Sg:somebody   PRON ;
+someone+Pron+Indef+Sg:someone   PRON ;
+something+Pron+Indef+Sg:something   PRON ;
+one+Pron+Indef+Sg:one   PRON ;
+another+Pron+Indef+Sg:another   PRON ;
+other+Pron+Indef+Sg:other   PRON ;
+one+Pron+Indef+Pl:ones   PRON_PL_S ;
+other+Pron+Indef+Pl:others   PRON_PL_S ;
+all+Pron+Indef:all   # ;
+any+Pron+Indef:any   # ;
+both+Pron+Indef:both   # ;
+each+Pron+Indef:each   # ;
+either+Pron+Indef:either   # ;
+enough+Pron+Indef:enough   # ;
+few+Pron+Indef:few   # ;
+fewer+Pron+Indef:fewer   # ;
+fewest+Pron+Indef:fewest   # ;
+half+Pron+Indef:half   # ;
+least+Pron+Indef:least   # ;
+less+Pron+Indef:less   # ;
+little+Pron+Indef:little   # ;
+many+Pron+Indef:many   # ;
+more+Pron+Indef:more   # ;
+most+Pron+Indef:most   # ;
+much+Pron+Indef:much   # ;
+neither+Pron+Indef:neither   # ;
+none+Pron+Indef:none   # ;
+same+Pron+Indef:same   # ;
+several+Pron+Indef:several   # ;
+some+Pron+Indef:some   # ;
+such+Pron+Indef:such   # ;
+
+LEXICON PRON       !!= * @CODE@ pronouns with a genitive in 's: *someone, someone's*
++Nom:              # ;
++Gen:%>'s          # ;
+
+LEXICON PRON_PL_S  !!= * @CODE@ plurals in -s: *others, others'*
++Nom:              # ;
++Gen:%>'           # ;
 
 ! vim: set ft=xfst-lexc:

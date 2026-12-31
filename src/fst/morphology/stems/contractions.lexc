@@ -1,0 +1,100 @@
+!! Contractions
+!  ------------
+!! All contracted forms have +Contr. The analysis is that of the first word;
+!! what is contracted onto it follows as +Neg or +Clt/xxx: *don't* is
+!! do+V+Aux+Ind+Prs+Neg+Contr, *it's* is it+Pron+...+Contr+Clt/be or
+!! +Contr+Clt/have. *'s* after nouns and names is only analysed as a genitive.
+
+LEXICON Contractions
+be+V+Aux+Ind+Prs+Sg3:isn't       NOT ;
+be+V+Aux+Ind+Prs+Sg2:aren't      NOT ;
+be+V+Aux+Ind+Prs+Pl:aren't       NOT ;
+be+V+Aux+Ind+Prs:ain't           NOT ;
+be+V+Aux+Ind+Prt+Sg1:wasn't      NOT ;
+be+V+Aux+Ind+Prt+Sg3:wasn't      NOT ;
+be+V+Aux+Ind+Prt+Sg2:weren't     NOT ;
+be+V+Aux+Ind+Prt+Pl:weren't      NOT ;
+have+V+Aux+Ind+Prs:haven't       NOT ;
+have+V+Aux+Ind+Prs+Sg3:hasn't    NOT ;
+have+V+Aux+Ind+Prt:hadn't        NOT ;
+do+V+Aux+Ind+Prs:don't           NOT ;
+do+V+Aux+Imprt:don't             NOT ;
+do+V+Aux+Ind+Prs+Sg3:doesn't     NOT ;
+do+V+Aux+Ind+Prt:didn't          NOT ;
+can+V+Mod+Ind+Prs:can't          NOT ;
+can+V+Mod+Ind+Prt:couldn't       NOT ;
+may+V+Mod+Ind+Prs:mayn't         NOT ;
+may+V+Mod+Ind+Prt:mightn't       NOT ;
+shall+V+Mod+Area/001+Ind+Prs:shan't   NOT ;
+shall+V+Mod+Ind+Prt:shouldn't    NOT ;
+will+V+Mod+Ind+Prs:won't         NOT ;
+will+V+Mod+Ind+Prt:wouldn't      NOT ;
+must+V+Mod+Ind+Prs:mustn't       NOT ;
+need+V+Mod+Ind+Prs:needn't       NOT ;
+dare+V+Mod+Ind+Prs:daren't       NOT ;
+ought+V+Mod+Ind+Prs:oughtn't     NOT ;
+
+can+V+Mod+Ind+Prt:could          HAVE ;
+may+V+Mod+Ind+Prt:might          HAVE ;
+shall+V+Mod+Ind+Prt:should       HAVE ;
+will+V+Mod+Ind+Prt:would         HAVE ;
+must+V+Mod+Ind+Prs:must          HAVE ;
+let+V+TV+Imprt+Contr+Clt/us:let's   # ;
+
+I+Pron+Pers+Sg1+Nom+Contr+Clt/be:I'm   # ;
+I+Pron+Pers+Sg1+Nom:I            HAVE_WILL_WOULD ;
+you+Pron+Pers+Sg2+Nom:you        ARE ;
+you+Pron+Pers+Sg2+Nom:you        HAVE_WILL_WOULD ;
+you+Pron+Pers+Pl2+Nom:you        ARE ;
+you+Pron+Pers+Pl2+Nom:you        HAVE_WILL_WOULD ;
+he+Pron+Pers+Sg3+Msc+Nom:he      IS_WILL_WOULD ;
+she+Pron+Pers+Sg3+Fem+Nom:she    IS_WILL_WOULD ;
+it+Pron+Pers+Sg3+Neu+Nom:it      IS_WILL_WOULD ;
+we+Pron+Pers+Pl1+Nom:we          ARE ;
+we+Pron+Pers+Pl1+Nom:we          HAVE_WILL_WOULD ;
+they+Pron+Pers+Pl3+Nom:they      ARE ;
+they+Pron+Pers+Pl3+Nom:they      HAVE_WILL_WOULD ;
+there+Pron+Expl:there            ARE ;
+there+Pron+Expl:there            HAVE ;
+there+Pron+Expl:there            IS_WILL_WOULD ;
+that+Pron+Dem+Sg:that            IS_WILL_WOULD ;
+that+Pron+Rel:that               IS_WILL_WOULD ;
+who+Pron+Interr+Nom:who          IS_WILL_WOULD ;
+who+Pron+Interr+Nom:who          HAVE ;
+who+Pron+Rel+Nom:who             IS_WILL_WOULD ;
+who+Pron+Rel+Nom:who             HAVE ;
+what+Pron+Interr:what            IS_WILL_WOULD ;
+what+Pron+Interr:what            ARE ;
+how+Adv+Interr:how               IS_WILL_WOULD ;
+when+Adv+Interr:when             IS ;
+where+Adv+Interr:where           IS ;
+why+Adv+Interr:why               IS ;
+here+Adv:here                    IS ;
+
+LEXICON NOT
++Neg+Contr:           # ;
+
+LEXICON IS
++Contr+Clt/be:'s      # ;
++Contr+Clt/have:'s    # ;
+
+LEXICON ARE
++Contr+Clt/be:'re     # ;
+
+LEXICON HAVE
++Contr+Clt/have:'ve   # ;
+
+LEXICON WILL_WOULD
++Contr+Clt/will:'ll   # ;
++Contr+Clt/would:'d   # ;
++Contr+Clt/have:'d    # ;
+
+LEXICON IS_WILL_WOULD
+ IS ;
+ WILL_WOULD ;
+
+LEXICON HAVE_WILL_WOULD
+ HAVE ;
+ WILL_WOULD ;
+
+! vim: set ft=xfst-lexc:

@@ -1,0 +1,22 @@
+!! Particles and other function words
+!  ----------------------------------
+!! Negation, the infinitive marker, existential *there*, interrogative adverbs
+!! and answer words.
+
+LEXICON Particles
+not+Adv+Neg:not         # ;
+to+IM:to                # ;
+there+Pron+Expl:there   # ;
+
+how+Adv+Interr:how      # ;
+when+Adv+Interr:when    # ;
+where+Adv+Interr:where  # ;
+why+Adv+Interr:why      # ;
+when+Adv+Rel:when       # ;
+where+Adv+Rel:where     # ;
+why+Adv+Rel:why         # ;
+
+no+Interj:no            # ;
+yes+Interj:yes          # ;
+
+! vim: set ft=xfst-lexc:

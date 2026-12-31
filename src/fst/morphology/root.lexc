@@ -29,9 +29,14 @@ Multichar_Symbols  !!≈ # Definitions for @CODE@
 !! The parts-of-speech are:
  +N +A +Adv +V                                 !!≈
  +Pron +CS +CC +Adp +Po +Pr +Interj +Pcle +Num !!≈
+ +Det         !!≈ * @CODE@ = determiner
+ +IM          !!≈ * @CODE@ = infinitive marker *to*
 
 !! The parts of speech are further split up into:
  +Prop +Pers +Dem +Interr +Refl +Recipr +Rel +Indef
+ +Poss +Expl  !!≈ * @CODE@ = possessive; existential *there*
+ +Art +Def    !!≈ * @CODE@ = article; definite
+ +Msc +Fem +Neu
 
 !! Regional spelling. Words both share have no tag. 001 is the UN M.49 code for the
 !! world, which BCP 47 allows as a region: spelling as in *colour*, not British words.
@@ -53,6 +58,7 @@ Multichar_Symbols  !!≈ # Definitions for @CODE@
 !! Numerals are classified under:
  +Attr +Card
  +Ord 
+ +Arab        !!≈ * @CODE@ = written with digits
 !! Verb moods are:
  +Ind +Prs +Prt +Pot +Cond +Imprt
 !! Verb personal forms are:
@@ -67,6 +73,11 @@ Multichar_Symbols  !!≈ # Definitions for @CODE@
 +CLB +PUNCT +LEFT +RIGHT +MIDDLE
 !! The verbs are syntactically split according to transitivity:
  +TV +IV
+!! Auxiliary and modal verbs:
+ +Aux +Mod
+!! Contracted forms, and what is contracted onto the word:
+ +Contr
+ +Clt/be +Clt/have +Clt/will +Clt/would +Clt/us
 !! Special multiword units are analysed with:
  +Multi
 !! Non-dictionary words can be recognised with:
@@ -155,6 +166,13 @@ LEXICON Root
 0   Adjectives  ;
 0   Adverbs     ;
 0   Pronouns    ;
+0   Determiners ;
+0   Adpositions ;
+0   Conjunctions ;
+0   Subjunctions ;
+0   Auxiliaries ;
+0   Particles   ;
+0   Contractions ;
 0   Numerals    ;
 0   Prefixes    ;
     Punctuation ;

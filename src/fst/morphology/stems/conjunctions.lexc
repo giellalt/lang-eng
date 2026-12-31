@@ -1,0 +1,69 @@
+!! Conjunctions
+!  ------------
+!! Coordinating conjunctions (+CC) and subordinating conjunctions (+CS).
+
+LEXICON Conjunctions
+and+CC:and                       # ;
+and/or+CC:and/or                 # ;
+as% well% as+CC:as% well% as     # ;
+both+CC:both                     # ;
+but+CC:but                       # ;
+either+CC:either                 # ;
+neither+CC:neither               # ;
+nor+CC:nor                       # ;
+or+CC:or                         # ;
+so+CC:so                         # ;
+yet+CC:yet                       # ;
+
+LEXICON Subjunctions
+after+CS:after   # ;
+albeit+CS:albeit   # ;
+although+CS:although   # ;
+as+CS:as   # ;
+because+CS:because   # ;
+before+CS:before   # ;
+if+CS:if   # ;
+lest+CS:lest   # ;
+like+CS:like   # ;
+once+CS:once   # ;
+provided+CS:provided   # ;
+providing+CS:providing   # ;
+since+CS:since   # ;
+so+CS:so   # ;
+supposing+CS:supposing   # ;
+than+CS:than   # ;
+that+CS:that   # ;
+though+CS:though   # ;
+till+CS:till   # ;
+unless+CS:unless   # ;
+until+CS:until   # ;
+when+CS:when   # ;
+whenever+CS:whenever   # ;
+where+CS:where   # ;
+whereas+CS:whereas   # ;
+wherever+CS:wherever   # ;
+whether+CS:whether   # ;
+while+CS:while   # ;
+whilst+CS+Area/001:whilst   # ;
+
+!! Phrases:
+as% far% as+CS:as% far% as   # ;
+as% if+CS:as% if   # ;
+as% long% as+CS:as% long% as   # ;
+as% soon% as+CS:as% soon% as   # ;
+as% though+CS:as% though   # ;
+even% if+CS:even% if   # ;
+even% though+CS:even% though   # ;
+except% that+CS:except% that   # ;
+given% that+CS:given% that   # ;
+in% case+CS:in% case   # ;
+in% order% that+CS:in% order% that   # ;
+now% that+CS:now% that   # ;
+provided% that+CS:provided% that   # ;
+providing% that+CS:providing% that   # ;
+rather% than+CS:rather% than   # ;
+so% long% as+CS:so% long% as   # ;
+so% that+CS:so% that   # ;
+such% that+CS:such% that   # ;
+
+! vim: set ft=xfst-lexc:
