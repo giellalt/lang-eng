@@ -10,6 +10,16 @@ if test "$DIVVUNSPELL" = false ; then
     exit 77
 fi
 
+# An old divvunspell does not read the settings in the archive, and gives other suggestions.
+ARCHIVE="@abs_builddir@/../en.zhfst"
+if ! diff -q <("$DIVVUNSPELL" suggest --archive "$ARCHIVE" teh 2>/dev/null) \
+        <("$DIVVUNSPELL" suggest --archive "$ARCHIVE" \
+            --config "@abs_srcdir@/../config.json" teh 2>/dev/null) >/dev/null ; then
+    echo "this divvunspell does not read the settings in the archive:"
+    echo "it must be from 8 October 2026 or later (see README.md)"
+    exit 77
+fi
+
 failed=0
 for speller in en en-US en-001 ; do
     expected=$(awk -F'\t' -v speller=$speller \
