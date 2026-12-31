@@ -11,4 +11,12 @@ inboard+Adv+Sem/Plc:inboard   ADV ;
 outboard+Adv+Sem/Plc:outboard   ADV ;
 yes+Adv:yes   ADV ;
 
+!! Software:
+asynchronously+Adv:asynchronously                  ADV ;
+natively+Adv:natively                              ADV ;
+offline+Adv:offline                                ADV ;
+programmatically+Adv:programmatically              ADV ;
+recursively+Adv:recursively                        ADV ;
+statically+Adv:statically                          ADV ;
+
 ! vim: set ft=xfst-lexc:

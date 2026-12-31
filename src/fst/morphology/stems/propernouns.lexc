@@ -28,4 +28,11 @@ United% Kingdom+N+Prop+Sem/Plc:United% Kingdom   N_SG ;
 EASA+N+Prop+Sem/Org:EASA                      N_SG ;
 TCCA+N+Prop+Sem/Org:TCCA                      N_SG ;
 
+!! Software:
+Git+N+Prop+Sem/Obj:Git                             N_SG ;
+JavaScript+N+Prop+Sem/Lang:JavaScript              N_SG ;
+Linux+N+Prop+Sem/Obj:Linux                         N_SG ;
+TypeScript+N+Prop+Sem/Lang:TypeScript              N_SG ;
+Unix+N+Prop+Sem/Obj:Unix                           N_SG ;
+
 ! vim: set ft=xfst-lexc:
