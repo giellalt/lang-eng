@@ -3,8 +3,8 @@
 # letters in a line. A vowel can also be a mistake for a vowel with an accent in another line.
 a	á à â ã ä å ā ă ą
 c	ç ć č
-d	đ ď
-e	é è ê ë ē ė ę ě
+d	đ ď ð
+e	é è ê ë ē ė ę ě ế ễ
 g	ğ
 i	í ì î ï ī ı
 l	ł ľ
