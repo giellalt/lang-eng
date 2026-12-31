@@ -21,10 +21,9 @@ This repository contains finite state source files for the English language,
 for building morphological analysers, proofing tools
 and dictionaries.
 
-The repository is under the [MIT License](LICENSE). Two parts have their own terms, listed
-in [NOTICE](NOTICE): files with a licence in their header, most of them under the GNU
-General Public License, version 3 or later, and the stems that are generated from Open
-English Wordnet, under the Creative Commons Attribution 4.0 International License.
+The repository is under the [MIT License](LICENSE). The stems that are generated from Open
+English Wordnet are under the Creative Commons Attribution 4.0 International License.
+[NOTICE](NOTICE) has the details, and lists a few other files with their own terms.
 
 What the analyser covers
 ------------------------

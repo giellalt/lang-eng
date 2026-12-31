@@ -1,11 +1,17 @@
 The licence of this repository is in LICENSE. These parts have their own terms.
 
-Files with a licence in their header
-------------------------------------
+Build files
+-----------
 
-Files that name a copyright holder and a licence in their header keep them. Most are
-build files and templates of the GiellaLT infrastructure, under the GNU General Public
-License, version 3 or later.
+The files that configure, build and test the package (configure.ac, m4, Makefile.am and
+other *.am files, *.sh.in) keep the licence in their header. For most of them it is the
+GNU General Public License, version 3 or later.
+
+Spelling errors for testing
+---------------------------
+
+tools/spellcheckers/test/typos.tsv keeps the licence in its header, the GNU General Public
+License, version 3 or later. The source of its word pairs is not recorded.
 
 Open English Wordnet
 --------------------
