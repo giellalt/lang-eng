@@ -1,21 +1,7 @@
 {
-  "spelling-error": [
-    { "re": "real-.*" },
-    { "id": "unreal-girjji" }
-  ],
-  "grammar-error": [
+  "typo": [
     {
-      "id": "default"
-    }
-  ],
-  "real-override": [
-    {
-      "id": "real-override"
-    }
-  ],
-  "msyn-valency-ill": [
-    {
-      "id": "msyn-valency-ill"
+      "id": "typo"
     }
   ]
 }

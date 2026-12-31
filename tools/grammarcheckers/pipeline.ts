@@ -44,7 +44,6 @@ export function localTestTrace_dev(entry: StringEntry): Command {
   x = divvun.blanktag("whitespace", x, { model_path: "@./analyser-gt-whitespace.hfst" });
   x = cg3.vislcg3("mwe-dis", x, { model_path: "@../tokenisers/mwe-dis.cg3", config: { trace: true } });
   x = cg3.mwesplit("mwesplit", x);
-  x = divvun.blanktag("errorwhitespace", x, { model_path: "@./analyser-gt-errorwhitespace.hfst" });
   x = divvun.cgspell("speller", x, {
     acc_model_path: "@./acceptor.default.hfst",
     err_model_path: "@./errmodel.default.hfst",
