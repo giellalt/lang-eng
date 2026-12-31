@@ -32,8 +32,8 @@
 # they may indicate sentence boundaries.
 #
 # A correction that starts with ? is a guess. devtools/speller-score does not count it.
-# It holds back every fifth misspelling, so correct a pair in its place, and add new pairs
-# at the end.
+# It holds back every fifth misspelling, so correct a pair in its place, add new pairs at the
+# end, and give a word that is not a mistake itself as its correction.
 #
 #
 rember	remember
@@ -344,7 +344,7 @@ favorate	favourite
 mond	moaned
 anouther	another
 golly-wog	gollywog
-cloakroom	cloak-room
+cloakroom	cloakroom
 class-room	classroom
 accomodate	accommodate
 intelligent	intelligence

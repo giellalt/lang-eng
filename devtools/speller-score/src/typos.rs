@@ -21,7 +21,8 @@ pub fn read(path: &Path) -> Result<Vec<Pair>, Box<dyn Error>> {
 
 /// The pairs in a text with `misspelling TAB correction TAB comment` on each line. A line that
 /// starts with `#` is a comment. A correction that starts with `?` is a guess of the person
-/// who made the list, and does not count.
+/// who made the list, and does not count. A correction that is the word itself says that the word
+/// is not a mistake. It does not count either, but it keeps its place among the parts.
 fn parse(text: &str) -> Result<Vec<Pair>, String> {
     let mut parts = HashMap::new();
     let mut pairs = Vec::new();
@@ -43,6 +44,9 @@ fn parse(text: &str) -> Result<Vec<Pair>, String> {
         let part = *parts
             .entry(wrong.to_lowercase())
             .or_insert_with(|| Part::of(position));
+        if wrong.to_lowercase() == right.to_lowercase() {
+            continue;
+        }
         pairs.push(Pair {
             wrong: wrong.into(),
             right: right.into(),
@@ -59,13 +63,13 @@ mod tests {
     #[test]
     fn every_fifth_misspelling_is_held_back() {
         let pairs =
-            parse("# a\tb\na\t1\nb\t?2\nb\t2\nc\t3\nd\t4\nB\t2\ne\t5\nf\t6\ne\t7\n").unwrap();
+            parse("# a\tb\na\t1\nb\t?2\nb\t2\nc\tc\nd\t4\nB\t2\ne\t5\nf\t6\ne\t7\n").unwrap();
         let held_out: Vec<&str> = pairs
             .iter()
             .filter(|pair| pair.part == Part::HeldOut)
             .map(|pair| pair.right.as_str())
             .collect();
-        assert_eq!(pairs.len(), 8);
+        assert_eq!(pairs.len(), 7);
         assert_eq!(held_out, ["5", "7"]);
     }
 }
