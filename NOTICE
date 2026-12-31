@@ -28,3 +28,15 @@ The data was changed: one entry per word and part of speech, with inflection cla
 added, and semantic classes, verb frames and spelling labels turned into GiellaLT tags.
 Regional spellings missing from it were added. Of the 2026+ edition only the names of
 individuals were used.
+
+Google Books Ngrams
+-------------------
+
+tools/spellcheckers/weights/google-books.tsv is made from the Google Books Ngram Viewer
+dataset, version 20200217 (https://books.google.com/ngrams), the 1-grams of American and of
+British English. It is licensed under the Creative Commons Attribution 3.0 Unported License
+(https://creativecommons.org/licenses/by/3.0/). The acceptors in the spellers (*.zhfst) are
+made with these counts.
+
+The data was changed: the counts from 2000 on are added up, and only the words that the
+lexicon has, and that occur 40 times or more, are kept.

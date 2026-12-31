@@ -60,7 +60,7 @@ MOB_STRING_REGEX_EDIT_DISTANCE=2
 # * txt   - use only the txt file as source
 # * regex - use only the regex file as source
 # * both  - use both the txt and regex files as sources
-MOB_FINAL_STRING_EDITS=txt
+MOB_FINAL_STRING_EDITS=no
 
 # Variable to define whether to enable whole-word replacements. Possible values:
 # - yes
@@ -71,5 +71,16 @@ MOB_WORD_REPLACEMENTS=yes
 KEYBOARD_LAYOUT_DIR=$(GIELLA_CORE)/../keyboards/$GLANG
 # Specify the ID of the layout as found at the top of each layout file
 KEYBOARD_LAYOUT_ID=eng
+
+### Local build rules ###
+
+# The mobile speller has the same error model as the desktop spellers:
+.generated/errmodel.default.mobile.hfst: .generated/words.default.mobile.hfst \
+				.generated/editdist.all.default.desktop.hfst
+	$(AM_V_UNION)$(HFST_DISJUNCT) $^ \
+		| $(HFST_PUSH_WEIGHTS) --push=initial \
+		| $(HFST_FST2FST) $(HFST_FLAGS) -f olw -o $@
+
+### End Local build rules ###
 
 # vim: set ft=automake:

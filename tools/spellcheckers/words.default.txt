@@ -1,3 +1,4 @@
-# Add complete words here as misspelling:correct followed by a TAB and the
-# weight:
-#jih:jïh	0.0
+# Whole words, as mistake:correct, TAB, and the cost. Use this for mistakes that
+# strings.default.txt cannot describe.
+alot:a lot	2
+aswell:as well	2

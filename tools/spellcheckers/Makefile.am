@@ -13,3 +13,17 @@ include $(srcdir)/Makefile.mod-mobile.am
 include $(srcdir)/Makefile.mod-mobile-hfst.am
 include $(top_srcdir)/../giella-core/am-shared/tools-spellcheckers-dir-include.am
 include $(top_srcdir)/../giella-core/am-shared/devtest-include.am
+
+CLEANFILES+=$(AREA_WORDS_FILES)
+
+# The tests in giella-core look for the spellers of the areas under the three-letter code.
+if WANT_SPELLERS
+if CAN_HFST
+AREA_TEST_ZHFST_FILES=$(AREAS:%=$(GTLANG)-%.zhfst)
+noinst_DATA+=$(AREA_TEST_ZHFST_FILES)
+CLEANFILES+=$(AREA_TEST_ZHFST_FILES)
+
+$(AREA_TEST_ZHFST_FILES): $(GTLANG)-%.zhfst: $(GTLANG2)-%.zhfst
+	$(AM_V_GEN)ln -f $< $@
+endif # CAN_HFST
+endif # WANT_SPELLERS

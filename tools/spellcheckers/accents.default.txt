@@ -1,0 +1,37 @@
+# Letters with an accent, by the letter that people type for them. TAB separates the letter
+# from the others. The error model puts an accent on a letter, takes it off, and exchanges the
+# letters in a line. A vowel can also be a mistake for a vowel with an accent in another line.
+a	á à â ã ä å ā ă ą
+c	ç ć č
+d	đ ď
+e	é è ê ë ē ė ę ě
+g	ğ
+i	í ì î ï ī ı
+l	ł ľ
+n	ñ ń ň
+o	ó ò ô õ ö ø ō ő
+r	ř
+s	š ś ş ș
+t	ť ț ţ
+u	ú ù û ü ū ů ű
+y	ý ÿ
+z	ž ź ż
+A	Á À Â Ã Ä Å Ā
+C	Ç Ć Č
+D	Đ
+E	É È Ê Ë
+I	Í Î İ
+L	Ł
+N	Ñ
+O	Ó Ô Ö Ø Ō
+R	Ř
+S	Š Ś Ş
+U	Ú Ü Ū
+Z	Ž Ź Ż
+ae	æ
+oe	œ ö
+ss	ß
+th	þ
+ue	ü
+AE	Æ
+Th	Þ

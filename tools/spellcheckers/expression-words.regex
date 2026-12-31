@@ -1,0 +1,4 @@
+# Takes one word out of an expression: in vitro, Los Angeles.
+[ [ [ ?* " " ] .x. 0 ] | 0 ]
+[ \" " ]^>1
+[ [ [ " " ?* ] .x. 0 ] | 0 ] ;

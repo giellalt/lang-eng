@@ -1,0 +1,12 @@
+{
+  "n-best": 10,
+  "max-weight": 10000,
+  "beam": 12,
+  "reweight": {
+    "start-penalty": 4,
+    "mid-penalty": 0,
+    "end-penalty": 2
+  },
+  "recase": true,
+  "initial-case-weight": 4
+}

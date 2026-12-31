@@ -216,6 +216,9 @@ AC_CONFIG_FILES([src/fst/transcriptions/test/Makefile])
 ##### BEGIN: Add language-specific list of files to ######
 ########## be processed by autoconf below here: ##########
 
+AC_CONFIG_FILES([tools/spellcheckers/index.US.xml \
+                 tools/spellcheckers/index.001.xml])
+
 ############ END: Language-specific scripts. #############
 
 # This must be near the end of all configure.ac files:

@@ -1,91 +1,66 @@
-## Exclusions:
-~$
-~%
-~'
-~*
-~+
-~,
-~/
-~0
-~1
-~2
-~3
-~4
-~5
-~6
-~7
-~8
-~9
-~<
-~>
-~_
-~§
-~²
-~³
-~´
-~¹
-~¼
-~½
-~¾
-~‒
-~–
-~—
-~―
-~’
-~€
-
-## Inclusions: this is the real alphabet definition:
-a
-b
-c
-č
-d
-e
-f
-g
-h
-i
-î
-ï
-j
-k
-l
-m
-n
-o
-p
-r
-s
-t
-u
-v
-w
-x
-y
-z
--
-.
-0
-1
-2
-3
-4
-5
-6
-7
-8
-9
-:
+## The letters that can change. A letter is replaced by another letter, or taken out, at
+## these costs, unless strings.default.txt has a cheaper way. A misspelling can have two of
+## these changes.
+a	9
+b	9
+c	9
+d	9
+e	9
+f	9
+g	9
+h	9
+i	9
+j	9
+k	9
+l	9
+m	9
+n	9
+o	9
+p	9
+q	9
+r	9
+s	9
+t	9
+u	9
+v	9
+w	9
+x	9
+y	9
+z	9
+'	9
+-	9
 
 ## Transition pairs + weight - section separator:
 @@
 
-## Transition pair specifications + weight:
-a	á	0.4
-
-## Swaps. NB! Please note that these depend on the variable
-## USE_SWAPS in Makefile.am in this directory. Also note that
-## enabling swaps is computationally expensive. See note in
-## Makefile.am.
-## Change dh into hd with the weight 0.5:
-d,h	h,d	0.5
+## Vowels are often confused:
+a	e	6.5
+a	i	6.5
+a	o	6.5
+a	u	6.5
+a	y	6.5
+e	a	6.5
+e	i	6.5
+e	o	6.5
+e	u	6.5
+e	y	6.5
+i	a	6.5
+i	e	6.5
+i	o	6.5
+i	u	6.5
+i	y	6.5
+o	a	6.5
+o	e	6.5
+o	i	6.5
+o	u	6.5
+o	y	6.5
+u	a	6.5
+u	e	6.5
+u	i	6.5
+u	o	6.5
+u	y	6.5
+y	a	6.5
+y	e	6.5
+y	i	6.5
+y	o	6.5
+y	u	6.5

@@ -65,6 +65,306 @@ FINAL_STRING_EDITS=no
 # Variable to define whether to enable whole-word replacements. Possible values:
 # - yes
 # - no
-WORD_REPLACEMENTS=no
+WORD_REPLACEMENTS=yes
+
+### Local build rules ###
+
+# The acceptor of each speller, with weights from weights/google-books.tsv. giella-core can
+# only take weights from running text, and only the same weights for all areas, so these rules
+# take the place of its rules for the acceptors.
+#
+# The weight of a word is FREQUENCY_WEIGHT for each power of ten between its count and the
+# count of all words. A word that is ten times as frequent as another word is that much
+# cheaper. No word costs more than FREQUENCY_LIMIT.
+FREQUENCY_WEIGHT=3
+FREQUENCY_LIMIT=30
+# Google Books splits words at an apostrophe and at a hyphen. A genitive costs the word before
+# the apostrophe and GENITIVE_WEIGHT. A word with a hyphen costs its two parts together, less
+# HYPHEN_BONUS.
+GENITIVE_WEIGHT=6
+HYPHEN_BONUS=5
+
+HFST_ELIMINATE_FLAGS=$(dir $(HFST_FST2FST))hfst-eliminate-flags
+
+EN_VARIANTS=default $(AREAS)
+
+# `make google-books NGRAMS=dir` counts the words again. Do it after a change to the lexicon.
+# dir must have the 1-grams of Google Books, version 20200217, in eng-us and eng-gb (see
+# README.md). `make missing-words NGRAMS=dir` lists the frequent words that the lexicon does
+# not have, in .generated/missing-words.tsv.
+NGRAMS=
+NGRAM_COUNTS=cargo run --release --quiet \
+	--manifest-path $(top_srcdir)/devtools/ngram-counts/Cargo.toml --
+.generated/ngrams-us.tsv .generated/ngrams-gb.tsv: .generated/ngrams-%.tsv: $(GENDIR)
+	$(AM_V_GEN)test -n "$(NGRAMS)" || { echo "give NGRAMS=dir" >&2 ; exit 1 ; }
+	$(AM_V_at)$(NGRAM_COUNTS) sum $@ $(NGRAMS)/eng-$*/1-*.gz
+NGRAM_INPUTS=.generated/ngrams-analyser.hfstol .generated/ngrams-us.tsv .generated/ngrams-gb.tsv
+google-books: $(NGRAM_INPUTS)
+	$(AM_V_GEN)$(NGRAM_COUNTS) keep $(NGRAM_INPUTS) > .generated/google-books.tsv
+	$(AM_V_at)cp .generated/google-books.tsv $(srcdir)/weights/google-books.tsv
+missing-words: $(NGRAM_INPUTS)
+	$(AM_V_GEN)$(NGRAM_COUNTS) missing $(NGRAM_INPUTS) > .generated/missing-words.tsv
+.PHONY: google-books missing-words
+
+# The columns are the word, the American count and the British count.
+.generated/frequency.%.txt: weights/google-books.tsv $(GENDIR)
+	$(AM_V_GEN)$(AWK) -F'\t' -v area=$* \
+		-v weight=$(FREQUENCY_WEIGHT) -v limit=$(FREQUENCY_LIMIT) ' \
+		function count() { \
+			return area == "US" ? $$2 : area == "001" ? $$3 : $$2 + $$3 \
+		} \
+		NR == FNR { all += count(); next } \
+		{ \
+			cost = weight * log((all + 1) / (count() + 1)) / log(10); \
+			cost = int(2 * cost + 0.5) / 2; \
+			if (cost < limit) print $$1 "\t" cost \
+		}' $< $< > $@
+
+.generated/frequency.%.words.hfst: .generated/frequency.%.txt
+	$(AM_V_STR2FST)$(HFST_STRINGS2FST) $(HFST_FLAGS) -j --format=openfst-tropical $< \
+		| $(HFST_MINIMIZE) -o $@
+
+# A genitive ending or nothing, and a hyphen:
+.generated/genitive.hfst: $(GENDIR)
+	$(AM_V_RGX2FST)echo "( [ \"'\" s | \"'\" ]::$(GENITIVE_WEIGHT) )" \
+		| $(HFST_REGEXP2FST) $(HFST_FLAGS) --format=openfst-tropical -o $@
+.generated/hyphen.hfst: $(GENDIR)
+	$(AM_V_RGX2FST)echo "%-" \
+		| $(HFST_REGEXP2FST) $(HFST_FLAGS) --format=openfst-tropical -o $@
+# Any string:
+.generated/unlisted.hfst: $(GENDIR)
+	$(AM_V_RGX2FST)echo "[ ?* ]::$(FREQUENCY_LIMIT)" \
+		| $(HFST_REGEXP2FST) $(HFST_FLAGS) --format=openfst-tropical -o $@
+
+.generated/frequency.%.hfst: .generated/frequency.%.words.hfst .generated/genitive.hfst \
+				.generated/hyphen.hfst .generated/unlisted.hfst
+	$(AM_V_HCONCAT)$(HFST_REWEIGHT) $(HFST_FLAGS) -e --addition=-$(HYPHEN_BONUS) $< \
+		| $(HFST_CONCATENATE) .generated/hyphen.hfst - \
+		| $(HFST_CONCATENATE) $< - \
+		| $(HFST_DISJUNCT) - .generated/unlisted.hfst -o $@.hyphen
+	$(AM_V_HCONCAT)$(HFST_CONCATENATE) $< .generated/genitive.hfst \
+		| $(HFST_DISJUNCT) - $@.hyphen -o $@
+	$(AM_V_at)rm -f $@.hyphen
+
+# Text from a word processor has a curved apostrophe. The spellers accept it, but no
+# suggestion can cost more than 10000.
+.generated/apostrophe.hfst: $(GENDIR)
+	$(AM_V_RGX2FST)echo "\"'\" (->) \"’\"::10000" \
+		| $(HFST_REGEXP2FST) $(HFST_FLAGS) --format=openfst-tropical -o $@
+
+# The words of each speller, without tags and weights:
+.generated/words.default.forms.hfst: $(GT_SPELLER_HFST) filters/remove-error-strings.hfst \
+				$(GENDIR)
+	$(AM_V_PROJECT)$(HFST_COMPOSE) -F -1 filters/remove-error-strings.hfst -2 $< \
+		| $(HFST_PROJECT) $(HFST_FLAGS) --project=lower \
+		| $(HFST_ELIMINATE_FLAGS) \
+		| $(HFST_REMOVE_EPSILONS) \
+		| $(HFST_MINIMIZE) -o $@
+$(AREAS:%=.generated/words.%.forms.hfst): \
+.generated/words.%.forms.hfst: $(GT_SPELLER_HFST) \
+				$(top_builddir)/src/fst/filters/remove-all_areas_but_%-strings.hfst \
+				$(GENDIR)
+	$(AM_V_PROJECT)$(HFST_COMPOSE) -F \
+			-1 $(top_builddir)/src/fst/filters/remove-all_areas_but_$*-strings.hfst -2 $< \
+		| $(HFST_PROJECT) $(HFST_FLAGS) --project=lower \
+		| $(HFST_ELIMINATE_FLAGS) \
+		| $(HFST_REMOVE_EPSILONS) \
+		| $(HFST_MINIMIZE) -o $@
+
+# A program checks one word at a time, so the spellers also accept the words of an expression:
+# vitro in in vitro, Angeles in Los Angeles. They must have a capital or be frequent, because
+# the others, such as celling in jail celling, would hide more mistakes than they are worth.
+EXPRESSION_WORD_COUNT=100000
+.generated/expression-words.txt: weights/google-books.tsv $(GENDIR)
+	$(AM_V_GEN){ printf 'hoc\nquo\nvis\n' ; $(AWK) -F'\t' \
+		'$$2 + $$3 >= $(EXPRESSION_WORD_COUNT) && $$1 ~ /^[a-z][a-z][a-z][a-z]/ { print $$1 }' $< ; \
+		} > $@
+.generated/expression-words.allowed.hfst: .generated/expression-words.txt
+	$(AM_V_STR2FST)$(HFST_STRINGS2FST) $(HFST_FLAGS) -j --format=openfst-tropical $< -o $@.frequent
+	$(AM_V_RGX2FST)echo "[ A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z ] ?+ | @\"$@.frequent\"" \
+		| $(HFST_REGEXP2FST) $(HFST_FLAGS) $(HFST_FORMAT) -o $@
+	$(AM_V_at)rm -f $@.frequent
+.generated/expression-words.hfst: expression-words.regex $(GENDIR)
+	$(AM_V_RGX2FST)$(HFST_REGEXP2FST) -S $(HFST_FLAGS) $(HFST_FORMAT) -i $< -o $@
+$(EN_VARIANTS:%=.generated/words.%.expressions.hfst): \
+.generated/words.%.expressions.hfst: .generated/words.%.forms.hfst .generated/expression-words.hfst
+	$(AM_V_COMPOSE)$(HFST_COMPOSE) $^ \
+		| $(HFST_PROJECT) $(HFST_FLAGS) --project=lower \
+		| $(HFST_REMOVE_EPSILONS) \
+		| $(HFST_MINIMIZE) -o $@
+
+# Without a word that only differs in its capital from another word, so that the name Rockefeller
+# Center does not make en-001 accept Center, and french fries does not make french a word:
+.generated/case-variants.hfst: case-variants.regex .generated/words.default.forms.hfst
+	$(AM_V_RGX2FST)$(HFST_REGEXP2FST) -S $(HFST_FLAGS) $(HFST_FORMAT) -i $< \
+		| $(HFST_COMPOSE) .generated/words.default.forms.hfst - \
+		| $(HFST_PROJECT) $(HFST_FLAGS) --project=lower \
+		| $(HFST_REMOVE_EPSILONS) \
+		| $(HFST_MINIMIZE) -o $@
+$(EN_VARIANTS:%=.generated/words.%.lexicon.hfst): \
+.generated/words.%.lexicon.hfst: .generated/words.%.forms.hfst \
+				.generated/words.%.expressions.hfst \
+				.generated/expression-words.allowed.hfst .generated/case-variants.hfst
+	$(AM_V_COMPOSE)$(HFST_COMPOSE) .generated/words.$*.expressions.hfst \
+			.generated/expression-words.allowed.hfst \
+		| $(HFST_SUBTRACT) - .generated/case-variants.hfst \
+		| $(HFST_DISJUNCT) $< - \
+		| $(HFST_REMOVE_EPSILONS) \
+		| $(HFST_MINIMIZE) -o $@
+
+# All words that can be in the spellers, for the counts:
+.generated/ngrams-analyser.hfstol: .generated/words.default.forms.hfst \
+				.generated/words.default.expressions.hfst
+	$(AM_V_UNION)$(HFST_DISJUNCT) $^ \
+		| $(HFST_FST2FST) $(HFST_FLAGS) -f olw -o $@
+
+$(EN_VARIANTS:%=.generated/words.%.weighted.hfst): \
+.generated/words.%.weighted.hfst: .generated/words.%.lexicon.hfst .generated/frequency.%.hfst \
+				.generated/apostrophe.hfst
+	$(AM_V_COMPOSE)$(HFST_FST2FST) --format=openfst-tropical $< \
+		| $(HFST_COMPOSE) - .generated/frequency.$*.hfst \
+		| $(HFST_COMPOSE) - .generated/apostrophe.hfst \
+		| $(HFST_PROJECT) $(HFST_FLAGS) --project=lower \
+		| $(HFST_REMOVE_EPSILONS) \
+		| $(HFST_DETERMINIZE) \
+		| $(HFST_MINIMIZE) \
+		| $(HFST_PUSH_WEIGHTS) --push=initial -o $@
+
+# Any words can be joined with a hyphen: student-teacher, 19-year-old. After a word, a hyphen
+# leads back to the start. These suggestions cost JOIN_WEIGHT more than their parts, so that
+# other suggestions come first. Some prefixes that are not words can be joined, too.
+JOIN_WEIGHT=12
+JOIN_PREFIXES=anti bi bio co counter de ex geo hyper inter intra macro mega micro mid mini \
+	multi neo non over post pre pro pseudo psycho quasi re self semi socio sub super tri \
+	ultra un under
+# But a common word cannot be split into two other common words, as in out-side. A form that
+# ends in a particle can: set-up, take-over.
+UNSPLIT_COUNT=300000
+UNSPLIT_PART_COUNT=1000000
+.generated/split-words.txt: weights/google-books.tsv $(GENDIR)
+	$(AM_V_GEN)$(AWK) -F'\t' -v least=$(UNSPLIT_COUNT) -v least_part=$(UNSPLIT_PART_COUNT) \
+		-v prefixes="$(JOIN_PREFIXES)" ' \
+		BEGIN { \
+			n = split(prefixes, list, " "); for (i = 1; i <= n; i++) prefix[list[i]]; \
+			n = split("away back by down in off on out over up", list, " "); \
+			for (i = 1; i <= n; i++) particle[list[i]]; \
+			n = split("here in on there through up where with", list, " "); \
+			for (i = 1; i <= n; i++) preposition[list[i]] \
+		} \
+		{ count[$$1] = $$2 + $$3 } \
+		END { \
+			for (word in count) if (count[word] >= least && word ~ /^[a-z]+$$/) \
+				for (i = 2; i <= length(word) - 2; i++) { \
+					left = substr(word, 1, i); right = substr(word, i + 1); \
+					if (count[left] >= least_part && count[right] >= least_part && \
+							!(left in prefix) && (!(right in particle) || left in preposition)) \
+						print left "-" right \
+				} \
+		}' $< | LC_ALL=C sort > $@
+.generated/split-words.%.hfst: .generated/split-words.txt .generated/words.%.lexicon.hfst
+	$(AM_V_STR2FST)$(HFST_STRINGS2FST) $(HFST_FLAGS) -j --format=openfst-tropical $< \
+		| $(HFST_MINIMIZE) -o $@.all
+	$(AM_V_RGX2FST)echo "~[ @\"$@.all\" - @\".generated/words.$*.lexicon.hfst\" ]" \
+		| $(HFST_REGEXP2FST) $(HFST_FLAGS) --format=openfst-tropical -o $@
+	$(AM_V_at)rm -f $@.all
+
+$(EN_VARIANTS:%=.generated/words.%.joined.hfst): \
+.generated/words.%.joined.hfst: .generated/words.%.weighted.hfst .generated/split-words.%.hfst
+	$(AM_V_GEN)$(HFST_FST2TXT) $< | $(AWK) -F'\t' -v OFS='\t' \
+		-v join=$(JOIN_WEIGHT) -v prefixes="$(JOIN_PREFIXES)" ' \
+		{ print } \
+		$$1 > last { last = $$1 + 0 } \
+		NF > 2 && $$2 > last { last = $$2 + 0 } \
+		NF <= 2 { print $$1, 0, "-", "-", $$2 + join } \
+		END { \
+			n = split(prefixes, prefix, " "); \
+			for (p = 1; p <= n; p++) { \
+				from = 0; cost = join; \
+				for (i = 1; i <= length(prefix[p]); i++) { \
+					letter = substr(prefix[p], i, 1); \
+					print from, ++last, letter, letter, cost; \
+					from = last; cost = 0 \
+				} \
+				print from, 0, "-", "-", 0 \
+			} \
+		}' \
+		| $(HFST_TXT2FST) --format=openfst-tropical \
+		| $(HFST_COMPOSE) - .generated/split-words.$*.hfst -o $@
+
+$(EN_VARIANTS:%=.generated/acceptor.%.hfst): \
+.generated/acceptor.%.hfst: .generated/words.%.joined.hfst .generated/easteregg.%.desktop.hfst
+	$(AM_V_UNION)$(HFST_DISJUNCT) $< .generated/easteregg.$*.desktop.hfst \
+		| $(HFST_PUSH_WEIGHTS) --push=initial \
+		| $(HFST_FST2FST) $(HFST_FLAGS) -f olw -o $@
+
+# Accents. The costs are for an accent that is missing or too many, for a wrong accent, and
+# for a wrong vowel.
+ACCENT_WEIGHT=2
+WRONG_ACCENT_WEIGHT=3
+WRONG_VOWEL_WEIGHT=8
+.generated/accents.hfst: accents.default.txt .generated/anystar.hfst
+	$(AM_V_STR2FST)$(AWK) -F'\t' ' \
+		/^#/ { next } \
+		{ \
+			n = split($$2, accented, " "); \
+			for (i = 1; i <= n; i++) { \
+				print $$1 ":" accented[i] "\t$(ACCENT_WEIGHT)"; \
+				print accented[i] ":" $$1 "\t$(ACCENT_WEIGHT)"; \
+				for (j = 1; j <= n; j++) if (i != j) \
+					print accented[i] ":" accented[j] "\t$(WRONG_ACCENT_WEIGHT)"; \
+				if ($$1 ~ /^[aeiouy]$$/) \
+					for (v = split("a e i o u y", vowel, " "); v > 0; v--) if (vowel[v] != $$1) \
+						print vowel[v] ":" accented[i] "\t$(WRONG_VOWEL_WEIGHT)" \
+			} \
+		}' $< \
+		| $(HFST_STRINGS2FST) $(HFST_FLAGS) -j --format=openfst-tropical \
+		| $(HFST_CONCATENATE) .generated/anystar.hfst - \
+		| $(HFST_CONCATENATE) - .generated/anystar.hfst -o $@
+
+# Two letters that change places. USE_SWAPS does the same, but makes the error model ten
+# times as large.
+SWAP_WEIGHT=6.5
+.generated/swaps.hfst: editdist.default.txt .generated/anystar.hfst
+	$(AM_V_STR2FST)$(AWK) ' \
+		/^@@/ { exit } \
+		/^[a-z'\''-]/ { letter[++n] = $$1 } \
+		END { \
+			for (i = 1; i <= n; i++) for (j = 1; j <= n; j++) if (i != j) \
+				print letter[i] letter[j] ":" letter[j] letter[i] "\t$(SWAP_WEIGHT)" \
+		}' $< \
+		| $(HFST_STRINGS2FST) $(HFST_FLAGS) -j --format=openfst-tropical \
+		| $(HFST_CONCATENATE) .generated/anystar.hfst - \
+		| $(HFST_CONCATENATE) - .generated/anystar.hfst -o $@
+
+# A misspelling can have EDIT_DISTANCE mistakes of any kind, or three common ones, which are
+# in strings.default.txt and accents.default.txt. Three of any kind take ten times as long.
+.generated/common-mistakes.hfst: .generated/strings.all.default.desktop.hfst \
+				.generated/accents.hfst
+	$(AM_V_UNION)$(HFST_DISJUNCT) $^ -o $@
+.generated/editdist.all.default.desktop.hfst: .generated/common-mistakes.hfst \
+				.generated/swaps.hfst .generated/editdist.default.hfst
+	$(AM_V_UNION)$(HFST_DISJUNCT) $< .generated/swaps.hfst \
+		| $(HFST_DISJUNCT) - .generated/editdist.default.hfst \
+		| $(HFST_REPEAT) -f 1 -t $(EDIT_DISTANCE) -o $@.any
+	$(AM_V_UNION)$(HFST_REPEAT) -f 3 -t 3 $< \
+		| $(HFST_DISJUNCT) $@.any - -o $@
+	$(AM_V_at)rm -f $@.any
+
+# The spellers of the areas have the same error model, and only differ in the version that
+# they give for the word nuvviDspeller:
+AREA_WORDS_FILES=$(AREAS:%=words.%.txt)
+$(AREA_WORDS_FILES): words.default.txt
+	$(AM_V_CP)cp -f $< $@
+
+# The rule in giella-core determinises the error model, which makes this one 40 times as large.
+$(EN_VARIANTS:%=.generated/errmodel.%.hfst): \
+.generated/errmodel.%.hfst: .generated/words.%.desktop.hfst $(MAYBE_WORDS2EMOJIS) \
+				.generated/editdist.all.default.desktop.hfst
+	$(AM_V_UNION)$(HFST_DISJUNCT) $< $(MAYBE_WORDS2EMOJIS) \
+		| $(HFST_DISJUNCT) - .generated/editdist.all.default.desktop.hfst \
+		| $(HFST_PUSH_WEIGHTS) --push=initial \
+		| $(HFST_FST2FST) $(HFST_FLAGS) -f olw -o $@
+
+### End Local build rules ###
 
 # vim: set ft=automake:

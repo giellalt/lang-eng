@@ -1,1 +1,1 @@
-tärkeitä sanamuotoja ovat kissa, koira, kala ja olut.
+The spellers do not use this text. Their word counts are in google-books.tsv.
