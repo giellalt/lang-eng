@@ -1,16 +1,122 @@
 !! Verb inflection
 !  ---------------
-!! The English language verbs inflect in persons.
+!! English verbs inflect for tense, for the third person singular, and have
+!! two participles and a gerund. The stems choose one of these lexicons. Each
+!! class has a variant without the past forms (`_PRS`) and one without the past
+!! and -ing forms (`_FIN`), for verbs whose other forms are listed as stems.
 
-LEXICON Persons
-+V+1sg:en   #   ;
-+V+2sg:et   #   ;
-+V+3sg:e    #   ;
-+V+1pl:ien  #   ;
-+V+2pl:iet  #   ;
-+V+3pl:iet  #   ;
-+V+inf:0    #   ;
-#:0   Nouns   ;
+LEXICON V_WALK   !!= * @CODE@ *walk, walks, walked, walking*
+ V_WALK_PRS ;
+ :%>ed V_PAST ;
+LEXICON V_WALK_PRS
+ V_WALK_FIN ;
+ :%>ing V_ING ;
+LEXICON V_WALK_FIN
+ V_BASE ;
+ :%>s V_SG3 ;
+
+LEXICON V_PASS   !!= * @CODE@ *pass, passes, passed, passing*
+ V_PASS_PRS ;
+ :%>ed V_PAST ;
+LEXICON V_PASS_PRS
+ V_PASS_FIN ;
+ :%>ing V_ING ;
+LEXICON V_PASS_FIN
+ V_BASE ;
+ :%>es V_SG3 ;
+
+LEXICON V_BAKE   !!= * @CODE@ *bake, bakes, baked, baking*
+ V_BAKE_PRS ;
+ :%>d V_PAST ;
+LEXICON V_BAKE_PRS
+ V_BAKE_FIN ;
+ :%^EDEL%>ing V_ING ;
+LEXICON V_BAKE_FIN
+ V_BASE ;
+ :%>s V_SG3 ;
+
+LEXICON V_AGREE   !!= * @CODE@ *agree, agrees, agreed, agreeing*
+ V_AGREE_PRS ;
+ :%>d V_PAST ;
+LEXICON V_AGREE_PRS
+ V_AGREE_FIN ;
+ :%>ing V_ING ;
+LEXICON V_AGREE_FIN
+ V_BASE ;
+ :%>s V_SG3 ;
+
+LEXICON V_CARRY   !!= * @CODE@ *carry, carries, carried, carrying*
+ V_CARRY_PRS ;
+ :%^Y2I%>ed V_PAST ;
+LEXICON V_CARRY_PRS
+ V_CARRY_FIN ;
+ :%>ing V_ING ;
+LEXICON V_CARRY_FIN
+ V_BASE ;
+ :%^Y2I%>es V_SG3 ;
+
+LEXICON V_STOP   !!= * @CODE@ *stop, stops, stopped, stopping*
+ V_STOP_PRS ;
+ :%^C2CC%>ed V_PAST ;
+LEXICON V_STOP_PRS
+ V_STOP_FIN ;
+ :%^C2CC%>ing V_ING ;
+LEXICON V_STOP_FIN
+ V_BASE ;
+ :%>s V_SG3 ;
+
+LEXICON V_WHIZ   !!= * @CODE@ *whiz, whizzes, whizzed, whizzing*
+ V_WHIZ_PRS ;
+ :%^C2CC%>ed V_PAST ;
+LEXICON V_WHIZ_PRS
+ V_WHIZ_FIN ;
+ :%^C2CC%>ing V_ING ;
+LEXICON V_WHIZ_FIN
+ V_BASE ;
+ :%^C2CC%>es V_SG3 ;
+
+!! These give the tags of a single form, also for forms listed as stems:
+
+LEXICON V_BASE    !!= * @CODE@ infinitive, imperative and present
+           V_INF ;
++Ind+Prs:  # ;
+
+LEXICON V_INF     !!= * @CODE@ infinitive and imperative
++Inf:      # ;
++Imprt:    # ;
+
+LEXICON V_SG3     !!= * @CODE@ *walks, has, is*
++Ind+Prs+Sg3:  # ;
+
+LEXICON V_PAST    !!= * @CODE@ past and participle alike: *walked, made*
+ V_PRT ;
+ V_PRFPRC ;
+
+LEXICON V_PRT     !!= * @CODE@ *gave*
++Ind+Prt:  # ;
+
+LEXICON V_PRFPRC  !!= * @CODE@ *given*
++PrfPrc:   # ;
+
+LEXICON V_ING     !!= * @CODE@ *walking*
++PrsPrc:   # ;
++Ger:      # ;
+
+!! *Be* has more forms than other verbs:
+
+LEXICON V_AM
++Ind+Prs+Sg1:  # ;
+
+LEXICON V_ARE
++Ind+Prs+Sg2:  # ;
++Ind+Prs+Pl:   # ;
+
+LEXICON V_WAS
++Ind+Prt+Sg1:  # ;
++Ind+Prt+Sg3:  # ;
+
+LEXICON V_WERE
++Ind+Prt+Sg2:  # ;
++Ind+Prt+Pl:   # ;
 
 ! vim: set ft=xfst-lexc:
-

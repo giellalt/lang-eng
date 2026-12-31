@@ -1,15 +1,30 @@
 !! Noun inflection
 !  ---------------
-!! The English language nouns inflect in cases.
+!! English nouns inflect for number, and take a genitive clitic.
+!! The stems choose one of these continuation lexicons.
 
-LEXICON Cases
-+N+sg+nom:0     #   ;
-+N+pl+nom:i     #   ;
-+N+sg+loc:as    #   ;
-+N+pl+loc:ias   #   ;
-+N+sg+acc:at    #   ;
-+N+pl+acc:iat   #   ;
-#:0   Nouns   ;
+LEXICON N_DOG   !!= * @CODE@ *dog, dogs*
+                   N_SG   ;
+           :%>s    N_PL_S ;
+
+LEXICON N_BUS   !!= * @CODE@ *bus, buses*
+                   N_SG   ;
+           :%>es   N_PL_S ;
+
+LEXICON N_CITY  !!= * @CODE@ *city, cities*
+                   N_SG   ;
+      :%^Y2I%>es   N_PL_S ;
+
+LEXICON N_SG    !!= * @CODE@ the singular forms only
++Sg+Nom:           # ;
++Sg+Gen:%>'s       # ;
+
+LEXICON N_PL_S  !!= * @CODE@ the plural forms of a plural in -s
++Pl+Nom:           # ;
++Pl+Gen:%>'        # ;
+
+LEXICON N_PL    !!= * @CODE@ the plural forms of other plurals: *children*
++Pl+Nom:           # ;
++Pl+Gen:%>'s       # ;
 
 ! vim: set ft=xfst-lexc:
-

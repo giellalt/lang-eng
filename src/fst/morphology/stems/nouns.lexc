@@ -3,6 +3,5 @@
 !! Nouns in the English language are things.
 
 LEXICON Nouns
-noun    Cases   ;
 
 ! vim: set ft=xfst-lexc:

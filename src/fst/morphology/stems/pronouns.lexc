@@ -3,6 +3,5 @@
 !! Pronouns in the English language are references to things.
 
 LEXICON Pronouns
-pronoun    Cases   ;
 
 ! vim: set ft=xfst-lexc:

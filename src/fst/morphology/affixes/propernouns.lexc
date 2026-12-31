@@ -1,16 +1,8 @@
 !! Proper noun inflection
 !  ----------------------
-!! The English language proper nouns inflect in the same cases as regular
-!! nouns, but with a colon (':') as separator.
+!! English proper nouns inflect like other nouns: *Boeing, Boeings, Boeing's*.
 
-LEXICON ProperNounCases
-+N+Prop:%:   Cases  ;
-+N+Prop:%:   Cases  ;
-+N+Prop:%:   Cases  ;
-+N+Prop:%:   Cases  ;
-+N+Prop:%:   Cases  ;
-+N+Prop:%:   Cases  ;
-        -    Nouns  ;
+LEXICON PROP
++N+Prop:   N_DOG ;
 
 ! vim: set ft=xfst-lexc:
-

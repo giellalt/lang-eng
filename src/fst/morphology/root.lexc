@@ -71,25 +71,31 @@ Multichar_Symbols  !!≈ # Definitions for @CODE@
  +Qst +Foc
 
 
-!! Semantics are classified with
- +Mal +Fem +Sur 
- +Plc 
- +Org
- +Obj
- +Ani
- +Hum
- +Plant
- +Group
- +Time 
- +Txt
- +Route
- +Measr 
- +Wthr
- +Build 
- +Edu
- +Veh
- +Clth
-
+!! Semantics are classified with these tags. On nouns and adverbs from Open English
+!! Wordnet they are the lexicographer files of all senses, in sense order:
+ +Sem/Act        !!= * @CODE@ = Activity
+ +Sem/Ani        !!= * @CODE@ = Animate
+ +Sem/Body       !!= * @CODE@ = Bodypart
+ +Sem/Event      !!= * @CODE@ = Event
+ +Sem/Feat       !!= * @CODE@ = Feature
+ +Sem/Food       !!= * @CODE@ = Food
+ +Sem/Geom       !!= * @CODE@ = Geometrical object
+ +Sem/Group      !!= * @CODE@ = Animal or human group
+ +Sem/Hum        !!= * @CODE@ = Human
+ +Sem/Measr      !!= * @CODE@ = Measure
+ +Sem/Money      !!= * @CODE@ = Has to do with money
+ +Sem/Obj        !!= * @CODE@ = Object
+ +Sem/Perc-cogn  !!= * @CODE@ = Cognitive perception
+ +Sem/Perc-emo   !!= * @CODE@ = Emotional perception
+ +Sem/Perc-psych !!= * @CODE@ = Psychological perception
+ +Sem/Plant      !!= * @CODE@ = Plant
+ +Sem/Plc        !!= * @CODE@ = Place
+ +Sem/Process    !!= * @CODE@ = Process
+ +Sem/Prod-ling  !!= * @CODE@ = Linguistic product
+ +Sem/Rel        !!= * @CODE@ = Relation
+ +Sem/State      !!= * @CODE@ = State
+ +Sem/Substnc    !!= * @CODE@ = Substance
+ +Sem/Time       !!= * @CODE@ = Time
 
 !! Derivations are classified under the morphophonetic form of the suffix, the
 !! source and target part-of-speech.
@@ -105,7 +111,8 @@ Multichar_Symbols  !!≈ # Definitions for @CODE@
 
 !! And following triggers to control variation
 %^C2CC 		 !!= * @CODE@ used with adjectives and verbs to double consonant
-%^Y2I		 !!= * @CODE@ y:i in adjectives and nouns
+%^Y2I		 !!= * @CODE@ y:i in adjectives, nouns and verbs
+%^EDEL		 !!= * @CODE@ deletes e before -ing
 
 !! ## Flag diacritics
 !! We have manually optimised the structure of our lexicon using following
