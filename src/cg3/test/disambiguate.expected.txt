@@ -822,3 +822,34 @@ list	"list" N Sg Nom
 is	"be" V TV IV Ind Prs Sg3
 long	"long" A
 .	"." CLB
+# A nut fell out of the box. Move it a little. The pipe is a little hot. Add a little hot oil. There is too much hot oil.
+A	"a" Det Art Indef Sg
+nut	"nut" N Sg Nom
+fell	"fall" V TV IV Ind Prt
+out	"out" Adv
+of	"of" Pr
+the	"the" Det Art Def
+box	"box" N Sg Nom
+.	"." CLB
+Move	"move" V TV IV Imprt
+it	"it" Pron Pers Sg3 Neu Acc
+a little	"a little" Adv
+.	"." CLB
+The	"the" Det Art Def
+pipe	"pipe" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+a little	"a little" Adv
+hot	"hot" A
+.	"." CLB
+Add	"add" V TV IV Imprt
+a little	"a little" Det Indef
+hot	"hot" A
+oil	"oil" N Sg Nom
+.	"." CLB
+There	"there" Pron Expl
+is	"be" V TV IV Ind Prs Sg3
+too	"too" Adv
+much	"much" Det Indef
+hot	"hot" A
+oil	"oil" N Sg Nom
+.	"." CLB
