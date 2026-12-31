@@ -1,0 +1,11 @@
+[package]
+name = "ngram-counts"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Reduces the Google Books 1-grams to counts for the words of the English spellers"
+
+[dependencies]
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+
+[workspace]
