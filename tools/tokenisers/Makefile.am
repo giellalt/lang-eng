@@ -30,6 +30,12 @@ GENRSRCS:=
 #################################################
 #### Add language-specific build rules here: ####
 
+# Both tokenisers include this file:
+tokeniser-disamb-gt-desc.pmhfst tokeniser-gramcheck-gt-desc.pmhfst: \
+	tokeniser-common.pmscript
+
+EXTRA_DIST=tokeniser-common.pmscript
+
 ##################################################################
 #### END: Add local processing instructions ABOVE this line ######
 ##################################################################

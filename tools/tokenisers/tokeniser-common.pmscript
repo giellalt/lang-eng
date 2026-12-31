@@ -1,0 +1,158 @@
+!! # Tokenisation shared by the English tokenisers
+!!
+!! The including script defines `lexmorph`, the analyser, before it includes
+!! this file, and ends with `regex token ;`.
+!!
+!! What it does beyond longest match of the words in the lexicon:
+!!
+!! * Entries of several words (*circuit breaker*, *take off*) are given both as
+!!   one token and word by word. `mwe-dis.cg3` chooses, and `cg-mwesplit` splits.
+!! * A word in capitals gets the readings of the word in lower case.
+!! * The full stop of an abbreviation belongs to it, unless it also ends the
+!!   sentence. Then the abbreviation is one token and the full stop another.
+!! * A unit can follow a number without a space: *5mm*, *30°C*.
+!! * An unknown compound with a hyphen gets the reading of its last part, with
+!!   the tag `Cmp/Hyph`: *power-turbine*, *5-mm*.
+!! * A number, letter or bullet that starts a line is a list marker, `List`.
+!! * An empty line is a token of its own, `"¶" CLB`, so that the grammars see
+!!   where a paragraph ends. `divvun-runtime` gives the tokeniser every line
+!!   with its newline. `hfst-tokenise` does not, so there the token is missing.
+
+! ---- Characters ----
+
+!! Characters that can stand next to a word without a space:
+Define punctchar       Punct|
+                       {„}|{“}|{”}|{…}|{‚}|{‘}|{’}|
+                       {–}|{—}|{­}|{_}|{<}|{>}|{«}|{»}|
+                       {@}|{'}|{‹}|{›}|{➤}|{•}|{●}|{﻿}|{❡}|{¶}|
+                       {°}|{±}|{×}|{→}|{−}|{≤}|{≥}|{≈}|{™}|{®}|{©} ;
+
+Define space           Whitespace | Lst({           ​‌‍  ⁠}) ;
+Define blank           space | punctchar ;
+
+Define digit           "0-9" ;
+Define lower           "a-z" ;
+Define upper           "A-Z" ;
+
+!! The letters of unknown words:
+Define letter          lower | upper
+       | Lst({àáâãāăȧäảåǎąæǽèéêẽēĕėëẻěęìíîĩīĭïỉǐįòóôõōŏȯöỏőǒǫøœùúûũūŭüủůűǔųýŷỹȳÿÀÁÂÃĀĂȦÄẢÅǍĄÆǼÈÉÊẼĒĔĖËẺĚĘÌÍÎĨĪĬİÏỈǏĮÒÓÔÕŌŎȮÖỎŐǑǪØŒÙÚÛŨŪŬÜỦŮŰǓŲÝŶỸȲŸšžčđðíŋňŧñńçşğłŠŽČĐÐÍŊŇŦÑŃÇŞĞŁß})
+       | Lst({αβγδεθλμµπρσφψωΔΣΩ}) ;
+Define wordchar        letter | digit ;
+
+! ---- Capitals and apostrophes ----
+
+Define fold [ ?
+    | "A":"a" | "B":"b" | "C":"c" | "D":"d" | "E":"e" | "F":"f" | "G":"g"
+    | "H":"h" | "I":"i" | "J":"j" | "K":"k" | "L":"l" | "M":"m" | "N":"n"
+    | "O":"o" | "P":"p" | "Q":"q" | "R":"r" | "S":"s" | "T":"t" | "U":"u"
+    | "V":"v" | "W":"w" | "X":"x" | "Y":"y" | "Z":"z" | "’":"'" ] ;
+Define foldword [ fold - [ " ":? ] ] ;
+
+! ---- Words in the lexicon ----
+
+Define marks [ "@PMATCH_BACKTRACK@" | "@PMATCH_INPUT_MARK@" ] ;
+
+!! One word:
+Define oneword     [ foldword* .o. lexmorph ] ;
+!! Several, with the marks that make hfst-tokenise split them as well:
+Define severalwords [ [ foldword+ [ " " 0:"@PMATCH_BACKTRACK@" 0:"@PMATCH_INPUT_MARK@" foldword+ ]+ ]
+                      .o. [ lexmorph / marks ] ] ;
+
+Define nodot       [ [ ?* [ ? - "." ] ] .o. oneword ] ;
+Define punctuation [ punctchar+ .o. lexmorph ] ;
+
+Define word [ Ins(nodot) | Ins(severalwords) ] LC([blank | #]) RC([blank | #]) ;
+
+! ---- Numbers and units ----
+
+Define unitname [ {mm} | {cm} | {m} | {km} | {in} | {ft} | {yd} | {mi}
+                | {mg} | {g} | {kg} | {t} | {oz} | {lb} | {lbs} | {ml} | {mL} | {l} | {L}
+                | {Pa} | {kPa} | {MPa} | {hPa} | {mbar} | {bar} | {psi} | {psig} | {psia}
+                | {N} | {kN} | {Nm} | {J} | {kJ} | {W} | {kW} | {MW} | {V} | {mV} | {kV}
+                | {A} | {mA} | {Hz} | {kHz} | {MHz} | {GHz} | {dB} | {Ω} | {kΩ}
+                | {°C} | {°F} | {°} | {C} | {F} | {K} | {deg}
+                | {s} | {sec} | {ms} | {min} | {h} | {hr} | {rpm} | {kt} | {kts}
+                | {B} | {kB} | {KB} | {MB} | {GB} | {TB} | {KiB} | {MiB} | {GiB} | {x} ] ;
+
+!! Units and unit abbreviations that the lexicon does not have:
+Define measure 0:" N" 0:" ABBR" 0:" Sem/Measr" ;
+Define extraunit [ {Nm} | {N·m} | {N-m} | {lbf-in} | {lbf-ft} | {lbf.in} | {lbf.ft}
+                 | {in-lb} | {ft-lb} | {in.-lb} | {ft.-lb} | {MPa} | {kPa} | {psig} | {psia}
+                 | {VDC} | {VAC} | {Ω} | {kΩ} | {μm} | {µm} | {deg} | {DEG}:{deg}
+                 | {kt} | {kts}:{kt} | {sec} | {hr} | {KiB} | {MiB} | {GiB}
+                 | {gpm} | {GPM}:{gpm} | {ppm} | {PPM}:{ppm} ] measure ;
+
+Define number   [ [ [ digit | "." | "," | "-" | "−" | "–" | "+" | "±" | "/" ]+
+                  ( [ letter letter ] ) ] .o. lexmorph ] ;
+Define numberword number LC([blank | #])
+                         RC([blank | # | [ unitname [ blank | # ] ] ]) ;
+Define unitword [ [ unitname .o. lexmorph ] | extraunit ] LC(digit) RC([blank | #]) ;
+Define unitalone extraunit LC([blank | #]) RC([blank | #]) ;
+
+! ---- Abbreviations with a full stop ----
+
+Define dotted   [ [ [ ? - " " ]+ "." ] .o. oneword ] ;
+Define undotted [ [ [ ? - " " ]+ 0:"." ] .o. oneword ] ;
+
+!! These never end a sentence:
+Define openabbr [ [ {e.g.} | {i.e.} | {cf.} | {viz.} | {vs.} | {mr.} | {mrs.} | {ms.} | {dr.}
+                  | {E.G.} | {I.E.} | {Mr.} | {Mrs.} | {Ms.} | {Dr.} ] .o. oneword ] ;
+!! These stand before a number: *No. 1*, *Fig. 3*. Before anything else the
+!! full stop ends the sentence.
+Define refname [ {fig.} | {figs.} | {no.} | {nos.} | {sec.} | {sect.} | {para.} | {paras.}
+               | {ref.} | {refs.} | {ch.} | {chap.} | {vol.} | {p.} | {pp.} | {eq.} | {tab.}
+               | {app.} | {art.} | {item.} | {ser.} | {rev.} | {ver.} ] ;
+Define refabbr [ [ foldword+ .o. refname ] 0:" N" 0:" ABBR" ]
+               RC(space+ ( "(" ) digit) ;
+!! These stand before a number or a lower-case word: *approx. 5 mm*.
+Define measureabbr [ [ foldword+ .o. [ {approx.} | {max.} | {min.} | {incl.} | {excl.}
+                                     | {dia.} | {qty.} | {temp.} | {est.} ] ]
+                     0:" A" 0:" ABBR" ]
+               RC(space+ [ digit | lower ]) ;
+!! All others keep the full stop inside a sentence, and give it up at the end.
+Define endofsentence [ # | [ space+ # ] | [ space+ upper ] | [ punctchar - Lst({,;:)-}) ] ] ;
+Define otherabbr dotted RC([ Lst({,;:)-}) | [ space+ [ lower | digit | "(" ] ] ]) ;
+Define finalabbr undotted RC([ "." endofsentence ]) ;
+
+Define abbreviation [ openabbr | refabbr | measureabbr | otherabbr | finalabbr ]
+                    LC([blank | #]) ;
+
+! ---- Compounds with a hyphen ----
+
+Define foldchar [ wordchar | "A":"a" | "B":"b" | "C":"c" | "D":"d" | "E":"e" | "F":"f"
+    | "G":"g" | "H":"h" | "I":"i" | "J":"j" | "K":"k" | "L":"l" | "M":"m" | "N":"n"
+    | "O":"o" | "P":"p" | "Q":"q" | "R":"r" | "S":"s" | "T":"t" | "U":"u"
+    | "V":"v" | "W":"w" | "X":"x" | "Y":"y" | "Z":"z" ] ;
+Define firstpart [ [ lower | digit | "A":"a" | "B":"b" | "C":"c" | "D":"d" | "E":"e" | "F":"f"
+    | "G":"g" | "H":"h" | "I":"i" | "J":"j" | "K":"k" | "L":"l" | "M":"m" | "N":"n"
+    | "O":"o" | "P":"p" | "Q":"q" | "R":"r" | "S":"s" | "T":"t" | "U":"u"
+    | "V":"v" | "W":"w" | "X":"x" | "Y":"y" | "Z":"z" ]+ ( "." digit+ ) "-" ]+ ;
+Define compound [ firstpart Ins(nodot) 0:" Cmp/Hyph" ] LC([blank | #]) RC([blank | #]) ;
+
+! ---- List markers ----
+
+Define roman [ "i" | "v" | "x" | "I" | "V" | "X" ] ;
+Define marker [ [ digit ( digit ) ( digit ) | letter | roman+ ] [ "." | ")" ]
+              | "(" [ digit ( digit ) | letter | roman+ ] ")"
+              | [ digit+ "." ]+ digit+ ( "." )
+              | "-" | "–" | "—" | "•" | "●" | "·" | "*" | "+" ] ;
+Define listmarker [ marker 0:" List" 0:" CLB" ] LC(# " "*) RC(space) ;
+
+! ---- Empty lines ----
+
+! Do not write this with a newline in quotes: once the script holds that symbol,
+! hfst-pmatch2fst (0.1.0) makes a tokeniser that skips words such as *DO* and
+! *NOT*.
+Define emptyline [ Whitespace:"¶" 0:" CLB" ] LC(#) RC(#) ;
+
+! ---- Unknown words ----
+
+Define joiner [ "'" | "’" | "-" | "_" | ":" ] ;
+! Not a number with its unit, which is two tokens:
+Define alphaword [ wordchar+ [ [ joiner | "." ] wordchar+ ]* ]
+                 - [ [ digit | "." | "," ]+ unitname ] ;
+Define unknownword [alphaword].u 0:" ??"::280284 LC([blank | #]) RC([blank | #]) ;
+
+Define token [ word | numberword | unitword | unitalone | abbreviation | punctuation
+             | compound | listmarker | emptyline | unknownword | Ins(urlword) ] EndTag(token) ;
