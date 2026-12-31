@@ -3,54 +3,54 @@
     "held-out": {
       "pairs": 740,
       "missing": 2,
-      "accepted": 221,
+      "accepted": 220,
       "first": 410,
       "first-five": 468,
-      "first-ten": 478
+      "first-ten": 480
     },
     "tuning": {
-      "pairs": 3182,
-      "missing": 8,
-      "accepted": 1096,
-      "first": 1594,
-      "first-five": 1862,
-      "first-ten": 1921
+      "pairs": 3181,
+      "missing": 6,
+      "accepted": 1087,
+      "first": 1598,
+      "first-five": 1870,
+      "first-ten": 1930
     }
   },
   "en-001": {
     "held-out": {
       "pairs": 740,
       "missing": 2,
-      "accepted": 218,
+      "accepted": 217,
       "first": 421,
       "first-five": 472,
-      "first-ten": 479
+      "first-ten": 480
     },
     "tuning": {
-      "pairs": 3182,
-      "missing": 8,
-      "accepted": 1068,
-      "first": 1628,
-      "first-five": 1887,
-      "first-ten": 1955
+      "pairs": 3181,
+      "missing": 6,
+      "accepted": 1059,
+      "first": 1637,
+      "first-five": 1895,
+      "first-ten": 1963
     }
   },
   "en-US": {
     "held-out": {
       "pairs": 740,
       "missing": 19,
-      "accepted": 213,
-      "first": 409,
+      "accepted": 212,
+      "first": 408,
       "first-five": 450,
       "first-ten": 470
     },
     "tuning": {
-      "pairs": 3182,
-      "missing": 71,
-      "accepted": 1054,
-      "first": 1581,
-      "first-five": 1842,
-      "first-ten": 1903
+      "pairs": 3181,
+      "missing": 69,
+      "accepted": 1045,
+      "first": 1586,
+      "first-five": 1850,
+      "first-ten": 1912
     }
   }
 }
