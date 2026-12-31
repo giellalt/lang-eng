@@ -853,3 +853,243 @@ much	"much" Det Indef
 hot	"hot" A
 oil	"oil" N Sg Nom
 .	"." CLB
+# Reading the manual is easy. Mark the hole. Bill the customer. Will you go? Rock the boat.
+Reading	"read" V TV IV Ger
+the	"the" Det Art Def
+manual	"manual" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+easy	"easy" A
+.	"." CLB
+Mark	"mark" V TV IV Imprt
+the	"the" Det Art Def
+hole	"hole" N Sg Nom
+.	"." CLB
+Bill	"bill" V TV Imprt
+the	"the" Det Art Def
+customer	"customer" N Sg Nom
+.	"." CLB
+Will	"will" V Mod Ind Prs
+you	"you" Pron Pers Sg2 Acc | "you" Pron Pers Sg2 Nom
+go	"go" V TV IV Inf
+?	"?" CLB
+Rock	"rock" V TV IV Imprt
+the	"the" Det Art Def
+boat	"boat" N Sg Nom
+.	"." CLB
+# Bath
+Bath	"bath" N Sg Nom
+# YOU MAY GO. SET THE KEY TO ON. CLEAN THE BATH.
+YOU	"you" Pron Pers Sg2 Nom
+MAY	"may" V Mod Ind Prs
+GO	"go" V TV IV Inf
+.	"." CLB
+SET	"set" V TV IV Imprt
+THE	"the" Det Art Def
+KEY	"key" N Sg Nom
+TO	"to" Pr
+ON	"on" Adv
+.	"." CLB
+CLEAN	"clean" V TV IV Imprt
+THE	"the" Det Art Def
+BATH	"bath" N Sg Nom
+.	"." CLB
+# Here is the pump. Set screws are loose. Superior surfaces are clean. Nice people are here.
+Here	"here" Adv
+is	"be" V TV IV Ind Prs Sg3
+the	"the" Det Art Def
+pump	"pump" N Sg Nom
+.	"." CLB
+Set	"set" A
+screws	"screw" N Pl Nom
+are	"be" V TV IV Ind Prs Pl
+loose	"loose" A
+.	"." CLB
+Superior	"superior" A
+surfaces	"surface" N Pl Nom
+are	"be" V TV IV Ind Prs Pl
+clean	"clean" A
+.	"." CLB
+Nice	"nice" A
+people	"people" N Sg Nom
+are	"be" V TV IV Ind Prs Pl
+here	"here" Adv
+.	"." CLB
+# Click the Key Button
+Click	"click" V TV IV Imprt
+the	"the" Det Art Def
+Key	"key" A
+Button	"button" N Sg Nom
+# How to Read the Key
+How	"how" Adv Interr
+to	"to" IM
+Read	"read" V TV IV Inf
+the	"the" Det Art Def
+Key	"key" A | "key" N Sg Nom
+# Each Page has a list. The Key type is new. Remove the Piston Pin. Push the KEY button.
+Each	"each" Det Indef
+Page	"page" N Sg Nom
+has	"have" V TV Ind Prs Sg3
+a	"a" Det Art Indef Sg
+list	"list" N Sg Nom
+.	"." CLB
+The	"the" Det Art Def
+Key	"key" A
+type	"type" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+new	"new" A
+.	"." CLB
+Remove	"remove" V TV Imprt
+the	"the" Det Art Def
+Piston	"piston" N Sg Nom
+Pin	"pin" N Sg Nom
+.	"." CLB
+Push	"push" V TV IV Imprt
+the	"the" Det Art Def
+KEY	"key" A
+button	"button" N Sg Nom
+.	"." CLB
+# They flew to Reading, Bath and Nice. The train to Reading was late. London's streets are wide.
+They	"they" Pron Pers Pl3 Nom
+flew	"fly" V TV IV Ind Prt
+to	"to" Pr
+Reading	"Reading" N Prop Sg Nom
+,	"," CLB
+Bath	"Bath" N Prop Sg Nom
+and	"and" CC
+Nice	"Nice" N Prop Sg Nom
+.	"." CLB
+The	"the" Det Art Def
+train	"train" N Sg Nom
+to	"to" Pr
+Reading	"Reading" N Prop Sg Nom
+was	"be" V TV IV Ind Prt Sg1 | "be" V TV IV Ind Prt Sg3
+late	"late" A
+.	"." CLB
+London's	"London" N Prop Sg Gen
+streets	"street" N Pl Nom
+are	"be" V TV IV Ind Prs Pl
+wide	"wide" A
+.	"." CLB
+# Dr. Bell met Mr. Brown in New York. He lives in Washington D.C. The city is big.
+Dr.	"Dr." N Sg Nom
+Bell	"Bell" N Prop Sg Nom
+met	"meet" V TV IV Ind Prt
+Mr.	"Mr." N Sg Nom
+Brown	"Brown" N Prop Sg Nom
+in	"in" Pr
+New York	"New York" N Prop Sg Nom
+.	"." CLB
+He	"he" Pron Pers Sg3 Msc Nom
+lives	"live" V TV IV Ind Prs Sg3
+in	"in" Pr
+Washington D.C.	"Washington D.C." N Prop Sg Nom CLBfinal
+The	"the" Det Art Def
+city	"city" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+big	"big" A
+.	"." CLB
+# Turkey and Syria are countries. Google is a company. Rome is old. James's pen and James' book are here.
+Turkey	"Turkey" N Prop Sg Nom
+and	"and" CC
+Syria	"Syria" N Prop Sg Nom
+are	"be" V TV IV Ind Prs Pl
+countries	"country" N Pl Nom
+.	"." CLB
+Google	"Google" N Prop Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+a	"a" Det Art Indef Sg
+company	"company" N Sg Nom
+.	"." CLB
+Rome	"Rome" N Prop Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+old	"old" A
+.	"." CLB
+James's	"James" N Prop Sg Gen
+pen	"pen" N Sg Nom
+and	"and" CC
+James'	"James" N Prop Sg Gen
+book	"book" N Sg Nom
+are	"be" V TV IV Ind Prs Pl
+here	"here" Adv
+.	"." CLB
+# The Romans defeated Philip V. The Alps are high. Laos is a country. The Pacific is an ocean.
+The	"the" Det Art Def
+Romans	"Roman" N Pl Nom | "roman" N Pl Nom
+defeated	"defeat" V TV Ind Prt
+Philip V	"Philip V" N Prop Sg Nom
+.	"." CLB
+The	"the" Det Art Def
+Alps	"Alps" N Prop Pl Nom
+are	"be" V TV IV Ind Prs Pl
+high	"high" A
+.	"." CLB
+Laos	"Laos" N Prop Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+a	"a" Det Art Indef Sg
+country	"country" N Sg Nom
+.	"." CLB
+The	"the" Det Art Def
+Pacific	"Pacific" N Prop Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+an	"a" Det Art Indef Sg
+ocean	"ocean" N Sg Nom
+.	"." CLB
+# He is Canadian and swims in Canadian waters. A Pacific salmon swam away.
+He	"he" Pron Pers Sg3 Msc Nom
+is	"be" V TV IV Ind Prs Sg3
+Canadian	"Canadian" A
+and	"and" CC
+swims	"swim" N Pl Nom | "swim" V TV IV Ind Prs Sg3
+in	"in" Pr
+Canadian	"Canadian" A
+waters	"water" N Pl Nom
+.	"." CLB
+A	"a" Det Art Indef Sg
+Pacific	"Pacific" A | "pacific" A
+salmon	"salmon" N Pl Nom | "salmon" N Sg Nom
+swam	"swim" V TV IV Ind Prt
+away	"away" Adv
+.	"." CLB
+# The PR is open. The ID is new. Boise, ID is a city.
+The	"the" Det Art Def
+PR	"PR" N Sg Nom | "Pr" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+open	"open" A
+.	"." CLB
+The	"the" Det Art Def
+ID	"ID" N Sg Nom | "id" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+new	"new" A
+.	"." CLB
+Boise	"Boise" N Prop Sg Nom
+,	"," CLB
+ID	"ID" N Prop Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+a	"a" Det Art Indef Sg
+city	"city" N Sg Nom
+.	"." CLB
+# Albert Einstein, Leonardo da Vinci and van der Waals were scientists. Einstein's theory is known.
+Albert Einstein	"Albert Einstein" N Prop Sg Nom
+,	"," CLB
+Leonardo da Vinci	"Leonardo da Vinci" N Prop Sg Nom
+and	"and" CC
+van der Waals	"van der Waals" N Prop Sg Nom
+were	"be" V TV IV Ind Prt Pl
+scientists	"scientist" N Pl Nom
+.	"." CLB
+Einstein's	"Einstein" N Prop Sg Gen
+theory	"theory" N Sg Nom
+is	"be" V Aux Ind Prs Sg3
+known	"know" V TV IV PrfPrc | "known" A
+.	"." CLB
+# Visit Reading. Click Here. Description of the Tree
+Visit	"visit" V TV IV Imprt
+Reading	"Reading" N Prop Sg Nom
+.	"." CLB
+Click	"click" V TV IV Imprt
+Here	"here" Adv
+.	"." CLB
+Description	"description" N Sg Nom
+of	"of" Pr
+the	"the" Det Art Def
+Tree	"tree" N Sg Nom

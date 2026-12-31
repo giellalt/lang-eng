@@ -27,7 +27,8 @@ SOFT-DELIMITERS = "<;>" ;
 SETS
 
 LIST BOS = (>>>) ;
-LIST EOS = (<<<) ;
+# But not a name with a full stop: he lives in Washington D.C.
+SET EOS = (<<<) - (Prop CLBfinal) ;
 
 # ---- Tags ----
 
@@ -187,10 +188,61 @@ LIST CAPITAL-LEMMA = "[A-Z].*"r ;
 SET LOWER-LEMMA = (*) - CAPITAL-LEMMA ;
 REMOVE:capitals CAPITAL-LEMMA - ("I") IF (0 CAPITALS) (0 LOWER-LEMMA) (-1 LONG-CAPITALS OR ("<[AI]>"r) OR Arab) ;
 REMOVE:capitals CAPITAL-LEMMA - ("I") IF (0 CAPITALS) (0 LOWER-LEMMA) (1 LONG-CAPITALS OR ("<[AI]>"r) OR Arab) ;
+
+LIST NAME-OR-WORD = "Rust" "Cargo" "Word" "Windows" "Deno" "Git" "Python" ;
+LIST TITLE = "<[A-Z][a-z].*>"r ;
+LIST SMALL = "<[a-z].*>"r ;
+LIST S-LEMMA = ".*s"r ;
+# Names of people, places, events and books. Many are words too: Reading, Key, Set.
+# Those of languages, days, months and products have rules of their own below.
+LIST OTHER-NAME = Sem/Lang Sem/Time Sem/Obj ;
+SET NAME = Prop - OTHER-NAME - NAME-OR-WORD ;
+SET WORD = LOWER-LEMMA - V ;
+# Where a capital says nothing about the word.
+SET CAPITAL-PLACE = BOS OR (CLB) - COMMA OR LEFT-MARK OR QUOTE OR (List) ;
+
+# SET, KEY: a word in capitals, and not an abbreviation like FAA.
+LIST ONE-CAPITAL-LEMMA = "[A-Z][^A-Z]+"r ;
+REMOVE:capitals-word NAME + ONE-CAPITAL-LEMMA IF (0 CAPITALS) (0 LOWER-LEMMA) ;
+# An ID, a PR: a state has its code only after a comma, as in Boise, ID.
+SET STATE-CODE = NAME + ("[A-Z][A-Z]"r Sem/Plc) ;
+SELECT:state-code STATE-CODE IF (-1 COMMA) (-2 Prop) ;
+REMOVE:state-code STATE-CODE IF (0 (N) - Prop OR A) ;
+# Canadian waters, she is Canadian: not the river Canadian. Red cars: not Red.
+REMOVE:adjective-name NAME IF (0 A + CAPITAL-LEMMA) (1 N OR A) (NOT 1 Prop OR PARTICIPLE OR Adv) ;
+REMOVE:adjective-name NAME IF (0 A + CAPITAL-LEMMA) (-1 BE) ;
+REMOVE:adjective-name NAME IF (0 TITLE) (0 A + LOWER-LEMMA) (1 SMALL LINK 0 N LINK NOT 0 VFIN OR Adv) ;
+# The Romans: the people, not the epistle. The Philippines, Laos: one country.
+REMOVE:book-name NAME + S-LEMMA + (Sem/Txt) IF (0 (N Pl) - S-LEMMA) ;
+REMOVE:plural-of-name (N Pl) + CAPITAL-LEMMA - S-LEMMA IF (0 NAME + S-LEMMA) ;
+# Rome, Mozart: the name, not the noun for a style or for the music.
+REMOVE:capital-noun (N) + CAPITAL-LEMMA - Prop IF (0 NAME) (0 TITLE) ;
+
+# Click the Key Button: in a title other words have a capital too. Button shows it.
+REMOVE:title NAME IF (0 TITLE) (0 WORD) (1 TITLE LINK 0 LOWER-LEMMA LINK NOT 0 Prop) ;
+REMOVE:title NAME IF (0 TITLE) (0 WORD) (-1 TITLE LINK 0 LOWER-LEMMA LINK NOT 0 Prop OR (Sem/Hum) LINK NOT -1 CAPITAL-PLACE) ;
+REMOVE:title NAME IF (0 TITLE) (0 LOWER-LEMMA + Adv) (-1 TITLE LINK 0 LOWER-LEMMA LINK NOT 0 Prop) ;
+# Key Page: a line of two words without a full stop.
+SET SAME-LINE = (*) - ("¶") ;
+REMOVE:title NAME IF (0 TITLE) (0 WORD) (-1 TITLE LINK 0 LOWER-LEMMA LINK NOT 0 Prop) (NEGATE 1 SAME-LINE) ;
+# How to Read the Key: no word that a title would write small is small.
+SET SMALL-IN-TITLE = Pr OR Det OR CC OR CS OR IM OR Pron OR BE ;
+REMOVE:title-line NAME IF (0 TITLE) (0 WORD)
+    (NEGATE **-1 SMALL LINK 0 N OR V OR A LINK NOT 0 SMALL-IN-TITLE) (NEGATE **1 SMALL LINK 0 N OR V OR A LINK NOT 0 SMALL-IN-TITLE)
+    (**-1 TITLE LINK 0 LOWER-LEMMA LINK NOT 0 Prop LINK NOT -1 CAPITAL-PLACE) ;
+# Each Key, the Key type: names in the singular have no article. In a sentence that ends
+# with the Lord or the Key it is less certain, but not in a title.
+REMOVE:article-name NAME + Sg IF (0 TITLE) (0 WORD + N) (-1 DETERMINER) (NOT -1 ("the") OR THAT) ;
+REMOVE:article-name NAME + Sg IF (0 TITLE) (0 WORD + N) (-1 ("the" Det)) (1 SMALL LINK 0 N) ;
+REMOVE:article-name NAME + (Sg Sem/Hum) IF (0 TITLE) (0 WORD + N) (-1 ("the" Det)) (NEGATE 1 SAME-LINE) ;
+
 # Rust, Word: a capital inside a sentence shows the name. At the start of a
 # sentence both readings stay, but it is not a verb there: Rust is a language.
-SELECT:name Prop IF (0 ("<[A-Z][a-z].*>"r)) (NOT -1 BOS OR (CLB) - COMMA OR LEFT-MARK OR QUOTE OR (List)) ;
-LIST NAME-OR-WORD = "Rust" "Cargo" "Word" "Windows" "Deno" "Git" "Python" ;
+SELECT:name Prop IF (0 TITLE) (NOT -1 CAPITAL-PLACE) ;
+# Google is: a name that is also a verb, but no other word, before a verb.
+SELECT:name-subject Prop IF (0 TITLE) (0 LOWER-LEMMA + V) (NOT 0 WORD) (1 SURE-FINITE OR V + Sg3) ;
+# Turkey and Syria: a list of names.
+SELECT:name-list NAME IF (0 TITLE) (1 CC OR COMMA) (2 NAME LINK NOT 0 LOWER-LEMMA) ;
 REMOVE:name-verb V IF (0 NAME-OR-WORD) (NOT 1 Det OR (Pron Acc)) ;
 REMOVE:name-adjective A IF (0 NAME-OR-WORD) (NOT 1 N OR A) ;
 REMOVE:letter LOWER-LEMMA IF (0 ("<[B-HJ-Z]>"r)) (0 CAPITAL-LEMMA) ;
@@ -226,7 +278,6 @@ REMOVE:later Comp + ("later") IF (0 ("later") - Comp) ;
 # Put, set, cut: the past looks like the base form and is much rarer.
 REMOVE:same-form Prt IF (0 Inf) ;
 REMOVE:instal ("instal") IF (0 ("install")) ;
-LIST S-LEMMA = ".*s"r ;
 REMOVE:plural-lemma (N Pl) + S-LEMMA IF (0 (N Pl) - S-LEMMA) ;
 REMOVE:abbreviation (N Sg Nom) - ABBR IF (0 (N ABBR)) ;
 
