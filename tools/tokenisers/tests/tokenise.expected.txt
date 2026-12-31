@@ -9,3 +9,6 @@ Run|up|to|the|third|step|.|Type checking|is|on|.|Warm up|the|engine|.
 Open|a|pull request|.|The|primary key|is|in|the|open source|tool|.|Set|the|environment variable|.|Merge conflicts|stop|the|unit tests|.|Do|not|type|the|IP address|.
 Do|the|test|at|10|a.m.|Stop|at|6|p.m.|or|later|.|The|answer|is|no|.|Open|the|`|.drb|`|file|in|./|target|.|Use|*|.hfst|files|.
 The|license|is|LGPL-3.0-or-later|.|Drill|a|3.5-mm|hole|.
+The|package|lives|in|`|src|`|and|the|data|is|held|in|Redis|.|The|page|lives|on|GitHub|.|Think|about|SHA-1s|.
+Carry out|the|test|.|Set up|the|tool|.|Take off|the|cover|.|Turn on|a|switch|.|Put on|the|gloves|.|Fill in|the|form|.
+Set|it|up|.|Take|the|cover|off|.|Go|up|the|ladder|.|The|nut|can|fall|off|the|table|.|It|shows|each|kind|of|error|.

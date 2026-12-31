@@ -53,7 +53,12 @@ SET WHOLE-V = V + WHOLE ;
 SET WHOLE-N = N + WHOLE ;
 
 # What can start a noun phrase. A cohort that can also be a verb may not be one.
-SET NP-START = Det OR Num OR (Pron) OR N OR A ;
+# A name that the lexicon does not have starts one too, and so does code in
+# marks: it lives in Redis, it lives in `src/`.
+LIST UNKNOWN = \? ;
+LIST OPEN-MARK = "`" "“" "‘" "\"" "«" "<" ;
+LIST QUESTION-WORD = "how" "what" "which" "whether" "where" "who" "why" ;
+SET NP-START = Det OR Num OR (Pron) OR N OR A OR UNKNOWN OR OPEN-MARK OR QUESTION-WORD ;
 
 # ---- Verbs ----
 
@@ -71,7 +76,10 @@ LIST FIXED-VERB = "account for" "allow for" "attend to" "call for" "care for" "c
     "come across" "comply with" "conform to" "consist of" "cope with" "count on" "deal with"
     "depend on" "dispose of" "hook on" "look after" "look for" "look into" "make sure of" "pass over" "press on"
     "put on" "refer to" "rely on" "run into" "see to" "switch on" "take on" "top with" "try on"
-    "turn on" "turn into" "clamp on" "clip on" "screw on" "bolt on" "brush on" "snap on" "latch on" ;
+    "turn on" "turn into" "fill in" "plug in" "key in" "type in" "hand in" "clamp on" "clip on" "screw on" "bolt on" "brush on" "snap on" "latch on" ;
+
+# A movement along something: go up the ladder, fall off the table.
+LIST MOVE-ALONG = "(climb|come|drop|fall|flow|fly|go|move|roll|run|slide|slip|walk) (up|down|off|over|out)"r ;
 
 # ---- Nouns ----
 
@@ -94,10 +102,10 @@ LIST FIXED-ADVERB = "a bit" "a little" "a lot" "a great deal" "again and again" 
     "for the time being" "from time to time" "in addition" "in advance" "in all" "in any case" "in detail"
     "in effect" "in fact" "in full" "in general" "in part" "in particular" "in practice" "in principle"
     "in progress" "in short" "in the end" "in theory" "in total" "in turn" "in vain" "inside out"
-    "just as" "just then" "kind of" "more or less" "no longer" "no more" "none the less" "not at all"
+    "just as" "just then" "more or less" "no longer" "no more" "none the less" "not at all"
     "now and then" "of course" "on the contrary" "on the other hand" "on the whole" "on time" "once again"
     "once more" "one after the other" "one at a time" "one by one" "out of date" "over and over" "per se"
-    "per cent" "quite a" "side by side" "sort of" "step by step" "to a great extent" "to and fro"
+    "per cent" "quite a" "side by side" "step by step" "to a great extent" "to and fro"
     "too much" "up and down" "up to date" "upside down" "vice versa" "ad hoc" "a priori" "at stake"
     "by mistake" "by accident" "by default" "by hand" "by heart" ;
 
@@ -130,9 +138,12 @@ REMOVE:up-to WHOLE-V - UP-TO IF (0 ("[^ ]+ up"r)) (1 ("to")) ;
 # The preposition of a noun phrase: work through the list, go into the area.
 REMOVE:prep-verb V + PREP-VERB - FIXED-VERB IF (1 NP-START OR ING) (NOT 1 CC OR CS OR Pr) ;
 REMOVE:prep-verb V + PREP-VERB - FIXED-VERB IF (1 NP-START - V) ;
+REMOVE:move-along V + MOVE-ALONG IF (1 NP-START) (NOT 1 CC OR CS OR Pr) ;
 
 # ---- Nouns ----
 
+# The same for a noun that ends in a preposition: moving in step.
+REMOVE:prep-noun N + PREP-VERB IF (1 NP-START OR ING) ;
 REMOVE:number-first WHOLE-N IF (0 ("[0-9].* .*"r) OR ("(one|two|three|four|five|six|seven|eight|nine|ten) .*"r)) ;
 REMOVE:article-first WHOLE-N IF (0 ("(the|a|an) .*"r)) ;
 REMOVE:plain-adjective PLAIN-ADJECTIVE + N - NAME-WITH-ADJECTIVE ;
