@@ -22,6 +22,27 @@ Tests:
   Nouns that do not inflect like that:
     city+N+Pl+Gen: cities'
 
+  Plurals that Wordnet does not list:
+    passerby+N+Pl+Nom: passersby
+    passer-by+N+Pl+Nom: passers-by
+    bacterium+N+Pl+Nom: bacteria
+    eubacterium+N+Pl+Nom: eubacteria
+    protozoon+N+Pl+Nom: protozoa
+    electrolysis+N+Pl+Nom: electrolyses
+    x-axis+N+Pl+Nom: x-axes
+    dodecahedron+N+Pl+Nom: [dodecahedra, dodecahedrons]
+    superhero+N+Pl+Nom: superheroes
+    sawtooth+N+Pl+Nom: sawteeth
+    meatloaf+N+Pl+Nom: meatloaves
+    standby+N+Pl+Nom: standbys
+    apparatus+N+Pl+Nom: [apparatus, apparatuses]
+    mother-in-law+N+Pl+Nom: mothers-in-law
+    court-martial+N+Pl+Nom: courts-martial
+    US attorney general+N+Pl+Nom: US attorneys general
+    mongoose+N+Pl+Nom: mongooses
+    tooth+N+Pl+Nom: teeth
+    data+N+Pl+Nom: data
+
   Regular verbs:
     install+V+TV+Inf: install
     install+V+TV+Ind+Prs+Sg3: installs
