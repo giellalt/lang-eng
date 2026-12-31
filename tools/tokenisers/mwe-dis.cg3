@@ -152,7 +152,9 @@ REMOVE:move-out V + MOVE-OUT IF (1 ("of")) ;
 
 # The same for a noun that ends in a preposition: moving in step.
 REMOVE:prep-noun N + PREP-VERB IF (1 NP-START OR ING) ;
-REMOVE:number-first WHOLE-N IF (0 ("[0-9].* .*"r) OR ("(one|two|three|four|five|six|seven|eight|nine|ten) .*"r)) ;
+# 14 July is a date, but 15 May Organization is one name.
+SET NAME = (Prop) - (Sem/Time) ;
+REMOVE:number-first WHOLE-N - NAME IF (0 ("[0-9].* .*"r) OR ("(one|two|three|four|five|six|seven|eight|nine|ten) .*"r)) ;
 REMOVE:article-first WHOLE-N IF (0 ("(the|a|an) .*"r)) ;
 REMOVE:plain-adjective PLAIN-ADJECTIVE + N - NAME-WITH-ADJECTIVE ;
 # Type checking is slow: a term, unless "be" or an object shows the verb.

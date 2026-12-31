@@ -56,8 +56,11 @@ Define marks [ "@PMATCH_BACKTRACK@" | "@PMATCH_INPUT_MARK@" ] ;
 !! One word:
 Define oneword     [ foldword* .o. lexmorph ] ;
 !! Several, with the marks that make hfst-tokenise split them as well:
-Define severalwords [ [ foldword+ [ " " 0:"@PMATCH_BACKTRACK@" 0:"@PMATCH_INPUT_MARK@" foldword+ ]+ ]
-                      .o. [ lexmorph / marks ] ] ;
+Define anyseveral [ [ foldword+ [ " " 0:"@PMATCH_BACKTRACK@" 0:"@PMATCH_INPUT_MARK@" foldword+ ]+ ]
+                    .o. [ lexmorph / marks ] ] ;
+Define severalwords  [ [ ?* [ ? - "." ] ] .o. anyseveral ] ;
+!! *Washington D.C.*, *et al.*:
+Define severaldotted [ [ ?* "." ] .o. anyseveral ] ;
 
 Define nodot       [ [ ?* [ ? - "." ] ] .o. oneword ] ;
 Define punctuation [ punctchar+ .o. lexmorph ] ;
@@ -92,13 +95,15 @@ Define unitalone extraunit LC([blank | #]) RC([blank | #]) ;
 
 ! ---- Abbreviations with a full stop ----
 
-Define dotted   [ [ [ ? - " " ]+ "." ] .o. oneword ] ;
-!! At the end of a sentence "no." is the word "no" and a full stop.
-Define finaldotted [ [ [ [ ? - " " ]+ "." ] - [ [ "n" | "N" ] [ "o" | "O" ] "." ] ] .o. oneword ] ;
-
 !! These never end a sentence:
-Define openabbr [ [ {e.g.} | {i.e.} | {cf.} | {viz.} | {vs.} | {mr.} | {mrs.} | {ms.} | {dr.}
-                  | {E.G.} | {I.E.} | {Mr.} | {Mrs.} | {Ms.} | {Dr.} ] .o. oneword ] ;
+Define opentext [ {e.g.} | {i.e.} | {cf.} | {viz.} | {vs.} | {mr.} | {mrs.} | {ms.} | {dr.}
+                | {E.G.} | {I.E.} | {Mr.} | {Mrs.} | {Ms.} | {Dr.} ] ;
+Define openabbr [ opentext .o. oneword ] ;
+
+Define dotted   [ [ [ ? - " " ]+ "." ] .o. oneword ] | severaldotted ;
+!! At the end of a sentence "no." is the word "no" and a full stop.
+Define finaldotted [ [ [ [ ? - " " ]+ "." ] - [ [ "n" | "N" ] [ "o" | "O" ] "." ] - opentext ]
+                     .o. oneword ] | severaldotted ;
 !! These stand before a number: *No. 1*, *Fig. 3*. Before anything else the
 !! full stop ends the sentence.
 Define refname [ {fig.} | {figs.} | {no.} | {nos.} | {sec.} | {sect.} | {para.} | {paras.}
