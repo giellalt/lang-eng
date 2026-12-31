@@ -1,14 +1,10 @@
-# Name of the speller package in various languages.
-# The default is English + autonym:
+# Name of the speller package in various languages:
 [speller.name]
 en = "English spellchecker"
-en = "Autonym spellchecker"
 
-# Description of the speller package in various languages.
-# The default is English + autonym:
+# Description of the speller package in various languages:
 [speller.description]
 en = "A spellchecker for English, made by members of the language community, and by the Divvun and Giellatekno groups at UiT The Arctic University of Norway"
-en = "TRANSLATE: A spellchecker for English, made by members of the language community, and by the Divvun and Giellatekno groups at UiT The Arctic University of Norway"
 
 [macos]
 system_pkg_id = "no.divvun.MacDivvun.en"

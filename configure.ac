@@ -57,16 +57,16 @@ AC_SUBST([GTLANGUAGE], $GLANGUAGE)
 
 ### Speller release version (usually different from the package version,
 ### typically spellers are released more often than the language package):
-### Translate the *_NAT placeholder contents into
-### the native language of this repo.
+### The native language of this repo is English, so the *_NATIVE texts are the English
+### ones.
 ### The AC variables SPELLER_NAME_xxx and SPELLER_DESC_xxx are used in:
 ### - manifest.toml.in
 ### - tools/spellcheckers/index.*.xml.in
 AC_SUBST([SPELLERVERSION], [0.1.1])
 AC_SUBST([SPELLER_NAME_ENG], ["$GLANGUAGE spellchecker"])
-AC_SUBST([SPELLER_NAME_NATIVE], ["Autonym spellchecker"])
+AC_SUBST([SPELLER_NAME_NATIVE], [$SPELLER_NAME_ENG])
 AC_SUBST([SPELLER_DESC_ENG], ["A spellchecker for $GLANGUAGE, made by members of the language community, and by the Divvun and Giellatekno groups at UiT The Arctic University of Norway"])
-AC_SUBST([SPELLER_DESC_NATIVE], ["TRANSLATE: A spellchecker for $GLANGUAGE, made by members of the language community, and by the Divvun and Giellatekno groups at UiT The Arctic University of Norway"])
+AC_SUBST([SPELLER_DESC_NATIVE], [$SPELLER_DESC_ENG])
 
 ### Grammar checker release version (usually different from the package version,
 ### typically grammar checkers are released more often than the language
