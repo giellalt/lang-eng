@@ -96,7 +96,9 @@ AM_CONDITIONAL([HAVE_ALT_WSS], [test "x$ALT_WSS" != "x"])
 # for country-specific normative tools. E.g. in SMJ, people write æ or ä
 # depending on whether they are in Norway or Sweden, and restricting a speller
 # to only the relevant variant will improve the overall quality of the speller.
-AC_SUBST([AREAS], [""])
+# 001 is not a country but the UN M.49 code for the world, which BCP 47 also
+# allows as a region: en-001 is international English.
+AC_SUBST([AREAS], ["US 001"])
 AM_CONDITIONAL([HAVE_AREAS], [test "x$AREAS" != "x"])
 
 # Names for default and alternate orthographies. The names must follow the BCP
