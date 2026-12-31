@@ -1110,3 +1110,230 @@ MS	"MS" N Prop Sg Nom | "Ms" N Sg Nom | "ms" N Sg Nom
 is	"be" V TV IV Ind Prs Sg3
 ready	"ready" A
 .	"." CLB
+# Close the windows. Apple trees grow here. Rust on the panel is bad. Go to step 2. Target the area. Windows on the left are open.
+Close	"close" V TV IV Imprt
+the	"the" Det Art Def
+windows	"window" N Pl Nom
+.	"." CLB
+Apple trees	"apple tree" N Pl Nom
+grow	"grow" V TV IV Ind Prs
+here	"here" Adv
+.	"." CLB
+Rust	"rust" A | "rust" N Sg Nom
+on	"on" Pr
+the	"the" Det Art Def
+panel	"panel" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+bad	"bad" A
+.	"." CLB
+Go	"go" V TV IV Imprt
+to	"to" Pr
+step	"step" N Sg Nom
+2	"2" Num Arab
+.	"." CLB
+Target	"target" V TV Imprt
+the	"the" Det Art Def
+area	"area" N Sg Nom
+.	"." CLB
+Windows	"Windows" N Sg Nom | "window" N Pl Nom
+on	"on" Pr
+the	"the" Det Art Def
+left	"left" N Sg Nom
+are	"be" V TV IV Ind Prs Pl
+open	"open" A
+.	"." CLB
+# SET THE TARGET. GO TO STEP 2. CLOSE THE WINDOWS. OPEN THE SHELL. CLEAN THE APPLE.
+SET	"set" V TV IV Imprt
+THE	"the" Det Art Def
+TARGET	"target" N Sg Nom
+.	"." CLB
+GO	"go" V TV IV Imprt
+TO	"to" Pr
+STEP	"step" N Sg Nom
+2	"2" Num Arab
+.	"." CLB
+CLOSE	"close" V TV IV Imprt
+THE	"the" Det Art Def
+WINDOWS	"window" N Pl Nom
+.	"." CLB
+OPEN	"open" V TV IV Imprt
+THE	"the" Det Art Def
+SHELL	"shell" N Sg Nom
+.	"." CLB
+CLEAN	"clean" V TV IV Imprt
+THE	"the" Det Art Def
+APPLE	"apple" N Sg Nom
+.	"." CLB
+# Install the Oracle Server
+Install	"install" V TV Imprt
+the	"the" Det Art Def
+Oracle	"oracle" N Sg Nom
+Server	"server" N Sg Nom
+# Shell the nuts. Grace is a virtue. Frank answers are good. Slack in the cable is bad. Zoom in on the picture. Jack the aircraft.
+Shell	"shell" V TV IV Imprt
+the	"the" Det Art Def
+nuts	"nut" N Pl Nom
+.	"." CLB
+Grace	"grace" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+a	"a" Det Art Indef Sg
+virtue	"virtue" N Sg Nom
+.	"." CLB
+Frank	"frank" A
+answers	"answer" N Pl Nom
+are	"be" V TV IV Ind Prs Pl
+good	"good" A
+.	"." CLB
+Slack	"slack" A | "slack" N Sg Nom
+in	"in" Pr
+the	"the" Det Art Def
+cable	"cable" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+bad	"bad" A
+.	"." CLB
+Zoom	"zoom" V IV Imprt
+in	"in" Adv
+on	"on" Pr
+the	"the" Det Art Def
+picture	"picture" N Sg Nom
+.	"." CLB
+Jack	"jack" V TV IV Imprt
+the	"the" Det Art Def
+aircraft	"aircraft" N Pl Nom | "aircraft" N Sg Nom
+.	"." CLB
+# He works at Shell. The program is in Go and Swift. Rust is a language. Excel is a program. Apple and Microsoft are companies.
+He	"he" Pron Pers Sg3 Msc Nom
+works	"work" V TV IV Ind Prs Sg3
+at	"at" Pr
+Shell	"Shell" N Prop Sg Nom
+.	"." CLB
+The	"the" Det Art Def
+program	"program" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+in	"in" Pr
+Go	"Go" N Prop Sg Nom
+and	"and" CC
+Swift	"Swift" N Prop Sg Nom
+.	"." CLB
+Rust	"Rust" N Prop Sg Nom | "rust" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+a	"a" Det Art Indef Sg
+language	"language" N Sg Nom
+.	"." CLB
+Excel	"Excel" N Prop Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+a	"a" Det Art Indef Sg
+program	"program" N Sg Nom
+.	"." CLB
+Apple	"Apple" N Prop Sg Nom
+and	"and" CC
+Microsoft	"Microsoft" N Prop Sg Nom
+are	"be" V TV IV Ind Prs Pl
+companies	"company" N Pl Nom
+.	"." CLB
+# Boeing and Airbus are companies. The Boeing 737 is old. Pratt & Whitney makes engines. Two A320s landed. Rolls-Royce and Coca-Cola, too.
+Boeing	"Boeing" N Prop Sg Nom
+and	"and" CC
+Airbus	"Airbus" N Prop Sg Nom
+are	"be" V TV IV Ind Prs Pl
+companies	"company" N Pl Nom
+.	"." CLB
+The	"the" Det Art Def
+Boeing 737	"Boeing 737" N Prop Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+old	"old" A
+.	"." CLB
+Pratt & Whitney	"Pratt & Whitney" N Prop Sg Nom
+makes	"make" V TV IV Ind Prs Sg3
+engines	"engine" N Pl Nom
+.	"." CLB
+Two	"two" Num Card
+A320s	"A320" N Prop Pl Nom
+landed	"land" V TV IV Ind Prt
+.	"." CLB
+Rolls-Royce	"Rolls-Royce" N Prop Sg Nom
+and	"and" CC
+Coca-Cola	"Coca-Cola" N Prop Sg Nom
+,	"," CLB
+too	"too" Adv
+.	"." CLB
+# Brendan Molloy met Jennifer Garcia in São Paulo. SÃO PAULO IS LARGE. Zürich and Kyiv are cities. Mark Smith left.
+Brendan	"Brendan" N Prop Sg Nom
+Molloy	"Molloy" N Prop Sg Nom
+met	"meet" V TV IV Ind Prt
+Jennifer	"Jennifer" N Prop Sg Nom
+Garcia	"Garcia" N Prop Sg Nom
+in	"in" Pr
+São Paulo	"São Paulo" N Prop Sg Nom
+.	"." CLB
+SÃO PAULO	"São Paulo" N Prop Sg Nom
+IS	"be" V TV IV Ind Prs Sg3
+LARGE	"large" A
+.	"." CLB
+Zürich	"Zürich" N Prop Sg Nom
+and	"and" CC
+Kyiv	"Kyiv" N Prop Sg Nom
+are	"be" V TV IV Ind Prs Pl
+cities	"city" N Pl Nom
+.	"." CLB
+Mark	"Mark" N Prop Sg Nom
+Smith	"Smith" N Prop Sg Nom
+left	"leave" V TV IV Ind Prt
+.	"." CLB
+# President Biden met President Zelensky. Kevin's car is here. Emma and Frank left.
+President	"president" N Sg Nom
+Biden	"Biden" N Prop Sg Nom
+met	"meet" V TV IV Ind Prt
+President	"President" N Sg Nom | "president" N Sg Nom
+Zelensky	"Zelensky" N Prop Sg Nom
+.	"." CLB
+Kevin's	"Kevin" N Prop Sg Gen
+car	"car" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+here	"here" Adv
+.	"." CLB
+Emma	"Emma" N Prop Sg Nom
+and	"and" CC
+Frank	"Frank" N Prop Sg Nom
+left	"leave" V TV IV Ind Prt
+.	"." CLB
+# The program runs on Kubernetes and PostgreSQL. YouTube and GitHub are down. It is in C++ now.
+The	"the" Det Art Def
+program	"program" N Sg Nom
+runs	"run" V TV IV Ind Prs Sg3
+on	"on" Pr
+Kubernetes	"Kubernetes" N Prop Sg Nom
+and	"and" CC
+PostgreSQL	"PostgreSQL" N Prop Sg Nom
+.	"." CLB
+YouTube	"YouTube" N Prop Sg Nom
+and	"and" CC
+GitHub	"GitHub" N Prop Sg Nom
+are	"be" V TV IV Ind Prs Pl
+down	"down" A
+.	"." CLB
+It	"it" Pron Pers Sg3 Neu Nom
+is	"be" V TV IV Ind Prs Sg3
+in	"in" Pr
+C++	"C++" N Prop Sg Nom
+now	"now" Adv
+.	"." CLB
+# She is Kosovar. South Sudan and Eswatini are countries. Slovenia, Croatia, Bosnia-Herzegovina and Serbia.
+She	"she" Pron Pers Sg3 Fem Nom
+is	"be" V TV IV Ind Prs Sg3
+Kosovar	"Kosovar" A
+.	"." CLB
+South Sudan	"South Sudan" N Prop Sg Nom
+and	"and" CC
+Eswatini	"Eswatini" N Prop Sg Nom
+are	"be" V TV IV Ind Prs Pl
+countries	"country" N Pl Nom
+.	"." CLB
+Slovenia	"Slovenia" N Prop Sg Nom
+,	"," CLB
+Croatia	"Croatia" N Prop Sg Nom
+,	"," CLB
+Bosnia-Herzegovina	"Bosnia-Herzegovina" N Prop Sg Nom
+and	"and" CC
+Serbia	"Serbia" N Prop Sg Nom
+.	"." CLB

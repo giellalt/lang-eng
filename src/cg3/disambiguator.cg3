@@ -178,6 +178,9 @@ SECTION
 # rules treat it as a noun. The tag ? stays, for the grammars that report it.
 ADD:unknown (N Guess) TARGET UNKNOWN IF (NOT 0 Guess) ;
 
+# A compound that the lexicon has, Rolls-Royce, is not put together from its parts.
+REMOVE:hyphen CmpHyph IF (0 (*) - CmpHyph) ;
+
 # ---- Capitals ----
 
 # In a text in capitals an abbreviation is not more likely than the word: IT,
@@ -193,22 +196,24 @@ LIST NAME-OR-WORD = "Rust" "Cargo" "Word" "Windows" "Deno" "Git" "Python" ;
 LIST TITLE = "<[A-Z][a-z].*>"r ;
 LIST SMALL = "<[a-z].*>"r ;
 LIST S-LEMMA = ".*s"r ;
-# Names of people, places, events and books. Many are words too: Reading, Key, Set.
-# Those of languages, days, months and products have rules of their own below.
+# Names of people, places, companies, books and programs. Many are words too: Reading,
+# Key, Target, Go. Natural languages, days and months are adjectives or nothing else.
 LIST OTHER-NAME = Sem/Lang Sem/Time Sem/Obj ;
-SET NAME = Prop - OTHER-NAME - NAME-OR-WORD ;
+SET NAME = Prop - OTHER-NAME - NAME-OR-WORD OR (Prop Sem/Tool-it) - NAME-OR-WORD ;
+LIST PERSON = Sem/Hum Sem/Mal Sem/Fem Sem/Sur ;
 SET WORD = LOWER-LEMMA - V ;
 # Where a capital says nothing about the word.
 SET CAPITAL-PLACE = BOS OR (CLB) - COMMA OR LEFT-MARK OR QUOTE OR (List) ;
 
-# SET, KEY: a word in capitals, and not an abbreviation like FAA.
+# SET, KEY: a word in capitals, and not an abbreviation like FAA. URI: not the name Uri.
 LIST ONE-CAPITAL-LEMMA = "[A-Z][^A-Z]+"r ;
-REMOVE:capitals-word NAME + ONE-CAPITAL-LEMMA IF (0 CAPITALS) (0 LOWER-LEMMA) ;
+LIST CAPITALS-LEMMA = "[A-Z][A-Z]+"r ;
+REMOVE:capitals-word NAME + ONE-CAPITAL-LEMMA IF (0 CAPITALS) (0 LOWER-LEMMA OR CAPITALS-LEMMA) ;
 # An ID, a PR: a state has its code only after a comma, as in Boise, ID. MD is also a
 # degree and VA an agency, so the name stays.
 SET STATE-CODE = NAME + ("[A-Z][A-Z]"r Sem/Plc) ;
 LIST OTHER-CODE = Sem/Hum Sem/Org Sem/Prod-ling ;
-SELECT:state-code STATE-CODE IF (-1 COMMA) (-2 Prop) ;
+SELECT:state-code STATE-CODE IF (-1 COMMA) (-2 (Prop Sem/Plc)) ;
 REMOVE:state-code STATE-CODE - OTHER-CODE IF (0 (N) - Prop OR A) ;
 # Canadian waters, she is Canadian: not the river Canadian. Red cars: not Red.
 REMOVE:adjective-name NAME IF (0 A + CAPITAL-LEMMA) (1 N OR A) (NOT 1 Prop OR PARTICIPLE OR Adv) ;
@@ -236,16 +241,22 @@ REMOVE:title-line NAME IF (0 TITLE) (0 WORD)
 # with the Lord or the Key it is less certain, but not in a title.
 REMOVE:article-name NAME + Sg IF (0 TITLE) (0 WORD + N) (-1 DETERMINER) (NOT -1 ("the") OR THAT) ;
 REMOVE:article-name NAME + Sg IF (0 TITLE) (0 WORD + N) (-1 ("the" Det)) (1 SMALL LINK 0 N) ;
-REMOVE:article-name NAME + (Sg Sem/Hum) IF (0 TITLE) (0 WORD + N) (-1 ("the" Det)) (NEGATE 1 SAME-LINE) ;
+REMOVE:article-name NAME + Sg + PERSON IF (0 TITLE) (0 WORD + N) (-1 ("the" Det)) (NEGATE 1 SAME-LINE) ;
 
 # Rust, Word: a capital inside a sentence shows the name. At the start of a
 # sentence both readings stay, but it is not a verb there: Rust is a language.
 SELECT:name Prop IF (0 TITLE) (NOT -1 CAPITAL-PLACE) ;
 # Google is: a name that is also a verb, but no other word, before a verb.
 SELECT:name-subject Prop IF (0 TITLE) (0 LOWER-LEMMA + V) (NOT 0 WORD) (1 SURE-FINITE OR V + Sg3) ;
+# Mark Smith, Bill Gates: a given name before a surname.
+LIST GIVEN-NAME = Sem/Hum Sem/Mal Sem/Fem ;
+SELECT:full-name NAME + GIVEN-NAME IF (0 TITLE) (1C Prop) (1 NAME + PERSON) (1 TITLE) ;
 # Turkey and Syria: a list of names.
 SELECT:name-list NAME IF (0 TITLE) (1 CC OR COMMA) (2 NAME LINK NOT 0 LOWER-LEMMA) ;
 REMOVE:name-verb V IF (0 NAME-OR-WORD) (NOT 1 Det OR (Pron Acc)) ;
+# Rust on the panel: the word, where something is.
+LIST WHERE = "on" "under" "behind" "between" ;
+REMOVE:word-where Prop + NAME-OR-WORD IF (0 LOWER-LEMMA) (1 WHERE) (2 Det) (NEGATE -1 (*) - CAPITAL-PLACE) ;
 REMOVE:name-adjective A IF (0 NAME-OR-WORD) (NOT 1 N OR A) ;
 REMOVE:letter LOWER-LEMMA IF (0 ("<[B-HJ-Z]>"r)) (0 CAPITAL-LEMMA) ;
 # A capital at the start of a sentence does not make a name.
@@ -259,7 +270,6 @@ REMOVE:not-capital CAPITAL-LEMMA - ("I") IF (0 ("<[a-z].*>"r)) (0 LOWER-LEMMA) ;
 REMOVE:pronoun-noun N IF (0 (Pron Indef)) (NOT 0 Num) ;
 REMOVE:list-marker PUNCT IF (0 (List)) ;
 
-REMOVE:hyphen CmpHyph IF (0 (*) - CmpHyph) ;
 REMOVE:hyphen CmpHyph - N - A - PARTICIPLE ;
 REMOVE:you Pl2 IF (0 Sg2) ;
 REMOVE:are Sg2 IF (0 BE + Pl) (NOT -1 ("you")) (NOT 1 ("you")) ;
