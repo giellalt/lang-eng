@@ -1,4 +1,17 @@
-a (->) A, b (->) B, c (->) C, d (->) D, e (->) E, f (->) F, g (->) G,
+# The first letter can be a capital: "The", "Pumps".
+[ a (->) A, b (->) B, c (->) C, d (->) D, e (->) E, f (->) F, g (->) G,
 h (->) H, i (->) I, j (->) J, k (->) K, l (->) L, m (->) M, n (->) N,
 o (->) O, p (->) P, q (->) Q, r (->) R, s (->) S, t (->) T, u (->) U,
-v (->) V, w (->) W, x (->) X, y (->) Y, z (->) Z || .#. _ ;
+v (->) V, w (->) W, x (->) X, y (->) Y, z (->) Z || .#. _ ]
+|
+# Or all letters are: "THE", "CIRCUIT BREAKERS", "DON'T". This is here and not in
+# allcaps.xfscript because every analyser is composed with this file, and none
+# with that one.
+[ a:A | b:B | c:C | d:D | e:E | f:F | g:G | h:H | i:I | j:J | k:K | l:L | m:M |
+  n:N | o:O | p:P | q:Q | r:R | s:S | t:T | u:U | v:V | w:W | x:X | y:Y | z:Z |
+  á:Á | à:À | â:Â | ã:Ã | ä:Ä | å:Å | æ:Æ | ç:Ç | è:È | é:É | ê:Ê | ë:Ë |
+  í:Í | ì:Ì | î:Î | ï:Ï | ñ:Ñ | ó:Ó | ò:Ò | ô:Ô | ö:Ö | ø:Ø | ú:Ú | ù:Ù | û:Û | ü:Ü |
+  \[ a | b | c | d | e | f | g | h | i | j | k | l | m |
+     n | o | p | q | r | s | t | u | v | w | x | y | z |
+     á | à | â | ã | ä | å | æ | ç | è | é | ê | ë |
+     í | ì | î | ï | ñ | ó | ò | ô | ö | ø | ú | ù | û | ü ] ]* ;
