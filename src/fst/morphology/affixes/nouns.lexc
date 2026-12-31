@@ -1,6 +1,7 @@
 !! Noun inflection
 !  ---------------
-!! English nouns inflect for number, and take a genitive clitic.
+!! English nouns inflect for number, and take a genitive clitic. The same *'s* can
+!! be a contracted *is* or *has*: *the pump's running*, see contractions.lexc.
 !! The stems choose one of these continuation lexicons.
 
 LEXICON N_DOG   !!= * @CODE@ *dog, dogs*
@@ -17,6 +18,7 @@ LEXICON N_CITY  !!= * @CODE@ *city, cities*
 
 LEXICON N_SG    !!= * @CODE@ the singular forms only
 +Sg+Nom:           # ;
++Sg+Nom:           IS ;
 +Sg+Gen:%>'s       # ;
 
 LEXICON N_PL_S  !!= * @CODE@ the plural forms of a plural in -s
@@ -25,6 +27,7 @@ LEXICON N_PL_S  !!= * @CODE@ the plural forms of a plural in -s
 
 LEXICON N_PL    !!= * @CODE@ the plural forms of other plurals: *children*
 +Pl+Nom:           # ;
++Pl+Nom:           IS ;
 +Pl+Gen:%>'s       # ;
 
 ! vim: set ft=xfst-lexc:

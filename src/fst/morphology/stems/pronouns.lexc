@@ -119,6 +119,7 @@ such+Pron+Indef:such   # ;
 
 LEXICON PRON       !!= * @CODE@ pronouns with a genitive in 's: *someone, someone's*
 +Nom:              # ;
++Nom:              IS ;
 +Gen:%>'s          # ;
 
 LEXICON PRON_PL_S  !!= * @CODE@ plurals in -s: *others, others'*

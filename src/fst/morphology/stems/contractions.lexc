@@ -3,7 +3,8 @@
 !! All contracted forms have +Contr. The analysis is that of the first word;
 !! what is contracted onto it follows as +Neg or +Clt/xxx: *don't* is
 !! do+V+Aux+Ind+Prs+Neg+Contr, *it's* is it+Pron+...+Contr+Clt/be or
-!! +Contr+Clt/have. *'s* after nouns and names is only analysed as a genitive.
+!! +Contr+Clt/have. *'s* after a noun, a name or a pronoun like *someone* has these
+!! readings and that of a genitive.
 
 LEXICON Contractions
 be+V+Aux+Ind+Prs+Sg3:isn't       NOT ;
@@ -75,8 +76,8 @@ LEXICON NOT
 +Neg+Contr:           # ;
 
 LEXICON IS
-+Contr+Clt/be:'s      # ;
-+Contr+Clt/have:'s    # ;
++Contr+Clt/be:%>'s     # ;
++Contr+Clt/have:%>'s   # ;
 
 LEXICON ARE
 +Contr+Clt/be:'re     # ;
