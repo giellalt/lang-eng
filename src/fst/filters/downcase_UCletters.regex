@@ -1,3 +1,5 @@
+# Capital letters to small letters. Only the transducers for the Oahpa learning
+# programs use this.
 [ A -> a ,
   B -> b ,
   C -> c ,
@@ -23,12 +25,4 @@
   W -> w ,
   X -> x ,
   Y -> y ,
-  Z -> z ,
-  Æ -> æ ,
-  Ø -> ø ,
-  Å -> å ,
-  Ä -> ä ,
-  Ö -> ö ,
-  Á -> á ,
-  Č -> č ,
-  Š -> š ] ;
+  Z -> z ] ;

@@ -12,7 +12,8 @@
 ! Other licensing options are available upon request, please contact
 ! giellatekno@uit.no or feedback@divvun.no
 
-# This filter removes Rel-Foc combinations.
+# Removes the tags that say whether a word is the normal form of a dialect. The
+# English lexicon has none of these tags, so this changes nothing for English.
 
 0 <- %+Use%/NotDNorm,
 0 <- %+Use%/DNorm;
