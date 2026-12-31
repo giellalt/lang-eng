@@ -36,6 +36,7 @@ LIST Pr = Pr ;
 LIST CC = CC ;
 LIST CS = CS ;
 LIST CLB = CLB ;
+LIST BOS = >>> ;
 LIST IM = IM ;
 LIST Mod = Mod ;
 LIST Inf = Inf ;
@@ -81,6 +82,9 @@ LIST FIXED-VERB = "account for" "allow for" "attend to" "call for" "care for" "c
 # A movement along something: go up the ladder, fall off the table.
 LIST MOVE-ALONG = "(climb|come|drop|fall|flow|fly|go|move|roll|run|slide|slip|walk) (up|down|off|over|out)"r ;
 
+# A movement away from something: fall out of the hole. "Run out of oil" is not one.
+LIST MOVE-OUT = "(climb|come|drop|fall|flow|fly|get|go|leak|lift|move|pull|push|roll|slide|slip|take|walk) out"r ;
+
 # ---- Nouns ----
 
 # The first word is an ordinary adjective, not part of a name.
@@ -90,6 +94,9 @@ LIST NAME-WITH-ADJECTIVE = "primary key" "short circuit" "open circuit" "clear i
     "light bulb" "light meter" "light pen" "light source" "right angle" "heavy water" "general anesthetic"
     "first aid" "first officer" "high tide" "low tide" "high frequency" "low frequency" "free fall"
     "deep freeze" "dark matter" "standard deviation" "light beam" "light switch" "light unit" "light year" ;
+
+# What starts a clause and is never a preposition: not "after the oil changes".
+LIST CLAUSE-START = ("if" CS) ("when" CS) ("that" CS) ("because" CS) ("unless" CS) ("while" CS) ("although" CS) ;
 
 # ---- Adverbs and adjectives ----
 
@@ -139,6 +146,7 @@ REMOVE:up-to WHOLE-V - UP-TO IF (0 ("[^ ]+ up"r)) (1 ("to")) ;
 REMOVE:prep-verb V + PREP-VERB - FIXED-VERB IF (1 NP-START OR ING) (NOT 1 CC OR CS OR Pr) ;
 REMOVE:prep-verb V + PREP-VERB - FIXED-VERB IF (1 NP-START - V) ;
 REMOVE:move-along V + MOVE-ALONG IF (1 NP-START) (NOT 1 CC OR CS OR Pr) ;
+REMOVE:move-out V + MOVE-OUT IF (1 ("of")) ;
 
 # ---- Nouns ----
 
@@ -149,12 +157,20 @@ REMOVE:article-first WHOLE-N IF (0 ("(the|a|an) .*"r)) ;
 REMOVE:plain-adjective PLAIN-ADJECTIVE + N - NAME-WITH-ADJECTIVE ;
 # Type checking is slow: a term, unless "be" or an object shows the verb.
 REMOVE:ing-term WHOLE-V + ING IF (0 WHOLE-N) (NOT -1 ("be")) (NOT 1 Det OR Pron OR N) ;
+# If the wheel locks correctly: a clause must have a verb, and no other word in
+# this one can be it. In "open the wheel locks" a verb comes before.
+REMOVE:clause-verb WHOLE-N IF (0 V + Sg3 - WHOLE) (-1C Det OR Poss OR A) (*-1 CLAUSE-START BARRIER CLB OR V OR CC) (1 CLB OR Adv OR Pr) (NEGATE *1 V BARRIER CLB OR CS) ;
+REMOVE:clause-verb WHOLE-N IF (0 V + Sg3 - WHOLE) (-1C Det OR Poss) (-2 BOS OR CLB) (1C Adv) (NEGATE *1 V BARRIER CLB OR CS) ;
 REMOVE:noun-or-verb WHOLE-N IF (0 WHOLE-V) (NOT -1 Det OR Poss OR A) ;
 
 # ---- Adverbs, adjectives, prepositions ----
 
 REMOVE:free-adverb Adv + WHOLE - FIXED-ADVERB ;
 REMOVE:free-adjective A + WHOLE - FIXED-ADVERB - ("open source") ;
+# After an article there is a noun: the outside of the box, the rear of the car.
+REMOVE:noun-of WHOLE + Pr IF (0 ("[^ ]+ of"r)) (-1 ("the" Det) OR Poss) ;
+# Too much oil: "much" belongs to the noun.
+REMOVE:too-much ("too much") IF (1 N OR A) (NOT 1 Adv OR Pr OR CS OR CC) ;
 REMOVE:after-all ("after all") IF (1 NP-START) ;
 REMOVE:at-all-the ("at all") IF (1 NP-START) ;
 # "In all", "as well", "in turn" before a noun phrase are not fixed.
