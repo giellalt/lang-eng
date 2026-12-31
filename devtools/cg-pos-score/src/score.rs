@@ -11,7 +11,8 @@ use crate::stream::{Cohort, Reading};
 fn right(reading: &Reading, form: &str, target: &Target) -> bool {
     let has = |tag| reading.has(tag);
     match target.class {
-        Class::Noun => has("N"),
+        // The key calls numbers technical nouns.
+        Class::Noun => has("N") || has("Num"),
         Class::Verb => has("V"),
         // The key calls determiners, numbers and participles adjectives.
         Class::Adjective => {
