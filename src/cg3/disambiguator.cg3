@@ -1,1453 +1,593 @@
+# ==================================================================== #
+#   E N G L I S H   D I S A M B I G U A T O R
+# ==================================================================== #
+#
+# Input: the tokeniser's output after mwe-dis.cg3 and cg-mwesplit.
+#
+#   echo "Test the pump." \
+#     | hfst-tokenise --giella-cg ../../tools/tokenisers/tokeniser-disamb-gt-desc.pmhfst \
+#     | vislcg3 -g ../../tools/tokenisers/mwe-dis.cg3 | cg-mwesplit \
+#     | vislcg3 -g disambiguator.cg3 --trace
+#
+# The sections go from safe to daring:
+#
+#   1  readings that are never right, or only after an article
+#   2  words that decide by their neighbours alone
+#   3  noun, verb or adjective, by the shape of the clause
+#   4  prepositions, conjunctions and adverbs, which need 3
+#   5  what is most likely when nothing above decided
+#
+# Real ambiguity stays. A participle after "be" keeps its adjective reading
+# beside the participle: "the seal is damaged" can be either.
 
+DELIMITERS = "<.>" "<!>" "<?>" "<...>" "<¶>" List ;
+SOFT-DELIMITERS = "<;>" ;
 
-# ===================== #
-# Faroese disambiguator #
-# ===================== #
+SETS
 
+LIST BOS = (>>>) ;
+LIST EOS = (<<<) ;
 
-# ========== #
-# Delimiters #
-# ========== #
-
-
-DELIMITERS = "<.>" "<!>" "<?>" "<¶>";
-
-
-
-# ============= #
-# Tags and sets #
-# ============= #
-
-
-# ========
-   SETS
-# ========
-
-LIST BOS = (>>>) (<s>); 
-LIST EOS = (<<<) (</s>); # vislcg and CG-2 together.
+# ---- Tags ----
 
 LIST N = N ;
 LIST V = V ;
 LIST A = A ;
-LIST A* = A* ;
-LIST Prop = Prop ;
 LIST Adv = Adv ;
+LIST Det = Det ;
+LIST Pron = Pron ;
 LIST Num = Num ;
+LIST Pr = Pr ;
 LIST CC = CC ;
 LIST CS = CS ;
-LIST Interj = Interj ;
-LIST Abbr = Abbr ;
-LIST ACR = ACR ;
-LIST Pr = Pr ;
-LIST Pron = Pron ;
-LIST Pers = Pers ;
-LIST Det = Det ;
-LIST Dem = Dem ;
-LIST Refl = Refl ;
-LIST Recipr = Recipr ;
-LIST Poss = Poss ;
-LIST Interr = Interr ;
+LIST CLB = CLB ;
+LIST PUNCT = PUNCT ;
 LIST IM = IM ;
+LIST Interj = Interj ;
+LIST Prop = Prop ;
+LIST ABBR = ABBR ;
+LIST Symbol = Symbol ;
 
+LIST Aux = Aux ;
+LIST Mod = Mod ;
+LIST TV = TV ;
+LIST IV = IV ;
+LIST Inf = Inf ;
+LIST Imprt = Imprt ;
+LIST Prs = Prs ;
+LIST Prt = Prt ;
+LIST Ind = Ind ;
+LIST PrfPrc = PrfPrc ;
+LIST PrsPrc = PrsPrc ;
+LIST Ger = Ger ;
+LIST Sg = Sg ;
+LIST Pl = Pl ;
+LIST Sg1 = Sg1 ;
+LIST Sg2 = Sg2 ;
+LIST Sg3 = Sg3 ;
+LIST Pl2 = Pl2 ;
 LIST Nom = Nom ;
 LIST Acc = Acc ;
 LIST Gen = Gen ;
-LIST Dat = Dat ;
-LIST Msc = Msc ;
-LIST Fem = Fem ;
-LIST Neu = Neu ;
-LIST Sg = Sg ;
-LIST Pl = Pl ;
-LIST Def = Def ;
+LIST Neg = Neg ;
+LIST Contr = Contr ;
+LIST Art = Art ;
+LIST Dem = Dem ;
+LIST Rel = Rel ;
+LIST Interr = Interr ;
 LIST Indef = Indef ;
-LIST Cmp = Cmp ;
+LIST Poss = Poss ;
+LIST Pers = Pers ;
+LIST Refl = Refl ;
+LIST Expl = Expl ;
+LIST Card = Card ;
+LIST Ord = Ord ;
+LIST Arab = Arab ;
+LIST Comp = Comp ;
 LIST Superl = Superl ;
-LIST Prs = Prs ;
-LIST Prt = Prt ;
-LIST 1Sg = 1Sg ;
-LIST 2Sg = 2Sg ;
-LIST 3Sg = 3Sg ;
-LIST Inf = Inf ;
-LIST PrfPrc = PrfPrc ;
-LIST PrsPrc = PrsPrc ;
-LIST Ind = Ind ;
-LIST Imp = Imp ;
-LIST Sbj = Sbj ;
-LIST Sup = Sup ;
-LIST Cmpnd = Cmpnd ;
-LIST CLB = CLB ;
-LIST PUNCT = PUNCT ;
-LIST LEFT = LEFT ;
-LIST RIGHT = RIGHT ;
-LIST Guess = Guess ;
-
-
-
-LIST TAG = N V A Adv CC CS Interj Pr Pron Pers Det Refl Recipr Poss Nom Acc Gen
-Dat Msc Fem Neu Sg Pl Def Indef Cmp Sup Prs Prt 1Sg 2Sg 3Sg Inf PrfPrc
-PrsPrc Sup Imp CLB PUNCT LEFT RIGHT Guess ;
-
-
-LIST NAGD = Nom Acc Gen Dat ;
-LIST GENDER = Msc Fem Neu ;
-LIST NUMBER = Sg Pl ;
-SET NAGDNUMBERGENDER = (Msc Sg Nom) OR (Msc Sg Acc) OR (Msc Sg Gen) OR (Msc Sg Dat) OR (Msc Pl Nom) OR (Msc Pl Acc) OR (Msc Pl Gen) OR (Msc Pl Dat) OR (Fem Sg Nom) OR (Fem Sg Acc) OR (Fem Sg Gen) OR (Fem Sg Dat) OR (Fem Pl Nom) OR (Fem Pl Acc) OR (Fem Pl Gen) OR (Fem Pl Dat) OR (Neu Sg Nom) OR (Neu Sg Acc) OR (Neu Sg Gen) OR (Neu Sg Dat) OR (Neu Pl Nom) OR (Neu Pl Acc) OR (Neu Pl Gen) OR (Neu Pl Dat) ;
-
-
-# Sets
-# ====
-
-SET WORD = N | V | A | Pr | Pron | Det | Adv | CC | CS | Interj | Num | ("\?") ;
-
-
-# Noun sets
-
-
-SET NounMscFem = (N Msc) OR (N Fem) ;
-SET NounMscNeu = (N Msc) OR (N Neu) ;
-SET NounFemNeu = (N Fem) OR (N Neu) ;
-
-SET MscFem = Msc OR Fem ;
-SET MscNeu = Msc OR Neu ;
-SET FemNeu = Fem OR Neu ;
-
-LIST 3PERS = "hann" "hon" "tað" ;
-
-# Adjective sets
-
-LIST REALADJ = A OR A* ;
-
-
-# Nominal sets
-
-LIST NOMINALHEAD = N Num Pers Refl Recipr "Pron Interr" "Pron Indef" ;
-
-LIST PRENAGR = Det A ;
-
-LIST MIDJA = "miðja" ; # in the middle of - construction. More N in here, also bottle constr.
-
-SET NOT-ACC = TAG - Acc ;
-
-
-# Verb sets
-
-LIST COPULA = "vera" "verða" ;
-
-LIST HAVA = "hava" ;
-
-LIST MODV = "kunna" "láta" "skula" "vilja" "munna" "mega" ;
-
-SET AUX = COPULA OR HAVA OR MODV ;
-
-LIST VFIN = Prs Prt Imp Sbj ;
-LIST INDSBJ = Ind Sbj ;
-#LIST Ind = Prs Prt ;
-
-LIST NONTHIRDV = 1Sg 2Sg 1Pl 2Pl ;
-
-LIST VINFIN = Inf Sup PrfPrs PrsPrc ;
-
-
-LIST DATV = "bjóða" "hýsa" "sleppa" "smakka" "takka" ; # "undirvísa" 
- # sleppa3 = sleppa manninum leysum
- 
-LIST DATPREPV = "liggja" "vera" "standa" "fiska" "vera"; # use only ACCPREPV
-LIST ACCPREPV = "leggja" "fara" "renda" "koma" "liða" "seta" ;
-
-LIST OBJPREDVERB = "kalla" "doypa" "nevna" "taka"  ;
-
-LIST MOVEMENTVERB = "koma" "koyra" ;
-
-SET TV = V - COPULA - MODV ;
-
-# Noun-Verb sets
-
-LIST THIRDSG = Sg 3Sg ;
-LIST THIRDPL = Sg 3Pl ;
-LIST THIRD = Sg 3Sg Pl 3Pl ;
-
-# Number sets
-
-SET NUMBERS = Num - ("eitt") - ("1") ;
-# Preposition sets
-
-LIST ACCPREP = "aftan" "aftanvert" "ábeint" "áraka" "foruttan" "gjøgnum" "hóast" "inntil" "ígjøgnum" "íkring" "kring" "niðan" "oman" "síðan" "umframt" "umhvørvis" "umkring" "báðumegin" "hasumegin" "hvørgumegin" "høgrumegin" "sínumegin" "skeivumegin" "somumegin" "vinstrumegin" "øðrumegin" "eystan" "norðan" "sunnan" "sum" "vestan" ;
-
-LIST DATPREP = "hjá" "með" "aftrat" "afturat" "afturímóti" "andstøðis" "andsýnis" "frá" "mótvegis" "nær" "sambært" "viðvíkjandi" ;
-
-LIST ACCDATPREP = "í" "á" "undir" "yvir" "eftir" "fyri" "við" ;
-
-LIST ACCGENPREP = "innan" "uttan" "millum" "til" "vegna" ;
-
-LIST ACCDATGENPREP = "at" "av" "hjá" "móti" "um" "undan" "úr" ;
-
-
-SET SOMEACCPREP = ACCPREP | ACCDATPREP | ACCGENPREP | ACCDATGENPREP ;
-
-SET SOMEDATPREP = DATPREP | ACCDATPREP | ACCDATGENPREP ;
-
-SET SOMEGENPREP = ACCGENPREP | ACCDATGENPREP ;
-
-SET SOMEACCDATPREP = ACCDATPREP | ACCDATGENPREP ;
-
-# Boundary sets
-
-SET S-BOUNDARY = CS | Interr | (";") | BOS | EOS ;
-SET S-BOUNDARY2 = CS | Interr | (";") | BOS | EOS | (@CVP) ;
-
-# Complementary set
-
-# Case sets
-
-# Some case, but not...
-SET NOTNOM = Dat | Gen | Acc ;
-SET NOTDAT = Nom | Gen | Acc ;
-SET NOTACC = Nom | Gen | Dat ;
-SET NOTACCDAT = Nom | Gen ;
-SET OBL = Acc | Dat | Gen ;
-
-# Anything but the following case...
-SET NOACC = WORD - Acc ;
-SET NODAT = WORD - Dat ;
-SET NOACCDAT = WORD - Acc - Dat ;
-
-
-#SET NO
-
-SET PRE-N =  A | Det | (N Gen) | Num | (Pron Gen) | CC ; # Det???
-
-
-LIST COMMA = (",") ;
-SET MARK =  COMMA | ("\\") | ("\;") ; #"
-
-LIST PUNCT-LEFT = (PUNCT LEFT) ;
-LIST PUNCT-RIGHT = (PUNCT RIGHT) ;
-SET PRE-APP   = COMMA OR PUNCT-LEFT ;
-
-
-SET WORDMARK = WORD | MARK ;
-
-SET NPNH = WORDMARK - PRE-N ;
-SET NPNHA = WORDMARK - PRE-N - Adv ;
-SET NOT-ADV = WORDMARK - Adv ;
-SET LEX-ADV = Adv - (A*) ;
-SET NOT-A = WORDMARK - A ;
-SET NOT-CC = WORDMARK - CC ;
-SET NOUNADJ = N | A ;
-
-SET NP-MEMBER = PRE-N | N | Pron ;
-
-LIST TIME = "sunnudagur" ;
-
-
-
-# Semantic sets
-
-
-LIST ABSTRACT = "ráð" "byráð" ;
-
-LIST BAREPLURALS = "barn" "fólk" "bygdafólk" "konufólk" ;
-# these words are usually plurals when used alone. All countable neuters?
-## Tú sært barn standa.
-
-
-
-
-########################                  #########################
-########################                  #########################
-                        # disambiguation #
-########################                  #########################
-########################                  #########################
+LIST CmpHyph = Cmp/Hyph ;
+LIST Measr = Sem/Measr ;
+
+# ---- Words ----
+
+LIST TO = "to" ;
+LIST THAT = "<that>"i ;
+LIST NOT = "not" ;
+LIST BE = "be" ;
+LIST HAVE = "have" ;
+LIST DO = "do" ;
+LIST OF = "of" ;
+LIST COMMA = "," ;
+LIST LEFT-MARK = "(" "[" "“" "‘" "«" "\"" "'" ;
+LIST QUOTE = "“" "”" "\"" "‘" "’" "'" "`" ;
+
+# ---- Classes of verb forms ----
+
+SET VFIN = Ind OR Imprt ;
+SET BASE = Inf OR Imprt OR Prs - Sg3 - Aux - Mod ;
+SET ING = Ger OR PrsPrc ;
+SET PARTICIPLE = PrfPrc OR PrsPrc ;
+SET VERBAL = VFIN OR Inf ;
+SET MAINVERB = V - Aux - Mod ;
+
+# A verb that is finite whatever else is true, for the tests "is there a
+# finite verb in this clause?"
+SET SURE-FINITE = Mod OR Aux + Ind OR BE + Ind OR HAVE + Ind OR DO + Ind + Sg3 ;
+
+# ---- The noun phrase ----
+
+SET DETERMINER = Det - Rel - Interr ;
+SET PRENOMINAL = Det OR A OR Num OR (N Gen) OR Adv OR PARTICIPLE OR Ger ;
+SET NOMINAL = N OR A OR Num OR Pron ;
+SET NP-START = Det OR Num OR Pron OR N OR A ;
+SET NOT-PRENOMINAL = (*) - PRENOMINAL - N - QUOTE ;
+SET NOT-NP = (*) - PRENOMINAL - N - Pron - QUOTE - LEFT-MARK - ("&") ;
+
+# ---- Clause borders ----
+
+SET REL-WORD = Pron + Rel OR Det + Rel ;
+SET CLAUSE-BORDER = CLB OR CS OR REL-WORD OR CC OR Interr ;
+SET HARD-BORDER = CLB - COMMA OR CS OR REL-WORD ;
+
+# Before the first word of a clause there is one of these.
+SET BOC = BOS OR (CLB) - COMMA OR LEFT-MARK ;
 
 SECTION
 
-
-REMOVE Guess ; # If any other reading is possible.
-
-
-# Early and popular rules
-
-
-SELECT:r50 Inf IF (-1 ("at"));
-SELECT:r4 IM IF (0 ("at"))(1C Inf);# TODO: was SELECT CS... should it be? -KBU
-SELECT:r2 Pr IF (0 ("á"))(1 Dat OR Acc);
-
-# at
-REMOVE:r36 Pr IF (0 ("at"))(NOT *1 Acc OR Gen OR Dat BARRIER V);
-SELECT:r37 CS IF (0 ("at"))(*1 Nom BARRIER NPNHA LINK *1 V BARRIER OBL);
-
-REMOVE:rAtN N IF (0 ("at"))(NOT -1 PRE-N) ;
-	## soleiðis at kvøða einsamallur.
-
-# Adjective disambiguation
-# ------------------------
-
-REMOVE:r18 A + Fem IF (0  $$NAGD) (*1 NounMscNeu + $$NAGD BARRIER NPNHA LINK NOT 0 Fem);
-REMOVE:r19 A + Msc IF (0  $$NAGD) (*1 NounFemNeu + $$NAGD BARRIER NPNHA LINK NOT 0 Msc);
-REMOVE:r20 A + Neu IF (0  $$NAGD) (*1 NounMscFem + $$NAGD BARRIER NPNHA LINK NOT 0 Neu);
-
-SELECT A IF (-3 COPULA)(-2C A)(-1 CC)(1 CLB);
-SELECT A IF (-1 COPULA)(1 CC)(2C A)(1 CLB);
-
-REMOVE (V PrfPrc) IF (NOT *-1 AUX BARRIER S-BOUNDARY)(0 PrfPrc + A);
-
-# Case disambiguation
-SELECT:r21 $$NAGD IF (0C A)(*1C $$NAGD BARRIER NPNHA)(NOT 0 V); #XXX C?
-SELECT:r21b $$NAGD IF (0C A)(-*1C $$NAGD BARRIER NPNHA)(NOT 0 V); #XXX C?
-REMOVE:r22 $$NAGD IF (0 A)(*1C N BARRIER NPNHA LINK NOT 0 $$NAGD);
-
-REMOVE:AVS OBL IF (*-1 VFIN BARRIER NPNH LINK *-1 BOS OR CLB BARRIER NOT-ADV)(0 (N Nom));
-REMOVE:AVS2 OBL IF (-2 CLB)(-1 Adv OR CC OR CS)(0 Nom)(1 V + THIRDSG)(NOT *2 Nom BARRIER CLB);
-
-REMOVE Nom IF (-2 V)(-1C Pr)(0 N)(1 CLB); # Too specific, this.
-
-REMOVE Dat IF (*-1 V LINK NOT 0 DATV BARRIER NPNH)(0 Acc)(1 EOS OR CS);
-	## at fáa høvi at...
-
-
-
-
-# PP disambiguation
-# =================
-
-# Preposition or not?
-
-#REMOVE Pr IF (NOT *-1 S-BOUNDARY LINK *1 OBL BARRIER NPNH)(0 Adv)(NOT *1 OBL BARRIER NPNH);
-REMOVE Pr IF (0 Adv)(NOT *1 OBL BARRIER NPNH);
-# This rule does not handle stranded prepositions, it must be relaxed.
-
-REMOVE:PrAdv Adv IF (*-1 N BARRIER V)(0 Pr + SOMEACCPREP)(*1 Acc BARRIER NPNH)
-	## Altjóða samstarv innan gransking og útbúgving.	
-	##  Hon las síðan bókina.
-
-# á
-REMOVE:AArule N IF (0 ("á" Indef))(-1C NOMINALHEAD OR V);
-REMOVE:AArule N IF (0 ("á" Indef))(-1C NOMINALHEAD OR V);
-
-# millum
-REMOVE:r38 Adv IF (0 Dat OR Acc)(*-1 ("millum") BARRIER NPNH);
-
-
-# til
-SELECT:r39 Pr IF (0 ("til"))(*1 N OR NPNH OR ("at") BARRIER NPNHA);
-
-SELECT:r3 Pr IF (0 ("til"))(*1 (N Gen) BARRIER NPNHA);
-
-# tíður
-SELECT ("tíður" A* Adv) IF (-1 VFIN); #(NOT 0 (Det $$NAGD) LINK 1 N + $$NAGD OR A + $$NAGD);
-	## Tú hugsar títt um bygdafólk.
-	
-# um
-SELECT:um1 CS IF (-1 ("sjálvur"))(0 ("um"));
-REMOVE:um2 CS IF (0 ("um"));
-
-# Case within PP phrases
-
-SELECT:r40 Acc IF (*-1 ACCPREP BARRIER NOTACC OR V OR Pr);
-SELECT:r41 Dat IF (*-1 DATPREP BARRIER NOTDAT OR V OR Pr);
-
-REMOVE:r42 NOTDAT IF (*-1 DATPREP BARRIER NOTDAT OR S-BOUNDARY OR V OR Pr);
-#REMOVE Acc IF (*-1 DATPREP BARRIER NOTDAT);
-#REMOVE Gen IF (*-1 DATPREP BARRIER NOTDAT);
-
-REMOVE:r43 Gen IF (*-1 ACCDATPREP BARRIER NOTACCDAT OR S-BOUNDARY OR V OR Pr OR CLB);
-REMOVE:r44 Nom IF (*-1 ACCDATPREP BARRIER NOTACCDAT OR S-BOUNDARY OR V OR Pr OR CLB);
-# CLB makes it weaker, be prepared to compensate.
-
-REMOVE:AccPronNotIndef (N Indef) IF (-1 ACCPREP OR ACCDATPREP)(0 (Pron Acc)) ;
-REMOVE:DatPronNotIndef (N Indef) IF (-1 DATPREP OR ACCDATPREP)(0 (Pron Dat)) ;
-
-SELECT:AccNP (N Acc) IF (-1C (Det Acc));
-
-SELECT (A Dat) IF  (*-1 ACCDATPREP BARRIER NPNH)(1 (N Dat));
-
-# REMOVE:Fragment Dat IF (*-1 ACCDATPREP BARRIER NPNH)(NOT *-1 V)(NOT *1 V);
-# but there are such fragments!
-
-REMOVE:ACCPREPVERB Dat IF (*-1 ACCDATPREP BARRIER NPNH LINK *-1 ACCPREPV BARRIER NOT-ADV)(0 Acc);
-REMOVE:DATPREPVERB Acc IF (*-1 ACCDATPREP BARRIER NPNH LINK *-1 DATPREPV BARRIER NOT-ADV)(0 Dat);
-
-REMOVE:STRONGDATPREPVERB Acc IF (*-1 SOMEACCDATPREP BARRIER NPNH LINK *-1 S-BOUNDARY BARRIER ACCPREPV)(0 Dat);
-#REMOVE:STRONGDATPREPVERB Acc IF (*-1 ACCDATPREP BARRIER NPNH LINK *-1 Pr BARRIER ACCPREPV); # BARRIER NOT-ADV)(0 Dat);
-
-# POS disambiguation
-# ==================
-
-# Pron Pers or Det
-
-REMOVE Pers IF (-1 Pr)(0 (Det Gen))(*1 N OR A BARRIER NPNH);
-       ## vendu móti hansara bygd.
-
-REMOVE Det IF (0 Pers)(1 EOS OR VFIN OR Pr OR CC OR S-BOUNDARY);
-REMOVE Dem IF (0 Pers)(1 EOS OR VFIN OR Pr OR CC OR Num OR S-BOUNDARY);
-
-# Det (no idea why $$ does not work)
-
-REMOVE (Num Msc Nom) IF (0 (Det Msc Nom))(1 (N Msc Nom) OR (A Msc Nom));
-REMOVE (Num Msc Acc) IF (0 (Det Msc Acc))(1 (N Msc Acc) OR (A Msc Acc));
-REMOVE (Num Msc Gen) IF (0 (Det Msc Gen))(1 (N Msc Gen) OR (A Msc Gen));
-REMOVE (Num Msc Dat) IF (0 (Det Msc Dat))(1 (N Msc Dat) OR (A Msc Dat));
-
-REMOVE (Num Fem Nom) IF (0 (Det Fem Nom))(1 (N Fem Nom) OR (A Fem Nom));
-REMOVE (Num Fem Acc) IF (0 (Det Fem Acc))(1 (N Fem Acc) OR (A Fem Acc));
-REMOVE (Num Fem Gen) IF (0 (Det Fem Gen))(1 (N Fem Gen) OR (A Fem Gen));
-REMOVE (Num Fem Dat) IF (0 (Det Fem Dat))(1 (N Fem Dat) OR (A Fem Dat));
-
-REMOVE (Num Neu Nom) IF (0 (Det Neu Nom))(1 (N Neu Nom) OR (A Neu Nom));
-REMOVE (Num Neu Acc) IF (0 (Det Neu Acc))(1 (N Neu Acc) OR (A Neu Acc));
-REMOVE (Num Neu Gen) IF (0 (Det Neu Gen))(1 (N Neu Gen) OR (A Neu Gen));
-REMOVE (Num Neu Dat) IF (0 (Det Neu Dat))(1 (N Neu Dat) OR (A Neu Dat));
-
-	## eina mynd
-
-# Prop
-
-SELECT:InternalProp Prop IF (NOT -1 (CLB OR PUNCT OR LEFT))(NOT 0 Guess);
-
-# Specific lexemes, words 
-# =======================
-
-# aftan
-SELECT Pr IF (0 ("aftan"))(1 Pr);
-	## aftan fyri sparikassan...
-
-# at
-SELECT CS IF (-2 ("av"))(-1 ("tað"))(0 ("at"));
-REMOVE Pr IF (0 ("at"))(NEGATE 1 NP-MEMBER);
-
-# á 
-SELECT Interj IF (-1 BOS)(0 ("á"))(1 COMMA OR CC);
-       ## Á, eg veit ikki.
-# ár
-SELECT (Neu Sg Acc) IF (-1 ("i"))(0 ("ár"));
-
-# bara
-SELECT ("bara" Adv) IF (1 Pron);
-SELECT ("bara" Adv) IF (*1 N OR A BARRIER NPNH);
-       ## Bara eygað sá roykin fara uppeftir sum óljóð.
-
-# eg
-SELECT:eg ("eg" Pron Pers Pl Nom) IF (*1 (V Pl) BARRIER NOT-ADV); #(*1 V + Pl BARRIER NOT-ADV);
-	  ## Vit mugu sleppa.
-
-# ein
-REMOVE ("eini") IF (0 Dat + Dat )(1 A + Dat OR N + Dat) ;
-
-
-# eingin
-SELECT:eingin ("eingin") IF (-1 ("til"))(0 Gen);
-	      ## til einkis.
-
-# hafa
-SELECT ("hava") IF (0 ("høva"))(*1 Sup BARRIER NOT-ADV);
-SELECT ("hava") IF (0 ("høva"))(-1 Sup);
-       ## Teir høvdu lýtt á kongin.
-
-# hann
-REMOVE:hannur ("hannur") IF (NOT -1 PRE-N)(0 ("hann")); # hannur must be ein hannur or smth
-
-# her
-REMOVE ("hera" Imp) IF (0 ("her"));
-	# Cannot come up with a condition calling for Imp of "hera"
-
-# hon
-SELECT:hon Pron IF (0 ("hon"))(NOT 0 PRE-N);
-
-# húsi
-REMOVE:húsi ("húsi") IF (*-1 MOVEMENTVERB)(0 ("hús"));
-	    ## koma til húsa.
-
-# ið
-SELECT CS IF (-1 CLB)(0 ("ið"));
-
-# innan
-REMOVE ("inni") IF (0 ("innan" Pr))(*1 Acc BARRIER NPNH);
-	## Samstarv innan gransking.
-	
-# liggja
-SELECT ("liggja") + Prt IF (-1 N OR Pron) ;
-SELECT ("liggja") + Prt IF (1 Pr);
-
-# men
-SELECT CC IF (-1 CLB OR BOS OR PUNCT)(0 ("men"));
-
-# niðan
-SELECT Adv IF (0 ("niðan"))(1 Pr);
-
-# nú
-REMOVE N IF (0 ("nú" Adv));
-	## í núið.
-	
-# ruður
-REMOVE ("ruður") IF (0 ("runnur"));
-# Synonyms
-
-# seg
-SELECT Refl IF (0 ("seg" Refl $$NAGD))(1 ("sjálvur" + $$NAGD));
-
-# sjalvur
-SELECT Adv IF (0 ("sjálvt"))(1 ("um") OR EOS);
-       ## Tey vóru so hugnalig, sjálft um tey sóu hjálparleys út.
-
-# skal
-REMOVE ("skal") IF (0 ("skula"))(1 Inf);
-
-# tann
-SELECT ("tann" Det) IF (1 ("sum"));
-SELECT ("tann" Det $$NAGD) IF (*1 N + $$NAGD OR A + $$NAGD BARRIER NPNH); 
-
-# tá and tá ið
-SELECT Adv IF  (0 ("tá"))(1 ("ið") OR V OR Det OR Pron OR N);
-SELECT Adv IF (-1 ("tá"))(0 ("ið"));
-SELECT Adv IF (-1 Adv OR NPNH OR COMMA)(0 ("tá"))(1 Det OR Pron OR V);
-	# Og tá eg havi...
-	# Fá boð, tá nýtt er at frætta.
-	
-SELECT Adv IF (-1 NPNH)(1 Ind OR Sbj);
-
-REMOVE:r5 Det IF (0 Pers)(NEGATE 0 Gen LINK -1 N)(NOT 1 NPNHA OR N);
-
-
-# um
-REMOVE Imp IF (0 ("um")) ;
-# This is against the verb ymja, súsa, brúsa, dynja, (kvæð.) munnur og nasar umdu í blóði 
-# (blóðið fossaði)
-# In order to write a good rule for this we need examples of imperative use (which is "um").
-# I did not intend to write a 'remove all ymja' rule, but simply cannot come up with good 
-# contexts including 'ymja' but excluding 'um'.
-
-# unglingi
-REMOVE ("unglingi") IF (0 ("unglingur"));
-# perhaps with regex *lingi vs *lingur
-
-# væl
-REMOVE Imp IF (NOT -1 BOS)(0 ("væl"))(NOT 1 ("um"));
-# Again, we need real-life examples for imperative of
-# væla 2 -di s 1: ~ um 1 bøta um, hjálpa upp á, umvæla, ~ um húsini 
-#     2 (sj.) hjúkla um, hugsa ikki um at ~ um meg
-
-# á
-REMOVE Interj IF (1 WORD)(0 ("á" Pr));
-REMOVE Interj IF (-1 V)(0 ("á" Pr));
-
-# General adverb
-SELECT:r6 Adv IF (-1 DATPREP)(*1 Dat BARRIER NPNHA);
-
-SELECT:r7 Adv IF (-1 VFIN)(1 Inf);
-
-REMOVE Adv IF (-1 Det OR Pr)(0 A)(1 N);
-       ## ið stakk í bleyta jørð,
-
-# Lexicalised adverbs.
-REMOVE:r566 (A* Adv) IF (0 LEX-ADV) ;
-	## Serliga er tað ein.
-	
-	
-# Idioms
-
-SELECT ("stórur" A Neu Sg Dat) IF (-2 ("í"))(-1 ("tað"))(1 ("og"))(2 ("heilur"));
-SELECT ("heilur" A Neu Sg Dat) IF (-4 ("í"))(-3 ("tað"))(-2 ("stórur"))(-1 ("og"));
-
-SELECT ("væl" Adv) IF (1 ("skera" PrfPrc));
-SELECT ("skera" PrfPrc) IF (-1 ("væl" Adv));
-	## vel skorin
-
-SELECT ("innast" Adv) IF (1 ("inni"));
-	## innast inni
-	
-# NP internal constraints
-# =======================
-
-# Determiner disambiguation
-
-REMOVE:r8 Neu IF (0 Det + $$NAGD)(NOT 0 Poss + $$NAGD LINK -1 N + $$NAGD)(*1 NounMscFem + $$NAGD BARRIER NPNHA LINK NOT 0 Neu);
-REMOVE:r9 Msc IF (0 Det + $$NAGD)(NOT 0 Poss + $$NAGD LINK -1 N + $$NAGD)(*1 NounFemNeu + $$NAGD BARRIER NPNHA LINK NOT 0 Msc);
-REMOVE:r10 Fem IF (0 Det + $$NAGD)(NOT 0 Poss + $$NAGD LINK -1 N + $$NAGD)(*1 NounMscNeu + $$NAGD BARRIER NPNHA LINK NOT 0 Fem);
-
-
-REMOVE:r11 Neu IF (0 A + $$NAGD)(*1 NounMscFem + $$NAGD BARRIER NPNHA LINK NOT 0 Neu);
-REMOVE:r12 Msc IF (0 A + $$NAGD)(*1 NounFemNeu + $$NAGD BARRIER NPNHA LINK NOT 0 Msc);
-REMOVE:r13 Fem IF (0 A + $$NAGD)(*1 NounMscNeu + $$NAGD BARRIER NPNHA LINK NOT 0 Fem);
-
-REMOVE:Def Def IF (0 A + $$NAGD)(*1 A OR N BARRIER NPNHA LINK 0C $$NAGD + Indef);
-REMOVE:Def Indef IF (0 A + $$NAGD)(*1 A OR N BARRIER NPNHA LINK 0C $$NAGD + Def);
-
-
-# Postnominal determiner disambiguation
-
-SELECT:PossNum Sg IF (0 Poss)(-1C N + Sg);
-SELECT:PossNum Pl IF (0 Poss)(-1C N + Pl);
-
-REMOVE:r8b Neu IF (0 Poss + $$NAGD)(-1 NounMscFem + $$NAGD LINK NOT 0 Neu);
-REMOVE:r9b Msc IF (0 Poss + $$NAGD)(-1 NounFemNeu + $$NAGD LINK NOT 0 Msc);
-REMOVE:r10b Fem IF (0 Poss + $$NAGD)(-1 NounMscNeu + $$NAGD LINK NOT 0 Fem);
-
-
-#REMOVE:r11b Neu IF (0 A + $$NAGD)(-1 NounMscFem + $$NAGD LINK NOT 0 Neu);
-#REMOVE:r12b Msc IF (0 A + $$NAGD)(-1 NounFemNeu + $$NAGD LINK NOT 0 Msc);
-#REMOVE:r13b Fem IF (0 A + $$NAGD)(-1 NounMscNeu + $$NAGD LINK NOT 0 Fem);
-
-# Definiteness disambiguation
-
-REMOVE Def IF (0 A + Indef + $$NAGD)(1C N + Indef + $$NAGD);
-REMOVE Indef IF (0 A + Def + $$NAGD)(1C N + Def + $$NAGD);
-
-
-# Case disambiguation
-
-SELECT:r14 $$NAGD IF (0 Det)(NOT 0 Poss LINK -1 N)(*1C $$NAGD BARRIER NPNHA);
-REMOVE:r15 $$NAGD IF (0 Det)(NOT 0 Poss LINK -1 N)(*1 N  OR A  BARRIER NPNHA LINK NOT 0 $$NAGD);						  
-SELECT:r16 $$NAGD IF (0 Det)(NOT 0 Poss LINK -1 N)(*1C $$NAGD BARRIER NPNHA);
-REMOVE:r17 $$NAGD IF (0 Det)(NOT 0 Poss LINK -1 N)(*1 N OR A   BARRIER NPNHA LINK NOT 0 $$NAGD);						  
-
-# Noun disambiguation
-# -------------------
-
-SELECT:r28 $$GENDER IF (-1C (A) + $$GENDER)(0 N);
-SELECT:r30b $$GENDER IF (-1C (Det) + $$GENDER)(0 N);
-SELECT:r30c $$GENDER IF (-1C (Pron Indef) + $$GENDER)(0 N);
-
-SELECT:r29 $$NAGD IF (-1C (A) + $$NAGD)(0 N);
-SELECT:r30b $$NAGD IF (-1C (Det) + $$NAGD)(0 N);
-SELECT:r30c $$NAGD IF (-1C (Pron Indef) + $$NAGD)(0 N);
-
-SELECT:r30 $$NUMBER IF (-1C (A) + $$NUMBER)(0 N);
-SELECT:r30b $$NUMBER IF (-1C (Det) + $$NUMBER)(0 N);
-SELECT:r30c $$NUMBER IF (-1C (Pron Indef) + $$NUMBER)(0 N);
-
-
-# Poss disambiguation
-
-REMOVE:r31 $$GENDER IF (-1 N LINK NOT 0 $$GENDER)(0 Poss);
-
-REMOVE:r32 $$GENDER IF (0 Poss)(*1 N OR A BARRIER NPNHA LINK NOT 0 $$GENDER);
-
-SELECT:DisPostPoss Poss IF (-1 N + $$GENDER + $$NAGD)(0 $$GENDER + $$NAGD); #(NOT 1 ...)
-
-# Number disambiguation
-REMOVE:r33 Pl IF (*-1 ("eitt" Num Sg) OR (Det Sg) BARRIER NOT-A)(0 (N Sg));
-# Here, we need vislcg3 and variable notation!
-
-SELECT:NumNPl (N Pl) IF (-1 NUMBERS);
-
-SELECT:BarePl (N Pl) IF (NOT -1 PRE-N)(0 BAREPLURALS);
-
-
-
-
-
-# Coordination
-
-
-REMOVE Def   IF (0 N + Indef)(1 CC)(2C N + Indef);
-REMOVE Indef IF (0 N + Def)  (1 CC)(2C N + Def);
-
-
-# NP head disambiguation
-# ======================
-
-# Inversion
-
-REMOVE:r34 Acc IF (-2 CS)(-1 (V Pl))(0 (Pl Nom)) ;
-	## Tað var, sum váru tey sett út úr luftini.
-
-
-# A or N
-# ======
-REMOVE:r35 A IF (*-1 Pr OR CLB BARRIER NPNH)(0 N)(1 S-BOUNDARY OR V);
-
-REMOVE (A Fem) IF (0 (N Neu))(-1 COPULA)(-2 ("tað" Nom));
-REMOVE (A Msc) IF (0 (N Neu))(-1 COPULA)(-2 ("tað" Nom));
-
-REMOVE N IF (*-1 SOMEDATPREP BARRIER NODAT)(0 A + Dat)(1 N + Dat) ;
-REMOVE N IF (*-1 SOMEACCPREP BARRIER NOACC)(0 A + Acc)(1 N + Acc) ;
-REMOVE N IF (*-1 SOMEACCDATPREP BARRIER NOACCDAT)(0 A + Dat OR A + Acc)(1 N + Dat OR N + Acc) ;
-
-# Elliptic AP as NP
-# =================
-
-SELECT:DefectAP Msc IF (0C REALADJ)(1 S-BOUNDARY) ;
-
-# P chains or not
-
-SELECT:r45 Adv IF (0 Pr)(1C Pr);
-	## Hann fór niðan um Danmark.
-
-# Pronoun disambiguation
-
-REMOVE:r46 Det IF (0 Pers)(1C V);
-	## Tey vóru so hugnalig.
-
-REMOVE:r47 Det IF (0 Pers)(NEGATE *1 Def BARRIER NPNH)(NEGATE 0 Gen LINK -1 N);
-	##
-
-#NP Coordination
-
-REMOVE:CCPrs Prs + 3Sg IF (0 Pl + Nom)(1 CC)(*2 Pl + Nom BARRIER NPNH OR OBL);
-
-
-
-# VP disambiguation
-# =================
-
-# V or A
-
-REMOVE:r48 A IF (0 ("vera"))(1 (N Sg));
-	## Enskt mál er móðurmál.
-
-SELECT:r49 ("vera" 3Sg) IF (-1 ("tað" Pron Pers Sg Nom));
-	## Tað var, sum váru tey sett av tilvild av einum fóti út úr luftini.
-
-REMOVE:PrtNotAdj A IF (-1 NOMINALHEAD + Sg + Nom)(0 (V Prt Sg) OR (V Prt 3Sg) OR (V Prt 1Sg)) ;
-
-#REMOVE 
- 
-# Infinitive
-
-SELECT:r51 Inf IF (*-1 MODV BARRIER V);
-
-REMOVE (V Pl) IF (-2 VFIN + Sg)(-1 (Pron Sg))(0 Inf);
-REMOVE (V Pl) IF (-1 N + Sg LINK *-1 VFIN + Sg BARRIER NPNH)(0 Inf);
-
-#REMOVE Inf IF (-1 (Pl Nom))(0 (V Pl))(NOT -1 Acc LINK *-2 VFIN BARRIER NPNHA OR CLB);
-REMOVE Inf IF (-1 (Pl Nom))(0 (V Pl))(NOT -1 Acc)(NOT -2 VFIN);
-
-# Imperative
-
-# The best would be to make a corpus of imperative sentences, identify
-# all the imperatives, and then just remove the rest.
-
-# REMOVE:ImpFirst N IF (-1 BOS OR PUNCT)(0 Imp)(*1 ("tín" Poss) BARRIER VFIN);
-# 
-# REMOVE Imp IF (-1C Ind OR PrfPrc OR Inf OR PrsPrc OR Sup OR Refl);
-# 	## Gu∂ gjør∂i hvalvi∂.
-# REMOVE Imp IF (-1 COMMA)(-2C Ind OR PrfPrc OR Inf OR PrsPrc OR Sup OR Refl);
-# 
-# REMOVE Imp IF (-1 CS)(0 Ind OR Sbj);
-# 
-# REMOVE Imp IF (-1 Adv OR Nom OR Pr OR CS OR V)(0 Prs OR Prt);
-# This rule was commented out, but seems to be sensible, after all.
-
-# Here come all rules selecting Imp.
-
-SELECT:CoordImp Imp IF (*-1 CC OR COMMA BARRIER VFIN LINK *-1C Imp BARRIER VFIN);
-
-
-# Then we remove the remaining ones.
-REMOVE Imp ;
-
-#REMOVE:r52 Imp IF (NOT *-1 CC OR COMMA LINK *-1 Imp)(NOT *-1 BOS OR PUNCT BARRIER WORD); # hmm
-
-REMOVE Sup IF (*-1 CLB BARRIER WORD)(0 Imp)(*1 CLB  BARRIER Ind);
-
-
-
-
-#REMOVE:r53 Imp IF (0 N)(1 CC)(*2 N BARRIER NPNHA);
-	## Stýrið og stjórnin hjá...
-
-#REMOVE:r54 (Imp Pl) IF (0 (N Neu))(1 VFIN);
-	## Húsið er stórt.
-
-# Supine
-
-#SELECT:r55 Sup IF (*-1 ("fáa" V) OR ("hava" V Ind) BARRIER NOT-ADV);
-#check 
-
-REMOVE:r56 Sup IF (0 Ind)(NOT *-1C VFIN BARRIER S-BOUNDARY)(NOT *1C VFIN BARRIER S-BOUNDARY);
-
-REMOVE:SFregel N IF (0 Sup)(1 VFIN);
-
-# Present singular
-
-SELECT:r57 (V Ind 3Sg) IF (-1 (N Prop Nom) OR (N Sg Nom) OR (3PRON Pers Sg Nom) LINK NOT *-1 CC BARRIER NPNHA)(1 (Pron Refl Acc)) ;
-
-
-REMOVE:test1 (V Ind 1Sg) IF (NEGATE 0* ("eg" Pron Pers Sg Nom)); 
-REMOVE:test2 (V Ind 2Sg) IF (NEGATE 0* ("tú" Pron Pers Sg Nom)); # Tino!
-
-REMOVE (V Ind 2Sg) IF (*-1 CLB LINK *-1 2Sg OR Prt + Sg LINK -1 ("tú" Pron Pers Sg Nom) LINK -1 ("sum") OR ("ið"));
-
-SELECT 1Sg IF (-1 ("eg" Pron Pers Sg Nom));
-
-REMOVE:r58b (V Ind 1Sg) IF (*-1 (N Sg Nom) BARRIER NOT-ADV LINK NOT *1 Pron + 1Sg BARRIER CLB) ;
-SELECT:r59 (V Ind 3Sg) IF (-1 (N Prop Nom) OR (N Sg Nom) LINK NOT *-1 CC BARRIER NPNHA OR S-BOUNDARY) ;
-
-REMOVE 1Sg IF (-1 V)(0 Acc);
-	## "at fáa høvi at..."
-
-
-REMOVE:CoordVerb (V Ind 1Sg) IF (-1 CS OR CC LINK *-1C (V Ind Sg) OR (V Ind 3Sg) BARRIER 1Sg);
-		 ## Hann legði høkuna á knappin og læt eygað hvíla.
-
-
-SELECT:r60 (V 2Sg) IF (*-1 ("tú" Pron Pers Sg Nom) BARRIER NOT-ADV);
-SELECT:r60b (V 2Sg) IF (-1 ("og") LINK *-1C (V 2Sg) BARRIER S-BOUNDARY);
-
-# Present plural
-
-SELECT:r61 (V Pl) IF (-1 (N Pl Nom) OR ("eg" Pron Pers Pl Nom))(NOT -1 (Acc) LINK *-1 VFIN BARRIER NPNH);
-
-
-# V + Refl
-
-SELECT:r62 ("seg" Refl) IF (-1 Inf OR 3Sg OR Pl) ;
-
-
-# Nominative
-# ==========
-
-#REMOVE Acc IF (-1 CS OR BOS)(0 Nom)(1 VFIN OR Adv)(*2 S-BOUNDARY OR CLB OR ("sum") BARRIER NOMINALHEAD + Nom);
-# hmm
-# Fjallið lá stilt, tað ikki so mikið sum andi.
-
-# Accusative
-# ==========
-
-REMOVE:r63 Nom IF (*-1 AUX OR MODV LINK -1 CC OR Nom BARRIER NPNH)(1 Inf);
-
-
-
-
-# Genitive
-# ========
-
-# Genitive is marginal in Faroese. The strategy should be  
-# 1. Write rules selecting genitive. (such rules are still forthcoming)
-
-SELECT:TILRULE Gen IF (-1 ("til"))(0 (N Indef) OR (Prop) OR Pron);
-
-
-SELECT:r64 Gen IF (*-1 ACCGENPREP BARRIER NPNHA)(NOT 0 Acc);
-
-# 2. Remove the remaining genitives. 
-
-REMOVE:r65 Gen IF (NOT *-1 ACCGENPREP BARRIER NPNHA);
-
-
-# Pronoun disambiguation
-# =======================
-
-REMOVE Det IF (0 Pron)(NOT 1 A OR N);
-
-REMOVE ("hon") IF (*-1 (Imp Sg) BARRIER ("tú"));
-   ## Tak við tær barnið og flýggja til Egyptalands.      
-
-REMOVE:r66 ("hannur") IF (0 ("hann" Nom))(1 (V 3Sg));
-       ## Han var her.
-
-SELECT (Pron Pers Pl Nom) IF (1 ("sum"))(2 Pl);
-
-REMOVE:r66b (Pl Nom Indef) IF (1 (N Sg) OR (V Sg) OR (V 3Sg))(NOT 1 (V Pl));
-
-REMOVE ("vit") IF (*-1 V + Pl BARRIER V)(0 (Pron Pers Pl Nom));
-	## Eru vit helst...
-
-# Verb disambiguation
-# ===================
-
-SELECT:2Sg 2Sg IF (-1C ("tú" Pron Nom));
-	   ## Tú ert.
-
-SELECT:1Sg 1Sg IF (-1C Adv)(0C V)(1 ("eg" Pron Nom))(NOT 2 CC);
-	## Fyrst vil eg, ...
-	
-REMOVE N IF (-1 ("sum" CS))(0 INDSBJ)(NOT 1 INDSBJ);
-
-# VP disambiguation
-REMOVE:r113 V IF (-1 (Det Nom))(0 (N Nom));
-
-
-
-# Number disambiguation
-
-#SELECT $$NUMBER IF (0 A)(1 N + $$NUMBER);
-REMOVE:r23 (A Sg) IF (1C N + Pl);
-REMOVE:r23b (A Sg) IF (1 CC)(2 A + Pl)(3C N + Pl);
-REMOVE:r24 (A Pl) IF (1C N + Sg);
-	## í ta døkku moldina.
-
-
-REMOVE (N Pl) IF (*-1C (Det Sg) BARRIER NPNH) (0 (N Sg));
-
-SELECT:r25 $$NUMBER IF (0 Det)(*1 N + $$NUMBER OR  A + $$NUMBER BARRIER NOT-A);
-
-SELECT (Num Nom) IF (-1 BOS)(1 EOS);
-
-# Gender disamb of numerals
-
-SELECT:r26 $$GENDER IF (0 Num)(*1C N + $$GENDER BARRIER NOT-A);
-	## eit sindur
-
-
-# Case disamb of numerals
-
-SELECT:r27 $$NAGD IF (0 Num)(*1C N + $$NAGD BARRIER NOT-A);
-
-
-# Perhaps also rules that remove Neu if Msc or Fem, etc.
-
-
-# Ordinals
-REMOVE:r114 (A Sg) IF (1 (Num Sg));
-	## fyrstu tríggjar mánðirnar.
-
-
-
-# Coordination
-
-SUBSTITUTE:einsog (CC) (CS) TARGET ("og") IF (-1 ("ein" Det Neu Sg Gen));
-
-
-SELECT Prt IF (NOT 0 OBL LINK *-1 Pr BARRIER NPNH)(-2C Prt)(-1 CC);
-SELECT Prs IF (NOT 0 OBL LINK *-1 Pr BARRIER NPNH)(-2C Prs)(-1 CC);
-SELECT Imp IF (NOT 0 OBL LINK *-1 Pr BARRIER NPNH)(-2C Imp)(-1 CC);
-
-SELECT Prt IF (NOT 0 OBL LINK *-1 Pr BARRIER NPNH)(2C Prt)(1 CC);
-SELECT Prs IF (NOT 0 OBL LINK *-1 Pr BARRIER NPNH)(2C Prs)(1 CC);
-SELECT Imp IF (NOT 0 OBL LINK *-1 Pr BARRIER NPNH)(2C Imp)(1 CC);
-
-SELECT A IF (0 (A $$GENDER $$NAGD))(-1 CC)(-2 (A $$GENDER $$NAGD));
-
-
-
-#SELECT:AlwaysVfin VFIN IF (NOT 0* VFIN BARRIER CLB); # Tino!
-  ## Hugur hansara føldist stórur og heitur , fylti alt upp inni í honum og bara hvíldi í sær sjálvum . 
-  ## Læt ymist mala fram fyri eina løtu , til tað hevði tømt seg , fyri so at fara burtur av sær sjálvum 
-# The first sentence indicates the 0* does not work.
-# The second sentence indicates the rule is too strict.
-
-
-# Substituting tags
-
-SUBSTITUTE:sumPr (CS) (Pr) TARGET ("sum") (NOT -1 BOS OR COMMA);
-
-
-# CC Coordinate NPs
-
-SELECT (V Pl) IF (-1 N + Nom + Sg LINK *-1 CC BARRIER NPNH LINK -1 N + Nom);
-
-REMOVE:Dangerous (V Ind 2Sg) IF (0 (V Ind 3Sg)); #
-
-
-
-
-
-
-# Syntactic disambiguation
-# ========================
-
-
-# Syntax tags
-
-LIST @<SUBJ = @<SUBJ ;
-LIST @SUBJ> = @SUBJ> ;
-LIST @<tSUBJ = @<tSUBJ ;
-LIST @tSUBJ> = @tSUBJ> ;
-LIST @-FSUBJ> = @-FSUBJ> ;
-LIST @<OBJ = @<OBJ ;
-LIST @<IOBJ = @<IOBJ ;
-LIST @OBJ> = @OBJ> ;
-LIST @IOBJ> = @IOBJ> ;
-LIST @>N = @>N ;
-LIST @N< = @N< ;
-LIST @>A = @>A ;
-LIST @A< = @A< ;
-LIST @IM = @IM ;
-LIST @<SPRED = @<SPRED ;
-LIST @SPRED> = @SPRED> ;
-LIST @<OPRED = @<OPRED ;
-LIST @OPRED> = @OPRED> ;
-LIST @+FAUXV = @+FAUXV ;
-LIST @-FAUXV = @-FAUXV ;
-LIST @+FMAINV = @+FMAINV ;
-LIST @-FMAINV = @-FMAINV ;
-LIST @-F<ADVL = @-F<ADVL ;
-LIST @<ADVL = @<ADVL ;
-LIST @ADVL> = @ADVL> ;
-LIST @ADVL = @ADVL ;
-LIST @P< = @P< ;
-LIST @CNP = @CNP ;
-LIST @CVP = @CVP ;
-LIST @>CS = @>CS ;
-LIST @APP = @APP ;
-LIST @HNOUN = @HNOUN ;
-LIST @Pron< = @Pron< ;
-LIST @X = @X ;
-
-LIST SYNTAG = (@CNP) (@CVP) (@<SUBJ) (@SUBJ>) (@-FSUBJ>) (@<OBJ) (@OBJ>) (@<IOBJ) (@IOBJ>)  (@>A) (@A<) (@>N)  (@N<)  (@<SPRED) (@SPRED>) (@<OPRED) (@OPRED>) (@+FAUXV) (@+FMAINV) (@-FAUXV) (@-FMAINV) (@ADVL) (@-F<ADVL) (@<ADVL) (@ADVL>) (@P<) (@APP) (@HNOUN) ;
-
-SET SUBJ =  (@<SUBJ) OR (@SUBJ>) OR (@-FSUBJ>) ;
-
-
-# ======== #
-###SECTION  #
-# ======== #
-
-
-MAP (@IM) TARGET IM ;
-MAP (@INTERJ) TARGET Interj ;  
-MAP:r67 (@CNP @CVP) TARGET CC ;
-ADD:r68 (@CVP) TARGET CS ;
-MAP (@>CS) TARGET ("ein" Det Neu Sg Gen) IF (1 ("og" CS));
-MAP:sa (@>N) TARGET Prop + Poss IF (*1 N BARRIER NPNH);
-
-MAP:ONEV (@+FMAINV) TARGET VFIN IF (NEGATE *0 V BARRIER S-BOUNDARY2);
-
-MAP:r69 (@+FAUXV) TARGET COPULA + VFIN IF (*1C Sup BARRIER CS OR CC OR COMMA);
-MAP:r69 (@+FAUXV) TARGET ("hava") + VFIN IF (*1C Sup OR PrfPrc BARRIER CS OR CC OR COMMA);
-MAP:r69 (@+FAUXV) TARGET COPULA + VFIN IF (*-1C Sup BARRIER CS OR CC OR COMMA);
-MAP:r69 (@+FAUXV) TARGET ("hava") + VFIN IF (*-1C Sup OR PrfPrc BARRIER CS OR CC OR COMMA);
-MAP:r69 (@+FAUXV) TARGET MODV + VFIN IF (*-1 Inf BARRIER CS OR CC OR COMMA LINK NOT -1 IM OR AUX);
-MAP:r69 (@+FAUXV) TARGET MODV + VFIN IF (*1 Inf BARRIER CS OR CC OR COMMA OR IM OR AUX);
-#MAP:r69 (@+FAUXV) TARGET AUX + VFIN IF (0*C VINFIN BARRIER CS OR CC OR IM);
-# Added C. The rule introduces too many imperatives.
-# An laternative restriction would be (0 NOT Imp)
-
-MAP (@-FAUXV) TARGET VINFIN IF (0 AUX)(*-1 AUX BARRIER V) ;
-MAP (@-FMAINV) TARGET VINFIN IF (*-1 AUX BARRIER V) ;
-
-MAP (@P<) TARGET Inf IF (-1 ("at"))(-2 Pr);
-	## … unglingar hava slongt seg fyri at tosa um brennivin.
-MAP (@-FMAINV) TARGET Inf IF (-1 ("at") LINK -1* VFIN) ;
-	## Tað fær tíðin at vísa<@-FMAINV>
-# BARRIER NOT-ADV-NOUN? or might be a bit strict? -KBU
-
-MAP:infsubj (@-FSUBJ>) TARGET (N Pl Acc) IF (1 Inf);
-
-MAP:infsubj (@-FSUBJ>) TARGET NOMINALHEAD + Acc IF (*-1 VFIN BARRIER NPNH)(1 Inf);
-
-# VAUX was here
-
-MAP:DetPossGen (@N<) TARGET (Det Poss Sg Gen) IF (-1 N);
-MAP:PostGenPron (@N<) TARGET (Pron Pers Gen) IF (-1C N + Indef)(NOT *1 N + Indef BARRIER NOT-A);
-#MAP:PostGenPron (@N<) TARGET (Pron Pers Gen) IF (-1 N + Indef);
-MAP:PreGenPron (@>N) TARGET (Pron Pers Gen) IF (*1 N + Indef BARRIER NOT-A) ;
-
-
-
-
-MAP (@<tSUBJ) TARGET ("tað" Pron Pers Sg Nom) IF (-1 V)(-2 BOS OR Adv)(1 Nom);
-MAP (@tSUBJ>) TARGET ("tað" Pron Pers Sg Nom) IF (1 V)(2 (N Nom Indef));
-MAP (@tSUBJ>) TARGET ("tað" Pron Pers Sg Nom) IF (1 V)(2 ("ein" Det Nom))(*3 (N Nom Indef) BARRIER NPNH);
-MAP (@tSUBJ>) TARGET ("tað" Pron Pers Sg Nom) IF (1 V)(*2 (N Nom Indef) BARRIER NOT-ADV);
-MAP (@tSUBJ>) TARGET ("tað" Pron Pers Sg Nom) IF (1 V)(*2 ("ein" Det Nom) BARRIER NOT-ADV LINK 1 (N Nom Indef) BARRIER NPNH);
-
-MAP:r71 (@<SUBJ) TARGET (Num Nom) IF (*-1 (@<tSUBJ) BARRIER NPNHA LINK -1 COPULA)(NOT 1 PRE-N);
-MAP:r71 (@<SUBJ) TARGET (N Nom) IF (*-1 (@<tSUBJ) BARRIER NPNHA LINK -1 COPULA);
-
-ADD:r71 (@<SPRED) TARGET (N Nom) OR (A Nom) IF (*-1 COPULA BARRIER NPNHA LINK 0 Imp);
-ADD:r71 (@<SPRED) TARGET (N Nom) OR (A Nom) IF (*-1 COPULA BARRIER NPNHA LINK -1 Nom);
-ADD:r71rel (@<SPRED) TARGET (N Nom) OR (A Nom) IF (*-1 COPULA BARRIER NPNHA LINK -1 COMMA LINK *-1 COMMA LINK -1 Nom);
-
-MAP (@Pron<) TARGET ("sjálvur") IF (-1 Refl);
-MAP:PostPoss (@N<) TARGET Det + Poss + $$GENDER IF (-1 N + $$GENDER)(NEGATE 1 NOUNADJ + $$GENDER + $$NAGD);
-
-MAP (@>N) TARGET Num + $$NAGD IF (1 N + $$NAGD);
-MAP (@>N) TARGET Num + $$NAGD IF (1 A + $$NAGD)(2 N + $$NAGD);
-
-
-MAP:r81 (@P<) TARGET NOMINALHEAD + Dat IF (*-1 SOMEDATPREP BARRIER NPNHA);
-MAP:r82 (@P<) TARGET NOMINALHEAD + Acc IF (*-1 SOMEACCPREP BARRIER NPNHA);
-MAP:r83 (@P<) TARGET NOMINALHEAD + Gen IF (*-1 SOMEGENPREP BARRIER NPNHA);
-
-MAP:r81a (@P<) TARGET A + Dat IF (*-1 SOMEDATPREP BARRIER NPNHA)(NOT *1 N OR A);
-MAP:r82a (@P<) TARGET A + Acc IF (*-1 SOMEACCPREP BARRIER NPNHA)(NOT *1 N OR A);
-MAP:r83a (@P<) TARGET A + Gen IF (*-1 SOMEGENPREP BARRIER NPNHA)(NOT *1 N OR A);
-
-MAP:r81 (@P<) TARGET NOMINALHEAD + Dat IF (*-1 CC BARRIER NPNHA LINK -1 NOMINALHEAD LINK *-1 SOMEDATPREP BARRIER NPNH);
-MAP:r82 (@P<) TARGET NOMINALHEAD + Acc IF (*-1 CC BARRIER NPNHA LINK -1 NOMINALHEAD LINK *-1 SOMEACCPREP BARRIER NPNH);
-MAP:r83 (@P<) TARGET NOMINALHEAD + Gen IF (*-1 CC BARRIER NPNHA LINK -1 NOMINALHEAD LINK *-1 SOMEGENPREP BARRIER NPNH);
-
-
-
-# np
-
-#MAP:r84 (@>N) TARGET Det + $$GENDER + $$NAGD IF (1 N + $$GENDER + $$NAGD);
-MAP:r84c (@>N) TARGET Det + $$GENDER + $$NAGD IF (1 A + $$GENDER + $$NAGD); # BARRIER NPNHA);
-## sjekk denne!!
-
-MAP:r84b (@>N) TARGET Pron + Indef  + $$GENDER + $$NAGD IF (1 N + $$GENDER + $$NAGD BARRIER NPNHA);
-
-MAP:r84a (@>A) TARGET Det + $$GENDER + $$NAGD IF (1 A + $$GENDER + $$NAGD BARRIER NPNHA LINK 1 S-BOUNDARY);
-
-
-MAP:r85 (@>N) TARGET (N Gen) IF (*1 N BARRIER V OR Adv);
-MAP:r86 (@>N) TARGET Det IF (*1 N BARRIER V OR Adv OR Pr OR (";"));
-MAP:r87 (@>N) TARGET (Det) IF (*1 N BARRIER V OR Adv OR Pr OR (";"));
-MAP:r88 (@>N) TARGET A + $$NAGD OR Det + $$NAGD IF (*1 N + $$NAGD OR Num + $$NAGD BARRIER NPNHA);
-MAP (@>N) TARGET Num IF (*1 N BARRIER NPNHA);
-
-
-# subjects
-
-
-MAP:r72 (@SUBJ>) TARGET ("tú" Pron Pers Sg Nom) IF (*1 (V 2Sg) BARRIER VFIN);
-MAP:r72 (@SUBJ>) TARGET ("tú" Pron Pers Sg Nom) IF (1 (V Prt Sg) BARRIER VFIN);
-MAP:r73 (@<SUBJ) TARGET ("tú" Pron Pers Sg Nom) IF (*-1 (V 2Sg) BARRIER VFIN);
-MAP:r73 (@<SUBJ) TARGET ("tú" Pron Pers Sg Nom) IF (*-1 (V Prt Sg) BARRIER VFIN);
-
-MAP:r72b (@SUBJ>) TARGET ("eg" Pron Pers Sg Nom) IF (*1 (V 1Sg) BARRIER VFIN);
-MAP:r73b (@<SUBJ) TARGET ("eg" Pron Pers Sg Nom) IF (*-1 (V 1Sg) BARRIER VFIN);
-
-MAP:r75 (@<SUBJ) TARGET NOMINALHEAD + Sg + Nom IF (*-1 (V 3Sg) OR (V Sg) BARRIER NPNH LINK NOT -1 Nom);
-MAP:r75b (@<SUBJ) TARGET NOMINALHEAD + Sg + Nom IF (*-1 (V 3Sg) OR (V Sg) BARRIER NPNH) (0C Nom);
-
-MAP:r74 (@SUBJ>) TARGET NOMINALHEAD + Sg + Nom IF (*1 (V 3Sg) OR (V Sg))#;(NOT 0 Acc LINK 1 CC LINK 1C VFIN);
-	## Tíkin hevur lyft beinið og pissar.
-
-
-MAP:r76 (@SUBJ>) TARGET NOMINALHEAD + Pl + Nom IF (*1 (V Pl) BARRIER CLB);#(":" CLB) OR (";" CLB));
-MAP:r77 (@<SUBJ) TARGET NOMINALHEAD + Pl + Nom IF (*-1 (V Pl));
-
-# subject with relclause
-
-MAP (@SUBJ>) TARGET NOMINALHEAD + Pl + Nom IF (1 COMMA LINK *1 VFIN LINK *1 COMMA LINK 1 (V Pl)); 
-
-# coordinated subjects
-
-MAP:mapcoordsubj2 (@SUBJ>) TARGET N + Nom IF (*-1 CC BARRIER NPNH LINK -1 N + Nom)(1 VFIN + Pl);
-MAP:mapcoordsubj1 (@SUBJ>) TARGET N + Nom IF (1 CC LINK *1 N + Nom BARRIER NPNH LINK 1 VFIN + Pl);
-
-MAP (@SUBJ>) TARGET N + Nom IF (1 CC LINK *1 N + Nom BARRIER NPNH LINK 1 COMMA LINK *1 VFIN LINK *1 COMMA LINK 1 (V Pl));
-
-
-
-ADD:rOPR1 (@<OBJ) TARGET (N Acc) OR (Pron Acc) IF (*-1 OBJPREDVERB BARRIER Pr OR S-BOUNDARY)(*1 N + Acc BARRIER NPNHA);
-MAP:rOPR2 (@<OPRED) TARGET (N Acc) OR (Pron Acc) OR (A Acc) IF (*-1 NOMINALHEAD + Acc BARRIER NPNHA LINK *-1 OBJPREDVERB BARRIER S-BOUNDARY);
-
-MAP:AcI (@<OBJ) TARGET Inf IF (-1 (@-FSUBJ>));
-MAP:r78 (@-F<OBJ) TARGET (N Acc) OR (Num Acc) OR (Pron Acc) IF (*-1 TV + Inf BARRIER Pr OR S-BOUNDARY OR VFIN OR Sup);
-MAP:r78 (@<OBJ) TARGET (N Acc) OR (Num Acc) OR (Pron Acc) IF (*-1 TV OR Sup BARRIER Pr OR S-BOUNDARY OR Inf);
-MAP:r78 (@<OBJ) TARGET (Det Acc) (*-1 TV BARRIER Pr OR S-BOUNDARY)(NOT *1 N BARRIER NPNHA);
-MAP:r79 (@<IOBJ) TARGET (N Dat) OR (Num Dat) OR (Pron Dat) IF (*1 (@<OBJ) BARRIER NPNHA);
-MAP:r80 (@<OBJ) TARGET Dat IF (*-1 DATV);
-MAP:topic (@OBJ>) TARGET OBL IF (-1* S-BOUNDARY BARRIER VFIN)(NOT 0 Nom LINK 1 VFIN)(1* TV LINK 1* Nom BARRIER CS) ; #TODO
-  # better verb than VFIN, parametrize wrt verb, or TV, or whatever.
-# PP
-
-
-
-
-MAP (@ADVL>) TARGET ("bara" Adv) IF (1 Pron)(2 V);
-MAP (@ADVL>) TARGET ("bara" Adv) IF (*1 N BARRIER NPNH LINK 1 V);
-
-# PPs
-MAP:P+PP (@P<) TARGET Pr IF (-1 ("aftan"))(0 Pr);
-	## aftan fyri sparikassan...
-
-MAP:N+PP (@N<) TARGET Pr IF (-1 N)(*-2 BOS BARRIER V);
-
-
-MAP:r92 (@N<) TARGET Poss IF (0 $$NAGD)(-1 N + $$NAGD);
-
-
-MAP:r93 (@N<) TARGET N IF (0 $$NAGD)(-1 (N $$NAGD));
-
-MAP:r94 (@<SPRED) TARGET A IF (*-1 ("síggja") BARRIER NPNHA)(1 ("út"));
-MAP:r95 (@<SPRED) TARGET A IF (-1 ("síggja"))(1 CC)(*2 A);
-
-MAP (@P<) TARGET Det IF (-1 Pr)(1 EOS);
-MAP:PostGen (@N<) TARGET (N Gen) IF (-1 N);
-# MAP:PronPostGen (@N<) TARGET (Pron Gen) IF (-1 N); This is a Det
-
-
-# Specific constructions
-MAP (@N<) TARGET (N Dat) IF (-1 MIDJA);
-
-MAP (@>N) TARGET ("Harri") IF (1 ("Guð"));
-    
-# Fragments
-
-MAP (@HNOUN) TARGET N IF (NOT *-1 VFIN)(NOT *1 Ind OR Sbj)(NOT 0 SYNTAG) ;
-MAP (@HNOUN) TARGET A IF (NOT *-1 VFIN)(NOT *1 Ind OR Sbj)(NOT 0 SYNTAG) ;
-MAP (@HNOUN) TARGET Num IF (-1 BOS)(1 EOS);
-
-
-
-ADD:r90b (@-F<ADVL) TARGET Pr OR Adv IF (*-1 Inf BARRIER CS OR COMMA OR VFIN OR Sup);
-MAP:r90    (@<ADVL) TARGET Pr OR Adv IF (*-1 VFIN OR Sup BARRIER CS OR COMMA OR Inf);
-
-MAP:r91 (@ADVL>) TARGET Pr OR Adv (NEGATE *-1 VFIN BARRIER CS OR COMMA)(*1 VFIN);
-
-
-
-MAP (@+FMAINV) TARGET COPULA + VFIN IF (*1 (@<SPRED) BARRIER S-BOUNDARY2 OR CLB) ;
-MAP:r70 (@+FAUXV) TARGET AUX + VFIN IF (*1 Sup BARRIER S-BOUNDARY2 OR CLB OR (Nom)) ;
-MAP:r70b (@+FAUXV) TARGET AUX + VFIN IF (*-1 V BARRIER S-BOUNDARY2 OR CLB) ;
-#MAP:r70c (@+FMAINV) TARGET VFIN ;
-MAP:r70c (@+FMAINV) TARGET VFIN IF (NEGATE 0* VFIN BARRIER CS OR CLB);
-
-
-ADD:r89 (@+FAUXV) TARGET AUX + Ind OR AUX + Imp IF (*1 V BARRIER S-BOUNDARY OR CLB OR SUBJ ) ;
-
-MAP:r89 (@+FMAINV) TARGET (V Prs) OR (V Prt) OR (V Imp);
-
-
-
-# We give in
-
-MAP:r96 (@X) TARGET WORD ;
-
-
-
-
-# =========== #
- ###SECTION   #
-# =========== #
-
-
-LIST (@SPRED) = @<SPRED @SPRED> ;
-LIST (@SUBJ) = @<SUBJ @SUBJ> ;
-LIST (@OBJ) = @<OBJ @OBJ> ;
-LIST (@IOBJ) = @<IOBJ @IOBJ> ;
-
-
-
-# No-syntax early
-REMOVE:r97 (@X) ;
-
-REMOVE:r98 (@SPRED) IF (NOT *0 (@SUBJ));#(NOT *1 (@SUBJ));
-REMOVE:r99 (@OBJ) IF (*-1 Pr BARRIER NPNHA);
-REMOVE:r100 (@IOBJ) IF (*-1 Pr BARRIER NPNHA);
-
-REMOVE Acc IF (0 (Sg @<SUBJ) LINK *-1 (V Sg) OR (V 3Sg) BARRIER (@<SUBJ))(*-1 S-BOUNDARY BARRIER (@SUBJ>)); 
-
-REMOVE:r101 (@P<) IF (*-1 BOS OR (N Acc) OR (N Dat) OR (N Nom) OR V OR CLB OR CS BARRIER Pr OR CC LINK NOT 0 Pr);
-
-REMOVE:r102 (@>N) IF (0C N)(*-1 Pr BARRIER NPNHA);
-
-SELECT:r103 (Sg @<SPRED) IF (*-1 COPULA BARRIER NPNHA LINK -1 (Sg Nom));
-
-SELECT:r104 (Pl Nom @<SPRED) IF (*-1 COPULA BARRIER NPNHA LINK -1 (Pl Nom));
-SELECT:r121 (Pl Nom @<SPRED) IF (*-1 ("síggja") BARRIER NPNHA LINK -1 (Pl Nom))(*1 ("út") BARRIER NPNHA);
-
-REMOVE:r105 (@<SUBJ) IF (*-1 VFIN BARRIER S-BOUNDARY LINK -1 (@SUBJ>));
-REMOVE:r105 (@<SUBJ) IF (*-1 (@<SUBJ) BARRIER S-BOUNDARY LINK *-1 VFIN BARRIER NPNHA);
-
-SELECT:r106 (@SUBJ>) IF (-1 CS)(1 VFIN);
-	## sum hann hevði í lummanum.
-
-SELECT (@>CS);
-
-
-# Coordination type
-
-REMOVE:rCC1 (@CNP) IF (-1 COMMA)(0 ("og" CC))(*1 VFIN BARRIER S-BOUNDARY);
-REMOVE:rCC2 (@CNP) IF (*-1 BOS BARRIER NOT-ADV);
-REMOVE:rCC3 (@CNP) IF (-2 BOS)(-1 CC);
-REMOVE:rCC4 (@CNP) IF (-1 PUNCT LINK -1 Abbr OR PUNCT LINK -1 BOS);
-REMOVE:rCC5 (@CNP) IF (-1 (""") LINK -1 (":")); #"
-REMOVE:rCC6 (@CVP) IF (-1 Cmpnd);
-REMOVE:rCC7 (@CVP) IF (-1 ("\-") LINK -1 (\?) LINK -1 BOS)(0 ("og"))(1 N);
-REMOVE:rCC8 (@CVP) IF (-1 (\?) LINK -1 BOS)(0 ("ja"))(1 N OR A OR (\?));
-REMOVE:rCC9 (@CVP) IF (-1 Nom LINK *-1 COMMA BARRIER NPNH LINK -1 Nom)(0 CC)(*1 Nom BARRIER NPNH);
-REMOVE (@CVP) IF (-1C A)(1C A LINK *1 N BARRIER NPNH);
-REMOVE (@CVP) IF (NEGATE *1 VFIN BARRIER S-BOUNDARY OR PUNCT-RIGHT OR COMMA);
-REMOVE (@CVP) IF (-1C A)(1C A LINK *1 N BARRIER NPNH);
-REMOVE (@CNP) IF (1 CS);
-REMOVE (@CNP) IF (0 CC)(1C VFIN);
-REMOVE (@CNP) IF (1C VFIN);
-SELECT (@CVP) IF (*-1C VFIN BARRIER S-BOUNDARY)(*1C N OR Pron BARRIER NPNHA);
-SELECT (@CVP) IF (*-1C VFIN BARRIER S-BOUNDARY)(*1C V BARRIER NPNHA);
-
-# NPs
-
-REMOVE (Pron @>N) IF (0 (Det @>N))(Not 0 Gen);
-
-REMOVE (@>N) IF (0 (Gen @N<))(-1 N);
-
-SELECT (N Sg) IF (1C  Poss + Sg + @N<);
-SELECT (N Pl) IF (1C  Poss + Pl + @N<);
-
-SELECT (Poss $$NAGD) IF (-1C N + $$NAGD)(0 (@N<));
-
-REMOVE (Det Msc) IF (NOT 0 Poss)(*1C (N Neu) BARRIER NPNH);
-REMOVE (Det Fem) IF (NOT 0 Poss)(*1C (N Neu) BARRIER NPNH);
-REMOVE (Det Neu) IF (NOT 0 Poss)(*1C (N Msc) BARRIER NPNH);
-REMOVE (Det Fem) IF (NOT 0 Poss)(*1C (N Msc) BARRIER NPNH);
-REMOVE (Det Msc) IF (NOT 0 Poss)(*1C (N Fem) BARRIER NPNH);
-REMOVE (Det Neu) IF (NOT 0 Poss)(*1C (N Fem) BARRIER NPNH);
-
-#REMOVE (@SUBJ>) IF (0 (@>N))(*1 (@SUBJ>) BARRIER NPNH);
-
-REMOVE Imp IF (0 (@>N));
-       ## Hitt størra ljós.
-
-SELECT ($$NAGD) IF (0C (@>N))(*1C N + $$NAGD);
-
-# Postverbal subjects
-
-SELECT (@<SUBJ) IF (-2 (@OBJ>) OR (@ADVL>))(-1 VFIN + Pl)(0 Pl);
-       ## Men her hafa tey ikki fullt yvirlit.
-
-
-# Subjects
-
-SELECT:onesubj (@SUBJ>) IF (1 VFIN)(NOT *2 (@<SUBJ) BARRIER CLB);
-
-
-SELECT:defsubj (Def) IF (NOT -1 Indef)(0C (@SUBJ>))(1 VFIN);
-	       ## at talan var um ein dyst
-
-SELECT:coordsubj (@SUBJ>) IF (*-1 CC BARRIER NPNH LINK -1 N)(1 VFIN + Pl);
-
-
-# Subject predicatives, SPRED
-
-REMOVE (@<SUBJ) IF (*-1 VFIN BARRIER NPNH LINK -1 (@SUBJ>))(0 (@<SPRED));
-REMOVE (@<SUBJ) IF (*-1 VFIN BARRIER NPNH LINK -1 COMMA LINK *-1 VFIN LINK *-1 COMMA LINK -1 (@SUBJ>))(0 (@<SPRED));
-
-REMOVE (@SUBJ>) IF (0 (@<SPRED)); # more strict context for spred
-
-# Third position subjects, postverbal subjects
-
-SELECT:PostVSubj1 (@<SUBJ) IF (*-1 VFIN BARRIER NPNH LINK -1 BOS OR (@<ADVL) OR (@P<) OR COMMA OR (PUNCT LEFT));
-SELECT:PostVSubj2 (@<SUBJ) IF (*-1 VFIN BARRIER NPNH LINK -1 PUNCT LINK -1 COMMA); # (XX want more conditions)
-
-# Topicalised non-subjects
-
-# Indirect objects
-
-REMOVE (@<IOBJ) IF (*-1 V BARRIER NPNH LINK NOT *-1 (@OBJ>))(NEGATE *1 (@OBJ>) BARRIER S-BOUNDARY OR CC OR V);
-
-SELECT (@<OBJ) IF (*-1 CC BARRIER NPNH LINK -1C (@<OBJ));
-REMOVE (@SUBJ>) IF (*-1 VFIN LINK -1C (@SUBJ>))(0 (@<OBJ));
-
-
-# Direct objects
-
-REMOVE Acc IF (*-1 ("seg" Acc) LINK -1 V BARRIER NOT-ACC);
-REMOVE:NotPostSubj (@SUBJ>) IF (0 (@<OBJ))(*1 CLB BARRIER VFIN);
-
-REMOVE (@SUBJ>) IF (0 (@<OBJ))(NOT *1 VFIN BARRIER S-BOUNDARY);
-REMOVE (@SUBJ>) IF (0 (@<OBJ))(1 CC)(2C VFIN);
-
-REMOVE (@+FMAINV) IF (0 (V @<OBJ));
-
-# Subject predicatives
-
-REMOVE (@<OBJ) IF (*-1 COPULA BARRIER NPNHA)(0 (@<SPRED));
-
-# PPs
-
-REMOVE:r107 (@<SUBJ) IF (*-1C Pr BARRIER NPNH)(1C (@P<));
-REMOVE:r107a (@<SUBJ) IF (*-1C Pr BARRIER NPNH)(0 (@P<));
-
-REMOVE:r107b (@SUBJ>) IF (*-1C Pr BARRIER NPNH)(1C (@P<));
-REMOVE:r107c (@SUBJ>) IF (*-1C Pr BARRIER NPNH)(0 (@P<));
-
-REMOVE:r108 (@<OBJ) IF (*-1C Pr BARRIER NPNH)(1C (@P<));
-REMOVE:r108a (@<OBJ) IF (*-1C Pr BARRIER NPNH)(0 (@P<));
-
-REMOVE:r109 (@<ADVL) IF (*-1C Pr BARRIER NPNH)(1C (@P<));
-
-REMOVE:r110 (@<SPRED) IF (*-1C Pr BARRIER NPNH)(1C (@P<));
-REMOVE:r110a (@<SPRED) IF (*-1C Pr BARRIER NPNH)(0 (@P<));
-
-REMOVE:r111 (@<OPRED) IF (*-1C Pr BARRIER NPNH)(1C (@P<));
-REMOVE:r111a (@<OPRED) IF (*-1C Pr BARRIER NPNH)(0 (@P<));
-
-REMOVE:r112 V IF (-1 Pr)(0 (@P<));
-REMOVE:r112b (@HNOUN) IF (*-1 Pr BARRIER NPNH)(0 (@P<));
-
-
-# Adverbials
-# (after the Pl / Inf disambiguation)
-REMOVE (@<ADVL) IF (0 (@-F<ADVL))(-1C Inf);
-REMOVE (@-F<ADVL) IF (0 (@<ADVL))(*-1C VFIN BARRIER VINFIN);
-	## Tú sært fólk standa í gøtunum. 
-
-
-	## av tilvild
-
-
-# Number SPRED disambiguation
-
-SELECT (Nom @>N) IF (*1C N + Nom BARRIER NPNH OR PRE-N + NOTNOM);
-SELECT (Acc @>N) IF (1C N + Acc BARRIER NPNH OR PRE-N + NOTACC);
-SELECT (Dat @>N) IF (1C N + Dat BARRIER NPNH OR PRE-N + NOTDAT);
-
-
-REMOVE:r115 (A @>N) IF (0 V)(NOT 1 N OR A);
-# Alternatively Demand Nom to the left or Num to the right.
-
-SELECT Pl IF (-1 Pl + (@SUBJ>) LINK *-1 S-BOUNDARY BARRIER NOT-CC)(0 V);
-       ## Men vit vita, at...
-
-# Gender SPRED disambiguation
-
-REMOVE (Neu @<SPRED) IF (*-1C Fem + @SUBJ>)(0 Fem + @<SPRED);
-REMOVE (Msc @<SPRED) IF (*-1C Fem + @SUBJ>)(0 Fem + @<SPRED);
-REMOVE (Neu @<SPRED) IF (*-1C Msc + @SUBJ>)(0 Msc + @<SPRED);
-REMOVE (Fem @<SPRED) IF (*-1C Msc + @SUBJ>)(0 Msc + @<SPRED);
-REMOVE (Fem @<SPRED) IF (*-1C Neu + @SUBJ>)(0 Neu + @<SPRED);
-REMOVE (Msc @<SPRED) IF (*-1C Neu + @SUBJ>)(0 Neu + @<SPRED);
-
-
-# OPRED
-
-REMOVE (@SUBJ>) IF (0 (@<OPRED));
-REMOVE (@<ADVL) IF (0 (@<OPRED));
-# Postsyntactical verbal dis
-
-#SELECT:r116 Ind IF (NEGATE 0* VFIN);
-
-#SELECT Neu IF (0C (@<OPRED))(*-1 (@<OBJ) + Neu OR (@<OBJ) + ("tað"));
-#so, does OPRED agree with OBJ or with SUBJ?
-
-REMOVE (@+FAUXV) IF (0 (@+FMAINV))(NOT *0 Inf OR PrfPrc OR Sup BARRIER S-BOUNDARY OR CLB OR SUBJ);
-
-SELECT (3Sg) IF (-1C (Sg @SUBJ>));
-
-
-SELECT:r117 CC IF (-1 BOS)(1C (@SUBJ));
-	## Men tað var hált.
- 	## Tað var, sum vóru tey sett.
-
-REMOVE:TEST 1Sg IF (-1 (@SUBJ>))(0 3Sg);
-REMOVE:TEST 1Sg IF (*1 (@<SUBJ) BARRIER NPNH)(0 3Sg);
-
-
-# New go at NP disambiguation
-
-SELECT $$GENDER IF (0 A)(-1 $$GENDER + (@>A));
-SELECT $$NAGD IF (0 A)(-1 $$NAGD + (@>A));
-
-REMOVE (@P<) IF (0 A + (@>N));
-
-# REMOVE Acc IF 
-
-
-# PP in NP
-
-# Philosophy: PP in NP are static.
-REMOVE Acc IF (0 Dat + (@P<))(*-1 Pr + (@N<) BARRIER NPNH);
-
-# Specific lexemes
-
-# Stray NPs
-
-REMOVE:r118 (Acc @HNOUN) IF (0 (Nom @HNOUN));
-REMOVE:r119 (Gen @HNOUN) IF (0 (Nom @HNOUN));
-REMOVE:r120 (Dat @HNOUN) IF (0 (Nom @HNOUN));
-
-REMOVE:NoHnoun (@HNOUN) IF (0* VFIN);
-
-
-# Substitute rules
-
-SUBSTITUTE:SUBS_vfin (@+FAUXV) (@rc-VAUX) TARGET V (*-1 ("sum" CS) BARRIER VFIN OR CLB); 
-
-
-SUBSTITUTE:AorB (@>N) (@P<) TARGET Det (-1 Pr LINK *-1 Pr)(1 CLB);
-# Perhaps also demand an intermediate sem or og
-
+# ==================================================================== #
+#   1  Never right, or only after an article
+# ==================================================================== #
+
+# ---- Capitals ----
+
+# In a text in capitals an abbreviation is not more likely than the word: IT,
+# DO, AN, US. The neighbour shows that the text is in capitals.
+LIST CAPITALS = "<[A-Z][A-Z'’-]+>"r ;
+LIST LONG-CAPITALS = "<[A-Z][A-Z'’-][A-Z'’-]+>"r ;
+LIST CAPITAL-LEMMA = "[A-Z].*"r ;
+SET LOWER-LEMMA = (*) - CAPITAL-LEMMA ;
+REMOVE:capitals CAPITAL-LEMMA - ("I") IF (0 CAPITALS) (0 LOWER-LEMMA) (-1 LONG-CAPITALS OR ("<[AI]>"r) OR Arab) ;
+REMOVE:capitals CAPITAL-LEMMA - ("I") IF (0 CAPITALS) (0 LOWER-LEMMA) (1 LONG-CAPITALS OR ("<[AI]>"r) OR Arab) ;
+# A capital at the start of a sentence does not make a name.
+REMOVE:first-capital CAPITAL-LEMMA - ("I") IF (0 LOWER-LEMMA) (-1 BOS OR (CLB) OR LEFT-MARK) (NOT 0 LONG-CAPITALS) ;
+REMOVE:not-capital CAPITAL-LEMMA - ("I") IF (0 ("<[a-z].*>"r)) (0 LOWER-LEMMA) ;
+
+# ---- Two readings that say the same ----
+
+REMOVE:hyphen CmpHyph IF (0 (*) - CmpHyph) ;
+REMOVE:hyphen CmpHyph - N - A - PARTICIPLE ;
+REMOVE:you Pl2 IF (0 Sg2) ;
+REMOVE:are Sg2 IF (0 BE + Pl) (NOT -1 ("you")) (NOT 1 ("you")) ;
+REMOVE:not Adv - Neg IF (0 NOT + Neg) ;
+REMOVE:datum ("datum") IF (0 ("data")) ;
+REMOVE:instal ("instal") IF (0 ("install")) ;
+LIST S-LEMMA = ".*s"r ;
+REMOVE:plural-lemma (N Pl) + S-LEMMA IF (0 (N Pl) - S-LEMMA) ;
+REMOVE:abbreviation (N Sg Nom) - ABBR IF (0 (N ABBR)) ;
+
+# ---- Rare readings of common words ----
+
+# Never a noun in running text:
+LIST NEVER-NOUN = "do" "be" "have" "then" "there" "must" "get" "let" "put" "remove" "give" "two" "three"
+    "four" "five" "six" "seven" "eight" "nine" "ten" "eleven" "twelve" "find" "keep" "make" "see" "go"
+    "become" "bring" "tell" "think" "want" "know" "ask" "say" "doe" "ha" "nothing" "none"
+    "above" "below" "over" "about" "if" "but" "and" "or" "when" "where" "why" "how" "last" "else"
+    "come" "take" "hear" "feel" "read" "write" "forget" "necessary" "possible" "unable"
+    "hotter" "true" "false" "what" "who" "which" "not" "off" "on" "so" "very" "well" "please"
+    "own" "adjacent" "applicable" "available" "loose" "slow" "careful" "early" "wet" "sure" "ready" ;
+REMOVE:never-noun N + NEVER-NOUN ;
+# A noun only after an article or adjective:
+LIST SELDOM-NOUN = "can" "will" "may" "might" "need" "use" "show" "try" "catch" "hold" "start" "stop"
+    "open" "clean" "dry" "close" "set" "move" "turn" "push" "pull" "look" "work" "run" "say" "cut" "hit"
+    "break" "draw" "drive" "fall" "fly" "lift" "talk" "touch" "visit" "walk" "wash" "watch" "wear" "call" ;
+REMOVE:seldom-noun N + SELDOM-NOUN IF (-1 (*) - DETERMINER - A - N - Num - Gen - Pr - TV - PARTICIPLE - CC - COMMA - Rel - QUOTE LINK NOT 0 BOS) ;
+REMOVE:modal-noun N + ("can") OR N + ("will") OR N + ("may") OR N + ("might") OR N + ("need") IF (NOT -1 DETERMINER OR A OR (N Gen)) (1 Inf OR NOT OR Adv OR Pron) ;
+
+# Never an adjective: these are determiners, numbers or prepositions.
+LIST NEVER-ADJECTIVE = "all" "each" "every" "no" "any" "some" "more" "less" "many" "much" "few" "most"
+    "one" "two" "three" "four" "five" "six" "seven" "eight" "nine" "ten" "eleven" "twelve" "twenty" "thirty"
+    "hundred" "thousand" "million" "first" "second" "third" "both" "half" "then" "must" "through"
+    "about" "after" "aft" "by" "a" "an" "like" "above" "around" "between" "before" "under" "past" "surface" "side"
+    "material" "metal" "fluid" "compound" "solvent" "oil" "water" "steel" "wood" "glass" "paper" "leather"
+    "rubber" "copper" "cotton" "silk" "brick" "stone" "home" "well" "down" "up" "over" "so" "very" "as"
+    "part" "hand" "arm" "leg" "still" "cable" "cutting" "covering" "opening" "lighting" "landing" "warning"
+    "operating" "parking" "breathing" "packing" "housing" "bearing" "fitting" "handling" "maximum" ;
+REMOVE:never-adjective A + NEVER-ADJECTIVE - Comp IF (0 (*) - A) ;
+REMOVE:aft-er ("aft") IF (0 ("after")) ;
+SELECT:number Num IF (0 Num + Card) (NOT 0 ("one")) (NOT 0 Pl) ;
+SELECT:number Num IF (0 Num + Ord) (NOT 0 ("second")) ;
+
+# Never an adverb in this kind of text, although a dictionary has them:
+LIST NEVER-ADVERB = "bolt" "part" "new" "light" "clean" "clear" "close" "all" "each" "right" "left" "flat"
+    "full" "smooth" "loose" "slow" "quick" "tight" "sharp" "dead" "deep" "easy" "fine" "firm" "free" "good"
+    "hard" "high" "hot" "large" "long" "loud" "low" "opposite" "plain" "short" "thick" "thin" "wide" "wrong"
+    "home" "best" "bang" "crack" "crash" "cross" "slap" "stock" "stone" "bone" "dirt" "dog" "head" "heads" "tails"
+    "between" "with" "to" "at" "from" "for" "into" "under" "a" "an" "the" "no" "and" "same"
+    "solid" "square" "south" "north" "east" "west" "big" "mighty" "pretty" "rough" "safe" "sound" "straight"
+    "stiff" "strong" "sure" "true" "warm" "whole" "fresh" "round" "real" "regular" "prompt" "direct" "due" ;
+REMOVE:never-adverb Adv + NEVER-ADVERB - Comp - Superl ;
+
+# Verbs that a dictionary has and a manual does not:
+LIST NEVER-VERB = "must" "in" "on" "up" "down" "off" "out" "then" "there" "no" "nut" "skin" "table" "surface"
+    "pressure" "metal" "shaft" "panel" "floor" "wall" "wing" "engine" "fuselage" "area" "zone" "side" "material"
+    "volume" "person" "figure" "lot" "cabin" "circuit"
+    "compound" "corner" "hand" "foot" "head" "eye" "nose" "tail" "arm" "leg" "body" "tank" "tire"
+    "bottle" "tube" "pipe" "cable" "wire" "hose" "cylinder" "bolt" "screw" "nail" "pin" "clip" "clamp" "ring"
+    "spring" "gear" "wheel" "lever" "motor" "pump" "valve" "filter" "switch" "sheet" "wind" "ice" "snow" "rain"
+    "dust" "smoke" "water" "oil" "grease" "fuel" "air" "gas" "iron" "steel" "glass" "paper" "page" "chapter" ;
+
+# ---- Modal verbs and auxiliaries ----
+
+SELECT:modal Mod IF (0 ("can") OR ("will") OR ("may") OR ("might") OR ("must") OR ("could") OR ("would") OR ("should") OR ("shall"))
+    (NOT -1 DETERMINER OR A OR (N Gen) OR IM) ;
+SELECT:modal-inf Mod IF (0 Mod) (1C Inf OR NOT) (NOT 0 ("need") OR ("dare")) ;
+REMOVE:need Mod + ("need") IF (NOT 1 NOT OR Inf - N) ;
+REMOVE:need Mod + ("need") IF (NOT 1 NOT) (NOT -1 Neg) ;
+REMOVE:dare Mod + ("dare") IF (NOT 1 NOT) ;
+REMOVE:need-noun Mod IF (0 ("need")) (1 IM OR Det) ;
 
 SECTION
 
-# Late rules
+# ==================================================================== #
+#   2  By their neighbours alone
+# ==================================================================== #
 
-SELECT $$NAGD IF (0C Poss)(-1C N + $$NAGD);
+# ---- "to" ----
 
-REMOVE (@+FMAINV) IF (0 (+FAUXV));
+# Before what cannot be a verb it is a preposition.
+SELECT:to-pr Pr IF (0 TO) (NOT 1 Inf) (NOT 1 Adv LINK 1 Inf) (NOT 1 NOT) ;
+# Before a verb form that is nothing else it marks the infinitive.
+SELECT:to-im IM IF (0 TO) (1C V) (1 Inf) ;
+SELECT:to-im IM IF (0 TO) (1C Adv) (2C V) (2 Inf) ;
+# To test the pump, to clean it: the verb has an object.
+SELECT:to-im IM IF (0 TO) (1 Inf) (2 Det OR (Pron Acc) OR Num OR THAT) (NOT 2 ("both") OR CC) ;
+# After these words and before a noun it is a preposition: connect it to ground.
+LIST TAKES-TO = "connect" "attach" "adjacent" "equal" "next" "close" "similar" "related" "parallel" "opposite"
+    "damage" "access" "injury" "resistance" "exposure" "expose" "apply" "bond" "refer" "add" "supply" "subject"
+    "perpendicular" "reference" "from" "contrary" "leads" "lead" "adhere" "transmit" "convert" "change" ;
+SELECT:takes-to Pr IF (0 TO) (*-1 TAKES-TO BARRIER CLB OR CS OR CC) (1 N) (2 CLB OR CC OR Pr OR N OR V + Sg3) ;
+SELECT:to-default IM IF (0 TO) (1 Inf) ;
+REMOVE:after-to-pr V - PARTICIPLE - Ger IF (-1C Pr) ;
+SELECT:after-im Inf IF (-1C IM) ;
+SELECT:after-im Inf IF (-1C Adv) (-2C IM) (0 Inf) ;
+
+# ---- After modal verbs and "do" ----
+
+SELECT:after-modal Inf IF (-1C Mod) ;
+SELECT:after-modal Inf IF (-1 NOT OR Adv) (-2C Mod) (0 Inf) ;
+SELECT:after-modal Inf IF (-1 Adv) (-2 NOT OR Adv) (-3C Mod) (0 Inf) ;
+SELECT:after-modal Inf IF (-1C Pron) (-2C Mod) (0 Inf) (-3 BOS OR COMMA OR Interr) ;
+
+# "Do not touch", "does it move": an auxiliary. "Do the test": a full verb.
+SELECT:do-aux Aux IF (0 DO) (1 NOT) (NOT 0 PARTICIPLE) ;
+SELECT:do-aux Aux IF (0 DO + Ind) (1 (Pron Nom)) (2 Inf) ;
+REMOVE:do-main Aux IF (0 DO) (NOT 1 NOT OR Adv OR (Pron Nom)) (NOT 0 Contr) ;
+SELECT:do-imperative Imprt IF (0 DO) (1 NOT) (-1 BOC OR COMMA OR CC OR Adv OR BOS) (NOT -1 (N Pl) OR (Pron Nom)) (NOT *-1 (Pron Nom) OR (N Pl) BARRIER CLB) ;
+SELECT:do-imperative Imprt IF (0 DO) (1 NOT) (-1 BOS OR COMMA OR (CLB)) ;
+SELECT:do-finite Prs IF (0 DO + Prs) (1 NOT) (-1 (N Pl) OR (Pron Nom)) (NOT -1 COMMA) ;
+SELECT:after-do Inf IF (-1 NOT) (-2C DO) (0 Inf) ;
+SELECT:after-do Inf IF (-1 Adv) (-2 NOT) (-3C DO) (0 Inf) ;
+SELECT:after-do Inf IF (-1 (V Aux Neg Contr)) (-1 DO OR Mod) (0 Inf) ;
+SELECT:after-do Inf IF (-1C (Pron Nom)) (-2C DO + Aux) (0 Inf) ;
+
+# ---- "be", "have" ----
+
+SELECT:be-inf Inf IF (0 BE) (-1C IM OR Mod OR NOT OR Adv) (NOT -2 BOS LINK 0 (*)) (*-1 IM OR Mod BARRIER (*) - Adv) ;
+SELECT:be-imperative Imprt IF (0 BE) (0 Imprt) (NOT *-1 IM OR Mod BARRIER CLB OR V) ;
+# An auxiliary before a participle, adverbs between them.
+SET BETWEEN-VERBS = Adv OR NOT ;
+SELECT:be-aux Aux IF (0 BE OR HAVE) (1C PrfPrc OR PrsPrc OR A) (1 PrfPrc OR PrsPrc) (NOT 0 HAVE LINK 1 PrsPrc) ;
+SELECT:be-aux Aux IF (0 BE OR HAVE) (1C BETWEEN-VERBS) (2 PrfPrc OR PrsPrc) (NOT 2 N) (NOT 0 HAVE LINK 2 PrsPrc) ;
+SELECT:be-aux Aux IF (0 BE) (1 PrfPrc) (NOT 1 N) ;
+SELECT:be-aux Aux IF (0 HAVE) (1 ("been")) ;
+REMOVE:be-main Aux IF (0 BE) (NOT 1 PrfPrc OR PrsPrc OR BETWEEN-VERBS OR COMMA) (NOT 1 Pron) (NOT 0 Contr) ;
+REMOVE:be-main Aux IF (0 BE) (1C BETWEEN-VERBS) (NOT 2 PrfPrc OR PrsPrc OR BETWEEN-VERBS) ;
+REMOVE:have-main Aux IF (0 HAVE) (NOT 1 PrfPrc OR BETWEEN-VERBS OR Pron) (NOT 0 Contr) ;
+REMOVE:have-main Aux IF (0 HAVE) (1C BETWEEN-VERBS) (NOT 2 PrfPrc OR BETWEEN-VERBS) ;
+REMOVE:have-main Aux IF (0 HAVE) (1 PrfPrc) (1 A) (2 N) ;
+REMOVE:be-been Prt IF (0 PrfPrc) (-1 BE OR HAVE + Aux) ;
+
+# After "be" and "have" a word in -ed is not a past tense.
+REMOVE:after-be Prt IF (0 PrfPrc) (*-1 BE OR HAVE OR ("get") BARRIER (*) - Adv - NOT) ;
+# After "be" no other verb form can stand.
+REMOVE:after-be VERBAL IF (-1C BE) (NOT 0 BE) ;
+REMOVE:after-be VERBAL IF (-1C BETWEEN-VERBS) (-2C BE) (NOT -1 COMMA) ;
+SELECT:progressive PrsPrc IF (-1C BE + Aux) (0 ING) (NOT 0 N OR A) ;
+SELECT:progressive PrsPrc IF (-1C BETWEEN-VERBS) (-2C BE + Aux) (0 ING) (NOT 0 N OR A) ;
+REMOVE:progressive Ger IF (-1C BE) (0 PrsPrc) ;
+REMOVE:progressive Ger IF (-1C BETWEEN-VERBS) (-2C BE) (0 PrsPrc) ;
+
+# ---- Determiners and pronouns ----
+
+# These words are determiners before a noun phrase and pronouns elsewhere.
+SET DET-OR-PRON = Det OR Pron ;
+SET NP-REST = N OR A OR Num OR PARTICIPLE OR (Det Indef) ;
+REMOVE:det-alone Det - Art - Poss IF (0 Pron) (NOT 1 NP-REST OR Adv OR QUOTE OR Ger) ;
+REMOVE:det-alone Det - Art - Poss IF (0 Pron) (1C Pr OR CLB OR CC OR CS OR Pron OR Det OR Mod OR IM) ;
+REMOVE:det-before-finite Det - Art - Poss IF (0 Pron) (1C V) (NOT 1 PARTICIPLE OR Ger) ;
+# "This causes damage": number shows that "causes" is a verb. "These causes".
+REMOVE:this-verb Det IF (0 (Pron Dem Sg)) (1 V + Sg3) (NOT 1 (N Sg) OR A OR Num) ;
+REMOVE:this-noun Pron IF (0 (Det Dem Pl)) (1 (N Pl)) ;
+REMOVE:this-noun (Pron Dem Sg) IF (0 (Det Dem Sg)) (1 (N Sg)) (NOT 1 V + Sg3) (NOT 0 THAT) ;
+REMOVE:this-noun Pron IF (0 (Det Dem) OR (Det Indef)) (1C N OR A OR Num) (NOT 0 THAT) ;
+REMOVE:this-noun Pron IF (0 (Det Indef)) (1 A OR N) (NOT 1 VFIN) (NOT 0 THAT) ;
+REMOVE:this-noun Pron IF (0 (Det Indef)) (1 N) (NOT 1 V + Sg3) (NOT 0 THAT) ;
+SELECT:its (Det Poss) IF (0 (Pron Poss)) (1 N OR A OR Num OR Adv OR PARTICIPLE) ;
+SELECT:its (Pron Poss) IF (0 (Det Poss)) ;
+SELECT:pron-of Pron IF (0 (Det Indef)) (1 OF) ;
+SELECT:one-number Num IF (0 ("one")) (1 N OR A OR OF OR Measr OR CC) (NOT -1 Det OR A) ;
+SELECT:one-pronoun Pron IF (0 ("one")) (NOT 1 N OR A OR OF OR Measr OR ("end") OR CC) ;
+SELECT:one-number Num IF (0 ("one")) (1 N OR A) ;
+
+# Subject or object form of "you" and "it":
+SELECT:subject Nom IF (0 Pers) (1C VFIN - Imprt OR Mod) ;
+SELECT:subject Nom IF (0 Pers) (1 V) (-1 CS OR BOS OR REL-WORD) (NOT 1 PARTICIPLE OR Imprt LINK NOT 0 Prs) ;
+SELECT:subject Nom IF (0 Pers) (1 Adv OR NOT) (2C VFIN OR Mod) ;
+SELECT:object Acc IF (0 Pers) (-1C Pr) ;
+SELECT:object Acc IF (0 Pers) (-1C V) (-1 TV - Aux OR DO OR BE) (NOT 1 VFIN) ;
+SELECT:object Acc IF (0 Pers) (-1 V) (NOT 1 V OR Adv) (NOT -1 Mod OR Aux) ;
+SELECT:object Acc IF (0 Pers) (1C CLB OR EOS OR Pr OR IM OR CC) ;
+SELECT:subject Nom IF (0 Pers) (-1 CS OR BOS OR CC OR COMMA) (1 V) ;
+SELECT:after-pronoun V IF (-1C (Pron Nom)) (0 Ind) (NOT 0 Adv OR Mod) ;
+REMOVE:after-pronoun Sg3 IF (0 V) (-1C (Pron Pers Nom) - Sg3) ;
+SELECT:after-pronoun Ind IF (-1C (Pron Pers Nom)) (0 V) (NOT -2 Mod OR DO) ;
+SELECT:after-pronoun Ind IF (-1C Adv) (-2C (Pron Pers Nom)) (0 V) (NOT -3 Mod OR DO) ;
+
+# "there is", "there"
+SELECT:there Expl IF (0 ("there")) (1 BE OR Mod) ;
+SELECT:there Expl IF (0 ("there")) (-1 BE) (1 NP-START OR ("no")) ;
+REMOVE:there Expl IF (0 ("there")) ;
+
+# ---- After articles, possessives and prepositions no verb form but a
+#      participle or gerund ----
+
+SET STRONG-DET = Art OR (Det Poss) OR (Det Indef) - Pron ;
+REMOVE:after-det VERBAL IF (-1C DETERMINER) ;
+REMOVE:after-det VERBAL IF (-1 STRONG-DET) (NOT -1 Pron OR Adv) ;
+REMOVE:after-det Prt IF (0 PrfPrc OR A) (-1 STRONG-DET) ;
+REMOVE:after-det-adjective VERBAL IF (-1C A OR Num OR (N Gen)) (*-1 STRONG-DET BARRIER (*) - A - Num - Adv - (N Gen)) ;
+REMOVE:after-det-adjective VERBAL IF (-1C A) (-2 Pr OR Num) ;
+REMOVE:after-genitive VERBAL IF (-1C (N Gen)) ;
+REMOVE:after-pr VERBAL IF (-1C Pr) (NOT 0 V LINK -1 ("but") OR ("except")) ;
+REMOVE:after-number VERBAL IF (-1C Num) (0 N) (NOT -2 N) (NOT -1 ("one")) ;
+REMOVE:after-number VERBAL IF (-1C Num) (0 N + Pl) (NOT -2 N) ;
+
+# "of" follows a noun.
+SELECT:before-of N IF (1C OF) (0 V OR A) (NOT 0 ("think") OR ("consist") OR ("full") OR ("free") OR ("capable") OR ("dispose") OR Pron OR Num) (NOT 0 PrfPrc) ;
+
+SECTION
+
+# ==================================================================== #
+#   3  Noun, verb or adjective, by the shape of the clause
+# ==================================================================== #
+
+# ---- "that" ----
+
+LIST THAT-VERB = "make sure" "make certain" "see" "show" "tell" "think" "know" "find" "say" "indicate" "mean" "recommend"
+    "ensure" "confirm" "verify" "check" "be" "believe" "assume" "note" "notice" "determine" "decide" "suggest" "state"
+    "certain" "sure" "possible" "necessary" "important" "clear" "likely" "aware" "remember" "examine" "specify"
+    "prove" "agree" "report" "explain" "assure" "require" "demand" "provide" "reveal" "feel" "conclude" "do" ;
+LIST THAT-NOUN = "sign" "risk" "danger" "possibility" "fact" "condition" "indication" "chance" "probability" "result" "signal" ;
+SELECT:that-pr Dem IF (0 THAT) (-1C Pr) ;
+SELECT:that-cs CS IF (0 THAT) (-1 THAT-VERB) (1 Det OR Pron OR (N Pl) OR ("there") OR Num) (NOT -1 (N Nom) - THAT-NOUN) ;
+SELECT:that-cs CS IF (0 THAT) (-1 THAT-VERB) (NOT -1 N) (1 N OR A OR PARTICIPLE) (*2 VFIN BARRIER CLB) ;
+SELECT:that-cs CS IF (0 THAT) (-1 THAT-NOUN) (1 Det OR Pron OR N) ;
+SELECT:that-rel Rel IF (0 THAT) (-1 N OR Pron) (1C V) (NOT 1 PARTICIPLE OR Ger) ;
+SELECT:that-rel Rel IF (0 THAT) (-1 N OR (Pron Indef) OR (Pron Dem)) (1 Ind OR Mod) (NOT 1 N - Pl) (NOT -1 THAT-VERB - N) ;
+SELECT:that-rel Rel IF (0 THAT) (-1C N OR (Pron Indef)) (1 (Pron Nom) OR Det OR (N Pl)) ;
+SELECT:that-rel Rel IF (0 THAT) (-1C COMMA) (1 V) ;
+SELECT:that-det (Det Dem) IF (0 THAT) (1C N OR A) (-1 BOS OR TV OR CC) (NOT -1 THAT-VERB) (NOT *1 VFIN BARRIER CLB OR CS) ;
+SELECT:that-pron (Pron Dem) IF (0 THAT) (-1 BOS OR CC OR COMMA) (1C V) ;
+SELECT:that-pron (Pron Dem) IF (0 THAT) (1C CLB OR EOS) ;
+SELECT:that-pron (Pron Dem) IF (0 THAT) (1 ("which") OR ("who")) ;
+SELECT:that-det (Det Dem) IF (0 THAT) (-1 BOS) (1 (N Sg) OR A) ;
+SELECT:that-cs CS IF (0 THAT) (1 Det OR Pron OR (N Pl) OR ("there")) ;
+
+# ---- Relative pronouns ----
+
+REMOVE:which-rel Interr IF (0 Rel) (-1 N OR COMMA OR Pr) (NOT *1 ("?") BARRIER CLB - ("?")) ;
+REMOVE:which-det Det IF (0 (Pron Rel)) (1 V OR Mod OR Pron OR Det) (NOT 1 N) ;
+REMOVE:which-det Det IF (0 (Pron Rel)) (1 V + Sg3) ;
+REMOVE:who-interr Interr IF (0 Rel) (-1 N OR (Pron Indef) OR ("person")) ;
+REMOVE:after-relative N IF (-1C REL-WORD) (0 Ind OR Mod) (NOT 0 (N Pl) LINK 1 V - PARTICIPLE) ;
+SELECT:after-relative Ind IF (-1C REL-WORD) (0 V) (NOT 0 N) ;
+
+# ---- The start of an instruction ----
+
+# What can stand before the verb of an instruction.
+LIST FRONT-ADVERB = "then" "immediately" "carefully" "always" "never" "also" "now" "first" "next" "again" "slowly"
+    "please" "only" "if necessary" "finally" "gently" "lightly" "fully" "do not" "quickly" "manually" "temporarily"
+    "continuously" "thoroughly" "tightly" "correctly" "momentarily" "still" "just" "simultaneously" ;
+SET INSTRUCTION-START = BOS OR (CLB) - COMMA OR LEFT-MARK ;
+
+# Test the pump. Clean it.
+SET OBJECT-START = Det OR (Pron Acc) OR (Pron Refl) OR (Pron Indef) OR Num - Ord OR THAT ;
+SELECT:imperative Imprt IF (-1 INSTRUCTION-START) (1 OBJECT-START) (NOT 1 ("one") LINK 1 V) (NOT 0 Det OR Pron OR CS OR Pr) ;
+SELECT:imperative Imprt IF (-1C Adv OR ("then")) (-1 FRONT-ADVERB OR Adv) (-2 INSTRUCTION-START OR COMMA) (1 OBJECT-START) (NOT 0 Det OR Pron OR CS OR Pr OR Adv) ;
+SELECT:imperative Imprt IF (-1C COMMA) (-2 Adv) (-3 INSTRUCTION-START) (1 OBJECT-START OR N OR A OR Adv) (NOT 0 Det OR Pron OR CS OR Pr) ;
+# If the light comes on, stop the test. To get access, remove the panel.
+SET SUBORDINATE-START = CS OR IM OR Pr OR Interr ;
+SELECT:imperative Imprt IF (-1C COMMA) (*-2 SUBORDINATE-START BARRIER CLB - COMMA LINK -1 BOS OR Adv OR CLB) (1 OBJECT-START) (NOT 0 Det OR Pron OR CS OR Pr) ;
+SELECT:imperative Imprt IF (-1C Adv) (-2C COMMA) (*-3 SUBORDINATE-START BARRIER CLB - COMMA LINK -1 BOS OR CLB) (1 OBJECT-START) (NOT 0 Det OR Pron OR CS OR Pr) ;
+# An unambiguous base form at the start of a sentence.
+SELECT:imperative Imprt IF (-1 INSTRUCTION-START) (0C V) (NOT 0 Aux + Ind OR Mod) ;
+SELECT:imperative Imprt IF (-1C COMMA) (0C V) (NOT 0 PARTICIPLE) (*-2 SUBORDINATE-START BARRIER CLB - COMMA LINK -1 BOS OR Adv OR CLB) ;
+SELECT:imperative Imprt IF (-1C Adv) (-2 INSTRUCTION-START) (0C V) (NOT 0 PARTICIPLE) ;
+
+# With no finite verb after it, the first word is the verb: move back, open
+# doors slowly, clean all parts.
+SET SURE-VERB-AFTER = SURE-FINITE OR V + Sg3 - N OR Prt - PrfPrc - Inf - A - N ;
+SELECT:only-verb Imprt IF (-1 INSTRUCTION-START) (NOT *1 VFIN BARRIER HARD-BORDER) (NOT 0 Det OR Pron OR CS OR Pr OR Adv OR Num) (NOT 1 CLB OR EOS) ;
+SELECT:only-verb Imprt IF (-1 INSTRUCTION-START) (1 A OR N OR Pr OR Adv OR IM) (NOT *1 SURE-VERB-AFTER BARRIER HARD-BORDER) (NOT 0 Det OR Pron OR CS OR Pr OR Adv OR Num) ;
+SELECT:only-verb Imprt IF (-1C COMMA) (*-2 SUBORDINATE-START BARRIER CLB - COMMA LINK -1 BOS OR Adv OR CLB) (NOT *1 SURE-VERB-AFTER BARRIER HARD-BORDER) (NOT 1 COMMA OR CC) (NOT 0 Det OR Pron OR CS OR Pr OR Adv OR Num) (*-1 VFIN BARRIER CLB - COMMA) ;
+SELECT:only-verb Imprt IF (-1C COMMA) (*-2 IM BARRIER CLB - COMMA LINK -1 BOS OR CLB) (NOT *1 SURE-VERB-AFTER BARRIER HARD-BORDER) (NOT 1 COMMA OR CC) (NOT 0 Det OR Pron OR CS OR Pr OR Adv OR Num) ;
+# A first word with a sure finite verb after it is the subject.
+REMOVE:first-subject Imprt IF (0 N OR A OR PARTICIPLE) (-1 INSTRUCTION-START) (1 N OR SURE-FINITE OR Pr) (*1 SURE-VERB-AFTER BARRIER CLB OR CS OR REL-WORD OR CC) ;
+REMOVE:first-subject Imprt IF (0 N) (1C SURE-FINITE) ;
+
+# Remove the panel and examine it. Do not smoke or make sparks.
+SELECT:coordinated Imprt IF (-1C CC) (*-2C Imprt BARRIER CLB - COMMA OR CS OR REL-WORD) (1 OBJECT-START) (NOT 0 Det OR Pron OR CS OR Pr OR Adv) ;
+SELECT:coordinated Imprt IF (-1C CC) (0C V) (*-2C Imprt BARRIER CLB - COMMA OR CS OR REL-WORD) (NOT *-2C Inf BARRIER CLB OR Imprt) ;
+SELECT:coordinated Inf IF (-1C CC) (0C V OR A) (0 Inf) (*-2C Inf BARRIER CLB OR Imprt - DO OR CS OR REL-WORD) ;
+SELECT:coordinated Inf IF (-1C CC) (0 Inf) (*-2C Inf BARRIER CLB OR Imprt - DO OR CS OR REL-WORD) (1 OBJECT-START) (NOT 0 Det OR Pron OR CS OR Pr OR Adv) ;
+SELECT:coordinated-then Imprt IF (-1 ("then")) (-2 COMMA OR CC) (0 Imprt) (1 OBJECT-START) ;
+
+# ---- let, make, help: let the fluid flow ----
+
+LIST LET = "let" "help" ;
+SELECT:let Inf IF (*-1 LET BARRIER CLB OR CS OR CC OR Pr OR IM) (-1C N OR (Pron Acc) OR Pron) (0 Inf) (1 CLB OR EOS OR Pr OR Adv OR CC OR Det OR A) (NOT *-1 V - LET BARRIER LET) ;
+SELECT:let-inf Inf IF (*-1 LET BARRIER CLB OR CS OR IM) (0C V) (0 Inf) (-1 N OR Pron) ;
+
+# ---- After a transitive verb comes its object ----
+
+SET OBJECT-VERB = V + TV - BE - DO - PrfPrc - ("let") - ("help") ;
+SELECT:object-noun N IF (-1C OBJECT-VERB) (0 V) (0 N) (NOT 0 PrfPrc OR A OR Adv OR Pr) (NOT -1 PARTICIPLE LINK NOT 1 (*)) ;
+REMOVE:object-noun VERBAL IF (-1C OBJECT-VERB) (0 N OR A) (NOT -1 Ind LINK -1 REL-WORD) ;
+REMOVE:object-noun VERBAL IF (-1C A) (-2C OBJECT-VERB) (0 N) ;
+REMOVE:object-noun VERBAL IF (-1C DO + V - Aux) (0 N) ;
+
+# ---- The verb of the clause ----
+
+# Before a sure finite verb comes the subject, not another verb.
+SELECT:subject-noun N IF (0 N) (0 V OR A) (1C SURE-FINITE) (NOT 0 Mod OR Aux OR REL-WORD) (NOT 0 (N Sg) LINK -1 BE) ;
+REMOVE:subject-noun VERBAL IF (0 N) (1 SURE-FINITE) (NOT 1 N) (NOT -1 (Pron Nom) OR REL-WORD) ;
+
+# Two finite verbs do not stand in one clause.
+REMOVE:one-finite Ind IF (0 N OR A OR PARTICIPLE) (*1C SURE-FINITE BARRIER CLAUSE-BORDER) ;
+REMOVE:one-finite Ind IF (0 N OR A OR PARTICIPLE) (*-1C SURE-FINITE BARRIER CLAUSE-BORDER) ;
+REMOVE:one-finite VFIN IF (0 N OR A OR PARTICIPLE) (*-1C Imprt BARRIER CLAUSE-BORDER) ;
+REMOVE:one-finite VFIN IF (0 N OR A OR PARTICIPLE) (*-1C Ind BARRIER CLAUSE-BORDER) ;
+REMOVE:one-finite Ind IF (0 N OR A OR PARTICIPLE) (*1C Ind BARRIER CLAUSE-BORDER) ;
+
+# The pump starts. If the pump starts: noun in the singular and verb in -s,
+# with no other finite verb in the clause.
+SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (-1 (N Sg)) (NOT -1 V + Imprt LINK NOT 1 Det) (NOT *1 VFIN OR Mod BARRIER CLAUSE-BORDER) (NOT *-1 VFIN - N OR Mod BARRIER CLAUSE-BORDER OR COMMA) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA OR VFIN - N) ;
+SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (-1 (N Sg) OR (Pron Sg)) (1 Det OR Adv OR (Pron Acc) OR A) (NOT *-1 VFIN - N OR Mod BARRIER CLAUSE-BORDER) (NOT 1 ("and")) ;
+SELECT:plural-verb Prs IF (0 V + Prs) (0 N) (-1C (N Pl)) (NOT *1 VFIN BARRIER CLAUSE-BORDER) (NOT *-1 VFIN - N OR Mod BARRIER CLAUSE-BORDER) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA) ;
+SELECT:plural-verb Prs IF (0C V) (0 Prs) (-1 (N Pl)) (NOT *-1 IM OR Mod OR Imprt BARRIER CLAUSE-BORDER) ;
+SELECT:finite Ind IF (0C V) (0 Ind) (NOT 0 PrfPrc OR Imprt) ;
+SELECT:finite-base Prs IF (0C V) (0 Prs) (-1 N OR Pron) (NOT *-1 LET OR IM OR Mod BARRIER CLB) ;
+
+# ---- Past tense or participle ----
+
+# Before a noun: the damaged parts.
+REMOVE:participle Prt IF (0 PrfPrc) (1 N OR A) (-1 Det OR A OR Num OR Pr OR BOS OR CC) (NOT -1 N OR Pron) ;
+# After a noun, with a finite verb in the clause: the parts removed are new.
+REMOVE:participle Prt IF (0 PrfPrc) (*1C SURE-FINITE OR V + Prs BARRIER CLAUSE-BORDER) (-1 N) ;
+REMOVE:participle Prt IF (0 PrfPrc) (*-1C VFIN BARRIER CLAUSE-BORDER) ;
+REMOVE:participle Prt IF (0 PrfPrc) (-1 Adv OR CC) (*-2C BE BARRIER CLAUSE-BORDER - CC) ;
+REMOVE:participle Prt IF (0 PrfPrc) (1 ("by") OR IM) (-1 N) (*-1 VFIN BARRIER CLB OR CS) ;
+REMOVE:participle Prt IF (0 PrfPrc) (-1 CS) ;
+# No other finite verb: the valve opened.
+SELECT:past Prt IF (0 PrfPrc) (-1 N OR Pron) (NOT *1 VFIN BARRIER CLB OR CS) (NOT *-1 VFIN - N OR Mod OR BE OR HAVE BARRIER CLB OR CS OR REL-WORD) ;
+REMOVE:no-subject Prt IF (0 PrfPrc) (-1 BOS OR CLB OR LEFT-MARK) ;
+SELECT:have-participle PrfPrc IF (-1C HAVE + Aux) ;
+
+# ---- Adjectives ----
+
+# Between a determiner and a noun: the correct value, a clean cloth.
+SELECT:adjective A IF (0 V) (NOT 0 N OR PARTICIPLE) (-1C Det) (1 N) ;
+SELECT:adjective A IF (0 A) (-1C Det OR Num OR Adv OR A) (1C N) (NOT 0 PARTICIPLE OR Num) ;
+SELECT:adjective A IF (0 A) (-1C Det OR Num) (1 N) (NOT 0 N OR PARTICIPLE OR Num) ;
+SELECT:adjective A IF (0 A) (-1C TV OR Pr OR CC) (1C N) (NOT 0 PARTICIPLE OR Num OR Det) (NOT 0 V LINK -1 CC) ;
+# After "be" and at the end of its phrase: the valve is open.
+SELECT:predicate A IF (0 A) (-1C BE) (1 CLB OR CC OR CS OR IM OR Pr OR EOS OR Adv) (NOT 0 PARTICIPLE OR Pr OR Adv) ;
+SELECT:predicate A IF (0 A) (-1C Adv) (-2C BE) (1 CLB OR CC OR CS OR IM OR Pr OR EOS) (NOT 0 PARTICIPLE OR Pr OR Adv) ;
+REMOVE:predicate N IF (0 A) (-1C BE) (1C CLB OR CS OR IM OR EOS) ;
+SELECT:keep-clean A IF (0 A) (0 V) (-1 N OR (Pron Acc)) (*-1 ("keep") OR ("make") OR ("become") OR ("stay") BARRIER CLB OR CS OR CC) (1 CLB OR EOS OR CC OR Pr) ;
+SELECT:become-dry A IF (0 A) (-1 ("become") OR ("stay") OR ("feel") OR ("look") OR ("seem") OR ("appear") OR ("get")) (NOT 0 PARTICIPLE) (NOT 1 N) ;
+# The head of a phrase is a noun: the fluid, an electric.
+SELECT:head-noun N IF (0 A) (-1C Det OR A OR Num) (1C CLB OR V OR Pr OR CC OR CS OR REL-WORD OR EOS) (NOT 0 PARTICIPLE OR Num OR Pron) (NOT -1 (Det Indef)) ;
+SELECT:head-noun N IF (0 N) (0 V) (-1C Det OR A OR (N Gen)) (NOT 0 A OR PARTICIPLE) ;
+SELECT:necessary A IF (0 A) (-1 ("as") OR ("if") OR ("when")) (1 CLB OR EOS OR COMMA) ;
+
+# ---- Words in -ing ----
+
+REMOVE:ing-participle PrsPrc IF (0 Ger) (-1C Pr OR CS) ;
+REMOVE:ing-noun Ger OR PrsPrc IF (0 N) (-1C Det OR A OR (N Gen)) (1C Pr OR CLB OR V OR CC OR EOS OR COMMA) ;
+REMOVE:ing-noun Ger OR PrsPrc IF (0 N) (1C OF) ;
+REMOVE:ing-noun Ger OR PrsPrc IF (0 N) (1C SURE-FINITE) (NOT -1 N OR CS OR Pr) ;
+REMOVE:ing-gerund N IF (0 Ger) (-1C Pr OR CS) (1 Det OR (Pron Acc)) ;
+REMOVE:ing-modifier Ger IF (0 PrsPrc) (-1C Det) (1 N) ;
+REMOVE:ing-after-noun Ger IF (0 PrsPrc) (-1C N) ;
+REMOVE:ing-object N IF (0 Ger) (1C Det OR (Pron Acc)) (NOT -1 Det OR A) ;
+REMOVE:ing-start PrsPrc IF (0 Ger) (-1 BOS) (1 Det OR N OR A) (*1 SURE-FINITE BARRIER CLB OR CS OR REL-WORD) ;
+
+SECTION
+
+# ==================================================================== #
+#   4  Prepositions, conjunctions, adverbs
+# ==================================================================== #
+
+SET PR-OBJECT = Det OR Num OR Pron - Nom OR N OR A OR Ger OR QUOTE OR LEFT-MARK OR Symbol OR (Pron Acc) OR PARTICIPLE ;
+
+# ---- after, before, until, since, as, than: with a clause or a phrase ----
+
+LIST CLAUSE-OR-PHRASE = "after" "before" "until" "since" "as" "than" "till" "like" "but" "so" ;
+SELECT:cs-pronoun CS IF (0 Pr) (1C (Pron Nom)) ;
+SELECT:cs-pronoun CS IF (0 Pr) (1 (Pron Pers)) (2 V) ;
+SELECT:pr-ing Pr IF (0 CS) (1C Ger OR PrsPrc) ;
+SELECT:cs-there CS IF (0 Pr) (1 ("there")) ;
+SELECT:cs-clause CS IF (0 Pr) (1 Det OR N OR A OR Num OR Pron) (*1C VFIN BARRIER CLAUSE-BORDER) (NOT *1 VFIN LINK -1 COMMA) ;
+SELECT:pr-phrase Pr IF (0 CS) (1 PR-OBJECT) (NOT *1 VFIN OR Mod BARRIER CLAUSE-BORDER) ;
+SELECT:pr-phrase Pr IF (0 CS) (1C Det OR N OR A OR Num) (*1C COMMA BARRIER VFIN) ;
+SELECT:cs-as CS IF (0 ("as")) (1 PrfPrc OR ("necessary") OR ("applicable") OR ("possible") OR ("follow")) (NOT 2 N) ;
+SELECT:adv-end Adv IF (0 CS OR Pr) (1C CLB OR EOS) ;
+
+# ---- Preposition or adverb ----
+
+SELECT:pr-object Pr IF (0 Adv OR A) (1C Det OR Num OR (Pron Acc) OR N OR Ger OR Symbol) (NOT 0 CS OR N OR V) (NOT 1 ("that") OR Comp) ;
+SELECT:pr-object Pr IF (0 Adv OR A) (1 Det OR Num OR (Pron Acc) OR N OR A OR Ger OR LEFT-MARK) (NOT 0 CS OR N OR V OR Det) (NOT 1 VFIN - N OR Pr OR CS OR CC) ;
+REMOVE:adv-no-object Pr IF (0 Adv OR A) (1C CLB OR CC OR CS OR EOS OR VFIN OR IM) (NOT *-1 REL-WORD OR PrfPrc BARRIER CLB) ;
+REMOVE:adv-no-object Pr IF (0 Adv OR A) (1C Pr) ;
+REMOVE:adv-no-object Pr IF (0 Adv) (1C Adv OR A) (NOT 1 Num OR N) (NOT 2 N) ;
+REMOVE:on-predicate Adv IF (0 A) (-1C BE) (1C CLB OR CC OR CS OR EOS OR IM) (NOT 0 Pr) ;
+REMOVE:on-adverb A IF (0 Adv) (-1C V - BE) (1C CLB OR CC OR CS OR EOS OR Pr) (NOT 0 PARTICIPLE) (NOT -1 ("become") OR ("stay") OR ("keep")) ;
+REMOVE:on-adverb A IF (0 Adv) (-1 N OR Pron) (1C CLB OR CC OR EOS OR Pr) (0 ("on") OR ("off") OR ("up") OR ("down") OR ("in") OR ("out") OR ("away") OR ("back")) ;
+
+# ---- Conjunction, relative or question ----
+
+LIST ASK = "find" "tell" "know" "ask" "show" "decide" "see" "record" "examine" "remember" "find out" "identify" ;
+REMOVE:when-question Interr IF (0 CS) (NOT *1 ("?") BARRIER (<<<)) (NOT -1 ASK) (NOT 1 IM) ;
+REMOVE:when-relative (Adv Rel) IF (0 ("when")) (0 CS) (NOT -1 ("time") OR ("moment") OR ("day") OR ("year")) ;
+REMOVE:where-relative (Adv Rel) IF (0 CS) (NOT -1 N) ;
+REMOVE:how-relative Rel IF (0 ("how")) ;
+
+# ---- both, either, neither, so, yet ----
+
+SELECT:both-cc CC IF (0 ("both") OR ("either") OR ("neither")) (*1 CC BARRIER CLB OR VFIN) (NOT 1 (N Pl)) (NOT 1 (N Sg) LINK 1 VFIN) ;
+REMOVE:both-cc CC IF (0 ("both") OR ("either") OR ("neither")) (0 Det OR Pron) (NOT *1 CC BARRIER CLB) ;
+SELECT:so-adverb Adv IF (0 ("so")) (1C A OR Adv) ;
+SELECT:so-cs CS IF (0 ("so")) (1 Det OR (Pron Nom) OR N) ;
+
+# ---- more, less, most, all, only, enough ----
+
+SELECT:more-adverb Adv IF (0 ("more") OR ("less") OR ("most") OR ("least")) (1C A OR Adv) (NOT 2 (N Pl)) (NOT 1 N) ;
+SELECT:more-det Det IF (0 ("more") OR ("less") OR ("most") OR ("many") OR ("much") OR ("few") OR ("little") OR ("enough") OR ("all") OR ("some") OR ("any") OR ("no") OR ("each") OR ("other") OR ("same") OR ("such") OR ("half") OR ("both") OR ("several") OR ("another") OR ("either") OR ("neither")) (1C N) ;
+SELECT:more-det Det IF (0 Det) (0 Adv) (1 N OR A) (NOT 1 VFIN - N) (NOT 0 ("more") OR ("less") OR ("most") OR ("much") OR ("little")) ;
+SELECT:all-the Det IF (0 ("all") OR ("both") OR ("half")) (1 Det) ;
+SELECT:more-than Adv IF (0 ("more") OR ("less")) (1 ("than")) (2 Num OR Det) (NOT -1C V) ;
+SELECT:more-pronoun Pron IF (0 Det) (0 Adv) (1C CLB OR V OR EOS OR Pr) (-1 V OR Pr OR BOS) (NOT 0 ("more") OR ("less") OR ("much") OR ("little") OR ("most")) ;
+SELECT:only-adjective A IF (0 ("only")) (-1C Det) ;
+SELECT:only-adverb Adv IF (0 ("only")) ;
+SELECT:other Det IF (0 ("other") OR ("same") OR ("such")) (1 N OR A) ;
+REMOVE:no-interjection Interj IF (0 Det) (1 (*) - CLB) ;
+
+SECTION
+
+# ==================================================================== #
+#   5  What is most likely
+# ==================================================================== #
+
+# A word that can be a noun before a noun is part of a compound: test
+# equipment, the oil pressure gauge.
+REMOVE:compound VERBAL IF (0 N) (1C N) (-1 Det OR A OR Pr OR N OR Num OR (N Gen)) (NOT -1 (N Pl) LINK NOT 1 (*)) ;
+REMOVE:compound A IF (0 N) (1C N) (0 NEVER-ADJECTIVE) ;
+# A noun that is seldom a verb.
+REMOVE:seldom-verb VERBAL IF (0 N + NEVER-VERB) (NOT -1 IM OR Mod OR NOT OR BOS OR (Pron Nom) OR CC OR COMMA) ;
+REMOVE:end-noun VERBAL IF (0 N) (-1 N OR A) (1C CLB OR Pr OR CC OR EOS) (*-1 VFIN BARRIER CLAUSE-BORDER) ;
+REMOVE:base-after-noun BASE IF (0 N) (-1C (N Sg)) (NOT *-1 LET BARRIER CLB) ;
+REMOVE:rare-inf Inf IF (0 N OR A OR Imprt OR Prs) (NOT *-1 IM OR Mod OR DO OR LET OR Inf BARRIER CLB - COMMA) ;
+REMOVE:rare-imperative Imprt IF (0 N OR A OR Prs) (-1 N OR A OR Pron OR V) ;
+REMOVE:rare-present Prs - Sg3 IF (0 Imprt) (-1 BOS OR CLB OR CC) (NOT -1C CC LINK *-1 (N Pl) OR (Pron Nom) BARRIER CLB) ;
+SELECT:gerund-default Ger IF (0 ING) (NOT 0 N OR A) (1 Det OR (Pron Acc)) (NOT -1 N OR BE) ;
