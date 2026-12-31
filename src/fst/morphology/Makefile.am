@@ -40,17 +40,21 @@ GT_LEXC_SRCS_L1_L2=\
 			 affixes/symbols.lexc     \
 			 affixes/verbs.lexc       \
 			 stems/adjectives.lexc    \
+			 stems/adjectives-extra.lexc\
 			 stems/adpositions.lexc   \
 			 stems/adverbs.lexc       \
+			 stems/adverbs-extra.lexc \
 			 stems/auxiliaries.lexc   \
 			 stems/conjunctions.lexc  \
 			 stems/contractions.lexc  \
 			 stems/determiners.lexc   \
 			 stems/nouns.lexc         \
+			 stems/nouns-extra.lexc   \
 			 stems/numerals.lexc      \
 			 stems/particles.lexc     \
 			 stems/pronouns.lexc      \
-			 stems/verbs.lexc
+			 stems/verbs.lexc         \
+			 stems/verbs-extra.lexc
 
 # If you are building an error-detecting L2 analyser, specify the lexc files
 # that differ between the regular L1 and the L2 analysers below, in L1 and

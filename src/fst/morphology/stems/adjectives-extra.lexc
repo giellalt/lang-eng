@@ -1,0 +1,45 @@
+!! Adjectives missing from Open English Wordnet
+!  --------------------------------------------
+!! Maintained by hand. The generated adjectives.lexc has the other adjectives; add words
+!! here, never there.
+
+LEXICON ExtraAdjectives
+Celsius+A:Celsius   A ;
+L-shaped+A:L-shaped   A ;
+adjoining+A:adjoining   A ;
+associated+A:associated   A ;
+bio-based+A:bio-based   A ;
+chromic+A:chromic   A ;
+corrosion-preventive+A:corrosion-preventive   A ;
+double-sided+A:double-sided   A ;
+failed+A:failed   A ;
+faying+A:faying   A ;
+filtered+A:filtered   A ;
+hand-tight+A:hand-tight   A ;
+high-heeled+A:high-heeled   A ;
+laminated+A:laminated   A ;
+mating+A:mating   A ;
+misrigged+A:misrigged   A ;
+oil-free+A:oil-free   A ;
+one-shot+A:one-shot   A ;
+over-water+A:over-water   A ;
+permitted+A:permitted   A ;
+pop-out+A:pop-out   A ;
+post-flight+A:post-flight   A ;
+post-mod+A:post-mod   A ;
+pre-loaded+A:pre-loaded   A ;
+pre-mod+A:pre-mod   A ;
+prelubricated+A:prelubricated   A ;
+repairable+A:repairable   A ;
+scored+A:scored   A ;
+scratched+A:scratched   A ;
+seized+A:seized   A ;
+spanwise+A:spanwise   A ;
+splined+A:splined   A ;
+three-phase+A:three-phase   A ;
+triform+A:triform   A ;
+undemanded+A:undemanded   A ;
+carbon-fiber+A+Area/US:carbon-fiber   A ;
+carbon-fibre+A+Area/001:carbon-fibre   A ;
+
+! vim: set ft=xfst-lexc:

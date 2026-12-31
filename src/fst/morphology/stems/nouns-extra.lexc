@@ -1,0 +1,65 @@
+!! Nouns missing from Open English Wordnet
+!  ---------------------------------------
+!! Maintained by hand. The generated nouns.lexc has the other nouns; add words
+!! here, never there.
+
+LEXICON ExtraNouns
+O-ring+N+Sem/Obj:O-ring                                N_DOG ;
+V-bar+N+Sem/Obj:V-bar                                  N_DOG ;
+V-groove+N+Sem/Obj:V-groove                            N_DOG ;
+XML+N+Sem/Prod-ling:XML                                N_SG ;
+autothrust+N+Sem/Obj:autothrust                        N_DOG ;
+bellcrank+N+Sem/Obj:bellcrank                          N_DOG ;
+boomset+N+Sem/Obj:boomset                              N_DOG ;
+borescope+N+Sem/Obj:borescope                          N_DOG ;
+carbon-fiber+N+Area/US+Sem/Substnc:carbon-fiber        N_DOG ;
+carbon-fibre+N+Area/001+Sem/Substnc:carbon-fibre       N_DOG ;
+cavitation+N+Sem/Process:cavitation                    N_DOG ;
+circlip+N+Sem/Obj:circlip                              N_DOG ;
+combustor+N+Sem/Obj:combustor                          N_DOG ;
+compensator+N+Sem/Obj:compensator                      N_DOG ;
+cybersecurity+N+Sem/Act:cybersecurity                  N_SG ;
+defueling+N+Area/US+Sem/Act:defueling                  N_DOG ;
+defuelling+N+Area/001+Sem/Act:defuelling               N_DOG ;
+discharger+N+Sem/Obj:discharger                        N_DOG ;
+ducting+N+Sem/Obj:ducting                              N_DOG ;
+exciter+N+Sem/Obj:exciter                              N_DOG ;
+glideslope+N+Sem/Obj:glideslope                        N_DOG ;
+half-collar+N+Sem/Obj:half-collar                      N_DOG ;
+headstrap+N+Sem/Obj:headstrap                          N_DOG ;
+keyway+N+Sem/Obj:keyway                                N_DOG ;
+lifecycle+N+Sem/Time:lifecycle                         N_DOG ;
+lockbolt+N+Sem/Obj:lockbolt                            N_DOG ;
+lockwire+N+Sem/Obj:lockwire                            N_DOG ;
+microswitch+N+Sem/Obj:microswitch                      N_BUS ;
+penetrant+N+Sem/Substnc:penetrant                      N_DOG ;
+pitot+N+Sem/Obj:pitot                                  N_DOG ;
+polysulfide+N+Area/US+Sem/Substnc:polysulfide          N_DOG ;
+polysulphide+N+Area/001+Sem/Substnc:polysulphide       N_DOG ;
+potlife+N+Sem/Time:potlife                             N_SG ;
+pressurisation+N+Area/001+Sem/Act:pressurisation       N_DOG ;
+pressurization+N+Sem/Act:pressurization                N_DOG ;
+pushbutton+N+Sem/Obj:pushbutton                        N_DOG ;
+reinstallation+N+Sem/Act:reinstallation                N_DOG ;
+reverser+N+Sem/Obj:reverser                            N_DOG ;
+routing+N+Sem/Act:routing                              N_DOG ;
+shutoff+N+Sem/Obj+Sem/Act:shutoff                      N_DOG ;
+slide-raft+N+Sem/Obj:slide-raft                        N_DOG ;
+spacer+N+Sem/Obj:spacer                                N_DOG ;
+speedbrake+N+Sem/Obj:speedbrake                        N_DOG ;
+subassembly+N+Sem/Obj:subassembly                      N_CITY ;
+tiedown+N+Sem/Obj:tiedown                              N_DOG ;
+toolbar+N+Sem/Obj:toolbar                              N_DOG ;
+towbar+N+Sem/Obj:towbar                                N_DOG ;
+transceiver+N+Sem/Obj:transceiver                      N_DOG ;
+uplock+N+Sem/Obj:uplock                                N_DOG ;
+weep+N+Sem/Event:weep                                  N_DOG ;
+
+!! Symbols of units:
+kPa+N+Sem/Measr:kPa      N_SG ;
+mbar+N+Sem/Measr:mbar    N_SG ;
+µm+N+Sem/Measr:µm        N_SG ;
+°C+N+Sem/Measr:°C        N_SG ;
+°F+N+Sem/Measr:°F        N_SG ;
+
+! vim: set ft=xfst-lexc:

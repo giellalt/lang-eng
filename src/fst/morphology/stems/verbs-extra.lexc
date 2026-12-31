@@ -1,0 +1,84 @@
+!! Verbs missing from Open English Wordnet
+!  ---------------------------------------
+!! Maintained by hand. The generated verbs.lexc has the other verbs; add words
+!! here, never there.
+
+LEXICON ExtraVerbs
+air-dry+V+TV+IV:air-dry                       V_CARRY ;
+color% code+V+Area/US+TV:color% code          V_BAKE ;
+colour% code+V+Area/001+TV:colour% code       V_BAKE ;
+de-arm+V+TV:de-arm                            V_WALK ;
+dearm+V+TV:dearm                              V_WALK ;
+defuel+V+TV:defuel                            V_WALK_FIN ;
+defuel+V+Area/US+TV:defueled                  V_PAST ;
+defuel+V+Area/001+TV:defuelled                V_PAST ;
+defuel+V+Area/US+TV:defueling                 V_ING ;
+defuel+V+Area/001+TV:defuelling               V_ING ;
+deselect+V+TV:deselect                        V_WALK ;
+dry-motor+V+TV:dry-motor                      V_WALK ;
+finger-tighten+V+TV:finger-tighten            V_WALK ;
+hand-tighten+V+TV:hand-tighten                V_WALK ;
+heat-treat+V+TV:heat-treat                    V_WALK ;
+lase+V+TV+IV:lase                             V_BAKE ;
+overtighten+V+TV:overtighten                  V_WALK ;
+passivate+V+TV:passivate                      V_BAKE ;
+preload+V+TV:preload                          V_WALK ;
+preset+V+TV:preset                            V_WALK_FIN ;
+preset+V+TV:preset                            V_PAST ;
+preset+V+TV:presetting                        V_ING ;
+recheck+V+TV+IV:recheck                       V_WALK ;
+recleat+V+TV:recleat                          V_WALK ;
+reclose+V+TV+IV:reclose                       V_BAKE ;
+regrease+V+TV:regrease                        V_BAKE ;
+reinflate+V+TV+IV:reinflate                   V_BAKE ;
+remetal+V+TV:remetal                          V_WALK_FIN ;
+remetal+V+Area/US+TV:remetaled                V_PAST ;
+remetal+V+Area/001+TV:remetalled              V_PAST ;
+remetal+V+Area/US+TV:remetaling               V_ING ;
+remetal+V+Area/001+TV:remetalling             V_ING ;
+repack+V+TV:repack                            V_WALK ;
+repressurise+V+Area/001+TV:repressurise       V_BAKE ;
+repressurize+V+TV:repressurize                V_BAKE ;
+retorque+V+TV:retorque                        V_BAKE ;
+retrim+V+TV+IV:retrim                         V_STOP ;
+safety+V+TV:safety                            V_CARRY ;
+safety-clip+V+TV:safety-clip                  V_STOP ;
+safety-wire+V+TV:safety-wire                  V_BAKE ;
+tension+V+TV:tension                          V_WALK ;
+torque+V+TV:torque                            V_BAKE ;
+uncap+V+TV:uncap                              V_STOP ;
+unlatch+V+TV+IV:unlatch                       V_PASS ;
+wet-motor+V+TV:wet-motor                      V_WALK ;
+wire-lock+V+TV:wire-lock                      V_WALK ;
+
+!! Phrases, inflected on the first word:
+comply% with+V+IV:comply% with   V_BASE ;
+comply% with+V+IV:complies% with   V_SG3 ;
+comply% with+V+IV:complied% with   V_PAST ;
+comply% with+V+IV:complying% with   V_ING ;
+compensate% for+V+IV:compensate% for   V_BASE ;
+compensate% for+V+IV:compensates% for   V_SG3 ;
+compensate% for+V+IV:compensated% for   V_PAST ;
+compensate% for+V+IV:compensating% for   V_ING ;
+consist% of+V+IV:consist% of   V_BASE ;
+consist% of+V+IV:consists% of   V_SG3 ;
+consist% of+V+IV:consisted% of   V_PAST ;
+consist% of+V+IV:consisting% of   V_ING ;
+lock% on+V+IV:lock% on   V_BASE ;
+lock% on+V+IV:locks% on   V_SG3 ;
+lock% on+V+IV:locked% on   V_PAST ;
+lock% on+V+IV:locking% on   V_ING ;
+make% certain+V+IV:make% certain   V_BASE ;
+make% certain+V+IV:makes% certain   V_SG3 ;
+make% certain+V+IV:made% certain   V_PAST ;
+make% certain+V+IV:making% certain   V_ING ;
+zoom% out+V+IV:zoom% out   V_BASE ;
+zoom% out+V+IV:zooms% out   V_SG3 ;
+zoom% out+V+IV:zoomed% out   V_PAST ;
+zoom% out+V+IV:zooming% out   V_ING ;
+drag% and% drop+V+TV:drag% and% drop           V_BASE ;
+drag% and% drop+V+TV:drags% and% drops         V_SG3 ;
+drag% and% drop+V+TV:dragged% and% dropped     V_PAST ;
+drag% and% drop+V+TV:dragging% and% dropping   V_ING ;
+
+! vim: set ft=xfst-lexc:

@@ -162,9 +162,13 @@ LEXICON Root
 !! The word forms in English language start from the lexeme roots of basic
 !! word classes, or optionally from prefixes:
 0   Nouns       ;
+0   ExtraNouns  ;
 0   Verbs       ;
+0   ExtraVerbs  ;
 0   Adjectives  ;
+0   ExtraAdjectives ;
 0   Adverbs     ;
+0   ExtraAdverbs ;
 0   Pronouns    ;
 0   Determiners ;
 0   Adpositions ;

@@ -1,0 +1,14 @@
+!! Adverbs missing from Open English Wordnet
+!  -----------------------------------------
+!! Maintained by hand. The generated adverbs.lexc has the other adverbs; add words
+!! here, never there.
+
+LEXICON ExtraAdverbs
+anytime+Adv+Sem/Time:anytime   ADV ;
+electromagnetically+Adv:electromagnetically   ADV ;
+in% progress+Adv:in% progress   ADV ;
+inboard+Adv+Sem/Plc:inboard   ADV ;
+outboard+Adv+Sem/Plc:outboard   ADV ;
+yes+Adv:yes   ADV ;
+
+! vim: set ft=xfst-lexc:
