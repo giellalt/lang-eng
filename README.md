@@ -25,8 +25,60 @@ licence, also detailed in the
 authors named in the AUTHORS file are available to grant other licencing
 choices.
 
-The English analyser was made just for testing, it is not a functional
-analyser.
+What the analyser covers
+------------------------
+
+The nouns, verbs, adjectives and adverbs, about 136,000 of them, are generated from
+[Open English Wordnet](https://en-word.net), 2026 edition. Pronouns, determiners,
+prepositions, conjunctions, auxiliaries, numerals and contractions are written by
+hand, and so are words that Wordnet lacks, many from aircraft maintenance and
+software.
+
+There are three models. One lexicon has the words of both spellings, and the other two
+are filtered from it:
+
+| Model | Spelling | Analyser in `src/fst` |
+|-------|----------|-----------------------|
+| `en` | Accepts both. Regional words are tagged `+Area/US` or `+Area/001`. | `analyser-disamb-gt-desc` |
+| `en-US` | American: *color*, *traveled* | `analyser-gt-norm_US` |
+| `en-001` | International: *colour*, *travelled* | `analyser-gt-norm_001` |
+
+`001` is the code for the whole world. `en-001` has British-style spelling, but it is not
+British vocabulary: words like *truck* and *lorry* are in all models. Spelling with *-ize*
+(*organize*) is in all models too; *organise* is only in `en-001`.
+
+`analyser-gt-desc` also accepts both spellings, but leaves out the area tags and the
+semantic tags.
+
+Known limits:
+
+- A word carries the semantic tags of all its senses, so common words have many.
+- Wordnet does not say which adjectives compare with *-er* and *-est*. The lexicon has some
+  forms that nobody uses, such as *bronzer*.
+- Most names of people, places and companies are missing.
+
+Changing the lexicon
+--------------------
+
+Add words to the files that are written by hand, in `src/fst/morphology/stems`:
+`nouns-extra.lexc`, `verbs-extra.lexc`, `adjectives-extra.lexc`, `adverbs-extra.lexc` and
+`propernouns.lexc`.
+
+`nouns.lexc`, `verbs.lexc`, `adjectives.lexc` and `adverbs.lexc` are generated; do not edit
+them. Change the generator in `devtools/oewn2lexc` instead, which needs
+[Rust](https://rustup.rs). Regional spelling is decided in its `area.rs` and `pairs.rs`. To
+generate the files again:
+
+```sh
+curl -LO https://en-word.net/static/english-wordnet-2026-json.zip
+unzip english-wordnet-2026-json.zip -d /tmp/wordnet
+cd devtools/oewn2lexc
+cargo run --release -- /tmp/wordnet/src/yaml ../../src/fst/morphology
+```
+
+With `OEWN2LEXC_REPORT=report.tsv` it also writes down which words it treated differently
+from Wordnet's own labels, which spellings it added, and which capitalised nouns it could
+not place.
 
 Install proofing tools and [keyboards](https://github.com/giellalt/keyboard-eng)
 for the English language by using the [Divvun Installer](http://divvun.no)
@@ -150,3 +202,9 @@ If you use bibtex, following is as it is on ACL anthology:
     pages = "1167--1177"
 }
 ```
+
+The words come from Open English Wordnet. If you use them, cite it as well:
+
+> John P. McCrae, Alexandre Rademaker, Francis Bond, Ewa Rudnicka and Christiane
+  Fellbaum. 2019. *English WordNet 2019 – An Open-Source WordNet for English*. In
+  Proceedings of the 10th Global WordNet Conference (GWC 2019), Wrocław.
