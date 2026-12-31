@@ -235,7 +235,7 @@ SECTION
 # ---- "to" ----
 
 # Before what cannot be a verb it is a preposition.
-SELECT:to-pr Pr IF (0 TO) (NOT 1 Inf) (NOT 1 Adv LINK 1 Inf) (NOT 1 NOT) ;
+SELECT:to-pr Pr IF (0 TO) (NOT 1 Inf) (NEGATE 1 Adv LINK 1 Inf) (NOT 1 NOT) ;
 # Before a verb form that is nothing else it marks the infinitive.
 SELECT:to-im IM IF (0 TO) (1C V) (1 Inf) ;
 SELECT:to-im IM IF (0 TO) (1C Adv) (2C V) (2 Inf) ;
@@ -262,7 +262,7 @@ SELECT:after-modal Inf IF (-1C Pron) (-2C Mod) (0 Inf) (-3 BOS OR COMMA OR Inter
 SELECT:do-aux Aux IF (0 DO) (1 NOT) (NOT 0 PARTICIPLE) ;
 SELECT:do-aux Aux IF (0 DO + Ind) (1 (Pron Nom)) (2 Inf) ;
 REMOVE:do-main Aux IF (0 DO) (NOT 1 NOT OR Adv OR (Pron Nom)) (NOT 0 Contr) ;
-SELECT:do-imperative Imprt IF (0 DO) (1 NOT) (-1 BOC OR COMMA OR CC OR Adv OR BOS) (NOT -1 (N Pl) OR (Pron Nom)) (NOT *-1 (Pron Nom) OR (N Pl) BARRIER CLB) ;
+SELECT:do-imperative Imprt IF (0 DO) (1 NOT) (-1 BOC OR COMMA OR CC OR Adv OR BOS) (NOT -1 (N Pl) OR (Pron Nom)) (NEGATE *-1 (Pron Nom) OR (N Pl) BARRIER CLB) ;
 SELECT:do-imperative Imprt IF (0 DO) (1 NOT) (-1 BOS OR COMMA OR (CLB)) ;
 SELECT:do-finite Prs IF (0 DO + Prs) (1 NOT) (-1 (N Pl) OR (Pron Nom)) (NOT -1 COMMA) ;
 SELECT:after-do Inf IF (-1 NOT) (-2C DO) (0 Inf) ;
@@ -272,12 +272,12 @@ SELECT:after-do Inf IF (-1C (Pron Nom)) (-2C DO + Aux) (0 Inf) ;
 
 # ---- "be", "have" ----
 
-SELECT:be-inf Inf IF (0 BE) (-1C IM OR Mod OR NOT OR Adv) (NOT -2 BOS LINK 0 (*)) (*-1 IM OR Mod BARRIER (*) - Adv) ;
-SELECT:be-imperative Imprt IF (0 BE) (0 Imprt) (NOT *-1 IM OR Mod BARRIER CLB OR V) ;
+SELECT:be-inf Inf IF (0 BE) (-1C IM OR Mod OR NOT OR Adv) (NEGATE -2 BOS LINK 0 (*)) (*-1 IM OR Mod BARRIER (*) - Adv) ;
+SELECT:be-imperative Imprt IF (0 BE) (0 Imprt) (NEGATE *-1 IM OR Mod BARRIER CLB OR V) ;
 # An auxiliary before a participle, adverbs between them.
 SET BETWEEN-VERBS = Adv OR NOT ;
-SELECT:be-aux Aux IF (0 BE OR HAVE) (1C PrfPrc OR PrsPrc OR A) (1 PrfPrc OR PrsPrc) (NOT 0 HAVE LINK 1 PrsPrc) ;
-SELECT:be-aux Aux IF (0 BE OR HAVE) (1C BETWEEN-VERBS) (2 PrfPrc OR PrsPrc) (NOT 2 N) (NOT 0 HAVE LINK 2 PrsPrc) ;
+SELECT:be-aux Aux IF (0 BE OR HAVE) (1C PrfPrc OR PrsPrc OR A) (1 PrfPrc OR PrsPrc) (NEGATE 0 HAVE LINK 1 PrsPrc) ;
+SELECT:be-aux Aux IF (0 BE OR HAVE) (1C BETWEEN-VERBS) (2 PrfPrc OR PrsPrc) (NOT 2 N) (NEGATE 0 HAVE LINK 2 PrsPrc) ;
 SELECT:be-aux Aux IF (0 BE) (1 PrfPrc) (NOT 1 N) ;
 SELECT:be-aux Aux IF (0 HAVE) (1 ("been")) ;
 REMOVE:be-main Aux IF (0 BE) (NOT 1 PrfPrc OR PrsPrc OR BETWEEN-VERBS OR COMMA) (NOT 1 Pron) (NOT 0 Contr) ;
@@ -321,7 +321,7 @@ SELECT:one-number Num IF (0 ("one")) (1 N OR A) ;
 
 # Subject or object form of "you" and "it":
 SELECT:subject Nom IF (0 Pers) (1C VFIN - Imprt OR Mod) ;
-SELECT:subject Nom IF (0 Pers) (1 V) (-1 CS OR BOS OR REL-WORD) (NOT 1 PARTICIPLE OR Imprt LINK NOT 0 Prs) ;
+SELECT:subject Nom IF (0 Pers) (1 V) (-1 CS OR BOS OR REL-WORD) (NEGATE 1 PARTICIPLE OR Imprt LINK NOT 0 Prs) ;
 SELECT:subject Nom IF (0 Pers) (1 Adv OR NOT) (2C VFIN OR Mod) ;
 SELECT:object Acc IF (0 Pers) (-1C Pr) ;
 SELECT:object Acc IF (0 Pers) (-1C V) (-1 TV - Aux OR DO OR BE) (NOT 1 VFIN) ;
@@ -348,7 +348,7 @@ REMOVE:after-det Prt IF (0 PrfPrc OR A) (-1 STRONG-DET) ;
 REMOVE:after-det-adjective VERBAL IF (-1C A OR Num OR (N Gen)) (*-1 STRONG-DET BARRIER (*) - A - Num - Adv - (N Gen)) ;
 REMOVE:after-det-adjective VERBAL IF (-1C A) (-2 Pr OR Num) ;
 REMOVE:after-genitive VERBAL IF (-1C (N Gen)) ;
-REMOVE:after-pr VERBAL IF (-1C Pr) (NOT 0 V LINK -1 ("but") OR ("except")) ;
+REMOVE:after-pr VERBAL IF (-1C Pr) (NEGATE 0 V LINK -1 ("but") OR ("except")) ;
 REMOVE:after-number VERBAL IF (-1C Num) (0 N) (NOT -2 N) (NOT -1 ("one")) ;
 REMOVE:after-number VERBAL IF (-1C Num) (0 N + Pl) (NOT -2 N) ;
 
@@ -376,7 +376,7 @@ SELECT:that-rel Rel IF (0 THAT) (-1 N OR Pron) (1C V) (NOT 1 PARTICIPLE OR Ger) 
 SELECT:that-rel Rel IF (0 THAT) (-1 N OR (Pron Indef) OR (Pron Dem)) (1 Ind OR Mod) (NOT 1 N - Pl) (NOT -1 THAT-VERB - N) ;
 SELECT:that-rel Rel IF (0 THAT) (-1C N OR (Pron Indef)) (1 (Pron Nom) OR Det OR (N Pl)) ;
 SELECT:that-rel Rel IF (0 THAT) (-1C COMMA) (1 V) ;
-SELECT:that-det (Det Dem) IF (0 THAT) (1C N OR A) (-1 BOS OR TV OR CC) (NOT -1 THAT-VERB) (NOT *1 VFIN BARRIER CLB OR CS) ;
+SELECT:that-det (Det Dem) IF (0 THAT) (1C N OR A) (-1 BOS OR TV OR CC) (NOT -1 THAT-VERB) (NEGATE *1 VFIN BARRIER CLB OR CS) ;
 SELECT:that-pron (Pron Dem) IF (0 THAT) (-1 BOS OR CC OR COMMA) (1C V) ;
 SELECT:that-pron (Pron Dem) IF (0 THAT) (1C CLB OR EOS) ;
 SELECT:that-pron (Pron Dem) IF (0 THAT) (1 ("which") OR ("who")) ;
@@ -385,11 +385,11 @@ SELECT:that-cs CS IF (0 THAT) (1 Det OR Pron OR (N Pl) OR ("there")) ;
 
 # ---- Relative pronouns ----
 
-REMOVE:which-rel Interr IF (0 Rel) (-1 N OR COMMA OR Pr) (NOT *1 ("?") BARRIER CLB - ("?")) ;
+REMOVE:which-rel Interr IF (0 Rel) (-1 N OR COMMA OR Pr) (NEGATE *1 ("?") BARRIER CLB - ("?")) ;
 REMOVE:which-det Det IF (0 (Pron Rel)) (1 V OR Mod OR Pron OR Det) (NOT 1 N) ;
 REMOVE:which-det Det IF (0 (Pron Rel)) (1 V + Sg3) ;
 REMOVE:who-interr Interr IF (0 Rel) (-1 N OR (Pron Indef) OR ("person")) ;
-REMOVE:after-relative N IF (-1C REL-WORD) (0 Ind OR Mod) (NOT 0 (N Pl) LINK 1 V - PARTICIPLE) ;
+REMOVE:after-relative N IF (-1C REL-WORD) (0 Ind OR Mod) (NEGATE 0 (N Pl) LINK 1 V - PARTICIPLE) ;
 SELECT:after-relative Ind IF (-1C REL-WORD) (0 V) (NOT 0 N) ;
 
 # ---- The start of an instruction ----
@@ -402,7 +402,7 @@ SET INSTRUCTION-START = BOS OR (CLB) - COMMA OR LEFT-MARK ;
 
 # Test the pump. Clean it.
 SET OBJECT-START = Det OR (Pron Acc) OR (Pron Refl) OR (Pron Indef) OR Num - Ord OR THAT ;
-SELECT:imperative Imprt IF (-1 INSTRUCTION-START) (1 OBJECT-START) (NOT 1 ("one") LINK 1 V) (NOT 0 Det OR Pron OR CS OR Pr) ;
+SELECT:imperative Imprt IF (-1 INSTRUCTION-START) (1 OBJECT-START) (NEGATE 1 ("one") LINK 1 V) (NOT 0 Det OR Pron OR CS OR Pr) ;
 SELECT:imperative Imprt IF (-1C Adv OR ("then")) (-1 FRONT-ADVERB OR Adv) (-2 INSTRUCTION-START OR COMMA) (1 OBJECT-START) (NOT 0 Det OR Pron OR CS OR Pr OR Adv) ;
 SELECT:imperative Imprt IF (-1C COMMA) (-2 Adv) (-3 INSTRUCTION-START) (1 OBJECT-START OR N OR A OR Adv) (NOT 0 Det OR Pron OR CS OR Pr) ;
 # If the light comes on, stop the test. To get access, remove the panel.
@@ -417,17 +417,17 @@ SELECT:imperative Imprt IF (-1C Adv) (-2 INSTRUCTION-START) (0C V) (NOT 0 PARTIC
 # With no finite verb after it, the first word is the verb: move back, open
 # doors slowly, clean all parts.
 SET SURE-VERB-AFTER = SURE-FINITE OR V + Sg3 - N OR Prt - PrfPrc - Inf - A - N ;
-SELECT:only-verb Imprt IF (-1 INSTRUCTION-START) (NOT *1 VFIN BARRIER HARD-BORDER) (NOT 0 Det OR Pron OR CS OR Pr OR Adv OR Num) (NOT 1 CLB OR EOS) ;
-SELECT:only-verb Imprt IF (-1 INSTRUCTION-START) (1 A OR N OR Pr OR Adv OR IM) (NOT *1 SURE-VERB-AFTER BARRIER HARD-BORDER) (NOT 0 Det OR Pron OR CS OR Pr OR Adv OR Num) ;
-SELECT:only-verb Imprt IF (-1C COMMA) (*-2 SUBORDINATE-START BARRIER CLB - COMMA LINK -1 BOS OR Adv OR CLB) (NOT *1 SURE-VERB-AFTER BARRIER HARD-BORDER) (NOT 1 COMMA OR CC) (NOT 0 Det OR Pron OR CS OR Pr OR Adv OR Num) (*-1 VFIN BARRIER CLB - COMMA) ;
-SELECT:only-verb Imprt IF (-1C COMMA) (*-2 IM BARRIER CLB - COMMA LINK -1 BOS OR CLB) (NOT *1 SURE-VERB-AFTER BARRIER HARD-BORDER) (NOT 1 COMMA OR CC) (NOT 0 Det OR Pron OR CS OR Pr OR Adv OR Num) ;
+SELECT:only-verb Imprt IF (-1 INSTRUCTION-START) (NEGATE *1 VFIN BARRIER HARD-BORDER) (NOT 0 Det OR Pron OR CS OR Pr OR Adv OR Num) (NOT 1 CLB OR EOS) ;
+SELECT:only-verb Imprt IF (-1 INSTRUCTION-START) (1 A OR N OR Pr OR Adv OR IM) (NEGATE *1 SURE-VERB-AFTER BARRIER HARD-BORDER) (NOT 0 Det OR Pron OR CS OR Pr OR Adv OR Num) ;
+SELECT:only-verb Imprt IF (-1C COMMA) (*-2 SUBORDINATE-START BARRIER CLB - COMMA LINK -1 BOS OR Adv OR CLB) (NEGATE *1 SURE-VERB-AFTER BARRIER HARD-BORDER) (NOT 1 COMMA OR CC) (NOT 0 Det OR Pron OR CS OR Pr OR Adv OR Num) (*-1 VFIN BARRIER CLB - COMMA) ;
+SELECT:only-verb Imprt IF (-1C COMMA) (*-2 IM BARRIER CLB - COMMA LINK -1 BOS OR CLB) (NEGATE *1 SURE-VERB-AFTER BARRIER HARD-BORDER) (NOT 1 COMMA OR CC) (NOT 0 Det OR Pron OR CS OR Pr OR Adv OR Num) ;
 # A first word with a sure finite verb after it is the subject.
 REMOVE:first-subject Imprt IF (0 N OR A OR PARTICIPLE) (-1 INSTRUCTION-START) (1 N OR SURE-FINITE OR Pr) (*1 SURE-VERB-AFTER BARRIER CLB OR CS OR REL-WORD OR CC) ;
 REMOVE:first-subject Imprt IF (0 N) (1C SURE-FINITE) ;
 
 # Remove the panel and examine it. Do not smoke or make sparks.
 SELECT:coordinated Imprt IF (-1C CC) (*-2C Imprt BARRIER CLB - COMMA OR CS OR REL-WORD) (1 OBJECT-START) (NOT 0 Det OR Pron OR CS OR Pr OR Adv) ;
-SELECT:coordinated Imprt IF (-1C CC) (0C V) (*-2C Imprt BARRIER CLB - COMMA OR CS OR REL-WORD) (NOT *-2C Inf BARRIER CLB OR Imprt) ;
+SELECT:coordinated Imprt IF (-1C CC) (0C V) (*-2C Imprt BARRIER CLB - COMMA OR CS OR REL-WORD) (NEGATE *-2C Inf BARRIER CLB OR Imprt) ;
 SELECT:coordinated Inf IF (-1C CC) (0C V OR A) (0 Inf) (*-2C Inf BARRIER CLB OR Imprt - DO OR CS OR REL-WORD) ;
 SELECT:coordinated Inf IF (-1C CC) (0 Inf) (*-2C Inf BARRIER CLB OR Imprt - DO OR CS OR REL-WORD) (1 OBJECT-START) (NOT 0 Det OR Pron OR CS OR Pr OR Adv) ;
 SELECT:coordinated-then Imprt IF (-1 ("then")) (-2 COMMA OR CC) (0 Imprt) (1 OBJECT-START) ;
@@ -435,21 +435,21 @@ SELECT:coordinated-then Imprt IF (-1 ("then")) (-2 COMMA OR CC) (0 Imprt) (1 OBJ
 # ---- let, make, help: let the fluid flow ----
 
 LIST LET = "let" "help" ;
-SELECT:let Inf IF (*-1 LET BARRIER CLB OR CS OR CC OR Pr OR IM) (-1C N OR (Pron Acc) OR Pron) (0 Inf) (1 CLB OR EOS OR Pr OR Adv OR CC OR Det OR A) (NOT *-1 V - LET BARRIER LET) ;
+SELECT:let Inf IF (*-1 LET BARRIER CLB OR CS OR CC OR Pr OR IM) (-1C N OR (Pron Acc) OR Pron) (0 Inf) (1 CLB OR EOS OR Pr OR Adv OR CC OR Det OR A) (NEGATE *-1 V - LET BARRIER LET) ;
 SELECT:let-inf Inf IF (*-1 LET BARRIER CLB OR CS OR IM) (0C V) (0 Inf) (-1 N OR Pron) ;
 
 # ---- After a transitive verb comes its object ----
 
 SET OBJECT-VERB = V + TV - BE - DO - PrfPrc - ("let") - ("help") ;
-SELECT:object-noun N IF (-1C OBJECT-VERB) (0 V) (0 N) (NOT 0 PrfPrc OR A OR Adv OR Pr) (NOT -1 PARTICIPLE LINK NOT 1 (*)) ;
-REMOVE:object-noun VERBAL IF (-1C OBJECT-VERB) (0 N OR A) (NOT -1 Ind LINK -1 REL-WORD) ;
+SELECT:object-noun N IF (-1C OBJECT-VERB) (0 V) (0 N) (NOT 0 PrfPrc OR A OR Adv OR Pr) (NEGATE -1 PARTICIPLE LINK NOT 1 (*)) ;
+REMOVE:object-noun VERBAL IF (-1C OBJECT-VERB) (0 N OR A) (NEGATE -1 Ind LINK -1 REL-WORD) ;
 REMOVE:object-noun VERBAL IF (-1C A) (-2C OBJECT-VERB) (0 N) ;
 REMOVE:object-noun VERBAL IF (-1C DO + V - Aux) (0 N) ;
 
 # ---- The verb of the clause ----
 
 # Before a sure finite verb comes the subject, not another verb.
-SELECT:subject-noun N IF (0 N) (0 V OR A) (1C SURE-FINITE) (NOT 0 Mod OR Aux OR REL-WORD) (NOT 0 (N Sg) LINK -1 BE) ;
+SELECT:subject-noun N IF (0 N) (0 V OR A) (1C SURE-FINITE) (NOT 0 Mod OR Aux OR REL-WORD) (NEGATE 0 (N Sg) LINK -1 BE) ;
 REMOVE:subject-noun VERBAL IF (0 N) (1 SURE-FINITE) (NOT 1 N) (NOT -1 (Pron Nom) OR REL-WORD) ;
 
 # Two finite verbs do not stand in one clause.
@@ -461,12 +461,12 @@ REMOVE:one-finite Ind IF (0 N OR A OR PARTICIPLE) (*1C Ind BARRIER CLAUSE-BORDER
 
 # The pump starts. If the pump starts: noun in the singular and verb in -s,
 # with no other finite verb in the clause.
-SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (-1 (N Sg)) (NOT -1 V + Imprt LINK NOT 1 Det) (NOT *1 VFIN OR Mod BARRIER CLAUSE-BORDER) (NOT *-1 VFIN - N OR Mod BARRIER CLAUSE-BORDER OR COMMA) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA OR VFIN - N) ;
-SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (-1 (N Sg) OR (Pron Sg)) (1 Det OR Adv OR (Pron Acc) OR A) (NOT *-1 VFIN - N OR Mod BARRIER CLAUSE-BORDER) (NOT 1 ("and")) ;
-SELECT:plural-verb Prs IF (0 V + Prs) (0 N) (-1C (N Pl)) (NOT *1 VFIN BARRIER CLAUSE-BORDER) (NOT *-1 VFIN - N OR Mod BARRIER CLAUSE-BORDER) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA) ;
-SELECT:plural-verb Prs IF (0C V) (0 Prs) (-1 (N Pl)) (NOT *-1 IM OR Mod OR Imprt BARRIER CLAUSE-BORDER) ;
+SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (-1 (N Sg)) (NEGATE -1 V + Imprt LINK NOT 1 Det) (NEGATE *1 VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE *-1 VFIN - N OR Mod BARRIER CLAUSE-BORDER OR COMMA) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA OR VFIN - N) ;
+SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (-1 (N Sg) OR (Pron Sg)) (1 Det OR Adv OR (Pron Acc) OR A) (NEGATE *-1 VFIN - N OR Mod BARRIER CLAUSE-BORDER) (NOT 1 ("and")) ;
+SELECT:plural-verb Prs IF (0 V + Prs) (0 N) (-1C (N Pl)) (NEGATE *1 VFIN BARRIER CLAUSE-BORDER) (NEGATE *-1 VFIN - N OR Mod BARRIER CLAUSE-BORDER) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA) ;
+SELECT:plural-verb Prs IF (0C V) (0 Prs) (-1 (N Pl)) (NEGATE *-1 IM OR Mod OR Imprt BARRIER CLAUSE-BORDER) ;
 SELECT:finite Ind IF (0C V) (0 Ind) (NOT 0 PrfPrc OR Imprt) ;
-SELECT:finite-base Prs IF (0C V) (0 Prs) (-1 N OR Pron) (NOT *-1 LET OR IM OR Mod BARRIER CLB) ;
+SELECT:finite-base Prs IF (0C V) (0 Prs) (-1 N OR Pron) (NEGATE *-1 LET OR IM OR Mod BARRIER CLB) ;
 
 # ---- Past tense or participle ----
 
@@ -479,7 +479,7 @@ REMOVE:participle Prt IF (0 PrfPrc) (-1 Adv OR CC) (*-2C BE BARRIER CLAUSE-BORDE
 REMOVE:participle Prt IF (0 PrfPrc) (1 ("by") OR IM) (-1 N) (*-1 VFIN BARRIER CLB OR CS) ;
 REMOVE:participle Prt IF (0 PrfPrc) (-1 CS) ;
 # No other finite verb: the valve opened.
-SELECT:past Prt IF (0 PrfPrc) (-1 N OR Pron) (NOT *1 VFIN BARRIER CLB OR CS) (NOT *-1 VFIN - N OR Mod OR BE OR HAVE BARRIER CLB OR CS OR REL-WORD) ;
+SELECT:past Prt IF (0 PrfPrc) (-1 N OR Pron) (NEGATE *1 VFIN BARRIER CLB OR CS) (NEGATE *-1 VFIN - N OR Mod OR BE OR HAVE BARRIER CLB OR CS OR REL-WORD) ;
 REMOVE:no-subject Prt IF (0 PrfPrc) (-1 BOS OR CLB OR LEFT-MARK) ;
 SELECT:have-participle PrfPrc IF (-1C HAVE + Aux) ;
 
@@ -489,7 +489,7 @@ SELECT:have-participle PrfPrc IF (-1C HAVE + Aux) ;
 SELECT:adjective A IF (0 V) (NOT 0 N OR PARTICIPLE) (-1C Det) (1 N) ;
 SELECT:adjective A IF (0 A) (-1C Det OR Num OR Adv OR A) (1C N) (NOT 0 PARTICIPLE OR Num) ;
 SELECT:adjective A IF (0 A) (-1C Det OR Num) (1 N) (NOT 0 N OR PARTICIPLE OR Num) ;
-SELECT:adjective A IF (0 A) (-1C TV OR Pr OR CC) (1C N) (NOT 0 PARTICIPLE OR Num OR Det) (NOT 0 V LINK -1 CC) ;
+SELECT:adjective A IF (0 A) (-1C TV OR Pr OR CC) (1C N) (NOT 0 PARTICIPLE OR Num OR Det) (NEGATE 0 V LINK -1 CC) ;
 # After "be" and at the end of its phrase: the valve is open.
 SELECT:predicate A IF (0 A) (-1C BE) (1 CLB OR CC OR CS OR IM OR Pr OR EOS OR Adv) (NOT 0 PARTICIPLE OR Pr OR Adv) ;
 SELECT:predicate A IF (0 A) (-1C Adv) (-2C BE) (1 CLB OR CC OR CS OR IM OR Pr OR EOS) (NOT 0 PARTICIPLE OR Pr OR Adv) ;
@@ -528,8 +528,8 @@ SELECT:cs-pronoun CS IF (0 Pr) (1C (Pron Nom)) ;
 SELECT:cs-pronoun CS IF (0 Pr) (1 (Pron Pers)) (2 V) ;
 SELECT:pr-ing Pr IF (0 CS) (1C Ger OR PrsPrc) ;
 SELECT:cs-there CS IF (0 Pr) (1 ("there")) ;
-SELECT:cs-clause CS IF (0 Pr) (1 Det OR N OR A OR Num OR Pron) (*1C VFIN BARRIER CLAUSE-BORDER) (NOT *1 VFIN LINK -1 COMMA) ;
-SELECT:pr-phrase Pr IF (0 CS) (1 PR-OBJECT) (NOT *1 VFIN OR Mod BARRIER CLAUSE-BORDER) ;
+SELECT:cs-clause CS IF (0 Pr) (1 Det OR N OR A OR Num OR Pron) (*1C VFIN BARRIER CLAUSE-BORDER) (NEGATE *1 VFIN LINK -1 COMMA) ;
+SELECT:pr-phrase Pr IF (0 CS) (1 PR-OBJECT) (NEGATE *1 VFIN OR Mod BARRIER CLAUSE-BORDER) ;
 SELECT:pr-phrase Pr IF (0 CS) (1C Det OR N OR A OR Num) (*1C COMMA BARRIER VFIN) ;
 SELECT:cs-as CS IF (0 ("as")) (1 PrfPrc OR ("necessary") OR ("applicable") OR ("possible") OR ("follow")) (NOT 2 N) ;
 SELECT:adv-end Adv IF (0 CS OR Pr) (1C CLB OR EOS) ;
@@ -538,7 +538,7 @@ SELECT:adv-end Adv IF (0 CS OR Pr) (1C CLB OR EOS) ;
 
 SELECT:pr-object Pr IF (0 Adv OR A) (1C Det OR Num OR (Pron Acc) OR N OR Ger OR Symbol) (NOT 0 CS OR N OR V) (NOT 1 ("that") OR Comp) ;
 SELECT:pr-object Pr IF (0 Adv OR A) (1 Det OR Num OR (Pron Acc) OR N OR A OR Ger OR LEFT-MARK) (NOT 0 CS OR N OR V OR Det) (NOT 1 VFIN - N OR Pr OR CS OR CC) ;
-REMOVE:adv-no-object Pr IF (0 Adv OR A) (1C CLB OR CC OR CS OR EOS OR VFIN OR IM) (NOT *-1 REL-WORD OR PrfPrc BARRIER CLB) ;
+REMOVE:adv-no-object Pr IF (0 Adv OR A) (1C CLB OR CC OR CS OR EOS OR VFIN OR IM) (NEGATE *-1 REL-WORD OR PrfPrc BARRIER CLB) ;
 REMOVE:adv-no-object Pr IF (0 Adv OR A) (1C Pr) ;
 REMOVE:adv-no-object Pr IF (0 Adv) (1C Adv OR A) (NOT 1 Num OR N) (NOT 2 N) ;
 REMOVE:on-predicate Adv IF (0 A) (-1C BE) (1C CLB OR CC OR CS OR EOS OR IM) (NOT 0 Pr) ;
@@ -548,15 +548,15 @@ REMOVE:on-adverb A IF (0 Adv) (-1 N OR Pron) (1C CLB OR CC OR EOS OR Pr) (0 ("on
 # ---- Conjunction, relative or question ----
 
 LIST ASK = "find" "tell" "know" "ask" "show" "decide" "see" "record" "examine" "remember" "find out" "identify" ;
-REMOVE:when-question Interr IF (0 CS) (NOT *1 ("?") BARRIER (<<<)) (NOT -1 ASK) (NOT 1 IM) ;
+REMOVE:when-question Interr IF (0 CS) (NEGATE *1 ("?") BARRIER (<<<)) (NOT -1 ASK) (NOT 1 IM) ;
 REMOVE:when-relative (Adv Rel) IF (0 ("when")) (0 CS) (NOT -1 ("time") OR ("moment") OR ("day") OR ("year")) ;
 REMOVE:where-relative (Adv Rel) IF (0 CS) (NOT -1 N) ;
 REMOVE:how-relative Rel IF (0 ("how")) ;
 
 # ---- both, either, neither, so, yet ----
 
-SELECT:both-cc CC IF (0 ("both") OR ("either") OR ("neither")) (*1 CC BARRIER CLB OR VFIN) (NOT 1 (N Pl)) (NOT 1 (N Sg) LINK 1 VFIN) ;
-REMOVE:both-cc CC IF (0 ("both") OR ("either") OR ("neither")) (0 Det OR Pron) (NOT *1 CC BARRIER CLB) ;
+SELECT:both-cc CC IF (0 ("both") OR ("either") OR ("neither")) (*1 CC BARRIER CLB OR VFIN) (NOT 1 (N Pl)) (NEGATE 1 (N Sg) LINK 1 VFIN) ;
+REMOVE:both-cc CC IF (0 ("both") OR ("either") OR ("neither")) (0 Det OR Pron) (NEGATE *1 CC BARRIER CLB) ;
 SELECT:so-adverb Adv IF (0 ("so")) (1C A OR Adv) ;
 SELECT:so-cs CS IF (0 ("so")) (1 Det OR (Pron Nom) OR N) ;
 
@@ -581,13 +581,13 @@ SECTION
 
 # A word that can be a noun before a noun is part of a compound: test
 # equipment, the oil pressure gauge.
-REMOVE:compound VERBAL IF (0 N) (1C N) (-1 Det OR A OR Pr OR N OR Num OR (N Gen)) (NOT -1 (N Pl) LINK NOT 1 (*)) ;
+REMOVE:compound VERBAL IF (0 N) (1C N) (-1 Det OR A OR Pr OR N OR Num OR (N Gen)) (NEGATE -1 (N Pl) LINK NOT 1 (*)) ;
 REMOVE:compound A IF (0 N) (1C N) (0 NEVER-ADJECTIVE) ;
 # A noun that is seldom a verb.
 REMOVE:seldom-verb VERBAL IF (0 N + NEVER-VERB) (NOT -1 IM OR Mod OR NOT OR BOS OR (Pron Nom) OR CC OR COMMA) ;
 REMOVE:end-noun VERBAL IF (0 N) (-1 N OR A) (1C CLB OR Pr OR CC OR EOS) (*-1 VFIN BARRIER CLAUSE-BORDER) ;
-REMOVE:base-after-noun BASE IF (0 N) (-1C (N Sg)) (NOT *-1 LET BARRIER CLB) ;
-REMOVE:rare-inf Inf IF (0 N OR A OR Imprt OR Prs) (NOT *-1 IM OR Mod OR DO OR LET OR Inf BARRIER CLB - COMMA) ;
+REMOVE:base-after-noun BASE IF (0 N) (-1C (N Sg)) (NEGATE *-1 LET BARRIER CLB) ;
+REMOVE:rare-inf Inf IF (0 N OR A OR Imprt OR Prs) (NEGATE *-1 IM OR Mod OR DO OR LET OR Inf BARRIER CLB - COMMA) ;
 REMOVE:rare-imperative Imprt IF (0 N OR A OR Prs) (-1 N OR A OR Pron OR V) ;
-REMOVE:rare-present Prs - Sg3 IF (0 Imprt) (-1 BOS OR CLB OR CC) (NOT -1C CC LINK *-1 (N Pl) OR (Pron Nom) BARRIER CLB) ;
+REMOVE:rare-present Prs - Sg3 IF (0 Imprt) (-1 BOS OR CLB OR CC) (NEGATE -1C CC LINK *-1 (N Pl) OR (Pron Nom) BARRIER CLB) ;
 SELECT:gerund-default Ger IF (0 ING) (NOT 0 N OR A) (1 Det OR (Pron Acc)) (NOT -1 N OR BE) ;
