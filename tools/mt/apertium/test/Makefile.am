@@ -23,7 +23,16 @@ endif # CAN_YAML_TEST
 
 # List tests that are presently (expected) failures here, ie things that should
 # be fixed *later*, but is not critical at the moment:
-XFAIL_TESTS=run-mt-gt-desc-anayaml-testcases.sh
+XFAIL_TESTS=
+
+if WANT_APERTIUM
+# The test looks for the analyser in the directory above, but it is made one further up:
+check_DATA=../analyser-mt-gt-desc.hfst
+CLEANFILES=../analyser-mt-gt-desc.hfst
+
+../analyser-mt-gt-desc.hfst: ../../analyser-mt-gt-desc.hfst
+	cp -f $< $@
+endif # WANT_APERTIUM
 
 include $(top_srcdir)/../giella-core/am-shared/tools-mt-apertium-test-include.am
 include $(top_srcdir)/../giella-core/am-shared/devtest-include.am

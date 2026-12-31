@@ -1,25 +1,20 @@
-# NOTE! Replace the content of this file (including thist comment) with a
-# number of paragraphs and sentences suitable for testing regressions in the
-# morphological and syntactic analyses. The whole file is used as input to
-# preprocessing/segmentation, morphological analysis, disambiguation, etc.
-
-Son namuha ahte sii leat gal ávžžuhan olbmuid geat dihtet ahte dárbbašit jođánit beassat buohccevissui, nugo ovdamearkka dihte áhpehis nissonolbmuid geain lahkona riegádahttináigi, árvvoštallat galget go ovdal go buohccájit juo vuolgit buohccevissui.
-Sávan didjiide lihku, vástidii Evo Morales.
-Rievtti mielde lea duodjeluohkás gulahallanoahpaheaddji, muhto son ii leat doppe nu dávjá go oahppit sávvet.
-Ávvir ii ožžon rektor Mats Steinfjella jearahallamii.
-Miehtá čájáhuslanja lea lebbejuvvon plastihkkagovččas ja gávcci máná njuni ovddas lea čáhcemála.
-Lea meara láhkai go das oidnojit bárut.
-Gaskavahku eahkeda lei Kárášjoga kulturvisttis álbmotčoahkkin gosa ledje sullii 50 olbmo boahtán.
-Juohke gielddas ožžot olbmot skoviid maid sii galget deavdit ja sii jearahallet maiddái olbmuid, muhto Isaksen imašta kommišuvnna bargovugiid.
-Loahpas jearai Johttisámelisttu Anders Somby jr. sudnos njuolga háliida go čearru gulahallat, juo dahje ii.
-Stáhta lea dadjan don galggat duosa.
-Son ii bivdde gal akto.
-Báhpárruskkat eai váilon, ja eanaš bisánanbáikkit ledje erenoamáš ruivasat.
-Son muittaša movt ovdal lávii ja jietna šaddá litnáseabbon.
-Doppe vástida Farmen-Mikkel, dahje Mikkel Isak Eira.
-Dattetge lea Internašunála Sámi Filbmaguovddáža jođiheaddji mielas áibbas dárbbašlaš ahte gávdno sámegiel fálaldat mánáide.
-Juoba ge dán áigodagas.
-Ii fal runiidan jalges gittiide, muhto meahccái, gosa návddit dávjá ja lunddolaččat fievrredit ráppiid.
-Dál lea rábbeohcanbeana, dan lea čájehan go nealgečovjjiin borragođii ráppis.
-Dan dihte leage riekta ja dehálaš go skuvla čielga vugiin dovddasta dat lea maiddái sámi ohppiid skuvla.
-Dán filmma leat Kárášjoga nuorat oaidnán, eaige šat vuolgge sirkusii.
+The river was low that summer, and the children walked across it to school.
+Who left the gate open? Nobody would say.
+Remove the four bolts that hold the cover, then lift the cover off the housing.
+If the light does not come on, make sure that the switch is in the ON position.
+She has written three books, but only the second one was translated.
+We'll meet at the station at half past two, unless the train is late.
+The committee, which had met twice before, could not agree on a date.
+"I don't know," he said, "and I'm not sure that anyone does."
+Prices rose by 3.5% in March and fell again in April.
+A pump that is not used for 30 days must be filled with oil.
+Neither the driver nor the passengers were hurt.
+The colour of the sea changes with the weather; the color of the paint does not.
+There are two ways to do this: the quick way and the right way.
+Running the engine without oil will damage the bearings.
+My sister's friends live in New Zealand and visit us every other year.
+What the results show is less clear than the report suggests.
+He looked up the word, wrote it down, and forgot it.
+The older house is bigger, but the newer one is easier to heat.
+Did you see the man who was carrying a ladder?
+Stop the machine before you clean it.

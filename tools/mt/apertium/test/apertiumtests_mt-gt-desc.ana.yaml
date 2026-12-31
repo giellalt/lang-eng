@@ -2,57 +2,19 @@ Config:
   hfst:
     Gen:   ../../../../tools/mt/apertium/generator-mt-gt-norm.hfst
     Morph: ../../../../tools/mt/apertium/analyser-mt-gt-desc.hfst
-  xerox:
-    Gen:   ../../../../tools/mt/apertium/generator-mt-gt-norm.xfst
-    Morph: ../../../../tools/mt/apertium/analyser-mt-gt-desc.xfst
-    App: lookup
 
 Tests:
 
-# Tag tests:
-  G3 - vuorru:
-    vuorru+N+G3+Sg+Gen: vuorru
+  The semantic tags stay on all words:
+    pump+N+Sem/Obj+Sem/Body+Pl+Nom: pumps
+    circuit breaker+N+Sem/Obj+Sg+Nom: circuit breaker
+    June+N+Prop+Sem/Time+Sg+Nom: June
+    take+V+TV+IV+Ind+Prt: took
+    21st+Num+Arab+Ord: 21st
 
-  G7 - gálli:
-    gálli+N+G7+Sg+Gen: gálli
+  Both spellings are accepted, and tagged:
+    colour+A+Area/001: colour
+    color+A+Area/US: color
 
-  NomAg - nubbijođiheaddji:
-    nubbijođiheaddji+N+NomAg+Sg+Gen: nubbijođiheaddji
-
-  v1 - rekruterenoassi:
-    rekruterenoassi+N+Sg+Gen: rekruterenoasi
-
-  v2 - servodatfágalinjá:
-    servodatfágalinjá+N+Sg+Gen: servvodatfágalinjjá
-
-  v3 - lohkanlistu:
-    lohkanlistu+N+Sg+Gen: lohkanlisttá
-
-  v4 - servodatvásihus:
-    servodatvásihus+N+Sg+Gen: servvodatvásihusa
-
-  v5 - sihkkelkursa:
-    sihkkelkursa+N+Sg+Gen: syhkkelgurssa
-
-  v6 - eanahálddašanláhka:
-    eanahálddašanláhka+N+Sg+Gen: eatnanhálddahanlága
-
-  v7 - eahkediskursa:
-    eahkediskursa+N+Sg+Gen: eahketkurssa
-
-  v8 - diibmolistu:
-    diibmolistu+N+Sg+Gen: tiibmalistta
-
-# Sem tags only after Prop:
-  Sem/Sur - Risten:
-    Risten+N+Prop+Sem/Sur+Sg+Gen: Risten
-
-  Sem/Plc - Romsa:
-    Romsa+N+Prop+Sem/Plc+Sg+Gen: Romssa
-
-  Sem/Hum - ipmil: # No tag here:
-    ipmil+N+Sg+Gen: ipmil
-
-# Spell relax tests:
-  eth - diehtit: # no spell relax in MT
-    diehtit+V+TV+Ind+Prs+ConNeg: ~dieðe
+  Capitals at the start of a sentence are not accepted:
+    the+Det+Art+Def: [the, ~The]
