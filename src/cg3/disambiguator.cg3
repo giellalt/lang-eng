@@ -204,10 +204,12 @@ SET CAPITAL-PLACE = BOS OR (CLB) - COMMA OR LEFT-MARK OR QUOTE OR (List) ;
 # SET, KEY: a word in capitals, and not an abbreviation like FAA.
 LIST ONE-CAPITAL-LEMMA = "[A-Z][^A-Z]+"r ;
 REMOVE:capitals-word NAME + ONE-CAPITAL-LEMMA IF (0 CAPITALS) (0 LOWER-LEMMA) ;
-# An ID, a PR: a state has its code only after a comma, as in Boise, ID.
+# An ID, a PR: a state has its code only after a comma, as in Boise, ID. MD is also a
+# degree and VA an agency, so the name stays.
 SET STATE-CODE = NAME + ("[A-Z][A-Z]"r Sem/Plc) ;
+LIST OTHER-CODE = Sem/Hum Sem/Org Sem/Prod-ling ;
 SELECT:state-code STATE-CODE IF (-1 COMMA) (-2 Prop) ;
-REMOVE:state-code STATE-CODE IF (0 (N) - Prop OR A) ;
+REMOVE:state-code STATE-CODE - OTHER-CODE IF (0 (N) - Prop OR A) ;
 # Canadian waters, she is Canadian: not the river Canadian. Red cars: not Red.
 REMOVE:adjective-name NAME IF (0 A + CAPITAL-LEMMA) (1 N OR A) (NOT 1 Prop OR PARTICIPLE OR Adv) ;
 REMOVE:adjective-name NAME IF (0 A + CAPITAL-LEMMA) (-1 BE) ;

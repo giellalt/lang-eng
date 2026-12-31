@@ -442,6 +442,7 @@ fn run() -> Result<(), Box<dyn Error>> {
     let mut wordnet = Wordnet::load(standard)?;
     let names = names::assign(&mut wordnet, semantic_tag);
     let individuals = instances::names(&wordnet, &Wordnet::load(plus)?, semantic_tag);
+    individuals.complete(&mut wordnet);
     let report = area::assign(&mut wordnet);
     let removed = closed_class::remove(&mut wordnet);
     let stems = morphology.join("stems");

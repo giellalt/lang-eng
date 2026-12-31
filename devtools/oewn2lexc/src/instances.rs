@@ -159,15 +159,30 @@ pub struct Name {
     pub number: Number,
 }
 
-/// The names of the plus edition that the standard edition does not have as names.
+/// The names of the plus edition.
 pub struct Names {
+    /// Those that the standard edition does not have as names.
     pub names: BTreeMap<String, Name>,
     /// Members of an individual's synset that are not names: `capital of Ireland`.
     pub common: Vec<String>,
     pub dates: Vec<String>,
-    /// Names that keep the entry they have from the standard edition, with the tags that
-    /// the plus edition would give.
+    /// Those in both editions, with the tags from the plus edition.
     pub known: Vec<(String, Vec<&'static str>)>,
+}
+
+impl Names {
+    /// Adds the missing tags to the names in both editions. `Kansas` is a people and a
+    /// language in the standard edition, and also a state in the plus edition, which lists
+    /// that sense last. An ordinary noun that is spelled like a name is not in `known`.
+    pub fn complete(&self, standard: &mut Wordnet) {
+        for (lemma, tags) in &self.known {
+            let entry = standard.nouns.get_mut(lemma).expect("a name in both");
+            let known = entry.name.as_mut().expect("a name in both");
+            for tag in tags {
+                push_new(known, *tag);
+            }
+        }
+    }
 }
 
 /// All classes above an individual.
@@ -396,6 +411,44 @@ mod tests {
                 "{lemma}"
             );
         }
+    }
+
+    #[test]
+    fn completes_names_but_not_nouns() {
+        let entry = |lemma: &str, name: Option<Vec<&'static str>>| {
+            let entry = Entry {
+                name,
+                ..Entry::default()
+            };
+            (lemma.to_owned(), entry)
+        };
+        let synset = |member: &str, class: &str| Synset {
+            lexfile: "noun.location".to_owned(),
+            members: vec![member.to_owned()],
+            instance_of: vec![class.to_owned()],
+            ..Synset::default()
+        };
+        let mut standard = Wordnet::default();
+        standard.nouns.extend([
+            entry("Kansas", Some(vec!["+Sem/Hum", "+Sem/Lang"])),
+            entry("Lincoln", None),
+        ]);
+        let mut plus = Wordnet::default();
+        for lemma in ["Kansas", "Lincoln"] {
+            plus.synsets.insert(lemma.to_owned(), synset(lemma, "city"));
+            let (lemma, mut entry) = entry(lemma, None);
+            entry.synsets.push(lemma.clone());
+            plus.nouns.insert(lemma, entry);
+        }
+        let found = names(&standard, &plus, |_| Some("+Sem/Plc"));
+        found.complete(&mut standard);
+        assert_eq!(
+            standard.nouns["Kansas"].name,
+            Some(vec!["+Sem/Hum", "+Sem/Lang", "+Sem/Plc"])
+        );
+        assert_eq!(standard.nouns["Lincoln"].name, None);
+        assert_eq!(found.names["Lincoln"].tags, ["+Sem/Plc"]);
+        assert!(!found.names.contains_key("Kansas"));
     }
 
     #[test]

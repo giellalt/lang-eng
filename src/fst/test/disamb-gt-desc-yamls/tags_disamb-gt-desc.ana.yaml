@@ -14,7 +14,7 @@ Tests:
 
   Names:
     June+N+Prop+Sem/Time+Sg+Nom: June
-    Python+N+Prop+Sem/Lang+Sg+Nom: Python
+    Python+N+Prop+Sem/Lang+Sem/Hum+Sg+Nom: Python
     US+N+Prop+Sem/Plc+Sg+Nom: US
     FAA+N+Prop+Sem/Org+Sg+Nom: FAA
 
@@ -25,9 +25,16 @@ Tests:
     Einstein+N+Prop+Sem/Hum+Sg+Nom: Einstein
     Mars+N+Prop+Sem/Plc+Sem/Hum+Sg+Nom: Mars
 
-  Names in both editions keep the tags of the standard one:
-    Kansas+N+Prop+Sem/Hum+Sem/Lang+Sg+Nom: Kansas
-    ~Kansas+N+Prop+Sem/Plc+Sg+Nom: Kansas
+  Names in both editions have the tags of both:
+    Kansas+N+Prop+Sem/Hum+Sem/Lang+Sem/Plc+Sg+Nom: Kansas
+    United States+N+Prop+Sem/Org+Sem/Plc+Sg+Nom: United States
+    Europe+N+Prop+Sem/Org+Sem/Group+Sem/Plc+Sg+Nom: Europe
+
+  Ordinary nouns that are spelled like a name do not:
+    Lincoln+N+Sem/Ani+Sg+Nom: Lincoln
+    ~Lincoln+N+Sem/Ani+Sem/Plc+Sg+Nom: Lincoln
+    crow+N+Sem/Ani+Sem/Event+Sem/Prod-ling+Sg+Nom: crow
+    ~crow+N+Sem/Ani+Sem/Event+Sem/Prod-ling+Sem/Plc+Sg+Nom: crow
 
   Not names:
     Allen wrench+N+Sem/Obj+Sg+Nom: Allen wrench

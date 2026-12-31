@@ -1093,3 +1093,20 @@ Description	"description" N Sg Nom
 of	"of" Pr
 the	"the" Det Art Def
 Tree	"tree" N Sg Nom
+# The MD left. Baltimore, MD is a city. My MS is ready.
+The	"the" Det Art Def
+MD	"MD" N Prop Sg Nom | "Md" N Sg Nom
+left	"leave" V TV IV Ind Prt
+.	"." CLB
+Baltimore	"Baltimore" N Prop Sg Nom
+,	"," CLB
+MD	"MD" N Prop Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+a	"a" Det Art Indef Sg
+city	"city" N Sg Nom
+.	"." CLB
+My	"my" Det Poss Sg1
+MS	"MS" N Prop Sg Nom | "Ms" N Sg Nom | "ms" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+ready	"ready" A
+.	"." CLB
