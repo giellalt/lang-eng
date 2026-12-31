@@ -31,8 +31,11 @@
 # Beware of removing sentence delimiters (.!?) in correction, since
 # they may indicate sentence boundaries.
 #
+# A correction that starts with ? is a guess. devtools/speller-score does not count it.
+# It holds back every fifth misspelling, so correct a pair in its place, and add new pairs
+# at the end.
 #
-åvtohke	åvtehke
+#
 rember	remember
 everyons	everyone's
 arithmatic	arithmetic
@@ -266,7 +269,7 @@ whent	went
 folowed	followed
 of	off
 smack	smacked
-seanersalt	somersauly
+seanersalt	somersault
 wold	would
 summar	summer
 snowd	snowed
@@ -341,9 +344,9 @@ favorate	favourite
 mond	moaned
 anouther	another
 golly-wog	gollywog
-cloakroom	cloak-rook
+cloakroom	cloak-room
 class-room	classroom
-accomodate	accomodate
+accomodate	accommodate
 intelligent	intelligence
 headmisstresses	headmistress's
 forth	fourth
@@ -357,11 +360,11 @@ samed	seemed
 stoney	stony
 every	ever
 except	expect
-othere	othere
+othere	other
 chilldren	children
 ower	our
 tecaher	teacher
-nealy	mearly
+nealy	nearly
 orl	all
 ower	our
 swiming	swimming
@@ -649,7 +652,7 @@ alway	always
 usally	usually
 powerfull	powerful
 oppinon	opinion
-conseived	conceded
+conseived	conceived
 dissagreed	disagreed
 recieved	received
 crest	cress
@@ -820,7 +823,7 @@ Teusday	Tuesday
 did'nt	didn't
 rememer	remember
 merrerys	memories
-primey	primafry
+primey	primary
 rember	remember
 uper	upper
 kindergaten	kindergarten
@@ -957,7 +960,7 @@ durring	during
 luved	loved
 seriouse	serious
 fithy	filthy
-hapster	hampster
+hapster	hamster
 marval	marvel
 expereance	experience
 name	names
@@ -1872,7 +1875,6 @@ tecter	teacher
 stort	story
 againt	again
 religously	religiously
-XX	XX
 of	off
 forth	fourth
 infant	infants
@@ -2015,7 +2017,7 @@ primery	primary
 carty	country
 woolen	woollen
 class-rooms	classrooms
-tresle	tressle
+tresle	trestle
 rember	remember
 unfortuantley	unfortunately
 thretened	threatened
@@ -3122,7 +3124,7 @@ espically	especially
 self-concious	self-conscious
 enfants	infants
 of	off
-embaressed	embarressed
+embaressed	embarrassed
 disliked	dislike
 mearsise	memories
 mearise	memories
@@ -3694,7 +3696,7 @@ frighteing	frightening
 stiches	stitches
 stiches	stitches
 comunity	community
-availieble	availible
+availieble	available
 inaxesable	inaccessible
 continous	continuous
 of	off
@@ -3852,7 +3854,7 @@ gradualy	gradually
 tatoo	tattoo
 semi-colon	semicolon
 decrepid	decrepit
-untill	untill
+untill	until
 hopless	hopeless
 brillant	brilliant
 espially	especially
