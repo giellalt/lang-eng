@@ -8,8 +8,8 @@
 !! * Entries of several words (*circuit breaker*, *take off*) are given both as
 !!   one token and word by word. `mwe-dis.cg3` chooses, and `cg-mwesplit` splits.
 !! * A word in capitals gets the readings of the word in lower case.
-!! * The full stop of an abbreviation belongs to it, unless it also ends the
-!!   sentence. Then the abbreviation is one token and the full stop another.
+!! * The full stop of an abbreviation belongs to it. If it also ends the
+!!   sentence, the abbreviation has the tag `CLBfinal`.
 !! * A unit can follow a number without a space: *5mm*, *30°C*.
 !! * An unknown compound with a hyphen gets the reading of its last part, with
 !!   the tag `Cmp/Hyph`: *power-turbine*, *5-mm*.
@@ -93,7 +93,8 @@ Define unitalone extraunit LC([blank | #]) RC([blank | #]) ;
 ! ---- Abbreviations with a full stop ----
 
 Define dotted   [ [ [ ? - " " ]+ "." ] .o. oneword ] ;
-Define undotted [ [ [ ? - " " ]+ 0:"." ] .o. oneword ] ;
+!! At the end of a sentence "no." is the word "no" and a full stop.
+Define finaldotted [ [ [ [ ? - " " ]+ "." ] - [ [ "n" | "N" ] [ "o" | "O" ] "." ] ] .o. oneword ] ;
 
 !! These never end a sentence:
 Define openabbr [ [ {e.g.} | {i.e.} | {cf.} | {viz.} | {vs.} | {mr.} | {mrs.} | {ms.} | {dr.}
@@ -110,10 +111,12 @@ Define measureabbr [ [ foldword+ .o. [ {approx.} | {max.} | {min.} | {incl.} | {
                                      | {dia.} | {qty.} | {temp.} | {est.} ] ]
                      0:" A" 0:" ABBR" ]
                RC(space+ [ digit | lower ]) ;
-!! All others keep the full stop inside a sentence, and give it up at the end.
+!! All others are one token everywhere: *10 a.m.*, *bolts, nuts, etc.* If the full
+!! stop also ends the sentence, the token has the tag `CLBfinal`, and the grammars
+!! end the sentence at it.
 Define endofsentence [ # | [ space+ # ] | [ space+ upper ] | [ punctchar - Lst({,;:)-}) ] ] ;
 Define otherabbr dotted RC([ Lst({,;:)-}) | [ space+ [ lower | digit | "(" ] ] ]) ;
-Define finalabbr undotted RC([ "." endofsentence ]) ;
+Define finalabbr [ finaldotted 0:" CLBfinal" ] RC(endofsentence) ;
 
 Define abbreviation [ openabbr | refabbr | measureabbr | otherabbr | finalabbr ]
                     LC([blank | #]) ;
@@ -150,9 +153,12 @@ Define emptyline [ Whitespace:"¶" 0:" CLB" ] LC(#) RC(#) ;
 
 Define joiner [ "'" | "’" | "-" | "_" | ":" ] ;
 ! Not a number with its unit, which is two tokens:
-Define alphaword [ wordchar+ [ [ joiner | "." ] wordchar+ ]* ]
+! A full stop before a letter does not end a sentence: .drb, ./target.
+Define alphaword [ ( "." ) wordchar+ [ [ joiner | "." ] wordchar+ ]* ]
                  - [ [ digit | "." | "," ]+ unitname ] ;
 Define unknownword [alphaword].u 0:" ??"::280284 LC([blank | #]) RC([blank | #]) ;
 
+Define pathstart [ {./} | {../} ] 0:" PUNCT" ;
+
 Define token [ word | numberword | unitword | unitalone | abbreviation | punctuation
-             | compound | listmarker | emptyline | unknownword | Ins(urlword) ] EndTag(token) ;
+             | pathstart | compound | listmarker | emptyline | unknownword | Ins(urlword) ] EndTag(token) ;

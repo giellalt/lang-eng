@@ -21,7 +21,7 @@
 # that the grammars after this one can see each of them (large number, in
 # operation, is on).
 
-DELIMITERS = "<.>" "<!>" "<?>" "<...>" "¶" List ;
+DELIMITERS = "<.>" "<!>" "<?>" "<...>" "¶" List CLBfinal ;
 
 SETS
 
@@ -61,7 +61,7 @@ SET NP-START = Det OR Num OR (Pron) OR N OR A ;
 LIST FREE-VERB = "be .*"r "do .*"r "become .*"r "have .*"r "make it" "make for" "get stuck" "get to"
     "draw a line" "give in" "side with" "part with" "test drive" "talk into" "wear on"
     "work in" "work at" "go to" "come to" "eat in" "drink in" "sit in" "stand for" "go for"
-    "use to" "come in" "go on to" "take to" "take in" "take for" "keep to" "hold to" ;
+    "use to" "come in" "go on to" "take to" "take in" "take for" "file in" "keep to" "hold to" ;
 
 # Verbs whose second word is a preposition. Before a noun phrase it governs it.
 LIST PREP-VERB = "[^ ]+ (in|to|into|at|for|with|of|from|through|around|over|along|past|against|about|by|upon|under|on|across|after|before|behind|between|within|without|as|near|onto|toward|towards|above|below)"r ;
@@ -114,6 +114,11 @@ SELECT:have-to ("have to") ;
 # After these no verb can stand: the switch on the panel, a clamp on it.
 REMOVE:noun-before-prep WHOLE-V - ING IF (-1C Det OR Gen OR Poss OR A OR Num OR Pr) (NOT -1 IM) ;
 REMOVE:noun-before-prep WHOLE-V - ING IF (-1 Det OR Poss) (NOT -1 Pron) ;
+# In a phrase that an article starts: push the audio cancel switch on the panel.
+SET NOT-IN-PHRASE = CLB OR Pr OR CC OR CS OR Pron OR IM OR Mod ;
+REMOVE:in-phrase WHOLE-V IF (0 WHOLE-V + BASEFORM) (-1 N) (NOT -1 (N Pl)) (*-1 Det BARRIER NOT-IN-PHRASE) (1 NP-START) ;
+# Free to turn on the shaft: here "on" belongs to what follows.
+REMOVE:free-to WHOLE-V IF (0 ("turn on")) (-1 IM) (*-2 ("free") OR ("able") BARRIER CLB) (1 NP-START) ;
 # A singular noun and a base form are not subject and verb: the safety switch
 # on the panel.
 REMOVE:compound-before-prep WHOLE-V IF (0 WHOLE-V + BASEFORM) (-1 (N Sg)) (NOT -1 V) (NOT -1 IM OR Pron OR CC OR Adv) (NOT -1 (N Pl)) (1 NP-START) ;

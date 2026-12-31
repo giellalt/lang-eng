@@ -7,3 +7,4 @@ Torque the bolt to 25.5 Nm at 30 °C (e.g. pump No. 1). See Fig. 3. It opens at 
 He took off his mask, etc. The clean-air inlet is well-made.
 Run up to the third step. Type checking is on. Warm up the engine.
 Open a pull request. The primary key is in the open source tool. Set the environment variable. Merge conflicts stop the unit tests. Do not type the IP address.
+Do the test at 10 a.m. Stop at 6 p.m. or later. The answer is no. Open the `.drb` file in ./target. Use *.hfst files.
