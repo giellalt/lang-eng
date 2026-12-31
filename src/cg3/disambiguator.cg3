@@ -143,6 +143,7 @@ SET NOT-NP = (*) - PRENOMINAL - N - Pron - QUOTE - LEFT-MARK - ("&") ;
 # A subject in the singular. A word that the lexicon does not have can be one.
 SET SG-SUBJECT = (N Sg) OR Guess OR (Pron Sg) OR (Ger) ;
 SET PL-SUBJECT = (N Pl) OR (Pron Pl) ;
+SET NOT-QUOTE = (*) - QUOTE ;
 # What follows a verb, and never a noun: an article, a possessive, an object form.
 SET AFTER-VERB = Art OR (Det Poss) OR (Pron Acc) ;
 
@@ -213,7 +214,7 @@ REMOVE:abbreviation (N Sg Nom) - ABBR IF (0 (N ABBR)) ;
 # ---- Rare readings of common words ----
 
 # Never a noun in running text:
-LIST NEVER-NOUN = "do" "be" "have" "then" "there" "must" "get" "let" "put" "remove" "give" "two" "three"
+LIST NEVER-NOUN = "no" "do" "be" "have" "then" "there" "must" "get" "let" "put" "remove" "give" "two" "three"
     "four" "five" "six" "seven" "eight" "nine" "ten" "eleven" "twelve" "find" "keep" "make" "see" "go"
     "become" "bring" "tell" "think" "want" "know" "ask" "say" "doe" "ha" "nothing" "none"
     "above" "below" "over" "about" "if" "but" "and" "or" "when" "where" "why" "how" "last" "else"
@@ -366,7 +367,7 @@ SET CLITIC = Clt/be OR Clt/have ;
 SET PHRASE-END = CLB OR EOS OR CC OR CS OR Pr OR IM OR Adv ;
 REMOVE:s-verb Gen IF (0 N + CLITIC) (1 ING OR PrfPrc) (2C PHRASE-END) (NOT 2 N OR A) (NEGATE *-1C VFIN BARRIER CLB - COMMA OR CS OR CC) ;
 REMOVE:s-verb Gen IF (0 N + CLITIC) (1 ING OR PrfPrc) (2 Det OR (Pron Acc)) ;
-REMOVE:s-verb Gen IF (0 N + CLITIC) (1 A) (2C CLB OR EOS OR CS OR CC OR IM) (NOT 1 N) (NOT 2 N OR A) ;
+REMOVE:s-verb Gen IF (0 N + CLITIC) (1 A) (2C CLB OR EOS OR CS OR CC OR IM) (NOT 1 N) (NOT 2 N OR A) (NEGATE *-1C VFIN BARRIER CLB - COMMA OR CS OR CC) ;
 REMOVE:s-verb Gen IF (0 N + CLITIC) (1C Det OR Pr OR NOT) ;
 REMOVE:s-verb Gen IF (0 N + CLITIC) (1 Pr) (2 Det OR (Pron Acc) OR Arab) (NOT 1 ING) ;
 REMOVE:s-verb Gen IF (0 N + CLITIC) (1C Adv) (2 A OR PARTICIPLE) (3C PHRASE-END) (NOT 2 N) ;
@@ -633,8 +634,8 @@ SELECT:before-them Sg3 IF (0 V + TV) (0 (N Pl)) (1C (Pron Acc)) (-1 SG-SUBJECT O
 SELECT:second-verb Sg3 IF (0 V) (0 (N Pl)) (-1C CC) (1C AFTER-VERB OR (Det Indef) OR THAT) (*-2C Sg3 BARRIER CLB OR CS) ;
 SELECT:second-verb Prs IF (0 Prs - Sg3) (0 N) (-1C CC) (1C AFTER-VERB) (*-2C Prs - Sg3 BARRIER CLB OR CS OR IM OR Mod OR Imprt) ;
 # The library, used by both tools, supports every format.
-SELECT:after-insertion Sg3 IF (0 V) (0 (N Pl)) (-1C COMMA) (1C AFTER-VERB OR (Det Indef) OR (Det Dem) OR Adv OR Num OR Pr) (*-2 COMMA BARRIER CLB - COMMA OR CS LINK -1 SG-SUBJECT) (NEGATE *-1C VFIN OR Mod BARRIER CLB - COMMA OR CS) ;
-SELECT:after-insertion Prs IF (0 Prs - Sg3) (0 N) (-1C COMMA) (1C AFTER-VERB OR (Det Indef) OR (Det Dem) OR Adv OR Num OR Pr) (*-2 COMMA BARRIER CLB - COMMA OR CS LINK -1 PL-SUBJECT) (NEGATE *-1C VFIN OR Mod BARRIER CLB - COMMA OR CS) ;
+SELECT:after-insertion Sg3 IF (0 V) (0 (N Pl)) (-1C COMMA) (1C AFTER-VERB OR (Det Indef) OR (Det Dem) OR Adv OR Num OR Pr) (*-2 COMMA BARRIER CLB - COMMA OR CS LINK *-1 SG-SUBJECT BARRIER NOT-QUOTE) (NEGATE *-1C VFIN OR Mod BARRIER CLB - COMMA OR CS) ;
+SELECT:after-insertion Prs IF (0 Prs - Sg3) (0 N) (-1C COMMA) (1C AFTER-VERB OR (Det Indef) OR (Det Dem) OR Adv OR Num OR Pr) (*-2 COMMA BARRIER CLB - COMMA OR CS LINK *-1 PL-SUBJECT BARRIER NOT-QUOTE) (NEGATE *-1C VFIN OR Mod BARRIER CLB - COMMA OR CS) ;
 # Builds that contain the change show a button.
 SELECT:main-verb Prs IF (0 Prs - Sg3) (0 N) (1C AFTER-VERB) (-1 N) (*-1C Ind BARRIER REL-WORD) (*-1 REL-WORD BARRIER CLB OR CS LINK -1 PL-SUBJECT LINK NEGATE *-1C VFIN OR Mod BARRIER CLB OR CS) ;
 SELECT:main-verb Sg3 IF (0 V) (0 (N Pl)) (1C AFTER-VERB) (-1 N) (*-1C Ind BARRIER REL-WORD) (*-1 REL-WORD BARRIER CLB OR CS LINK -1 SG-SUBJECT LINK NEGATE *-1C VFIN OR Mod BARRIER CLB OR CS) ;

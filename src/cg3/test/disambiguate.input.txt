@@ -40,3 +40,4 @@ Do not touch the hot leads or the igniter plugs. The emergency lights come on to
 Nylon bolts attach the strap to the frame. The sensor is sensitive to pressure changes.
 Make sure that the nuts are free to turn on the shaft. Push the ALARM CANCEL switch on the front panel.
 Tilt the fitting to make the nut fall. Torque the fitting again. The test is run each day at 10 a.m. Then stop.
+The `Converter`, used by both tools, supports every input. There is no split option.

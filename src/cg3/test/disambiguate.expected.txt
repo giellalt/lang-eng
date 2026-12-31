@@ -628,3 +628,24 @@ a.m.	"a.m." Adv CLBfinal | "a.m." N Sg Nom CLBfinal
 Then	"then" Adv
 stop	"stop" V TV IV Imprt
 .	"." CLB
+# The `Converter`, used by both tools, supports every input. There is no split option.
+The	"the" Det Art Def
+`	"`" PUNCT
+Converter	"converter" N Sg Nom
+`	"`" PUNCT
+,	"," CLB
+used	"use" V TV IV PrfPrc | "used" A
+by	"by" Pr
+both	"both" Det Indef
+tools	"tool" N Pl Nom
+,	"," CLB
+supports	"support" V TV IV Ind Prs Sg3
+every	"every" Det Indef
+input	"input" N Sg Nom | "input" V TV PrfPrc
+.	"." CLB
+There	"there" Pron Expl
+is	"be" V TV IV Ind Prs Sg3
+no	"no" Det Indef
+split	"split" A | "split" N Sg Nom | "split" V TV IV PrfPrc
+option	"option" N Sg Nom
+.	"." CLB
