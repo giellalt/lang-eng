@@ -1,0 +1,21 @@
+Config:
+  hfst:
+    Gen: ../transcriptor-abbrevs2text.filtered.lookup.hfstol
+
+Tests:
+
+  Abbreviations with a full stop:
+    e.g.: for example
+    i.e.: that is
+    et al.: and others
+    approx.: approximately
+    Fig.: figure
+    no.: number
+    Dec.: December
+
+  Units have the international spelling:
+    mm: millimetre
+    kPa: kilopascal
+    L: litre
+    °C: degree Celsius
+    psi: pounds per square inch

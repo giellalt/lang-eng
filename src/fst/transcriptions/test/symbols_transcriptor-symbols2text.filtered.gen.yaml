@@ -1,0 +1,23 @@
+Config:
+  hfst:
+    Gen: ../transcriptor-symbols2text.filtered.lookup.hfstol
+
+Tests:
+
+  Symbols:
+    "%": percent
+    "&": and
+    "@": at
+    "#": hash
+    "°": degree
+    "±": plus or minus
+    "€": euro
+    "§§": sections
+
+  Punctuation marks:
+    ".": full stop
+    ",": comma
+    "!": exclamation mark
+    "?": question mark
+    "(": bracket
+    "—": dash

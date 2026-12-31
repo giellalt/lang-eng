@@ -1,0 +1,9 @@
+Config:
+  hfst:
+    Gen: ../transcriptor-emoji2text.filtered.lookup.hfstol
+
+Tests:
+
+  Emoji:
+    🐈: cat
+    💧: water

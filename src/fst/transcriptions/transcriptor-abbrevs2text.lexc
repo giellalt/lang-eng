@@ -12,26 +12,192 @@
 ! Other licensing options are available upon request, please contact
 ! giellatekno@uit.no or feedback@divvun.no
 
-! This file contains mapping from abbreviations and some acronyms to full
-! forms for e.g. text-to-speech purposes. This is a supplement to the analyser;
-! the analyser must tag the strings as +ABBR or similar for the transcriptions
-! to work.
+!! # English abbreviations
 
-! ========================================================================== !
-! !!            !!!English abbreviations                               !
-! ========================================================================== !
+!! How abbreviations and units are read out by text-to-speech. This is a supplement to
+!! the analyser, which must give the abbreviation the tag +ABBR or +ACR.
 
-!! We describe here how abbreviations are in English are read out, e.g.
-!! for text-to-speech systems.
+
+!! These are the abbreviations that tools/tokenisers/tokeniser-common.pmscript knows,
+!! and common ones that end with a full stop in the lexicon. The full forms are
+!! lemmas: *mm* is *millimetre*, not *millimetres*.
+
+!! Where American and international English differ, the American form has the tag
+!! +Use/NG: it is accepted in full text, but only the international form is generated.
+
+Multichar_Symbols
+
+ +Use/NG  !!≈ * @CODE@ = accepted, but not generated
 
 LEXICON Root
-!! For example:
+ WordsWithStop ;
+ References ;
+ Months ;
+ Units ;
 
-s.:syntynyt # ;  !!= * @CODE@
-os.:omaa% sukua # ;  !!= * @CODE@
-v.:vuosi # ;  !!= * @CODE@
-v.:vuonna # ;  !!= * @CODE@
-esim.:esimerkki # ; !!= * @CODE@
-esim.:esimerkiksi # ; !!= * @CODE@
+LEXICON WordsWithStop
+ e.g.:for% example       # ;
+ i.e.:that% is           # ;
+ etc.:et% cetera         # ;
+ et% al.:and% others     # ;
+ cf.:compare             # ;
+ viz.:namely             # ;
+ vs.:versus              # ;
+ approx.:approximately   # ;
+ max.:maximum            # ;
+ min.:minimum            # ;
+ incl.:including         # ;
+ excl.:excluding         # ;
+ dia.:diameter           # ;
+ qty.:quantity           # ;
+ temp.:temperature       # ;
+ est.:estimated          # ;
+ Mr.:mister              # ;
+ Mrs.:missus             # ;
+ Dr.:doctor              # ;
 
+LEXICON References      !!= * @CODE@ *Fig. 3*, *no. 1*
+ fig.:figure             # ;
+ Fig.:figure             # ;
+ figs.:figures           # ;
+ Figs.:figures           # ;
+ no.:number              # ;
+ No.:number              # ;
+ nos.:numbers            # ;
+ Nos.:numbers            # ;
+ sec.:section            # ;
+ Sec.:section            # ;
+ sect.:section           # ;
+ Sect.:section           # ;
+ para.:paragraph         # ;
+ Para.:paragraph         # ;
+ paras.:paragraphs       # ;
+ Paras.:paragraphs       # ;
+ ref.:reference          # ;
+ Ref.:reference          # ;
+ refs.:references        # ;
+ Refs.:references        # ;
+ ch.:chapter             # ;
+ Ch.:chapter             # ;
+ chap.:chapter           # ;
+ Chap.:chapter           # ;
+ vol.:volume             # ;
+ Vol.:volume             # ;
+ p.:page                 # ;
+ pp.:pages               # ;
+ eq.:equation            # ;
+ Eq.:equation            # ;
+ tab.:table              # ;
+ Tab.:table              # ;
+ app.:appendix           # ;
+ App.:appendix           # ;
+ art.:article            # ;
+ Art.:article            # ;
+ rev.:revision           # ;
+ Rev.:revision           # ;
+ ver.:version            # ;
+ Ver.:version            # ;
 
+LEXICON Months
+ Jan.:January            # ;
+ Feb.:February           # ;
+ Mar.:March              # ;
+ Apr.:April              # ;
+ Jun.:June               # ;
+ Jul.:July               # ;
+ Aug.:August             # ;
+ Sep.:September          # ;
+ Sept.:September         # ;
+ Oct.:October            # ;
+ Nov.:November           # ;
+ Dec.:December           # ;
+
+LEXICON Units
+ mm:millimetre           # ;
+ mm:millimeter+Use/NG    # ;
+ cm:centimetre           # ;
+ cm:centimeter+Use/NG    # ;
+ m:metre                 # ;
+ m:meter+Use/NG          # ;
+ km:kilometre            # ;
+ km:kilometer+Use/NG     # ;
+ μm:micrometre           # ;
+ μm:micrometer+Use/NG    # ;
+ µm:micrometre           # ;
+ µm:micrometer+Use/NG    # ;
+ in:inch                 # ;
+ ft:foot                 # ;
+ yd:yard                 # ;
+ mi:mile                 # ;
+ mg:milligram            # ;
+ g:gram                  # ;
+ kg:kilogram             # ;
+ t:tonne                 # ;
+ oz:ounce                # ;
+ lb:pound                # ;
+ lbs:pounds              # ;
+ ml:millilitre           # ;
+ ml:milliliter+Use/NG    # ;
+ mL:millilitre           # ;
+ mL:milliliter+Use/NG    # ;
+ l:litre                 # ;
+ l:liter+Use/NG          # ;
+ L:litre                 # ;
+ L:liter+Use/NG          # ;
+ Pa:pascal               # ;
+ hPa:hectopascal         # ;
+ kPa:kilopascal          # ;
+ MPa:megapascal          # ;
+ mbar:millibar           # ;
+ psi:pounds% per% square% inch   # ;
+ N:newton                # ;
+ kN:kilonewton           # ;
+ Nm:newton% metre        # ;
+ Nm:newton% meter+Use/NG # ;
+ N·m:newton% metre       # ;
+ N·m:newton% meter+Use/NG   # ;
+ N-m:newton% metre       # ;
+ N-m:newton% meter+Use/NG   # ;
+ J:joule                 # ;
+ kJ:kilojoule            # ;
+ W:watt                  # ;
+ kW:kilowatt             # ;
+ MW:megawatt             # ;
+ V:volt                  # ;
+ mV:millivolt            # ;
+ kV:kilovolt             # ;
+ A:ampere                # ;
+ mA:milliampere          # ;
+ Ω:ohm                   # ;
+ kΩ:kilohm               # ;
+ Hz:hertz                # ;
+ kHz:kilohertz           # ;
+ MHz:megahertz           # ;
+ GHz:gigahertz           # ;
+ dB:decibel              # ;
+ deg:degree              # ;
+ °C:degree% Celsius      # ;
+ °F:degree% Fahrenheit   # ;
+ K:kelvin                # ;
+ s:second                # ;
+ sec:second              # ;
+ ms:millisecond          # ;
+ min:minute              # ;
+ h:hour                  # ;
+ hr:hour                 # ;
+ rpm:revolutions% per% minute    # ;
+ gpm:gallons% per% minute        # ;
+ ppm:parts% per% million         # ;
+ kt:knot                 # ;
+ kts:knots               # ;
+ B:byte                  # ;
+ kB:kilobyte             # ;
+ KB:kilobyte             # ;
+ MB:megabyte             # ;
+ GB:gigabyte             # ;
+ TB:terabyte             # ;
+ KiB:kibibyte            # ;
+ MiB:mebibyte            # ;
+ GiB:gibibyte            # ;
+
+! vim: set ft=xfst-lexc:

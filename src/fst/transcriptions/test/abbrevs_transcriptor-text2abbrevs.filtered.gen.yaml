@@ -1,0 +1,11 @@
+Config:
+  hfst:
+    Gen: ../transcriptor-text2abbrevs.filtered.lookup.hfstol
+
+Tests:
+
+  Both spellings:
+    millimetre: mm
+    millimeter: mm
+    litre: [l, L]
+    liter: [l, L]

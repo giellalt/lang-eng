@@ -1,23 +1,27 @@
-! Simple transcriptions from texts to emoji
+!! # English emoji names
+
+!! Simple transcriptions from emoji to text. These are examples: most emoji are not
+!! here yet.
 
 LEXICON Root
 
-🏠:talo        # ;
-🐈:kissa       # ;
-🐕:koira       # ;
-🏡:puutarha    # ;
-🧊:kylmä       # ;
-👦:poika       # ;
-👧:tyttö       # ;
-🪟:ikkuna      # ;
-🌲:puu         # ;
-🖐:käsi        # ;
-👁:silmä       # ;
-🧍:ihminen     # ;
-🪑:tuoli       # ;
-🔉:ääni        # ;
-🐦:lintu       # ;
-🦍:eläin       # ;
-🗣:pää         # ;
-💧:vesi        # ;
+🏠:house       # ;
+🐈:cat         # ;
+🐕:dog         # ;
+🏡:garden      # ;
+🧊:ice         # ;
+👦:boy         # ;
+👧:girl        # ;
+🪟:window      # ;
+🌲:tree        # ;
+🖐:hand        # ;
+👁:eye         # ;
+🧍:person      # ;
+🪑:chair       # ;
+🔉:sound       # ;
+🐦:bird        # ;
+🦍:gorilla     # ;
+🗣:head        # ;
+💧:water       # ;
 
+! vim: set ft=xfst-lexc:

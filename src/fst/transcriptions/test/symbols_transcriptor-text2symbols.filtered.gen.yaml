@@ -1,0 +1,13 @@
+Config:
+  hfst:
+    Gen: ../transcriptor-text2symbols.filtered.lookup.hfstol
+
+Tests:
+
+  International and American names:
+    full stop: "."
+    period: "."
+    tick: "✓"
+    check mark: "✓"
+    percent: "%"
+    per cent: "%"
