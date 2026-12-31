@@ -1,0 +1,17 @@
+Config:
+  hfst:
+    Gen: ../../generator-gt-norm.hfst
+    Morph: ../../analyser-gt-norm.hfst
+
+Tests:
+
+  Capitals:
+    the+Det+Art+Def: [the, The, THE]
+    pump+N+Pl+Nom: [pumps, Pumps, PUMPS]
+    circuit breaker+N+Sg+Nom: [circuit breaker, Circuit breaker, CIRCUIT BREAKER]
+    do+V+Aux+Ind+Prs+Neg+Contr: [don't, Don't, DON'T]
+    O-ring+N+Pl+Nom: [O-rings, O-RINGS]
+
+  US is a country and a pronoun:
+    we+Pron+Pers+Pl1+Acc: [us, Us, US]
+    US+N+Prop+Sem/Plc+Sg+Nom: US

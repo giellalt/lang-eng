@@ -1,0 +1,19 @@
+Config:
+  hfst:
+    Gen: ../../generator-gt-norm.hfst
+    Morph: ../../analyser-gt-norm.hfst
+
+Tests:
+
+  An 's is is, has or a genitive:
+    pump+N+Sg+Gen: pump's
+    pump+N+Sg+Nom+Contr+Clt/be: pump's
+    pump+N+Sg+Nom+Contr+Clt/have: pump's
+    child+N+Pl+Nom+Contr+Clt/be: children's
+    Canada+N+Prop+Sem/Plc+Sg+Nom+Contr+Clt/be: Canada's
+    someone+Pron+Indef+Sg+Nom+Contr+Clt/have: someone's
+
+  Others:
+    it+Pron+Pers+Sg3+Neu+Nom+Contr+Clt/be: it's
+    can+V+Mod+Ind+Prs+Neg+Contr: can't
+    we+Pron+Pers+Pl1+Nom+Contr+Clt/be: we're

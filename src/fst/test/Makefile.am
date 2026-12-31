@@ -20,6 +20,9 @@ if CAN_YAML_TEST
 # This is for yaml tests requiring ONLY an analyser
 if WANT_MORPHOLOGY
 TESTS+=run-gt-norm-anayaml-testcases.sh \
+       run-gt-norm_US-anayaml-testcases.sh \
+       run-gt-norm_001-anayaml-testcases.sh \
+       run-disamb-gt-desc-anayaml-testcases.sh \
        run-gt-desc-anayaml-testcases.sh
 # This is for yaml tests requiring BOTH an analyser AND a generator:
 if WANT_GENERATION
@@ -32,6 +35,8 @@ endif # WANT_MORPHOLOGY
 # This is for yaml tests requiring ONLY a generator
 if WANT_GENERATION
 TESTS+=run-gt-norm-genyaml-testcases.sh \
+       run-gt-norm_US-genyaml-testcases.sh \
+       run-gt-norm_001-genyaml-testcases.sh \
        run-gt-desc-genyaml-testcases.sh
 endif # WANT_GENERATION
 
@@ -48,9 +53,7 @@ endif # CAN_YAML_TEST
 # be fixed *later*, but is not critical at the moment:
 XFAIL_TESTS=run-dict-gt-desc-anayaml-testcases.sh \
             run-dict-gt-norm-genyaml-testcases.sh \
-            run-gt-norm-yaml-testcases.sh \
             run-gt-desc-yaml-testcases.sh \
-            run-gt-norm-anayaml-testcases.sh \
             run-gt-norm-genyaml-testcases.sh \
             run-lexc-testcases.sh
 

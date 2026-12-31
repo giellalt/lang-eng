@@ -1,0 +1,35 @@
+Config:
+  hfst:
+    Gen: ../../generator-gt-norm_001.hfst
+    Morph: ../../analyser-gt-norm_001.hfst
+
+Tests:
+
+  Spelling of this region:
+    colour+N+Sg+Nom: colour
+    colourless+A: colourless
+    fibre+N+Sg+Nom: fibre
+    centreline+N+Sg+Nom: centreline
+    sulphate+N+Sg+Nom: sulphate
+    aluminium+N+Sg+Nom: aluminium
+    analyse+V+TV+Inf: analyse
+    enrol+V+TV+IV+Inf: enrol
+    travel+V+TV+IV+Ind+Prt: travelled
+    defence+N+Sg+Nom: defence
+    organise+V+TV+IV+Inf: organise
+
+  Spelling of the other region:
+    color+?: color
+    colorless+?: colorless
+    fiber+?: fiber
+    centerline+?: centerline
+    sulfate+?: sulfate
+    aluminum+?: aluminum
+    analyze+?: analyze
+    enroll+?: enroll
+    traveled+?: traveled
+    defense+?: defense
+
+  Capitals:
+    the+Det+Art+Def: [the, The, THE]
+    pump+N+Pl+Nom: [pumps, Pumps, PUMPS]

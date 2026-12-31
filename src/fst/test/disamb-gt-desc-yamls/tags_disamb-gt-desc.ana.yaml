@@ -1,0 +1,22 @@
+Config:
+  hfst:
+    Morph: ../../analyser-disamb-gt-desc.hfst
+
+Tests:
+
+  Both spellings are accepted, and tagged:
+    color+N+Area/US+Sem/Feat+Sem/Substnc+Sem/Perc-cogn+Sg+Nom: color
+    colourless+A+Area/001: colourless
+    colorless+A+Area/US: colorless
+    centreline+N+Area/001+Sem/Geom+Sg+Nom: centreline
+    travel+V+Area/US+TV+IV+Ind+Prt: traveled
+    travel+V+Area/001+TV+IV+Ind+Prt: travelled
+
+  Names:
+    June+N+Prop+Sem/Time+Sg+Nom: June
+    Python+N+Prop+Sem/Lang+Sg+Nom: Python
+    US+N+Prop+Sem/Plc+Sg+Nom: US
+    FAA+N+Prop+Sem/Org+Sg+Nom: FAA
+
+  Not names:
+    Allen wrench+N+Sem/Obj+Sg+Nom: Allen wrench

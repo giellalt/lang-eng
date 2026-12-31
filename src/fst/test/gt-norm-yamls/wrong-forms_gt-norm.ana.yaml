@@ -1,0 +1,17 @@
+Config:
+  hfst:
+    Gen: ../../generator-gt-norm.hfst
+    Morph: ../../analyser-gt-norm.hfst
+
+Tests:
+
+  Forms that do not exist:
+    citys+?: citys
+    childs+?: childs
+    gived+?: gived
+    makeing+?: makeing
+    occured+?: occured
+    biger+?: biger
+    gooder+?: gooder
+    goed+?: goed
+    circuits breaker+?: circuits breaker

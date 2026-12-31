@@ -1,0 +1,53 @@
+Config:
+  hfst:
+    Gen: ../../generator-gt-norm.hfst
+    Morph: ../../analyser-gt-norm.hfst
+
+Tests:
+
+  Nouns:
+    pump+N+Sg+Nom: pump
+    pump+N+Pl+Nom: pumps
+    pump+N+Sg+Gen: pump's
+    pump+N+Pl+Gen: pumps'
+    bus+N+Pl+Nom: [buses, busses]
+    city+N+Pl+Nom: cities
+    day+N+Pl+Nom: days
+    child+N+Pl+Nom: children
+    child+N+Pl+Gen: children's
+    fireman+N+Pl+Nom: firemen
+    aircraft+N+Pl+Nom: aircraft
+    circuit breaker+N+Pl+Nom: circuit breakers
+
+  Nouns that do not inflect like that:
+    city+N+Pl+Gen: cities'
+
+  Regular verbs:
+    install+V+TV+Inf: install
+    install+V+TV+Ind+Prs+Sg3: installs
+    install+V+TV+Ind+Prt: installed
+    install+V+TV+PrfPrc: installed
+    install+V+TV+PrsPrc: installing
+    torque+V+TV+PrsPrc: torquing
+    safety+V+TV+Ind+Prs+Sg3: safeties
+    safety+V+TV+PrfPrc: safetied
+
+  Irregular verbs:
+    give+V+TV+IV+Ind+Prt: gave
+    give+V+TV+IV+PrfPrc: given
+    occur+V+IV+PrfPrc: occurred
+    make+V+TV+IV+PrsPrc: making
+    go+V+TV+IV+Ind+Prt: went
+    be+V+Aux+Ind+Prs+Sg3: is
+    have+V+Aux+Ind+Prs+Sg3: has
+    can+V+Mod+Ind+Prt: could
+    take off+V+TV+IV+Ind+Prs+Sg3: takes off
+    take off+V+TV+IV+Ind+Prt: took off
+
+  Comparison:
+    slow+A+Comp: slower
+    big+A+Superl: biggest
+    happy+A+Comp: happier
+    large+A+Superl: largest
+    good+A+Comp: better
+    bad+A+Superl: worst
