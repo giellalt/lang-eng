@@ -1,8 +1,8 @@
 # Spelling variants that the descriptive analysers accept.
 #
 # English has no rules for these here yet. The rules below only accept a letter with an
-# accent when the accent is a character of its own. They have the letters with an
-# accent that the lexicon has.
+# accent when the accent is a character of its own. For all other letters in the lexicon
+# spellrelax-nfc2nfd.regex does that, which is generated.
 
 # lexical side (->) input
 ç (->) ç ,
