@@ -923,3 +923,16 @@ REMOVE:rare-inf Inf IF (0 N OR A OR Imprt OR Prs) (NEGATE *-1 IM OR Mod OR DO OR
 REMOVE:rare-imperative Imprt IF (0 N OR A OR Prs) (-1 N OR A OR Pron OR V) ;
 REMOVE:rare-present Prs - Sg3 IF (0 Imprt) (-1 BOS OR CLB OR CC) (NEGATE -1C CC LINK *-1 (N Pl) OR (Pron Nom) BARRIER CLB) ;
 SELECT:gerund-default Ger IF (0 ING) (NOT 0 N OR A) (1 Det OR (Pron Acc)) (NOT -1 N OR BE) ;
+
+SECTION
+
+# ==================================================================== #
+#   6  A verb and its particle, with the object between them
+# ==================================================================== #
+#
+# "Set up" is one token, but in "set it up" and "take the cover off" the two
+# words are apart. The verb then gets the particle as a tag, <particle:up>, so
+# that a later grammar can see that they belong together.
+
+ADD:particle (VSTR:<particle:$1>) TARGET MAINVERB - BE - DO - HAVE IF (1C (Pron Acc)) (2C ("(up|down|off|on|out|over|away|back|in|apart|together)"r Adv)) ;
+ADD:particle (VSTR:<particle:$1>) TARGET MAINVERB - BE - DO - HAVE IF (1C Det) (*2 ("(up|down|off|on|out|over|away|back|in|apart|together)"r Adv) BARRIER NOT-IN-NP LINK 1 CLB OR CC OR EOS) ;

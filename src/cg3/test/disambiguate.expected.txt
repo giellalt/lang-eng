@@ -776,11 +776,11 @@ and	"and" CC
 results	"result" N Pl Nom
 .	"." CLB
 # Set it up. Take the cover off. Put the switch on the panel. Think about how it works.
-Set	"set" V TV IV Imprt
+Set	"set" V TV IV Imprt <particle:up>
 it	"it" Pron Pers Sg3 Neu Acc
 up	"up" Adv
 .	"." CLB
-Take	"take" V TV IV Imprt
+Take	"take" V TV IV Imprt <particle:off>
 the	"the" Det Art Def
 cover	"cover" N Sg Nom
 off	"off" Adv
