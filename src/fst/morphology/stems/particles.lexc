@@ -19,4 +19,32 @@ why+Adv+Rel:why         # ;
 no+Interj:no            # ;
 yes+Interj:yes          # ;
 
+ah+Interj:ah            # ;
+dammit+Interj:dammit    # ;
+goodnight+Interj:goodnight # ;
+gosh+Interj:gosh        # ;
+hey+Interj:hey          # ;
+hmm+Interj:hmm          # ;
+huh+Interj:huh          # ;
+oh+Interj:oh            # ;
+oops+Interj:oops        # ;
+ouch+Interj:ouch        # ;
+phew+Interj:phew        # ;
+ugh+Interj:ugh          # ;
+uh+Interj:uh            # ;
+um+Interj:um            # ;
+whoa+Interj:whoa        # ;
+yay+Interj:yay          # ;
+aha+Interj:aha          # ;
+eek+Interj:eek          # ;
+goddammit+Interj:goddammit # ;
+golly+Interj:golly      # ;
+jeez+Interj:jeez        # ;
+nope+Interj:nope        # ;
+voila+Interj:voila      # ;
+yep+Interj:yep          # ;
+yikes+Interj:yikes      # ;
+yuck+Interj:yuck        # ;
+yup+Interj:yup          # ;
+
 ! vim: set ft=xfst-lexc:
