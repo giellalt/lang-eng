@@ -7,6 +7,7 @@ mod adjectives;
 mod area;
 mod closed_class;
 mod data;
+mod names;
 mod nouns;
 mod pairs;
 mod spelling;
@@ -59,6 +60,9 @@ fn semantic_tag(lexfile: &str) -> Option<&'static str> {
 }
 
 fn semantic_tags(entry: &Entry) -> String {
+    if let Some(name) = &entry.name {
+        return format!("+Prop{}", name.concat());
+    }
     let mut tags = Vec::new();
     for tag in entry.lexfiles.iter().filter_map(|f| semantic_tag(f)) {
         push_new(&mut tags, tag.to_owned());
@@ -346,7 +350,7 @@ fn count_areas(wordnet: &Wordnet) {
 }
 
 /// One word per line, for reading through what the area rules decided.
-fn area_report(report: &area::Report) -> String {
+fn area_report(report: &area::Report, names: &names::Report) -> String {
     let mut out = String::new();
     let name = |a: Option<Area>| a.map_or("shared", Area::tag);
     for (pos, lemma, area) in &report.against_labels {
@@ -358,6 +362,9 @@ fn area_report(report: &area::Report) -> String {
     for (pos, lemma, area) in &report.added {
         writeln!(out, "added\t{pos:?}\t{lemma}\t{}", name(*area)).expect("write to string");
     }
+    for lemma in &names.undecided {
+        writeln!(out, "undecided name\t{lemma}").expect("write to string");
+    }
     out
 }
 
@@ -367,6 +374,7 @@ fn run() -> Result<(), Box<dyn Error>> {
         return Err("usage: oewn2lexc <directory with entries-*.json> <src/fst/morphology>".into());
     };
     let mut wordnet = Wordnet::load(json)?;
+    let names = names::assign(&mut wordnet, semantic_tag);
     let report = area::assign(&mut wordnet);
     let removed = closed_class::remove(&mut wordnet);
     let stems = morphology.join("stems");
@@ -385,9 +393,16 @@ fn run() -> Result<(), Box<dyn Error>> {
             println!("  {pos:?}: {}", lemmas.join(" "));
         }
     }
+    println!(
+        "capitalised nouns: {} names, {} with a common head, {} people and species, {} undecided",
+        names.names,
+        names.with_common_head,
+        names.people_and_species,
+        names.undecided.len()
+    );
     count_areas(&wordnet);
     if let Some(path) = env::var_os("OEWN2LEXC_REPORT") {
-        fs::write(path, area_report(&report))?;
+        fs::write(path, area_report(&report, &names))?;
     }
     Ok(())
 }

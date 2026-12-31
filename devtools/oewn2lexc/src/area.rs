@@ -220,7 +220,8 @@ fn area_of(lexicon: &Lexicon, lemma: &str, pos: Pos, pairs: &FromPairs) -> (Opti
     if pos == Pos::Adjective && is_either_able(lemma) {
         return (None, true);
     }
-    if is_foreign(lemma, &lexicon[lemma]) {
+    // `Department of Defense` keeps its spelling everywhere.
+    if lexicon[lemma].name.is_some() || is_foreign(lemma, &lexicon[lemma]) {
         return (None, true);
     }
     let exists = |other: &str| other != lemma && lexicon.contains_key(other);

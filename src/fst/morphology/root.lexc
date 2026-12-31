@@ -98,9 +98,12 @@ Multichar_Symbols  !!≈ # Definitions for @CODE@
  +Sem/Geom       !!= * @CODE@ = Geometrical object
  +Sem/Group      !!= * @CODE@ = Animal or human group
  +Sem/Hum        !!= * @CODE@ = Human
+ +Sem/Ideol      !!= * @CODE@ = Ideology, religion
+ +Sem/Lang       !!= * @CODE@ = Language
  +Sem/Measr      !!= * @CODE@ = Measure
  +Sem/Money      !!= * @CODE@ = Has to do with money
  +Sem/Obj        !!= * @CODE@ = Object
+ +Sem/Org        !!= * @CODE@ = Organisation
  +Sem/Perc-cogn  !!= * @CODE@ = Cognitive perception
  +Sem/Perc-emo   !!= * @CODE@ = Emotional perception
  +Sem/Perc-psych !!= * @CODE@ = Psychological perception
@@ -112,6 +115,7 @@ Multichar_Symbols  !!≈ # Definitions for @CODE@
  +Sem/State      !!= * @CODE@ = State
  +Sem/Substnc    !!= * @CODE@ = Substance
  +Sem/Time       !!= * @CODE@ = Time
+ +Sem/Txt        !!= * @CODE@ = Text
 
 !! Derivations are classified under the morphophonetic form of the suffix, the
 !! source and target part-of-speech.
@@ -163,6 +167,7 @@ LEXICON Root
 !! word classes, or optionally from prefixes:
 0   Nouns       ;
 0   ExtraNouns  ;
+0   ProperNouns ;
 0   Verbs       ;
 0   ExtraVerbs  ;
 0   Adjectives  ;

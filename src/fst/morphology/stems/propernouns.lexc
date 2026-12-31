@@ -1,0 +1,31 @@
+!! Proper nouns missing from Open English Wordnet
+!  -----------------------------------------------
+!! Maintained by hand. The standard edition of the wordnet leaves out most names of
+!! places, people and companies; nouns.lexc has the names it does have, also tagged
+!! +Prop. Add names here, never there.
+
+LEXICON ProperNouns
+America+N+Prop+Sem/Plc:America                N_DOG ;
+Australia+N+Prop+Sem/Plc:Australia            N_DOG ;
+Canada+N+Prop+Sem/Plc:Canada                  N_DOG ;
+China+N+Prop+Sem/Plc:China                    N_DOG ;
+France+N+Prop+Sem/Plc:France                  N_DOG ;
+Germany+N+Prop+Sem/Plc:Germany                N_DOG ;
+Great% Britain+N+Prop+Sem/Plc:Great% Britain  N_DOG ;
+India+N+Prop+Sem/Plc:India                    N_DOG ;
+Italy+N+Prop+Sem/Plc:Italy                    N_DOG ;
+Japan+N+Prop+Sem/Plc:Japan                    N_DOG ;
+Lima+N+Prop+Sem/Plc:Lima                      N_DOG ;
+New% Zealand+N+Prop+Sem/Plc:New% Zealand      N_DOG ;
+Norway+N+Prop+Sem/Plc:Norway                  N_DOG ;
+Spain+N+Prop+Sem/Plc:Spain                    N_DOG ;
+Sweden+N+Prop+Sem/Plc:Sweden                  N_DOG ;
+U.K.+N+Prop+Sem/Plc:U.K.                      N_SG ;
+UK+N+Prop+Sem/Plc:UK                          N_SG ;
+US+N+Prop+Sem/Plc:US                          N_SG ;
+United% Kingdom+N+Prop+Sem/Plc:United% Kingdom   N_SG ;
+
+EASA+N+Prop+Sem/Org:EASA                      N_SG ;
+TCCA+N+Prop+Sem/Org:TCCA                      N_SG ;
+
+! vim: set ft=xfst-lexc:

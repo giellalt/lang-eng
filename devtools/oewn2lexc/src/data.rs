@@ -32,6 +32,9 @@ impl Pos {
     }
 }
 
+/// `trade name` and `trademark`.
+const BRANDS: &[&str] = &["06858649-n", "06864792-n"];
+
 #[derive(Deserialize)]
 struct RawEntry {
     #[serde(default)]
@@ -52,10 +55,15 @@ struct RawSense {
 struct RawSynset {
     #[serde(default)]
     definition: Vec<String>,
+    #[serde(default)]
+    hypernym: Vec<String>,
+    members: Vec<String>,
 }
 
-struct Synset {
-    lexfile: String,
+pub struct Synset {
+    pub lexfile: String,
+    pub members: Vec<String>,
+    pub hypernyms: Vec<String>,
     used_in_plural: bool,
 }
 
@@ -77,6 +85,10 @@ pub struct Entry {
     pub area: Option<Area>,
     /// The area comes from a rule or a table, so nothing else may change it.
     pub area_is_decided: bool,
+    /// A sense is labelled as the name of a product or a trademark.
+    pub is_brand: bool,
+    /// The word is a name, with its semantic tags.
+    pub name: Option<Vec<&'static str>>,
 }
 
 pub type Lexicon = BTreeMap<String, Entry>;
@@ -87,6 +99,7 @@ pub struct Wordnet {
     pub verbs: Lexicon,
     pub adjectives: Lexicon,
     pub adverbs: Lexicon,
+    pub synsets: HashMap<String, Synset>,
 }
 
 impl Wordnet {
@@ -134,6 +147,8 @@ impl Wordnet {
                         id,
                         Synset {
                             lexfile: stem.to_owned(),
+                            members: s.members,
+                            hypernyms: s.hypernym,
                             used_in_plural,
                         },
                     )
@@ -168,6 +183,7 @@ impl Wordnet {
                         plural_only &= synset.used_in_plural;
                         entry.senses += 1;
                         let labelled = |label: &str| sense.exemplifies.iter().any(|e| e == label);
+                        entry.is_brand |= BRANDS.iter().any(|l| labelled(l));
                         entry.us_senses += usize::from(labelled(US_SPELLING));
                         entry.international_senses +=
                             usize::from(INTERNATIONAL_SPELLINGS.iter().any(|l| labelled(l)));
@@ -183,11 +199,12 @@ impl Wordnet {
                 }
             }
         }
+        wordnet.synsets = synsets;
         Ok(wordnet)
     }
 }
 
-pub fn push_new(list: &mut Vec<String>, item: String) {
+pub fn push_new<T: PartialEq>(list: &mut Vec<T>, item: T) {
     if !list.contains(&item) {
         list.push(item);
     }
