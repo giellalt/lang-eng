@@ -502,3 +502,40 @@ Close	"close" V TV IV Imprt
 the	"the" Det Art Def
 windows	"window" N Pl Nom
 .	"." CLB
+# The warning lights come on to show a problem. Use soap to find small leaks.
+The	"the" Det Art Def
+warning lights	"warning light" N Pl Nom
+come on	"come on" V TV IV Ind Prs
+to	"to" IM
+show	"show" V TV IV Inf
+a	"a" Det Art Indef Sg
+problem	"problem" N Sg Nom
+.	"." CLB
+Use	"use" V TV IV Imprt
+soap	"soap" N Sg Nom
+to	"to" IM
+find	"find" V TV IV Inf
+small	"small" A
+leaks	"leak" N Pl Nom
+.	"." CLB
+# All operators must know the fire risks. If limits are not specified, refer to general limit values.
+All	"all" Det Indef
+operators	"operator" N Pl Nom
+must	"must" V Mod Ind Prs
+know	"know" V TV IV Inf
+the	"the" Det Art Def
+fire	"fire" N Sg Nom
+risks	"risk" N Pl Nom
+.	"." CLB
+If	"if" CS
+limits	"limit" N Pl Nom
+are	"be" V Aux Ind Prs Pl
+not	"not" Adv Neg
+specified	"specified" A | "specify" V TV IV PrfPrc
+,	"," CLB
+refer	"refer" V TV IV Imprt
+to	"to" Pr
+general	"general" A
+limit	"limit" N Sg Nom
+values	"value" N Pl Nom
+.	"." CLB

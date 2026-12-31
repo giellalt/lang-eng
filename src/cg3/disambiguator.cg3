@@ -198,6 +198,7 @@ REMOVE:you Pl2 IF (0 Sg2) ;
 REMOVE:are Sg2 IF (0 BE + Pl) (NOT -1 ("you")) (NOT 1 ("you")) ;
 REMOVE:not Adv - Neg IF (0 NOT + Neg) ;
 REMOVE:datum ("datum") IF (0 ("data")) ;
+REMOVE:general V + ("general") ;
 REMOVE:save Pr + ("save") ;
 REMOVE:later Comp + ("late") IF (0 ("later")) ;
 REMOVE:later Comp + ("later") IF (0 ("later") - Comp) ;
@@ -296,6 +297,8 @@ SELECT:to-im IM IF (0 TO) (1 Inf) (2 Det OR (Pron Acc) OR Num OR THAT) (NOT 2 ("
 LIST TAKES-TO = "connect" "attach" "adjacent" "equal" "next" "close" "similar" "related" "parallel" "opposite"
     "damage" "access" "injury" "resistance" "exposure" "expose" "apply" "bond" "refer" "add" "supply" "subject"
     "perpendicular" "reference" "from" "contrary" "leads" "lead" "adhere" "transmit" "convert" "change" ;
+LIST ADJECTIVE-TO = "equal" "similar" "adjacent" "next" "close" "parallel" "perpendicular" "opposite" "related" "refer" "contrary" "identical" ;
+SELECT:adjective-to Pr IF (0 TO) (-1 ADJECTIVE-TO) (1 N OR A) (NOT 2 Det OR (Pron Acc)) ;
 SELECT:takes-to Pr IF (0 TO) (*-1 TAKES-TO BARRIER CLB OR CS OR CC OR TO) (1 N) (2 CLB OR CC OR EOS) ;
 SELECT:to-default IM IF (0 TO) (1 Inf) ;
 REMOVE:after-to-pr V - PARTICIPLE - Ger IF (-1C Pr) ;
@@ -603,6 +606,8 @@ REMOVE:subject-noun VERBAL IF (0 N) (1 SURE-FINITE) (NOT 1 N) (NOT -1 (Pron Nom)
 # Flags, exceptions, and worker process exits: a list without a verb.
 SELECT:list-end N IF (0 (N Pl)) (0 Sg3) (1C CLB) (-1 N) (*-1 CC BARRIER CLB OR Pr OR CS OR REL-WORD LINK -1 COMMA LINK NEGATE *-1C VFIN OR Mod BARRIER CLB - COMMA) ;
 # Flags, exceptions: a verb in -s does not start a list.
+# The warning lights come on: before a verb, a noun.
+SELECT:before-verb N IF (0 (N Pl)) (0 Sg3) (1C V) (1 Prs - Sg3) (NOT 1 PARTICIPLE) (-1 N OR A OR Det) (NOT -1C (Pron Nom)) (NEGATE -1C REL-WORD) ;
 SELECT:list-start N IF (0 (N Pl)) (0 Sg3) (-1 BOS) (1C COMMA OR CC) ;
 SELECT:after-participle N IF (0 (N Pl)) (0 Sg3) (-1C PARTICIPLE OR A) (-2 BOS OR Det) (NOT 1 AFTER-VERB) ;
 
@@ -623,9 +628,15 @@ SELECT:after-insertion Prs IF (0 Prs - Sg3) (0 N) (-1C COMMA) (1C AFTER-VERB OR 
 SELECT:main-verb Prs IF (0 Prs - Sg3) (0 N) (1C AFTER-VERB) (-1 N) (*-1C Ind BARRIER REL-WORD) (*-1 REL-WORD BARRIER CLB OR CS LINK -1 PL-SUBJECT LINK NEGATE *-1C VFIN OR Mod BARRIER CLB OR CS) ;
 SELECT:main-verb Sg3 IF (0 V) (0 (N Pl)) (1C AFTER-VERB) (-1 N) (*-1C Ind BARRIER REL-WORD) (*-1 REL-WORD BARRIER CLB OR CS LINK -1 SG-SUBJECT LINK NEGATE *-1C VFIN OR Mod BARRIER CLB OR CS) ;
 # Make sure the seals fit; ensure the seal fits the panel. "That" is left out.
-LIST ENSURE = "ensure" "make sure" "make certain" "check" "verify" "confirm" "think" "assume" "state" "indicate" "mean" "show" "know" "find" "say" ;
+LIST ENSURE = "ensure" "make sure" "make certain" "think" "assume" ;
 SET ENSURE-VERB = V + ENSURE ;
+# These take an object as often: check the oil leaks, know the fire risks. Only
+# what comes after can show the verb.
+LIST KNOW = "check" "verify" "confirm" "state" "indicate" "mean" "show" "know" "find" "say" "see" ;
+SET KNOW-VERB = V + KNOW ;
 SELECT:no-that Sg3 IF (0 V) (0 (N Pl)) (-1 SG-SUBJECT) (1 Det OR Pr OR CLB OR Adv OR (Pron Acc) OR A OR PrfPrc) (*-1 ENSURE-VERB BARRIER CLB OR CS OR THAT OR CC OR Pr LINK 1 Det OR N OR A) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) ;
+SELECT:no-that Sg3 IF (0 V) (0 (N Pl)) (-1 SG-SUBJECT) (1C AFTER-VERB OR CS OR (Adv) - Pr) (*-1 KNOW-VERB BARRIER CLB OR CS OR THAT OR CC OR Pr LINK 1 Det) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) ;
+SELECT:no-that Prs IF (0 Prs - Sg3) (0 N) (-1 PL-SUBJECT) (1C AFTER-VERB OR CS OR (Adv) - Pr) (*-1 KNOW-VERB BARRIER CLB OR CS OR THAT OR CC OR Pr LINK 1 Det) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) ;
 SELECT:no-that Prs IF (0 Prs - Sg3) (0 N) (-1 PL-SUBJECT) (1 Det OR Pr OR CLB OR Adv OR (Pron Acc) OR A OR PrfPrc) (*-1 ENSURE-VERB BARRIER CLB OR CS OR THAT OR CC OR Pr LINK 1 Det OR N OR A) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) ;
 
 # Two finite verbs do not stand in one clause.
@@ -645,8 +656,8 @@ SELECT:plural-subject Prs IF (0 NOUN-OR-VERB) (0 N) (NOT 0 Adv OR A OR Pr) (-1 (
     (NEGATE *-1C VFIN OR Mod OR IM OR LET BARRIER CLAUSE-BORDER) (NEGATE *1C VFIN BARRIER CLAUSE-BORDER) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA) (NEGATE *-1 Pr BARRIER NOT-IN-NP) ;
 SELECT:plural-stay Prs IF (0 NOUN-OR-VERB) (0 N) (-1C (N Pl)) (1 A OR PrfPrc) (NOT 1 N) (NEGATE *-1C VFIN BARRIER CLAUSE-BORDER) ;
 SELECT:causes-damage Sg3 IF (0 VERB-FIRST) (0 (N Pl)) (-1 (N Sg) OR (Pron Sg)) (1 N OR A OR Det OR (Pron Acc) OR THAT) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE -1 Imprt LINK -1 IM) ;
-SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (NOT -1 A) (-1 SG-SUBJECT) (NEGATE -1 Imprt - NEVER-VERB LINK -1 BOS) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER OR COMMA) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA) (NEGATE *-1 Pr BARRIER NOT-IN-NP LINK -1 BOS OR COMMA OR CLB) (NEGATE 0 (*) LINK NOT 0 VERB-FIRST LINK 1 NOUN-OR-VERB LINK 0 N LINK NOT 0 Adv OR A OR Pr) ;
-SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (NOT -1 A) (-1 SG-SUBJECT) (1 Det OR Adv OR (Pron Acc) OR A) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NOT 1 ("and")) (NEGATE *-1 Pr BARRIER NOT-IN-NP LINK -1 BOS OR COMMA OR CLB) (NEGATE 0 (*) LINK NOT 0 VERB-FIRST LINK 1 NOUN-OR-VERB LINK 0 N LINK NOT 0 Adv OR A OR Pr) ;
+SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (NOT -1 A) (NEGATE 1C VERBAL) (-1 SG-SUBJECT) (NEGATE -1 Imprt - NEVER-VERB LINK -1 BOS) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER OR COMMA) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA) (NEGATE *-1 Pr BARRIER NOT-IN-NP LINK -1 BOS OR COMMA OR CLB) (NEGATE 0 (*) LINK NOT 0 VERB-FIRST LINK 1 NOUN-OR-VERB LINK 0 N LINK NOT 0 Adv OR A OR Pr) ;
+SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (NOT -1 A) (NEGATE 1C VERBAL) (-1 SG-SUBJECT) (1 Det OR Adv OR (Pron Acc) OR A) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NOT 1 ("and")) (NEGATE *-1 Pr BARRIER NOT-IN-NP LINK -1 BOS OR COMMA OR CLB) (NEGATE 0 (*) LINK NOT 0 VERB-FIRST LINK 1 NOUN-OR-VERB LINK 0 N LINK NOT 0 Adv OR A OR Pr) ;
 SELECT:plural-verb Prs IF (0 V + Prs) (0 N) (-1C (N Pl)) (NEGATE *1 VFIN BARRIER CLAUSE-BORDER) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA) ;
 SELECT:plural-verb Prs IF (0C V) (0 Prs) (-1 (N Pl)) (NEGATE *-1 IM OR Mod OR Imprt BARRIER CLAUSE-BORDER) ;
 # An adverb stands before the verb, not before a plural: only applies to.

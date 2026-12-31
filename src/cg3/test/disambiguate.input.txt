@@ -34,3 +34,5 @@ Install the forward overheat thermocouple. A high load overheats the pump.
 Do not touch a person standing near the engine. Wear goggles when working on the engine.
 Type checking is slow. Run up to the named step.
 A Rust port of the C library. The tool works in Rust, Word, and Windows. Remove the rust. Close the windows.
+The warning lights come on to show a problem. Use soap to find small leaks.
+All operators must know the fire risks. If limits are not specified, refer to general limit values.
