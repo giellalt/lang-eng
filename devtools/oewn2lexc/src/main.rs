@@ -12,6 +12,7 @@ mod data;
 mod instances;
 mod names;
 mod nouns;
+mod offensive;
 mod pairs;
 mod spelling;
 mod verbs;
@@ -128,9 +129,14 @@ impl Stems {
     }
 
     fn add(&mut self, lemma: &str, tags: &str, surface: &str, next: &str) {
+        let usage = if offensive::is_offensive(lemma) {
+            offensive::TAG
+        } else {
+            ""
+        };
         writeln!(
             self.text,
-            "{}{tags}:{} {next} ;",
+            "{}{tags}{usage}:{} {next} ;",
             escape(lemma),
             escape(surface)
         )

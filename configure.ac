@@ -222,6 +222,8 @@ AC_CONFIG_FILES([tools/spellcheckers/test/accept-reject.sh], \
       [chmod a+x tools/spellcheckers/test/accept-reject.sh])
 AC_CONFIG_FILES([tools/spellcheckers/test/suggestions.sh], \
       [chmod a+x tools/spellcheckers/test/suggestions.sh])
+AC_CONFIG_FILES([tools/spellcheckers/test/never-suggested.sh], \
+      [chmod a+x tools/spellcheckers/test/never-suggested.sh])
 AC_CONFIG_FILES([tools/spellcheckers/test/suggestion-scores.sh], \
       [chmod a+x tools/spellcheckers/test/suggestion-scores.sh])
 

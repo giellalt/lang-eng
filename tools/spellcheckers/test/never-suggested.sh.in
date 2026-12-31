@@ -1,0 +1,34 @@
+#!/bin/bash
+# The spellers must accept the obscene words and insults in never-suggested.tsv, but never
+# suggest one.
+
+DIVVUNSPELL=@DIVVUNSPELL@
+MISTAKES="@abs_srcdir@/never-suggested.tsv"
+
+if test "$DIVVUNSPELL" = false ; then
+    echo "divvunspell not found"
+    exit 77
+fi
+
+mistakes=()
+words=()
+while IFS=$'\t' read -r mistake word ; do
+    mistakes+=("$mistake")
+    words+=("$word")
+done < <(grep -v '^#' "$MISTAKES")
+
+failed=0
+for speller in en en-US en-001 ; do
+    archive="@abs_builddir@/../$speller.zhfst"
+    if "$DIVVUNSPELL" suggest --archive "$archive" -- "${words[@]}" | grep 'INCORRECT' ; then
+        echo "$speller does not accept these words"
+        failed=1
+    fi
+    if "$DIVVUNSPELL" suggest --always-suggest --archive "$archive" -- "${mistakes[@]}" \
+        | grep -v '^Input: ' | cut -f 1 \
+        | grep -i -x -F -f <(printf '%s\n' "${words[@]}") ; then
+        echo "$speller suggests these words"
+        failed=1
+    fi
+done
+exit $failed

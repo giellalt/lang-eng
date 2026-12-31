@@ -1506,7 +1506,7 @@ fruitfully+Adv:fruitfully ADV ;
 fruitlessly+Adv:fruitlessly ADV ;
 frumpily+Adv:frumpily ADV ;
 frumpishly+Adv:frumpishly ADV ;
-fucking+Adv:fucking ADV ;
+fucking+Adv+Use/SpellNoSugg:fucking ADV ;
 fugally+Adv:fugally ADV ;
 full+Adv:full ADV ;
 full-time+Adv+Sem/Time:full-time ADV ;

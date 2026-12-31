@@ -759,7 +759,7 @@ glycogenolysis+N+Sem/Act:glycogenolysis                N_SG ;
 glycolipid+N+Sem/Substnc:glycolipid                    N_DOG ;
 glycosylation+N+Sem/Act:glycosylation                  N_SG ;
 glyphosate+N+Sem/Substnc:glyphosate                    N_DOG ;
-gollywog+N+Sem/Obj:gollywog                            N_DOG ;
+gollywog+N+Sem/Obj+Use/SpellNoSugg:gollywog           N_DOG ;
 governmentality+N+Sem/Act:governmentality              N_SG ;
 grammaticalisation+N+Area/001+Sem/Act:grammaticalisation N_SG ;
 grammaticalization+N+Sem/Act:grammaticalization        N_SG ;

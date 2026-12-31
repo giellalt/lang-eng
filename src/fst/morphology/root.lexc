@@ -38,6 +38,7 @@ Multichar_Symbols  !!≈ # Definitions for @CODE@
 !! The Usage extents are marked using following tags:
  +Err/Orth   
  +Use/-Spell 
+ +Use/SpellNoSugg !!≈ * @CODE@ = the spellers accept the word, but never suggest it
 
 !! The nominals are inflected in the following Case and Number
  +Sg +Du +Pl

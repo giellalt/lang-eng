@@ -1259,7 +1259,7 @@ sialic+A:sialic                                        A ;
 silvicultural+A:silvicultural                          A ;
 situational+A:situational                              A ;
 slitted+A:slitted                                      A ;
-slutty+A:slutty                                        A ;
+slutty+A+Use/SpellNoSugg:slutty                        A ;
 snowcapped+A:snowcapped                                A ;
 sociodemographic+A:sociodemographic                    A ;
 socioemotional+A:socioemotional                        A ;
