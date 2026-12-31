@@ -60,7 +60,7 @@ struct Synset {
 }
 
 /// One lemma in one part of speech, with all its homographs and senses merged.
-#[derive(Default, Debug)]
+#[derive(Clone, Default, Debug)]
 pub struct Entry {
     pub forms: Vec<String>,
     /// Lexicographer files of the senses, in sense order.
@@ -72,7 +72,11 @@ pub struct Entry {
     pub senses: usize,
     pub us_senses: usize,
     pub international_senses: usize,
+    /// Synsets of the senses, in sense order.
+    pub synsets: Vec<String>,
     pub area: Option<Area>,
+    /// The area comes from a rule or a table, so nothing else may change it.
+    pub area_is_decided: bool,
 }
 
 pub type Lexicon = BTreeMap<String, Entry>;
@@ -160,6 +164,7 @@ impl Wordnet {
                             .get(&sense.synset)
                             .ok_or_else(|| format!("{lemma}: no synset {}", sense.synset))?;
                         push_new(&mut entry.lexfiles, synset.lexfile.clone());
+                        push_new(&mut entry.synsets, sense.synset.clone());
                         plural_only &= synset.used_in_plural;
                         entry.senses += 1;
                         let labelled = |label: &str| sense.exemplifies.iter().any(|e| e == label);

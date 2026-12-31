@@ -8,6 +8,7 @@ mod area;
 mod closed_class;
 mod data;
 mod nouns;
+mod pairs;
 mod spelling;
 mod verbs;
 
@@ -344,13 +345,29 @@ fn count_areas(wordnet: &Wordnet) {
     }
 }
 
+/// One word per line, for reading through what the area rules decided.
+fn area_report(report: &area::Report) -> String {
+    let mut out = String::new();
+    let name = |a: Option<Area>| a.map_or("shared", Area::tag);
+    for (pos, lemma, area) in &report.against_labels {
+        writeln!(out, "against label\t{pos:?}\t{lemma}\t{}", name(*area)).expect("write to string");
+    }
+    for (pos, lemma, area) in &report.label_only {
+        writeln!(out, "label only\t{pos:?}\t{lemma}\t{}", name(*area)).expect("write to string");
+    }
+    for (pos, lemma, area) in &report.added {
+        writeln!(out, "added\t{pos:?}\t{lemma}\t{}", name(*area)).expect("write to string");
+    }
+    out
+}
+
 fn run() -> Result<(), Box<dyn Error>> {
     let args: Vec<PathBuf> = env::args_os().skip(1).map(PathBuf::from).collect();
     let [json, morphology] = args.as_slice() else {
         return Err("usage: oewn2lexc <directory with entries-*.json> <src/fst/morphology>".into());
     };
     let mut wordnet = Wordnet::load(json)?;
-    area::assign(&mut wordnet);
+    let report = area::assign(&mut wordnet);
     let removed = closed_class::remove(&mut wordnet);
     let stems = morphology.join("stems");
     noun_stems(&wordnet.nouns).finish(&stems.join("nouns.lexc"), wordnet.nouns.len())?;
@@ -369,6 +386,9 @@ fn run() -> Result<(), Box<dyn Error>> {
         }
     }
     count_areas(&wordnet);
+    if let Some(path) = env::var_os("OEWN2LEXC_REPORT") {
+        fs::write(path, area_report(&report))?;
+    }
     Ok(())
 }
 
