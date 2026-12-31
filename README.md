@@ -19,11 +19,13 @@ __NB!!__ Note that the nightly / CI/CD installation packages are not tested for 
 
 This repository contains finite state source files for the English language,
 for building morphological analysers, proofing tools
-and dictionaries. The data and implementation are licenced under __LICENSE__
-licence, also detailed in the
-[LICENSE](https://github.com/giellalt/lang-eng/blob/main/LICENSE). The
-authors named in the AUTHORS file are available to grant other licencing
-choices.
+and dictionaries.
+
+The source files that have a licence in their header are under the GNU General Public
+License, version 3 or later. The stems that are generated from Open English Wordnet are
+under the Creative Commons Attribution 4.0 International License. No licence has been
+chosen for the repository as a whole yet: see
+[LICENSE](https://github.com/giellalt/lang-eng/blob/main/LICENSE).
 
 What the analyser covers
 ------------------------
@@ -57,6 +59,38 @@ Known limits:
   forms that nobody uses, such as *bronzer*.
 - Most names of people, places and companies are missing.
 
+Numbers, dates and symbols
+--------------------------
+
+The transcriptors in `src/fst/transcriptions` turn digits, abbreviations, symbols and emoji
+into words, for text-to-speech, and words into digits:
+
+| Digits | Words |
+|--------|-------|
+| 1,105 | *one thousand one hundred and five* |
+| 21st, 3.05, 3/4 | *twenty-first*, *three point zero five*, *three quarters* |
+| 1984, as a year | *nineteen eighty-four* |
+| 14:30, 2 pm | *fourteen thirty*, *two p.m.* |
+| 31/12, 12/31 | *the thirty-first of December*, *December thirty-first* |
+
+From words to digits, both American and international English are accepted: *one hundred
+five* and *one hundred and five*. From digits to words there is one answer, the
+international one. 5/6 is *the fifth of June*, and not *May sixth*.
+
+What is not there yet
+---------------------
+
+These parts build, but have no rules for English:
+
+- syntactic functions and dependencies, `functions.cg3` and `dependency.cg3` in `src/cg3`
+- hyphenation, `src/fst/syllabification/hyphenation.xfscript`
+- pronunciation, `src/fst/phonetics/txt2ipa.xfscript` and `tools/tts/text2phontext.regex`
+- the grammar checker, `tools/grammarcheckers/grammarchecker.cg3`, which only reports words
+  that the speller does not know
+
+The analyser does not tag dates, years and clock times, so text-to-speech reads 1984 as a
+plain number.
+
 Changing the lexicon
 --------------------
 
@@ -79,6 +113,9 @@ cargo run --release -- /tmp/wordnet/src/yaml ../../src/fst/morphology
 With `OEWN2LEXC_REPORT=report.tsv` it also writes down which words it treated differently
 from Wordnet's own labels, which spellings it added, and which capitalised nouns it could
 not place.
+
+Proofing tools and keyboards
+----------------------------
 
 Install proofing tools and [keyboards](https://github.com/giellalt/keyboard-eng)
 for the English language by using the [Divvun Installer](http://divvun.no)
@@ -107,8 +144,8 @@ Core dependencies
 In order to compile and use English language morphology and
 dictionaries, you need:
 
-- an FST compiler: [HFST](https://github.com/hfst/hfst), [Foma](https://github.com/mhulden/foma) or [Xerox Xfst](https://web.stanford.edu/~laurik/fsmbook/home.html)
-- [VislCG3](https://visl.sdu.dk/svn/visl/tools/vislcg3/trunk) Constraint Grammar tools
+- an FST compiler: [HFST](https://github.com/hfst/hfst) or [Foma](https://github.com/mhulden/foma)
+- [VislCG3](https://github.com/GrammarSoft/cg3) Constraint Grammar tools
 
 To install VislCG3 and HFST, just copy/paste this into your Terminal on **macOS**:
 
@@ -135,19 +172,13 @@ OS X](https://wiki.apertium.org/wiki/Apertium_on_Mac_OS_X) and how to [install
 the dependencies on
 linux](https://wiki.apertium.org/wiki/Installation_of_grammar_libraries)
 
-Further details and dependencies are described on the GiellaLT [Getting Started](https://giellalt.uit.no/infra/GettingStarted.html) pages.
+Further details and dependencies are described on the GiellaLT [Getting Started](https://giellalt.github.io/infra/GettingStarted.html) pages.
 
 Downloading
 -----------
 
-Using Git:
 ```
 git clone https://github.com/giellalt/lang-eng
-```
-
-Using Subversion:
-```
-svn checkout https://github.com/giellalt/lang-eng.git/trunk lang-eng
 ```
 
 Building and installation
@@ -165,8 +196,6 @@ make
 
 Citing
 ------
-
-<!-- Add language specific citation stuff here and to the CITATION.cff -->
 
 If you use language data from more than one GiellaLT language, consider citing
 [our LREC 2022 article on whole

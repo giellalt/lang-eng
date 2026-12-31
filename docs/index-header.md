@@ -14,7 +14,8 @@ This page documents the work on the **English language model**.
 
 # Project documentation
 
-* (Add links to project specific documentation here as needed. Keep the documentation in the `docs/` directory.)
+* [Overview](https://github.com/giellalt/lang-eng#readme): the models for American and international English, what they cover, and how to change the lexicon
+* [Tools for developers](https://github.com/giellalt/lang-eng/blob/main/devtools/00README.txt)
 
 # In-source documentation
 

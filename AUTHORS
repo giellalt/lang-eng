@@ -1,9 +1,18 @@
 Authors of gtlangs-eng package.
 
-The following people have legal copyright to files and software in this
-directory and its subdirectories:
+These people have worked on the files in this directory and its subdirectories, in
+the order of their first change in the git history:
 
-__FIXME__
+Trond Trosterud
+Sjur N Moshagen
+Børre Gaup
+Jack Rueter
+Brendan Molloy
+Flammie A Pirinen
+Bastien Orivel
+Dylan Hand
+
+This is not a list of copyright holders. LICENSE does not say yet who they are.
 
 The generated noun, verb, adjective and adverb stems are from Open English Wordnet,
 https://en-word.net, by the Open English Wordnet community. See LICENSE.
