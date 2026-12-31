@@ -26,3 +26,11 @@ Builds that contain the change expose a retry button. The logs record each start
 The test shows the pump is defective. The program reads the values and orders them.
 If you accidentally spray oil on the tire, clean it.
 Ensure the seal fits the panel. Make sure the parts move freely. Make sure you close it.
+result cache, on unless turned off
+Output: String (text with suggestions)
+Flags, exceptions, and worker process exits.
+Remove, clean, and install the filter. Open the cover, clean the seal, and close the cover.
+Install the forward overheat thermocouple. A high load overheats the pump.
+Do not touch a person standing near the engine. Wear goggles when working on the engine.
+Type checking is slow. Run up to the named step.
+A Rust port of the C library. The tool works in Rust, Word, and Windows. Remove the rust. Close the windows.

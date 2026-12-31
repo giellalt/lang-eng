@@ -380,3 +380,125 @@ you	"you" Pron Pers Sg2 Nom
 close	"close" V TV IV Ind Prs
 it	"it" Pron Pers Sg3 Neu Acc
 .	"." CLB
+# result cache, on unless turned off
+result	"result" N Sg Nom
+cache	"cache" N Sg Nom
+,	"," CLB
+on	"on" A | "on" Adv
+unless	"unless" CS
+turned off	"turn off" V TV IV PrfPrc
+# Output: String (text with suggestions)
+Output	"output" N Sg Nom
+:	":" CLB
+String	"string" N Sg Nom
+(	"(" PUNCT LEFT
+text	"text" N Sg Nom
+with	"with" Pr
+suggestions	"suggestion" N Pl Nom
+)	")" PUNCT RIGHT
+# Flags, exceptions, and worker process exits.
+Flags	"flag" N Pl Nom
+,	"," CLB
+exceptions	"exception" N Pl Nom
+,	"," CLB
+and	"and" CC
+worker	"worker" N Sg Nom
+process	"process" N Sg Nom
+exits	"exit" N Pl Nom
+.	"." CLB
+# Remove, clean, and install the filter. Open the cover, clean the seal, and close the cover.
+Remove	"remove" V TV Imprt
+,	"," CLB
+clean	"clean" V TV IV Imprt
+,	"," CLB
+and	"and" CC
+install	"install" V TV Imprt
+the	"the" Det Art Def
+filter	"filter" N Sg Nom
+.	"." CLB
+Open	"open" V TV IV Imprt
+the	"the" Det Art Def
+cover	"cover" N Sg Nom
+,	"," CLB
+clean	"clean" V TV IV Imprt
+the	"the" Det Art Def
+seal	"seal" N Sg Nom
+,	"," CLB
+and	"and" CC
+close	"close" V TV IV Imprt
+the	"the" Det Art Def
+cover	"cover" N Sg Nom
+.	"." CLB
+# Install the forward overheat thermocouple. A high load overheats the pump.
+Install	"install" V TV Imprt
+the	"the" Det Art Def
+forward	"forward" A
+overheat	"overheat" N Sg Nom
+thermocouple	"thermocouple" N Sg Nom
+.	"." CLB
+A	"a" Det Art Indef Sg
+high	"high" A
+load	"load" N Sg Nom
+overheats	"overheat" V TV IV Ind Prs Sg3
+the	"the" Det Art Def
+pump	"pump" N Sg Nom
+.	"." CLB
+# Do not touch a person standing near the engine. Wear goggles when working on the engine.
+Do	"do" V Aux Imprt
+not	"not" Adv Neg
+touch	"touch" V TV IV Inf
+a	"a" Det Art Indef Sg
+person	"person" N Sg Nom
+standing	"stand" V TV IV PrsPrc
+near	"near" Pr
+the	"the" Det Art Def
+engine	"engine" N Sg Nom
+.	"." CLB
+Wear	"wear" V TV IV Imprt
+goggles	"goggles" N Pl Nom
+when	"when" CS
+working	"work" V TV IV Ger
+on	"on" Pr
+the	"the" Det Art Def
+engine	"engine" N Sg Nom
+.	"." CLB
+# Type checking is slow. Run up to the named step.
+Type checking	"type checking" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+slow	"slow" A
+.	"." CLB
+Run	"run" V TV IV Imprt
+up	"up" Adv
+to	"to" Pr
+the	"the" Det Art Def
+named	"name" V TV PrfPrc
+step	"step" N Sg Nom
+.	"." CLB
+# A Rust port of the C library. The tool works in Rust, Word, and Windows. Remove the rust. Close the windows.
+A	"a" Det Art Indef Sg
+Rust	"Rust" N Prop Sg Nom
+port	"port" N Sg Nom
+of	"of" Pr
+the	"the" Det Art Def
+C	"C" N Prop Sg Nom
+library	"library" N Sg Nom
+.	"." CLB
+The	"the" Det Art Def
+tool	"tool" N Sg Nom
+works	"work" V TV IV Ind Prs Sg3
+in	"in" Pr
+Rust	"Rust" N Prop Sg Nom
+,	"," CLB
+Word	"Word" N Prop Sg Nom
+,	"," CLB
+and	"and" CC
+Windows	"Windows" N Prop Sg Nom
+.	"." CLB
+Remove	"remove" V TV Imprt
+the	"the" Det Art Def
+rust	"rust" N Sg Nom
+.	"." CLB
+Close	"close" V TV IV Imprt
+the	"the" Det Art Def
+windows	"window" N Pl Nom
+.	"." CLB

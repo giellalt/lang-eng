@@ -140,7 +140,7 @@ SET NOT-IN-NP = (*) - PRENOMINAL - N ;
 SET NOT-NP = (*) - PRENOMINAL - N - Pron - QUOTE - LEFT-MARK - ("&") ;
 
 # A subject in the singular. A word that the lexicon does not have can be one.
-SET SG-SUBJECT = (N Sg) OR Guess OR (Pron Sg) ;
+SET SG-SUBJECT = (N Sg) OR Guess OR (Pron Sg) OR (Ger) ;
 SET PL-SUBJECT = (N Pl) OR (Pron Pl) ;
 # What follows a verb, and never a noun: an article, a possessive, an object form.
 SET AFTER-VERB = Art OR (Det Poss) OR (Pron Acc) ;
@@ -174,8 +174,16 @@ LIST CAPITAL-LEMMA = "[A-Z].*"r ;
 SET LOWER-LEMMA = (*) - CAPITAL-LEMMA ;
 REMOVE:capitals CAPITAL-LEMMA - ("I") IF (0 CAPITALS) (0 LOWER-LEMMA) (-1 LONG-CAPITALS OR ("<[AI]>"r) OR Arab) ;
 REMOVE:capitals CAPITAL-LEMMA - ("I") IF (0 CAPITALS) (0 LOWER-LEMMA) (1 LONG-CAPITALS OR ("<[AI]>"r) OR Arab) ;
+# Rust, Word: a capital inside a sentence shows the name. At the start of a
+# sentence both readings stay, but it is not a verb there: Rust is a language.
+SELECT:name Prop IF (0 ("<[A-Z][a-z].*>"r)) (NOT -1 BOS OR (CLB) - COMMA OR LEFT-MARK OR QUOTE OR (List)) ;
+LIST NAME-OR-WORD = "Rust" "Cargo" "Word" "Windows" "Deno" "Git" "Python" ;
+REMOVE:name-verb V IF (0 NAME-OR-WORD) (NOT 1 Det OR (Pron Acc)) ;
+REMOVE:name-adjective A IF (0 NAME-OR-WORD) (NOT 1 N OR A) ;
+REMOVE:letter LOWER-LEMMA IF (0 ("<[B-HJ-Z]>"r)) (0 CAPITAL-LEMMA) ;
 # A capital at the start of a sentence does not make a name.
-REMOVE:first-capital CAPITAL-LEMMA - ("I") IF (0 LOWER-LEMMA) (-1 BOS OR (CLB) OR LEFT-MARK) (NOT 0 LONG-CAPITALS) ;
+REMOVE:first-capital CAPITAL-LEMMA - ("I") IF (0 LOWER-LEMMA) (-1 BOS OR (CLB) OR LEFT-MARK) (NOT 0 LONG-CAPITALS) (NEGATE 0 NAME-OR-WORD) ;
+REMOVE:not-name N - Prop IF (0 ("Windows")) (0 ("Windows" Prop)) (NOT 0 LOWER-LEMMA) ;
 REMOVE:not-capital CAPITAL-LEMMA - ("I") IF (0 ("<[a-z].*>"r)) (0 LOWER-LEMMA) ;
 
 # ---- Two readings that say the same ----
@@ -501,10 +509,19 @@ SET INSTRUCTION-START = BOS OR (CLB) - COMMA OR LEFT-MARK ;
 
 # Heat causes damage: the first word is the subject.
 LIST CAUSES = "cause" "prevent" "give" "show" "contain" "include" "provide" "make" "require" "affect" ;
-# Memory, dispatch, and errors: in a list a word is not an instruction. An
-# instruction follows a comma only after a subordinate clause or an adverb.
-REMOVE:in-list Imprt IF (0 N OR A) (-1C COMMA) (NEGATE **-1 SUBORDINATE-START BARRIER CLB - COMMA LINK -1 BOS OR CLB) (NOT -2 Adv) (NEGATE *-2C Imprt BARRIER CLB - COMMA) ;
 SELECT:heat-causes N IF (0 V) (-1 INSTRUCTION-START) (1 V + Sg3 + CAUSES) (2 N OR A OR Det OR (Pron Acc) OR THAT) (NOT 0 Pron OR Det) ;
+# A line without a full stop is a heading, a table cell or a label, and its
+# first word is a noun: result cache; Output: text. An instruction in a list
+# has an article: clean the filter.
+LIST END-MARK = "<.>" "<!>" "<?>" ;
+LIST LABEL-MARK = ":" "/" "|" ;
+SET LABEL-START = BOS OR LEFT-MARK OR LABEL-MARK ;
+SELECT:label N IF (0 N) (0 VERBAL) (-1 LABEL-START) (NOT 1 Det OR Pron OR IM OR Num OR CS) (NEGATE *1 END-MARK) ;
+SELECT:label N IF (0 N) (0 VERBAL) (-1 LEFT-MARK) (1 (RIGHT)) ;
+SELECT:label N IF (0 N) (0 VERBAL) (-1 BOS) (1 (":")) ;
+# Remove, clean, and install it. Open the cover, clean the seal, and close it.
+SELECT:command-list Imprt IF (0 Imprt) (-1C COMMA) (-2C Imprt) (1 COMMA OR CC) ;
+SELECT:command-list Imprt IF (0 Imprt) (-1C COMMA) (*-2C Imprt BARRIER CLB - COMMA OR CS OR REL-WORD) (1C AFTER-VERB) ;
 # Test the pump. Clean it.
 SET OBJECT-START = Det OR (Pron Acc) OR (Pron Refl) OR (Pron Indef) OR Num - Ord OR THAT ;
 SELECT:imperative Imprt IF (-1 INSTRUCTION-START) (1 OBJECT-START OR IM) (NEGATE 1 ("one") LINK 1 V) (NEGATE 0 NEVER-VERB LINK 1 Num) (NOT 0 Det OR Pron OR CS OR Pr) ;
@@ -572,8 +589,8 @@ SET OBJECT-VERB = V + TV - BE - DO - PrfPrc - ("let") - ("help") ;
 # The table that follows shows the results: the verb after a relative clause.
 SELECT:after-clause Ind IF (0 V + Sg3) (0 (N Pl)) (-1C V) (-2 REL-WORD) (1 Det OR Pr OR Adv OR (Pron Acc) OR A) (*-3 N BARRIER CLB OR CS OR VFIN - N) ;
 SELECT:after-clause Ind IF (0C V) (0 Ind) (-1C V) (-2 REL-WORD) (NOT 0 PARTICIPLE) ;
-SELECT:object-noun N IF (-1C OBJECT-VERB) (0 V) (0 N) (NOT 0 PrfPrc OR A OR Adv OR Pr) (NEGATE -1 PARTICIPLE LINK NOT 1 (*)) ;
-REMOVE:object-noun VERBAL IF (-1C OBJECT-VERB) (0 N OR A) (NEGATE -1 Ind LINK -1 REL-WORD) ;
+SELECT:object-noun N IF (-1C OBJECT-VERB) (0 V) (0 N) (NOT 1 Art OR (Det Poss)) (NOT 0 PrfPrc OR A OR Adv OR Pr) (NEGATE -1 PARTICIPLE LINK NOT 1 (*)) ;
+REMOVE:object-noun VERBAL IF (-1C OBJECT-VERB) (0 N OR A) (NEGATE -1 ING LINK 2 Art OR (Det Poss)) (NEGATE -1 Ind LINK -1 REL-WORD) ;
 REMOVE:object-noun VERBAL IF (-1C A) (-2C OBJECT-VERB) (0 N) ;
 REMOVE:object-noun VERBAL IF (-1C DO + V - Aux) (0 N) ;
 
@@ -582,6 +599,12 @@ REMOVE:object-noun VERBAL IF (-1C DO + V - Aux) (0 N) ;
 # Before a sure finite verb comes the subject, not another verb.
 SELECT:subject-noun N IF (0 N) (0 V OR A) (1C SURE-FINITE) (NOT 0 Mod OR Aux OR REL-WORD) (NEGATE 0 (N Sg) LINK -1 BE) ;
 REMOVE:subject-noun VERBAL IF (0 N) (1 SURE-FINITE) (NOT 1 N) (NOT -1 (Pron Nom) OR REL-WORD) ;
+
+# Flags, exceptions, and worker process exits: a list without a verb.
+SELECT:list-end N IF (0 (N Pl)) (0 Sg3) (1C CLB) (-1 N) (*-1 CC BARRIER CLB OR Pr OR CS OR REL-WORD LINK -1 COMMA LINK NEGATE *-1C VFIN OR Mod BARRIER CLB - COMMA) ;
+# Flags, exceptions: a verb in -s does not start a list.
+SELECT:list-start N IF (0 (N Pl)) (0 Sg3) (-1 BOS) (1C COMMA OR CC) ;
+SELECT:after-participle N IF (0 (N Pl)) (0 Sg3) (-1C PARTICIPLE OR A) (-2 BOS OR Det) (NOT 1 AFTER-VERB) ;
 
 # Sure signs of the verb. They come before the rules that allow a clause one
 # finite verb, because "the test shows the pump is defective" has two.
@@ -600,9 +623,10 @@ SELECT:after-insertion Prs IF (0 Prs - Sg3) (0 N) (-1C COMMA) (1C AFTER-VERB OR 
 SELECT:main-verb Prs IF (0 Prs - Sg3) (0 N) (1C AFTER-VERB) (-1 N) (*-1C Ind BARRIER REL-WORD) (*-1 REL-WORD BARRIER CLB OR CS LINK -1 PL-SUBJECT LINK NEGATE *-1C VFIN OR Mod BARRIER CLB OR CS) ;
 SELECT:main-verb Sg3 IF (0 V) (0 (N Pl)) (1C AFTER-VERB) (-1 N) (*-1C Ind BARRIER REL-WORD) (*-1 REL-WORD BARRIER CLB OR CS LINK -1 SG-SUBJECT LINK NEGATE *-1C VFIN OR Mod BARRIER CLB OR CS) ;
 # Make sure the seals fit; ensure the seal fits the panel. "That" is left out.
-LIST ENSURE = "ensure" "make sure" "make certain" "check" "verify" "confirm" "think" "assume" ;
-SELECT:no-that Sg3 IF (0 V) (0 (N Pl)) (-1 SG-SUBJECT) (1 Det OR Pr OR CLB OR Adv OR (Pron Acc) OR A OR PrfPrc) (*-1 ENSURE BARRIER CLB OR CS OR THAT OR CC OR Pr LINK 1 Det OR N OR A) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) ;
-SELECT:no-that Prs IF (0 Prs - Sg3) (0 N) (-1 PL-SUBJECT) (1 Det OR Pr OR CLB OR Adv OR (Pron Acc) OR A OR PrfPrc) (*-1 ENSURE BARRIER CLB OR CS OR THAT OR CC OR Pr LINK 1 Det OR N OR A) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) ;
+LIST ENSURE = "ensure" "make sure" "make certain" "check" "verify" "confirm" "think" "assume" "state" "indicate" "mean" "show" "know" "find" "say" ;
+SET ENSURE-VERB = V + ENSURE ;
+SELECT:no-that Sg3 IF (0 V) (0 (N Pl)) (-1 SG-SUBJECT) (1 Det OR Pr OR CLB OR Adv OR (Pron Acc) OR A OR PrfPrc) (*-1 ENSURE-VERB BARRIER CLB OR CS OR THAT OR CC OR Pr LINK 1 Det OR N OR A) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) ;
+SELECT:no-that Prs IF (0 Prs - Sg3) (0 N) (-1 PL-SUBJECT) (1 Det OR Pr OR CLB OR Adv OR (Pron Acc) OR A OR PrfPrc) (*-1 ENSURE-VERB BARRIER CLB OR CS OR THAT OR CC OR Pr LINK 1 Det OR N OR A) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) ;
 
 # Two finite verbs do not stand in one clause.
 REMOVE:one-finite Ind IF (0 N OR A OR PARTICIPLE) (*1C SURE-FINITE BARRIER CLAUSE-BORDER) ;
@@ -661,7 +685,7 @@ SELECT:have-participle PrfPrc IF (-1C HAVE + Aux) ;
 
 # Between a determiner and a noun: the correct value, a clean cloth.
 SELECT:adjective A IF (0 V) (NOT 0 N OR PARTICIPLE) (-1C Det) (1 N) ;
-SELECT:adjective A IF (0 A) (-1C Det OR Num OR Adv OR A) (1C N) (NOT 0 PARTICIPLE OR Num) ;
+SELECT:adjective A IF (0 A) (-1C Det OR Num OR Adv OR A) (1C N) (NOT 0 PARTICIPLE OR Num OR Pr) ;
 SELECT:adjective A IF (0 A) (-1C Det OR Num) (1 N) (NOT 0 N OR PARTICIPLE OR Num) ;
 # An adjective that is also a noun, before a noun: cold air, excess adhesive.
 SELECT:adjective-first A IF (0 A) (0 N) (1C N) (NOT 0 PARTICIPLE OR Num OR Det) (NOT 0 V) ;
@@ -672,7 +696,7 @@ SELECT:make-safe A IF (0 A) (NOT 0 PARTICIPLE) (-1C N OR (Pron Acc)) (*-1 ("make
 SELECT:after-pr N IF (0 N) (0 A) (-1C Pr) (1C CLB OR Pr OR EOS) (NOT 0 PARTICIPLE OR Num OR Pron) ;
 
 SELECT:adjective-first A IF (0 A) (0 N) (1 N) (NOT 0 PARTICIPLE OR Num OR Det) (-1 Det OR Pr OR TV) (NOT 1 VFIN) ;
-SELECT:adjective A IF (0 A) (-1C TV OR Pr OR CC) (1C N) (NOT 0 PARTICIPLE OR Num OR Det) (NEGATE 0 V LINK -1 CC) ;
+SELECT:adjective A IF (0 A) (-1C TV OR Pr OR CC) (1C N) (NOT 0 PARTICIPLE OR Num OR Det OR Pr) (NEGATE 0 V LINK -1 CC) ;
 # After "be" and at the end of its phrase: the valve is open.
 LIST PLACE-WORD = "top" "bottom" "upper" "lower" "left" "right" "inside" "outside" "front" "rear" "inner" "outer" "forward" "aft" "maximum" "minimum" ;
 SELECT:top-and-bottom A IF (0 PLACE-WORD) (1C CC) (2 PLACE-WORD) (3 N) ;
@@ -697,6 +721,10 @@ REMOVE:ing-participle PrsPrc IF (0 Ger) (-1C Pr OR CS) ;
 REMOVE:ing-noun Ger OR PrsPrc IF (0 N) (-1C Det OR A OR (N Gen)) (1C Pr OR CLB OR V OR CC OR EOS OR COMMA) ;
 REMOVE:ing-noun Ger OR PrsPrc IF (0 N) (1C OF) ;
 REMOVE:ing-noun Ger OR PrsPrc IF (0 N) (1C SURE-FINITE) (NOT -1 N OR CS OR Pr) ;
+# A person standing near the engine; when working on it.
+LIST WHILE-VERB = "stand" "work" "sit" "walk" "move" "run" "lie" "wait" "operate" "live" "point" "lead" "hang" "go" "come" "flow" ;
+SELECT:ing-person PrsPrc IF (0 PrsPrc + WHILE-VERB) (-1 N OR Pron) (1 Pr OR Adv) (NOT 1 OF) (NOT 2 VFIN) ;
+REMOVE:ing-when N OR A IF (0 Ger) (-1C CS) (1 Pr OR Det OR Adv OR (Pron Acc)) (NOT 1 OF) ;
 SELECT:ing-end N IF (0 N) (0 ING) (-1C N) (*-2 Det BARRIER NOT-IN-NP) (1C CLB OR Pr OR EOS) ;
 SELECT:ing-first N IF (0 N) (0 ING) (-1C Det) (1C N) (NOT 0 A) ;
 REMOVE:ing-gerund N IF (0 Ger) (-1C Pr OR CS) (1 Det OR (Pron Acc)) ;
@@ -712,6 +740,12 @@ SECTION
 # ==================================================================== #
 
 SET PR-OBJECT = Det OR Num OR Pron - Nom OR N OR A OR Ger OR QUOTE OR LEFT-MARK OR Symbol OR (Pron Acc) OR PARTICIPLE ;
+
+# ---- Nouns and verbs in a list ----
+
+# Memory, dispatch, and errors: in a list a word is not an instruction. An
+# instruction follows a comma only after a subordinate clause or an adverb.
+REMOVE:in-list Imprt IF (0 N OR A) (-1C COMMA) (NEGATE **-1 SUBORDINATE-START BARRIER CLB - COMMA LINK -1 BOS OR CLB) (NOT -2 Adv) (NEGATE *-2C Imprt BARRIER CLB - COMMA) ;
 
 # ---- after, before, until, since, as, than: with a clause or a phrase ----
 
