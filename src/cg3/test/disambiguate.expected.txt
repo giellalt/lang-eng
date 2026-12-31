@@ -539,3 +539,92 @@ general	"general" A
 limit	"limit" N Sg Nom
 values	"value" N Pl Nom
 .	"." CLB
+# Do not touch the hot leads or the igniter plugs. The emergency lights come on to show the way.
+Do	"do" V Aux Imprt
+not	"not" Adv Neg
+touch	"touch" V TV IV Inf
+the	"the" Det Art Def
+hot	"hot" A
+leads	"lead" N Pl Nom
+or	"or" CC
+the	"the" Det Art Def
+igniter	"igniter" N Sg Nom
+plugs	"plug" N Pl Nom
+.	"." CLB
+The	"the" Det Art Def
+emergency	"emergency" N Sg Nom
+lights	"light" N Pl Nom
+come on	"come on" V TV IV Ind Prs
+to	"to" IM
+show	"show" V TV IV Inf
+the	"the" Det Art Def
+way	"way" Adv | "way" N Sg Nom
+.	"." CLB
+# Nylon bolts attach the strap to the frame. The sensor is sensitive to pressure changes.
+Nylon	"nylon" N Sg Nom
+bolts	"bolt" N Pl Nom
+attach	"attach" V TV IV Ind Prs
+the	"the" Det Art Def
+strap	"strap" N Sg Nom
+to	"to" Pr
+the	"the" Det Art Def
+frame	"frame" N Sg Nom
+.	"." CLB
+The	"the" Det Art Def
+sensor	"sensor" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+sensitive	"sensitive" A
+to	"to" Pr
+pressure	"pressure" N Sg Nom
+changes	"change" N Pl Nom
+.	"." CLB
+# Make sure that the nuts are free to turn on the shaft. Push the ALARM CANCEL switch on the front panel.
+Make sure	"make sure" V IV Imprt
+that	"that" CS
+the	"the" Det Art Def
+nuts	"nut" N Pl Nom
+are	"be" V TV IV Ind Prs Pl
+free	"free" A
+to	"to" IM
+turn	"turn" V TV IV Inf
+on	"on" Pr
+the	"the" Det Art Def
+shaft	"shaft" N Sg Nom
+.	"." CLB
+Push	"push" V TV IV Imprt
+the	"the" Det Art Def
+ALARM	"alarm" N Sg Nom
+CANCEL	"cancel" N Sg Nom
+switch	"switch" N Sg Nom
+on	"on" Pr
+the	"the" Det Art Def
+front	"front" A
+panel	"panel" N Sg Nom
+.	"." CLB
+# Tilt the fitting to make the nut fall. Torque the fitting again. The test is run each day at 10 a.m. Then stop.
+Tilt	"tilt" V TV IV Imprt
+the	"the" Det Art Def
+fitting	"fitting" N Sg Nom
+to	"to" IM
+make	"make" V TV IV Inf
+the	"the" Det Art Def
+nut	"nut" N Sg Nom
+fall	"fall" V TV IV Inf
+.	"." CLB
+Torque	"torque" V TV Imprt
+the	"the" Det Art Def
+fitting	"fitting" N Sg Nom
+again	"again" Adv
+.	"." CLB
+The	"the" Det Art Def
+test	"test" N Sg Nom
+is	"be" V Aux Ind Prs Sg3
+run	"run" V TV IV PrfPrc
+each	"each" Det Indef
+day	"day" N Sg Nom
+at	"at" Pr
+10	"10" Num Arab
+a.m.	"a.m." Adv CLBfinal | "a.m." N Sg Nom CLBfinal
+Then	"then" Adv
+stop	"stop" V TV IV Imprt
+.	"." CLB

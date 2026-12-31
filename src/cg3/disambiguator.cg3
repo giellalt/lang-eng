@@ -20,7 +20,8 @@
 # Real ambiguity stays. A participle after "be" keeps its adjective reading
 # beside the participle: "the seal is damaged" can be either.
 
-DELIMITERS = "<.>" "<!>" "<?>" "<...>" "¶" List ;
+# CLBfinal is on an abbreviation whose full stop ends the sentence: 10 a.m.
+DELIMITERS = "<.>" "<!>" "<?>" "<...>" "¶" List CLBfinal ;
 SOFT-DELIMITERS = "<;>" ;
 
 SETS
@@ -292,12 +293,14 @@ SELECT:to-im IM IF (0 TO) (1C V) (1 Inf) ;
 SELECT:to-im IM IF (0 TO) (1C Adv) (2C V) (2 Inf) ;
 # To test the pump, to clean it: the verb has an object.
 SELECT:to-reference Pr IF (0 TO) (1 N + REFERENCE) (2 Arab) ;
+# To pressure changes: a noun that is seldom a verb, without an object.
+SELECT:to-noun Pr IF (0 TO) (1 N + NEVER-VERB) (NOT 2 Det OR (Pron Acc) OR Num OR THAT) ;
 SELECT:to-im IM IF (0 TO) (1 Inf) (2 Det OR (Pron Acc) OR Num OR THAT) (NOT 2 ("both") OR CC) ;
 # After these words and before a noun it is a preposition: connect it to ground.
 LIST TAKES-TO = "connect" "attach" "adjacent" "equal" "next" "close" "similar" "related" "parallel" "opposite"
     "damage" "access" "injury" "resistance" "exposure" "expose" "apply" "bond" "refer" "add" "supply" "subject"
     "perpendicular" "reference" "from" "contrary" "leads" "lead" "adhere" "transmit" "convert" "change" ;
-LIST ADJECTIVE-TO = "equal" "similar" "adjacent" "next" "close" "parallel" "perpendicular" "opposite" "related" "refer" "contrary" "identical" ;
+LIST ADJECTIVE-TO = "equal" "similar" "adjacent" "next" "close" "parallel" "perpendicular" "opposite" "related" "refer" "contrary" "identical" "sensitive" "subject" "resistant" ;
 SELECT:adjective-to Pr IF (0 TO) (-1 ADJECTIVE-TO) (1 N OR A) (NOT 2 Det OR (Pron Acc)) ;
 SELECT:takes-to Pr IF (0 TO) (*-1 TAKES-TO BARRIER CLB OR CS OR CC OR TO) (1 N) (2 CLB OR CC OR EOS) ;
 SELECT:to-default IM IF (0 TO) (1 Inf) ;
@@ -343,6 +346,8 @@ REMOVE:be-been Prt IF (0 PrfPrc) (-1 BE OR HAVE + Aux) ;
 
 # After "be" and "have" a word in -ed is not a past tense.
 REMOVE:after-be Prt IF (0 PrfPrc) (*-1 BE OR HAVE OR ("get") BARRIER (*) - Adv - NOT) ;
+# It is run each day, the wire is cut: a participle, because there is no article.
+SELECT:run-participle PrfPrc IF (0 PrfPrc) (0 N) (-1C BE OR BETWEEN-VERBS) (*-1 BE BARRIER (*) - Adv) (NOT 1 N OR OF) ;
 # After "be" no other verb form can stand.
 REMOVE:after-be VERBAL IF (-1C BE) (NOT 0 BE) ;
 REMOVE:after-be VERBAL IF (-1C BETWEEN-VERBS) (-2C BE) (NOT -1 COMMA) ;
@@ -516,7 +521,7 @@ SELECT:heat-causes N IF (0 V) (-1 INSTRUCTION-START) (1 V + Sg3 + CAUSES) (2 N O
 # A line without a full stop is a heading, a table cell or a label, and its
 # first word is a noun: result cache; Output: text. An instruction in a list
 # has an article: clean the filter.
-LIST END-MARK = "<.>" "<!>" "<?>" ;
+LIST END-MARK = "<.>" "<!>" "<?>" CLBfinal ;
 LIST LABEL-MARK = ":" "/" "|" ;
 SET LABEL-START = BOS OR LEFT-MARK OR LABEL-MARK ;
 SELECT:label N IF (0 N) (0 VERBAL) (-1 LABEL-START) (NOT 1 Det OR Pron OR IM OR Num OR CS) (NEGATE *1 END-MARK) ;
@@ -573,12 +578,14 @@ SELECT:coordinated-then Imprt IF (-1 ("then")) (-2 COMMA OR CC) (0 Imprt) (1 OBJ
 # Does not bind or jam.
 SELECT:coordinated Inf IF (-1C CC) (0 Inf) (-2C Inf) (1C CLB OR Pr OR Adv) ;
 # During this task, use gloves. When the valve is open, pump oil.
-SELECT:after-phrase Imprt IF (-1C COMMA) (**-2 SUBORDINATE-START BARRIER CLB - COMMA LINK -1 BOS) (1 N OR A OR PARTICIPLE) (NEGATE *1 SURE-VERB-AFTER BARRIER HARD-BORDER) (NEGATE *1C V + Sg3 BARRIER HARD-BORDER) (NOT 1 COMMA OR CC) (NOT 0 A OR Det OR Pron) (*1 ("<.>")) (NEGATE *1C COMMA LINK 1 Imprt) ;
-SELECT:whole-sentence Imprt IF (-1 BOS) (1 N OR A OR PARTICIPLE) (NEGATE *1 VFIN BARRIER HARD-BORDER) (NOT 1 COMMA OR CC) (NOT 0 A OR Det OR Pron) (*1 ("<.>")) ;
+SELECT:after-phrase Imprt IF (-1C COMMA) (**-2 SUBORDINATE-START BARRIER CLB - COMMA LINK -1 BOS) (1 N OR A OR PARTICIPLE) (NEGATE *1 SURE-VERB-AFTER BARRIER HARD-BORDER) (NEGATE *1C V + Sg3 BARRIER HARD-BORDER) (NOT 1 COMMA OR CC) (NOT 0 A OR Det OR Pron) (*1 ("<.>") OR (CLBfinal)) (NEGATE *1C COMMA LINK 1 Imprt) ;
+SELECT:whole-sentence Imprt IF (-1 BOS) (1 N OR A OR PARTICIPLE) (NEGATE *1 VFIN BARRIER HARD-BORDER) (NOT 1 COMMA OR CC) (NOT 0 A OR Det OR Pron) (*1 ("<.>") OR (CLBfinal)) ;
 
 # ---- let, make, help: let the fluid flow ----
 
 SELECT:let Inf IF (*-1 LET BARRIER CLB OR CS OR CC OR Pr OR IM) (-1C N OR (Pron Acc) OR Pron) (0 Inf) (1 CLB OR EOS OR Pr OR Adv OR CC OR Det OR A) (NEGATE *-1C VFIN - ("let") - ("help") BARRIER LET) ;
+LIST CHANGE-VERB = "fall" "move" "go" "rotate" "turn" "open" "close" "fly" "lift" ;
+SELECT:make-fall Inf IF (0 CHANGE-VERB) (0 Inf) (-1 N OR (Pron Acc)) (*-1 ("make") BARRIER CLB OR CS OR CC OR IM OR Mod) (1C CLB OR Pr OR Adv) (NOT 1 OF) ;
 # Let the temperature of the part decrease.
 SELECT:let-of Inf IF (*-1 LET BARRIER CLB OR CS OR CC OR IM OR MAINVERB - N) (-1 N) (0 Inf) (1 CLB OR EOS OR Pr OR Adv OR CC OR CS) ;
 # Make the nut fall, make the positions of the valves agree.
@@ -603,11 +610,15 @@ REMOVE:object-noun VERBAL IF (-1C DO + V - Aux) (0 N) ;
 SELECT:subject-noun N IF (0 N) (0 V OR A) (1C SURE-FINITE) (NOT 0 Mod OR Aux OR REL-WORD) (NEGATE 0 (N Sg) LINK -1 BE) ;
 REMOVE:subject-noun VERBAL IF (0 N) (1 SURE-FINITE) (NOT 1 N) (NOT -1 (Pron Nom) OR REL-WORD) ;
 
+# Do not touch the leads or the igniter plugs: a second object, no new clause.
+SELECT:second-object N IF (0 (N Pl)) (0 Sg3) (1C CLB) (-1 N) (*-1 CC BARRIER CLB OR Pr OR CS OR REL-WORD OR Ind + Aux LINK -1 N LINK *-1C Inf OR Imprt BARRIER CLB OR CS OR REL-WORD) ;
 # Flags, exceptions, and worker process exits: a list without a verb.
 SELECT:list-end N IF (0 (N Pl)) (0 Sg3) (1C CLB) (-1 N) (*-1 CC BARRIER CLB OR Pr OR CS OR REL-WORD LINK -1 COMMA LINK NEGATE *-1C VFIN OR Mod BARRIER CLB - COMMA) ;
 # Flags, exceptions: a verb in -s does not start a list.
+# Two nouns, a verb and an article: interference bolts attach the strap.
+SELECT:before-verb N IF (0 (N Pl)) (0 Sg3) (1 Prs - Sg3) (2C Art OR (Det Poss)) (-1 N OR A OR BOS) (NOT -1 (Pron Nom)) (NEGATE -1C REL-WORD) ;
 # The warning lights come on: before a verb, a noun.
-SELECT:before-verb N IF (0 (N Pl)) (0 Sg3) (1C V) (1 Prs - Sg3) (NOT 1 PARTICIPLE) (-1 N OR A OR Det) (NOT -1C (Pron Nom)) (NEGATE -1C REL-WORD) ;
+SELECT:before-verb N IF (0 (N Pl)) (0 Sg3) (1C V) (1 Prs - Sg3) (NOT 1 ING) (-1 N OR A OR Det) (NOT -1C (Pron Nom)) (NEGATE -1C REL-WORD) ;
 SELECT:list-start N IF (0 (N Pl)) (0 Sg3) (-1 BOS) (1C COMMA OR CC) ;
 SELECT:after-participle N IF (0 (N Pl)) (0 Sg3) (-1C PARTICIPLE OR A) (-2 BOS OR Det) (NOT 1 AFTER-VERB) ;
 
@@ -737,6 +748,7 @@ LIST WHILE-VERB = "stand" "work" "sit" "walk" "move" "run" "lie" "wait" "operate
 SELECT:ing-person PrsPrc IF (0 PrsPrc + WHILE-VERB) (-1 N OR Pron) (1 Pr OR Adv) (NOT 1 OF) (NOT 2 VFIN) ;
 REMOVE:ing-when N OR A IF (0 Ger) (-1C CS) (1 Pr OR Det OR Adv OR (Pron Acc)) (NOT 1 OF) ;
 SELECT:ing-end N IF (0 N) (0 ING) (-1C N) (*-2 Det BARRIER NOT-IN-NP) (1C CLB OR Pr OR EOS) ;
+SELECT:ing-article N IF (0 N) (0 ING) (-1C Det) (1C IM OR CLB OR CC OR CS OR EOS OR Pr OR VERBAL OR Adv) ;
 SELECT:ing-first N IF (0 N) (0 ING) (-1C Det) (1C N) (NOT 0 A) ;
 REMOVE:ing-gerund N IF (0 Ger) (-1C Pr OR CS) (1 Det OR (Pron Acc)) ;
 REMOVE:ing-modifier Ger IF (0 PrsPrc) (-1C Det) (1 N) ;
@@ -847,7 +859,7 @@ SECTION
 # ==================================================================== #
 
 # A line without a full stop, article or pronoun is a heading: Pump test.
-LIST STOP-MARK = "<.>" "<!>" "<?>" "<:>" "<;>" "<,>" ;
+LIST STOP-MARK = "<.>" "<!>" "<?>" "<:>" "<;>" "<,>" CLBfinal ;
 SET SENTENCE-WORD = Det OR Pron OR CS OR SURE-FINITE OR Num ;
 REMOVE:heading VERBAL IF (0 N) (NEGATE *1 STOP-MARK OR SENTENCE-WORD) (NEGATE *-1 STOP-MARK OR SENTENCE-WORD) (NEGATE *-1C V) (NEGATE *1C VFIN) (NEGATE -1 BOS LINK 1 EOS) ;
 
