@@ -8,3 +8,4 @@ He took off his mask, etc. The clean-air inlet is well-made.
 Run up to the third step. Type checking is on. Warm up the engine.
 Open a pull request. The primary key is in the open source tool. Set the environment variable. Merge conflicts stop the unit tests. Do not type the IP address.
 Do the test at 10 a.m. Stop at 6 p.m. or later. The answer is no. Open the `.drb` file in ./target. Use *.hfst files.
+The license is LGPL-3.0-or-later. Drill a 3.5-mm hole.
