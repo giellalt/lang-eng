@@ -6,3 +6,4 @@ Torque|the|bolt|to|25.5|Nm|at|30|°C|(|e.g.|pump|No.|1|)|.|See|Fig.|3|.|It|opens
 -|Go|into|the|area|.|You|have to|stop|,|so that|the|fire extinguisher|works|.
 He|took off|his|mask|,|etc|.|The|clean-air|inlet|is|well-made|.
 Run|up|to|the|third|step|.|Type checking|is|on|.|Warm up|the|engine|.
+Open|a|pull request|.|The|primary key|is|in|the|open source|tool|.|Set|the|environment variable|.|Merge conflicts|stop|the|unit tests|.|Do|not|type|the|IP address|.

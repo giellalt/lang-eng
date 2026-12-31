@@ -77,7 +77,7 @@ LIST FIXED-VERB = "account for" "allow for" "attend to" "call for" "care for" "c
 
 # The first word is an ordinary adjective, not part of a name.
 LIST PLAIN-ADJECTIVE = "(bad|best|better|big|clean|clear|cold|cool|correct|dark|deep|different|dirty|dry|early|easy|empty|entire|equal|exact|fast|few|final|first|free|full|general|good|great|heavy|high|hot|important|incorrect|initial|large|last|late|left|light|little|long|low|main|major|many|maximum|minimum|minor|narrow|near|necessary|new|next|old|open|other|own|possible|primary|right|rough|safe|same|secondary|serious|sharp|short|slow|small|smooth|soft|special|standard|strong|sufficient|sudden|thick|thin|tight|total|true|unusual|usual|warm|weak|wet|white|wide|whole|wrong|young) .*"r ;
-LIST NAME-WITH-ADJECTIVE = "short circuit" "open circuit" "clear ice" "dry ice" "dry dock" "dry cell"
+LIST NAME-WITH-ADJECTIVE = "primary key" "short circuit" "open circuit" "clear ice" "dry ice" "dry dock" "dry cell"
     "white metal" "white spirit" "soft solder" "soft water" "hard water" "hard hat" "main line"
     "light bulb" "light meter" "light pen" "light source" "right angle" "heavy water" "general anesthetic"
     "first aid" "first officer" "high tide" "low tide" "high frequency" "low frequency" "free fall"
@@ -138,7 +138,7 @@ REMOVE:noun-or-verb WHOLE-N IF (0 WHOLE-V) (NOT -1 Det OR Poss OR A) ;
 # ---- Adverbs, adjectives, prepositions ----
 
 REMOVE:free-adverb Adv + WHOLE - FIXED-ADVERB ;
-REMOVE:free-adjective A + WHOLE - FIXED-ADVERB ;
+REMOVE:free-adjective A + WHOLE - FIXED-ADVERB - ("open source") ;
 REMOVE:after-all ("after all") IF (1 NP-START) ;
 REMOVE:at-all-the ("at all") IF (1 NP-START) ;
 # "In all", "as well", "in turn" before a noun phrase are not fixed.
