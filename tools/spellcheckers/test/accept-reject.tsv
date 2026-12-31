@@ -1,0 +1,93 @@
+# Words that the spellers must accept (yes) or reject (no), separated by TAB.
+#word	en	en-US	en-001
+# American and international spelling
+color	yes	yes	no
+colour	yes	no	yes
+colorful	yes	yes	no
+colourful	yes	no	yes
+favorite	yes	yes	no
+favourite	yes	no	yes
+center	yes	yes	no
+centre	yes	no	yes
+fiber	yes	yes	no
+fibre	yes	no	yes
+traveled	yes	yes	no
+travelled	yes	no	yes
+modeling	yes	yes	no
+modelling	yes	no	yes
+defense	yes	yes	no
+defence	yes	no	yes
+analyze	yes	yes	no
+analyse	yes	no	yes
+organize	yes	yes	yes
+organise	yes	no	yes
+globalization	yes	yes	yes
+globalisation	yes	no	yes
+hyperglycemia	yes	yes	no
+hyperglycaemia	yes	no	yes
+truck	yes	yes	yes
+lorry	yes	yes	yes
+# Forms
+child	yes	yes	yes
+children	yes	yes	yes
+childs	no	no	no
+went	yes	yes	yes
+goed	no	no	no
+sheeps	no	no	no
+queueing	yes	yes	yes
+girl's	yes	yes	yes
+girls'	yes	yes	yes
+don't	yes	yes	yes
+dont	no	no	no
+# Curved apostrophes
+girl’s	yes	yes	yes
+girls’	yes	yes	yes
+don’t	yes	yes	yes
+# Capitals
+The	yes	yes	yes
+THE	yes	yes	yes
+Monday	yes	yes	yes
+monday	no	no	no
+MONDAY	yes	yes	yes
+# Hyphens
+ice-cream	yes	yes	yes
+non-existent	yes	yes	yes
+well-known	yes	yes	yes
+twenty-five	yes	yes	yes
+cost-effective	yes	yes	yes
+19-year-old	yes	yes	yes
+co-worker	yes	yes	yes
+cost-efective	no	no	no
+non-existant	no	no	no
+team-mate	yes	yes	yes
+set-up	yes	yes	yes
+any-one	no	no	no
+out-side	no	no	no
+# Words from expressions, which a program checks one at a time: in vitro, Los Angeles
+vitro	yes	yes	yes
+Angeles	yes	yes	yes
+# Names
+London	yes	yes	yes
+london	no	no	no
+Center	yes	yes	no
+Colour	yes	no	yes
+french	no	no	no
+# Words that Wordnet does not have
+etc	yes	yes	yes
+whereby	yes	yes	yes
+groundwater	yes	yes	yes
+policymakers	yes	yes	yes
+café	yes	yes	yes
+hoodie	yes	yes	yes
+# Common mistakes
+teh	no	no	no
+recieve	no	no	no
+definately	no	no	no
+seperate	no	no	no
+occured	no	no	no
+untill	no	no	no
+alot	no	no	no
+wich	no	no	no
+thier	no	no	no
+beleive	no	no	no
+accomodate	no	no	no

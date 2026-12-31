@@ -218,6 +218,12 @@ AC_CONFIG_FILES([src/fst/transcriptions/test/Makefile])
 
 AC_CONFIG_FILES([tools/spellcheckers/index.US.xml \
                  tools/spellcheckers/index.001.xml])
+AC_CONFIG_FILES([tools/spellcheckers/test/accept-reject.sh], \
+      [chmod a+x tools/spellcheckers/test/accept-reject.sh])
+AC_CONFIG_FILES([tools/spellcheckers/test/suggestions.sh], \
+      [chmod a+x tools/spellcheckers/test/suggestions.sh])
+AC_CONFIG_FILES([tools/spellcheckers/test/suggestion-scores.sh], \
+      [chmod a+x tools/spellcheckers/test/suggestion-scores.sh])
 
 ############ END: Language-specific scripts. #############
 

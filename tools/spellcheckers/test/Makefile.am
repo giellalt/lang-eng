@@ -13,19 +13,23 @@ OTHER_TEST_RUNNERS=
 
 # Only test spellers if we build spellers:
 if WANT_SPELLERS
-TESTS+=
-# Only run yaml tests if we are able to:
-if CAN_YAML_TEST
-TESTS+=
-endif # CAN_YAML_TEST
+OTHER_TEST_RUNNERS+=accept-reject.sh suggestions.sh suggestion-scores.sh
 endif # WANT_SPELLERS
 
 # List tests that are presently (expected) failures here (in addition to above),
 # ie things that should be fixed *later*, but is not critical at the moment:
-XFAIL_TESTS=run-desktopspeller-gt-norm-yaml-testcases.sh \
-			suggestion-quality.sh
+#
+# test-speller-variants.sh comes from giella-core. It wants the correction among the first
+# five suggestions for 75 % of typos.tsv. That cannot be: a third of the mistakes in the list
+# are other English words, such as were for where. suggestion-scores.sh does this test.
+XFAIL_TESTS=test-speller-variants.sh
 
+EXTRA_DIST=accept-reject.tsv suggestions.tsv scores.json \
+           typos.tsv typos-US.tsv typos-001.tsv \
+           desktopspeller-gt-norm-yamls
 
 include $(top_srcdir)/../giella-core/am-shared/tools-spellcheckers-test-include.am
 include $(top_srcdir)/../giella-core/am-shared/devtest-include.am
 
+clean-local:
+	rm -rf speller-score

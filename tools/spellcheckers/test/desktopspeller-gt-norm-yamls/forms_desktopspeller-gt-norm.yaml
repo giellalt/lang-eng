@@ -1,0 +1,10 @@
+# The forms that the desktop spellers are made from.
+Config:
+  hfst:
+    Gen:   ../../../tools/spellcheckers/generator-desktopspeller-gt-norm.hfst
+    Morph: ../../../tools/spellcheckers/analyser-desktopspeller-gt-norm.hfst
+
+Tests:
+  Inflection:
+    child+N+Sem/Hum+Pl+Nom: children
+    begin+V+TV+IV+PrsPrc: beginning

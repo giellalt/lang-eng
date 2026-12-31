@@ -1,0 +1,32 @@
+#!/bin/bash
+# The spellers must accept and reject the words in accept-reject.tsv.
+
+DIVVUNSPELL=@DIVVUNSPELL@
+WORDS="@abs_srcdir@/accept-reject.tsv"
+TAB=$'\t'
+
+if test "$DIVVUNSPELL" = false ; then
+    echo "divvunspell not found"
+    exit 77
+fi
+
+failed=0
+column=1
+for speller in en en-US en-001 ; do
+    column=$((column + 1))
+    expected=$(grep -v '^#' "$WORDS" | cut -f 1,$column)
+    words=()
+    while IFS=$TAB read -r word _ ; do
+        words+=("$word")
+    done <<< "$expected"
+    found=$("$DIVVUNSPELL" suggest --archive "@abs_builddir@/../$speller.zhfst" \
+        -- "${words[@]}" \
+        | awk -F'\t\t' '/^Input: / {
+            print substr($1, 8) "\t" ($2 == "[CORRECT]" ? "yes" : "no")
+        }')
+    if ! diff <(echo "$expected") <(echo "$found") ; then
+        echo "$speller: expected (<) and found (>)"
+        failed=1
+    fi
+done
+exit $failed

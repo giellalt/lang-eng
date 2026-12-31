@@ -6,7 +6,8 @@ if test -f "$GIELLA_CORE/scripts/termcolors.bash" ; then
 fi
 # settings:
 TESTER=@DIVVUNSPELL@
-THRESHOLD=75
+# A third of the mistakes in typos.tsv are other English words, which the speller accepts.
+THRESHOLD=50
 TYPOS_GENERATED="@builddir@/typos-default-generated.tsv"
 TYPOS_FALLBACK="@srcdir@/typos.tsv"
 ZHFST="@builddir@/../@GTLANG2@.zhfst"
@@ -21,6 +22,10 @@ fi
 
 if test x$TESTER = xfalse ; then
     printf "%sSKIP%s: missing divvunspell accuracy\n" "$light_blue" "$reset"
+    exit 77
+fi
+if ! $TESTER accuracy --help > /dev/null 2>&1 ; then
+    printf "%sSKIP%s: this divvunspell has no accuracy command\n" "$light_blue" "$reset"
     exit 77
 fi
 if test ! -f "$ZHFST" ; then

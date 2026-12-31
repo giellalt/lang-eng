@@ -1,0 +1,20 @@
+#!/bin/bash
+# The scores on typos.tsv must not be worse than in scores.json. After a change that makes
+# them better, record them again (see README.md).
+
+export DIVVUNSPELL=@DIVVUNSPELL@
+MANIFEST="@abs_top_srcdir@/devtools/speller-score/Cargo.toml"
+
+if test "$DIVVUNSPELL" = false ; then
+    echo "divvunspell not found"
+    exit 77
+fi
+if ! cargo fetch --quiet --locked --manifest-path "$MANIFEST" ; then
+    echo "cargo not found, or it cannot fetch the parts of speller-score"
+    exit 77
+fi
+
+cargo run --release --quiet --locked --manifest-path "$MANIFEST" \
+    --target-dir "@abs_builddir@/speller-score" -- \
+    --typos "@abs_srcdir@/typos.tsv" --guard "@abs_srcdir@/scores.json" \
+    "@abs_builddir@/../en.zhfst" "@abs_builddir@/../en-US.zhfst" "@abs_builddir@/../en-001.zhfst"

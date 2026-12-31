@@ -1,0 +1,63 @@
+# Mistakes with the correction that must be the first suggestion, separated by TAB. The third
+# column names the spellers that the line is for, if it is not for all of them. These mistakes
+# were written down for this test. They do not come from typos.tsv.
+teh	the
+hte	the
+adn	and
+taht	that
+wich	which
+thier	their
+recieve	receive
+beleive	believe
+freind	friend
+wierd	weird
+definately	definitely
+seperate	separate
+occured	occurred
+begining	beginning
+untill	until
+tommorow	tomorrow
+accomodate	accommodate
+neccessary	necessary
+embarass	embarrass
+goverment	government
+enviroment	environment
+arguement	argument
+independant	independent
+existance	existence
+noticable	noticeable
+responsable	responsible
+resistence	resistance
+rythm	rhythm
+gaurd	guard
+fourty	forty
+suprise	surprise
+wensday	Wednesday
+febuary	February
+dont	don't
+doesnt	doesn't
+nife	knife
+rong	wrong
+fotograph	photograph
+enuf	enough
+nite	night
+london	London
+Lodnon	London
+Fransisco	Francisco
+skool	school
+becuase	because
+tounge	tongue
+restaraunt	restaurant
+occassion	occasion
+truely	truly
+colour	color	en-US
+centre	center	en-US
+traveller	traveler	en-US
+organise	organize	en-US
+defence	defense	en-US
+fibre	fiber	en-US
+color	colour	en-001
+center	centre	en-001
+traveler	traveller	en-001
+analyze	analyse	en-001
+defense	defence	en-001

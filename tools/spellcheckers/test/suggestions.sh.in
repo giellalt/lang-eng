@@ -1,0 +1,36 @@
+#!/bin/bash
+# The first suggestion for each mistake in suggestions.tsv must be its correction.
+
+DIVVUNSPELL=@DIVVUNSPELL@
+MISTAKES="@abs_srcdir@/suggestions.tsv"
+TAB=$'\t'
+
+if test "$DIVVUNSPELL" = false ; then
+    echo "divvunspell not found"
+    exit 77
+fi
+
+failed=0
+for speller in en en-US en-001 ; do
+    expected=$(awk -F'\t' -v speller=$speller \
+        '!/^#/ && ($3 == "" || $3 == speller) { print $1 "\t" $2 }' "$MISTAKES")
+    words=()
+    while IFS=$TAB read -r word _ ; do
+        words+=("$word")
+    done <<< "$expected"
+    found=$("$DIVVUNSPELL" suggest --archive "@abs_builddir@/../$speller.zhfst" \
+        -- "${words[@]}" \
+        | awk -F'\t\t' '
+            /^Input: / {
+                word = substr($1, 8)
+                if ($2 == "[CORRECT]") print word "\tis accepted"
+                else wait = 1
+                next
+            }
+            wait { print word "\t" ($1 == "" ? "has no suggestion" : $1); wait = 0 }')
+    if ! diff <(echo "$expected") <(echo "$found") ; then
+        echo "$speller: expected (<) and found (>)"
+        failed=1
+    fi
+done
+exit $failed
