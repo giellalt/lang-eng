@@ -1,26 +1,15 @@
-!! # TTS tokenisation for smj
+!! # Tokeniser for English text-to-speech
 
-!! Requires a recent version of HFST (3.10.0 / git revision>=3aecdbc)
-!! Then just:
-!! ```sh
-!! make
-!! echo "ja, ja" \
-!! | hfst-tokenise --giella-cg tokeniser-disamb-gt-desc.pmhfst
+!! ```
+!! $ ./configure --enable-tts && make
+!! $ echo "The pump has 21 bolts." | hfst-tokenise --giella-cg tokeniser-tts-cggt-desc.pmhfst
 !! ```
 
-!! More usage examples:
-!! ```sh
-!! echo "Juos gorreválggain lea (dárbbašlaš) deavdit gáibádusa \
-!!   boasttu olmmoš, man mielde lahtuid." \
-!!   | hfst-tokenise --giella-cg tokeniser-disamb-gt-desc.pmhfst
-!! echo "(gáfe) 'ja' ja 3. ja? ц jaja ukjend \"ukjend\"" \
-!!   | hfst-tokenise --giella-cg tokeniser-disamb-gt-desc.pmhfst
-!! echo "márffibiillagáffe" \
-!!   | hfst-tokenise --giella-cg tokeniser-disamb-gt-desc.pmhfst
-!! ```
+!! This is the tokeniser of the GiellaLT template. It does not have what
+!! tokeniser-common.pmscript does for English: abbreviations with a full stop, units
+!! next to a number, and compounds with a hyphen.
 
-!! Pmatch documentation:
-!! <https://kitwiki.csc.fi/twiki/bin/view/KitWiki/HfstPmatch>
+!! Pmatch documentation: <https://github.com/hfst/hfst/wiki/HfstPmatch>
 
 set need-separators off
 
@@ -93,7 +82,7 @@ Define alphabet "a-z"
 
 Define alphamiddle {'} ; ! Treat foo'bar as one big unknown, but 'foo (or bar') as two tokens
 Define alphaword alphabet+ ( alphamiddle alphabet+ );
-!! TODO: Could use something like this, but built-in's don't include šžđčŋ:
+!! TODO: Could use something like this, but built-in's don't include all letters above:
 ! Define MixCase(X) [OptCap(X) | UpCase(X)];
 ! Define alphaword MixCase(alphabet+);
 

@@ -12,48 +12,20 @@
 ! Other licensing options are available upon request, please contact
 ! giellatekno@uit.no or feedback@divvun.no
 
-!  =====================================
-!! Phonological converter for English ACRO words
-!! =====================================
+!! # Acronyms to text for English
 
-!! This version only turns each letter into a "word" by itself, to be read out loud.
-!! Later more advanced processing can be added, to count for cases where the acronym is
-!! read as a regular word, like "YLE" and "NATO".
+!! Words with the tag +ACR are read letter by letter, so this puts a space between two
+!! capital letters, and between letters and digits: *FAA* is *F A A* and *A320* is
+!! *A 320*. The voice says the names of the letters, and also chooses between *zed* and
+!! *zee*.
 
-!! - Downcase uppercase letters, read each consonant out as a separate word
-  A -> a a " ",
-  Á -> á á " ",
-  E -> e e " ",
-  I -> i i " ",
-  O -> o o " ",
-  U -> u u " ",
-  Y -> y y " ",
-  Æ -> æ æ " ",
-  Ø -> ø ø " ",
-  Å -> å å " ",
-  B -> b e e " ",
-  C -> c e e " ",
-  Č -> č e e " ",
-  D -> d e e " ",
-  Đ -> đ e e " ",
-  F -> æ f f " ",
-  G -> g e e " ",
-  H -> h o o " ",
-  J -> j e e " ",
-  K -> k o o " ",
-  L -> æ l l " ",
-  M -> æ m m " ",
-  N -> æ n n " ",
-  Ŋ -> æ ŋ ŋ " ",
-  P -> p e e " ",
-  Q -> k u u " ",
-  R -> æ r r " ",
-  S -> æ s s " ",
-  Š -> æ š š " ",
-  T -> t e e " ",
-  Ŧ -> ŧ e e " ",
-  V -> v e e " ",
-  W -> d u p p a l v e e " ",
-  X -> e a k s a " ",
-  Z -> e a z z a " ",
-  Ž -> e a ž ž a " ";
+!! Acronyms that are read as a word, like *NATO*, must not have the tag +ACR.
+
+[..] -> " " || [ A | B | C | D | E | F | G | H | I | J | K | L | M |
+                 N | O | P | Q | R | S | T | U | V | W | X | Y | Z ]
+             _ [ A | B | C | D | E | F | G | H | I | J | K | L | M |
+                 N | O | P | Q | R | S | T | U | V | W | X | Y | Z |
+                 %0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 ] ,
+               [ %0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 ]
+             _ [ A | B | C | D | E | F | G | H | I | J | K | L | M |
+                 N | O | P | Q | R | S | T | U | V | W | X | Y | Z ] ;

@@ -12,52 +12,9 @@
 ! Other licensing options are available upon request, please contact
 ! giellatekno@uit.no or feedback@divvun.no
 
-!  =====================================
-!! Phonological converter for English regular text
-!! =====================================
+!! # Text to phonetic text for English
 
-!! This is a very simple start, it can be expanded to whatever is needed for
-!! the language.
-!!
-!! Usually it is wise to keep the "phonological" transcription as close to
-!! the standard orthography as possible, but to downcase everything, and
-!! expand abbreviated expressions to their full form. Expansion of abbreviated
-!! expressions is handled elsewhere.
+!! English has no rules here yet: the text goes on to the voice as it is, with its
+!! capital letters. *US* and *us* are different words.
 
-!! - Downcase uppercase letters
-  A -> a ,
-  Á -> á ,
-  E -> e ,
-  I -> i ,
-  O -> o ,
-  U -> u ,
-  Y -> y ,
-  Æ -> æ ,
-  Ø -> ø ,
-  Å -> å ,
-  B -> b ,
-  C -> c ,
-  Č -> č ,
-  D -> d ,
-  Đ -> đ ,
-  F -> f ,
-  G -> g ,
-  H -> h ,
-  J -> j ,
-  K -> k ,
-  L -> l ,
-  M -> m ,
-  N -> n ,
-  Ŋ -> ŋ ,
-  P -> p ,
-  Q -> k ,
-  R -> r ,
-  S -> s ,
-  Š -> š ,
-  T -> t ,
-  Ŧ -> ŧ ,
-  V -> v ,
-  W -> w ,
-  X -> x ,
-  Z -> z ,
-  Ž -> ž ;
+?* ;
