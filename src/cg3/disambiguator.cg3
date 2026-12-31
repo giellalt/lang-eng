@@ -104,6 +104,7 @@ LIST LET = "let" "help" ;
 LIST COMMA = "," ;
 LIST LEFT-MARK = "(" "[" "“" "‘" "«" "\"" "'" ;
 LIST STATE = "on" "off" "up" "down" "in" "out" ;
+LIST CODE-MARK = "`" ;
 LIST QUOTE = "“" "”" "\"" "‘" "’" "'" "`" ;
 
 # Verbs and nouns that a clause with "that" follows.
@@ -141,11 +142,21 @@ SET NOT-IN-NP = (*) - PRENOMINAL - N ;
 SET NOT-NP = (*) - PRENOMINAL - N - Pron - QUOTE - LEFT-MARK - ("&") ;
 
 # A subject in the singular. A word that the lexicon does not have can be one.
-SET SG-SUBJECT = (N Sg) OR Guess OR (Pron Sg) OR (Ger) ;
+# Code in marks can also be one: `tool` reads the file.
+SET SG-SUBJECT = (N Sg) OR Guess OR (Pron Sg) OR (Ger) OR CODE-MARK ;
 SET PL-SUBJECT = (N Pl) OR (Pron Pl) ;
 SET NOT-QUOTE = (*) - QUOTE ;
 # What follows a verb, and never a noun: an article, a possessive, an object form.
 SET AFTER-VERB = Art OR (Det Poss) OR (Pron Acc) ;
+
+# ---- Headings ----
+
+# A line without one of these is a heading, a table cell or a label. A colon at
+# the end introduces what follows: use this name:
+LIST END-MARK = "<.>" "<!>" "<?>" CLBfinal (":" <<<) ;
+
+# What a heading does not have.
+SET NOT-HEADING = Det OR Pron OR CS OR IM OR Mod OR Aux OR BE ;
 
 # ---- Clause borders ----
 
@@ -200,7 +211,15 @@ REMOVE:you Pl2 IF (0 Sg2) ;
 REMOVE:are Sg2 IF (0 BE + Pl) (NOT -1 ("you")) (NOT 1 ("you")) ;
 REMOVE:not Adv - Neg IF (0 NOT + Neg) ;
 REMOVE:datum ("datum") IF (0 ("data")) ;
-REMOVE:general V + ("general") ;
+# A dictionary has these verbs, a manual does not.
+LIST NOT-A-VERB = "general" "full" "core" "still" "inside" ;
+REMOVE:not-a-verb V + NOT-A-VERB ;
+REMOVE:default V + ("default") IF (-1 BOS) ;
+# One word in code marks is a name: `tool`.
+REMOVE:code-word V IF (0 N) (-1 CODE-MARK) (1 CODE-MARK) ;
+REMOVE:default Imprt + ("default") ;
+# Tools like Git: a preposition, if the clause has a different verb.
+SELECT:like Pr IF (0 ("like")) (-1 N OR Pron) (1 UNKNOWN OR N OR Det OR QUOTE OR Num OR (Pron Acc)) (*-1 V - N BARRIER CLB - COMMA) ;
 REMOVE:save Pr + ("save") ;
 REMOVE:later Comp + ("late") IF (0 ("later")) ;
 REMOVE:later Comp + ("later") IF (0 ("later") - Comp) ;
@@ -214,16 +233,16 @@ REMOVE:abbreviation (N Sg Nom) - ABBR IF (0 (N ABBR)) ;
 # ---- Rare readings of common words ----
 
 # Never a noun in running text:
-LIST NEVER-NOUN = "no" "do" "be" "have" "then" "there" "must" "get" "let" "put" "remove" "give" "two" "three"
+LIST NEVER-NOUN = "no" "using" "carry" "do" "be" "have" "then" "there" "must" "get" "let" "put" "remove" "give" "two" "three"
     "four" "five" "six" "seven" "eight" "nine" "ten" "eleven" "twelve" "find" "keep" "make" "see" "go"
     "become" "bring" "tell" "think" "want" "know" "ask" "say" "doe" "ha" "nothing" "none"
     "above" "below" "over" "about" "if" "but" "and" "or" "when" "where" "why" "how" "last" "else"
-    "come" "take" "hear" "feel" "read" "write" "forget" "necessary" "possible" "unable"
+    "come" "take" "hear" "feel" "forget" "necessary" "possible" "unable"
     "hotter" "true" "false" "what" "who" "which" "not" "off" "on" "so" "very" "well" "please"
     "expose" "own" "now" "still" "thus" "once" "yet" "yes" "out" "later" "longer" "given" "lost" "limited" "outdoors" "save" "fell" "while" "behind" "here" "bad" "bright" "even" "false" "accidental" "alternate" "early" "near" "adjacent" "applicable" "available" "loose" "slow" "careful" "early" "wet" "sure" "ready" ;
 REMOVE:never-noun N + NEVER-NOUN ;
 # A noun only after an article or adjective:
-LIST SELDOM-NOUN = "can" "will" "may" "might" "need" "use" "show" "try" "catch" "hold" "start" "stop"
+LIST SELDOM-NOUN = "read" "write" "can" "will" "may" "might" "need" "use" "show" "try" "catch" "hold" "start" "stop"
     "open" "clean" "dry" "close" "set" "move" "turn" "push" "pull" "look" "work" "run" "say" "cut" "hit"
     "break" "draw" "drive" "fall" "fly" "lift" "talk" "touch" "visit" "walk" "wash" "watch" "wear" "call" ;
 REMOVE:seldom-noun N + SELDOM-NOUN IF (NOT -1 DETERMINER OR A OR N OR Num OR Pr OR TV OR PARTICIPLE OR CC OR COMMA OR QUOTE) (NOT -1 BOS) ;
@@ -233,7 +252,7 @@ REMOVE:remains N + ("remains") IF (NOT -1 Det OR A) ;
 REMOVE:remains N + ("remains") IF (1 A OR PrfPrc) (NOT 1 N) ;
 
 # Never an adjective: these are determiners, numbers or prepositions.
-LIST NEVER-ADJECTIVE = "all" "each" "every" "no" "any" "some" "more" "less" "many" "much" "few" "most"
+LIST NEVER-ADJECTIVE = "go" "all" "each" "every" "no" "any" "some" "more" "less" "many" "much" "few" "most"
     "one" "two" "three" "four" "five" "six" "seven" "eight" "nine" "ten" "eleven" "twelve" "twenty" "thirty"
     "hundred" "thousand" "million" "first" "second" "third" "both" "half" "then" "must" "through"
     "about" "after" "by" "a" "an" "like" "above" "around" "between" "before" "under" "past" "surface" "side"
@@ -244,6 +263,8 @@ LIST NEVER-ADJECTIVE = "all" "each" "every" "no" "any" "some" "more" "less" "man
 REMOVE:never-adjective A + NEVER-ADJECTIVE - Comp IF (0 (*) - A) ;
 REMOVE:aft-er ("aft") IF (0 ("after")) ;
 SELECT:number Num IF (0 Num + Card) (NOT 0 ("one") OR ("zero")) (NOT 0 Pl) ;
+# Since you last changed it.
+SELECT:last-changed Adv IF (0 ("last") OR ("first") OR ("next")) (-1 (Pron Nom) OR N) (1C V) ;
 SELECT:first-adverb Adv IF (0 ("first") OR ("second")) (1C CLB OR EOS) (NOT -1 Det) ;
 SELECT:number Num IF (0 Num + Ord) (NOT 0 ("second")) (NOT 1 CLB) ;
 
@@ -264,7 +285,7 @@ LIST NEVER-VERB = "must" "in" "on" "up" "down" "off" "out" "then" "there" "no" "
     "compound" "corner" "hand" "foot" "head" "eye" "nose" "tail" "arm" "leg" "body" "tank" "tire"
     "bottle" "tube" "pipe" "cable" "wire" "hose" "cylinder" "bolt" "screw" "nail" "pin" "clip" "clamp" "ring"
     "spring" "gear" "wheel" "lever" "motor" "pump" "valve" "filter" "switch" "sheet" "wind" "ice" "snow" "rain"
-    "dust" "smoke" "water" "oil" "grease" "fuel" "air" "gas" "iron" "steel" "glass" "paper" "page" "chapter" ;
+    "dust" "smoke" "water" "oil" "grease" "fuel" "air" "gas" "iron" "steel" "glass" "paper" "page" "chapter" "core" "source" "language" "default" "key" "base" "stage" "header" "locale" ;
 
 # ---- Modal verbs and auxiliaries ----
 
@@ -293,6 +314,8 @@ SELECT:to-pr Pr IF (0 TO) (NOT 1 Inf) (NEGATE 1 Adv LINK 1 Inf) (NOT 1 NOT) ;
 SELECT:to-im IM IF (0 TO) (1C V) (1 Inf) ;
 SELECT:to-im IM IF (0 TO) (1C Adv) (2C V) (2 Inf) ;
 # To test the pump, to clean it: the verb has an object.
+# Output to file: in a heading.
+SELECT:heading-to Pr IF (0 TO) (-1 N) (1 N) (NOT 2 Det OR (Pron Acc)) (NEGATE *1 END-MARK) (NEGATE *-1 NOT-HEADING) (NEGATE *2 NOT-HEADING) ;
 SELECT:to-reference Pr IF (0 TO) (1 N + REFERENCE) (2 Arab) ;
 # To pressure changes: a noun that is seldom a verb, without an object.
 SELECT:to-noun Pr IF (0 TO) (1 N + NEVER-VERB) (NOT 2 Det OR (Pron Acc) OR Num OR THAT) ;
@@ -395,7 +418,7 @@ SELECT:after-will Inf IF (-1C Contr + Clt/will OR Contr + Clt/would OR Contr + (
 # ---- Determiners and pronouns ----
 
 # These words are determiners before a noun phrase and pronouns elsewhere.
-SELECT:all-the Det IF (0 ("all") OR ("both") OR ("half")) (1 Det) ;
+SELECT:all-the Det IF (0 ("all") OR ("both") OR ("half") OR ("such")) (1 Det) ;
 SET NP-REST = N OR A OR Num OR PARTICIPLE OR (Det Indef) ;
 REMOVE:det-alone Det - Art - Poss IF (0 Pron) (NOT 1 NP-REST OR Adv OR QUOTE OR Ger) ;
 REMOVE:det-alone Det - Art - Poss IF (0 Pron) (1C Pr OR CLB OR CC OR CS OR Pron OR Det OR Mod OR IM) ;
@@ -421,6 +444,8 @@ SELECT:subject Nom IF (0 Pers) (1C VFIN - Imprt OR Mod) ;
 SELECT:subject Nom IF (0 Pers) (1 V) (-1 CS OR BOS OR REL-WORD) (NEGATE 1 PARTICIPLE OR Imprt LINK NOT 0 Prs) ;
 SELECT:subject Nom IF (0 Pers) (1 Adv OR NOT) (2C VFIN OR Mod) ;
 # If you accidentally spill oil.
+SELECT:subject Nom IF (0 Pers) (-1 CS) (1C Adv) (2 Prt OR Prs) ;
+SELECT:subject Nom IF (0 Pers) (-1 (Adv Interr) OR (Adv Rel)) (1 V) ;
 SELECT:subject Nom IF (0 Pers) (-1C CS) (NOT -1 ("than") OR ("as") OR ("like")) ;
 # Make sure you close it.
 SELECT:subject Nom IF (0 Pers) (-1 ("make sure") OR ("ensure") OR ("think") OR ("know")) (1 Ind) (NOT 1 PARTICIPLE) ;
@@ -522,12 +547,21 @@ SELECT:heat-causes N IF (0 V) (-1 INSTRUCTION-START) (1 V + Sg3 + CAUSES) (2 N O
 # A line without a full stop is a heading, a table cell or a label, and its
 # first word is a noun: result cache; Output: text. An instruction in a list
 # has an article: clean the filter.
-LIST END-MARK = "<.>" "<!>" "<?>" CLBfinal ;
 LIST LABEL-MARK = ":" "/" "|" ;
 SET LABEL-START = BOS OR LEFT-MARK OR LABEL-MARK ;
-SELECT:label N IF (0 N) (0 VERBAL) (-1 LABEL-START) (NOT 1 Det OR Pron OR IM OR Num OR CS) (NEGATE *1 END-MARK) ;
-SELECT:label N IF (0 N) (0 VERBAL) (-1 LEFT-MARK) (1 (RIGHT)) ;
-SELECT:label N IF (0 N) (0 VERBAL) (-1 BOS) (1 (":")) ;
+REMOVE:label V - ING IF (0 N) (-1 LABEL-START) (NOT 1 Det OR Pron OR Num OR CS) (NEGATE 1C IM) (NEGATE *1 END-MARK) ;
+REMOVE:label V - ING IF (0 N) (-1 LEFT-MARK) (1 (RIGHT)) ;
+REMOVE:label V - ING IF (0 N) (-1 BOS) (1 (":")) ;
+# Exit codes, wrong locale messages: all of a heading is one name.
+SELECT:heading-noun N IF (0 (N Pl)) (0 Sg3) (-1 N OR A) (NEGATE *1 END-MARK OR NOT-HEADING) (NEGATE *-1 NOT-HEADING OR (CLB)) ;
+# Process, format, and check the files.
+SELECT:command-first Imprt IF (0 Imprt) (-1 BOS) (1C COMMA) (2 Imprt) (3 COMMA OR CC) (*3 CC BARRIER CLB - COMMA OR CS OR REL-WORD LINK 1 Imprt) ;
+# Returns the text: a description of what a program does.
+# Reads by name carry a tag: a plural subject, because a verb without -s follows.
+SELECT:plural-start N IF (0 (N Pl)) (0 Sg3) (-1 BOS) (1 Pr) (*1C Prs - Sg3 BARRIER CLB OR CS OR REL-WORD LINK 1C AFTER-VERB) ;
+SELECT:returns Sg3 IF (0 V + Sg3) (0 (N Pl)) (-1 BOS) (1C Art OR (Det Poss) OR (Pron Acc)) ;
+SELECT:returns Sg3 IF (0 V + Sg3) (0 (N Pl)) (-1 BOS) (1 ("all") OR ("each") OR ("every")) (NEGATE *1C VFIN BARRIER CLB - COMMA OR CS OR CC) ;
+
 # Remove, clean, and install it. Open the cover, clean the seal, and close it.
 SELECT:command-list Imprt IF (0 Imprt) (-1C COMMA) (-2C Imprt) (1 COMMA OR CC) ;
 SELECT:command-list Imprt IF (0 Imprt) (-1C COMMA) (*-2C Imprt BARRIER CLB - COMMA OR CS OR REL-WORD) (1C AFTER-VERB) ;
@@ -599,6 +633,7 @@ SELECT:let-inf Inf IF (*-1 LET BARRIER CLB OR CS OR IM) (0C V) (0 Inf) (-1 N OR 
 SET OBJECT-VERB = V + TV - BE - DO - PrfPrc - ("let") - ("help") ;
 # The table that follows shows the results: the verb after a relative clause.
 SELECT:after-clause Ind IF (0 V + Sg3) (0 (N Pl)) (-1C V) (-2 REL-WORD) (1 Det OR Pr OR Adv OR (Pron Acc) OR A) (*-3 N BARRIER CLB OR CS OR VFIN - N) ;
+SELECT:after-clause Sg3 IF (0 V + Sg3) (0 (N Pl)) (1C CLB) (-1C VFIN) (*-1 REL-WORD BARRIER CLB OR CS LINK -1 SG-SUBJECT LINK NEGATE *-1C VFIN OR Mod BARRIER CLB - COMMA OR CS) ;
 SELECT:after-clause Ind IF (0C V) (0 Ind) (-1C V) (-2 REL-WORD) (NOT 0 PARTICIPLE) ;
 SELECT:object-noun N IF (-1C OBJECT-VERB) (0 V) (0 N) (NOT 1 Art OR (Det Poss)) (NOT 0 PrfPrc OR A OR Adv OR Pr) (NEGATE -1 PARTICIPLE LINK NOT 1 (*)) ;
 REMOVE:object-noun VERBAL IF (-1C OBJECT-VERB) (0 N OR A) (NEGATE -1 ING LINK 2 Art OR (Det Poss)) (NEGATE -1 Ind LINK -1 REL-WORD) ;
@@ -618,6 +653,14 @@ SELECT:list-end N IF (0 (N Pl)) (0 Sg3) (1C CLB) (-1 N) (*-1 CC BARRIER CLB OR P
 # Flags, exceptions: a verb in -s does not start a list.
 # Two nouns, a verb and an article: interference bolts attach the strap.
 SELECT:before-verb N IF (0 (N Pl)) (0 Sg3) (1 Prs - Sg3) (2C Art OR (Det Poss)) (-1 N OR A OR BOS) (NOT -1 (Pron Nom)) (NEGATE -1C REL-WORD) ;
+# Status changes still need work. With notes showing it. Reads by name carry it.
+SELECT:before-verb N IF (0 (N Pl)) (0 Sg3) (1C Adv) (2C V) (2 Prs - Sg3) (-1 N OR A OR Det) (NEGATE -1C REL-WORD) ;
+SELECT:before-verb N IF (0 (N Pl)) (0 Sg3) (1C ING) (-1 N) (NOT 0 ASPECT) (*-1C V BARRIER CLB - COMMA OR CS) ;
+SELECT:before-verb N IF (0 (N Pl)) (0 Sg3) (-1 BOS) (1 Pr) (NOT 1 N) (**1 Prs - Sg3 BARRIER CLB LINK 1 Art) ;
+# Changes and results: after a plural, no verb in -s.
+SELECT:two-plurals N IF (0 (N Pl)) (0 Sg3) (-1C CC) (-2C (N Pl)) (1C CLB OR CC OR Pr OR EOS) ;
+# It applies to page marks and labels: bare nouns after a preposition.
+SELECT:bare-phrase N IF (0 (N Pl)) (0 Sg3) (-1 N) (-2C Pr) (1C CC OR CLB OR Pr) (*-1C VFIN BARRIER CLB - COMMA OR CS) ;
 # The warning lights come on: before a verb, a noun.
 SELECT:before-verb N IF (0 (N Pl)) (0 Sg3) (1C V) (1 Prs - Sg3) (NOT 1 ING) (-1 N OR A OR Det) (NOT -1C (Pron Nom)) (NEGATE -1C REL-WORD) ;
 SELECT:list-start N IF (0 (N Pl)) (0 Sg3) (-1 BOS) (1C COMMA OR CC) ;
@@ -662,15 +705,15 @@ REMOVE:one-finite Ind IF (0 N OR A OR PARTICIPLE) (*1C Ind BARRIER CLAUSE-BORDER
 # with no other finite verb in the clause.
 # Causes damage, but lines divide: of two words that can both be noun and verb,
 # the first is the verb only if it is one of these.
-LIST VERB-FIRST = "cause" "prevent" "give" "show" "make" "contain" "need" "require" "keep" "let" "use" "hold" "include" "have" "become" "supply" "provide" "produce" "get" "control" "stop" "start" "trigger" "affect" "damage" "allow" "help" "drop" "return" "send" "store" "save" "load" "write" "read" "remove" "add" "take" "find" ;
+LIST VERB-FIRST = "cause" "prevent" "give" "show" "make" "contain" "need" "require" "keep" "let" "use" "hold" "include" "have" "become" "supply" "provide" "produce" "get" "control" "stop" "start" "trigger" "affect" "damage" "allow" "help" "record" "drop" "return" "send" "store" "save" "load" "write" "read" "remove" "add" "take" "find" ;
 SET NOUN-OR-VERB = Prs - Sg3 ;
 SELECT:plural-subject Prs IF (0 NOUN-OR-VERB) (0 N) (NOT 0 Adv OR A OR Pr) (-1 (N Pl)) (NOT -1 VERB-FIRST) (1 Pr OR Det OR N OR A OR Adv OR CC OR PrfPrc OR (Pron Acc) OR CLB) (NOT 1 SURE-FINITE)
-    (NEGATE *-1C VFIN OR Mod OR IM OR LET BARRIER CLAUSE-BORDER) (NEGATE *1C VFIN BARRIER CLAUSE-BORDER) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA) (NEGATE *-1 Pr BARRIER NOT-IN-NP) ;
+    (NEGATE *-1C VFIN OR Mod OR IM OR LET BARRIER CLAUSE-BORDER) (NEGATE *1C VFIN BARRIER CLAUSE-BORDER) (*-1 CS OR REL-WORD OR BOS OR LEFT-MARK BARRIER CLB - COMMA) (NEGATE *-1 Pr BARRIER NOT-IN-NP) ;
 SELECT:plural-stay Prs IF (0 NOUN-OR-VERB) (0 N) (-1C (N Pl)) (1 A OR PrfPrc) (NOT 1 N) (NEGATE *-1C VFIN BARRIER CLAUSE-BORDER) ;
 SELECT:causes-damage Sg3 IF (0 VERB-FIRST) (0 (N Pl)) (-1 (N Sg) OR (Pron Sg)) (1 N OR A OR Det OR (Pron Acc) OR THAT) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE -1 Imprt LINK -1 IM) ;
-SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (NOT -1 A) (NEGATE 1C VERBAL) (-1 SG-SUBJECT) (NEGATE -1 Imprt - NEVER-VERB LINK -1 BOS) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER OR COMMA) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA) (NEGATE *-1 Pr BARRIER NOT-IN-NP LINK -1 BOS OR COMMA OR CLB) (NEGATE 0 (*) LINK NOT 0 VERB-FIRST LINK 1 NOUN-OR-VERB LINK 0 N LINK NOT 0 Adv OR A OR Pr) ;
+SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (NOT -1 A) (NEGATE 1C VERBAL) (-1 SG-SUBJECT) (NEGATE -1 Imprt - NEVER-VERB LINK -1 BOS) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER OR COMMA) (*-1 CS OR REL-WORD OR BOS OR LEFT-MARK BARRIER CLB - COMMA) (NEGATE *-1 Pr BARRIER NOT-IN-NP LINK -1 BOS OR COMMA OR CLB) (NEGATE 0 (*) LINK NOT 0 VERB-FIRST LINK 1 NOUN-OR-VERB LINK 0 N LINK NOT 0 Adv OR A OR Pr) ;
 SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (NOT -1 A) (NEGATE 1C VERBAL) (-1 SG-SUBJECT) (1 Det OR Adv OR (Pron Acc) OR A) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NOT 1 ("and")) (NEGATE *-1 Pr BARRIER NOT-IN-NP LINK -1 BOS OR COMMA OR CLB) (NEGATE 0 (*) LINK NOT 0 VERB-FIRST LINK 1 NOUN-OR-VERB LINK 0 N LINK NOT 0 Adv OR A OR Pr) ;
-SELECT:plural-verb Prs IF (0 V + Prs) (0 N) (-1C (N Pl)) (NEGATE *1 VFIN BARRIER CLAUSE-BORDER) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (*-1 CS OR REL-WORD OR BOS BARRIER CLB - COMMA) ;
+SELECT:plural-verb Prs IF (0 V + Prs) (0 N) (-1C (N Pl)) (NEGATE *1 VFIN BARRIER CLAUSE-BORDER) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (*-1 CS OR REL-WORD OR BOS OR LEFT-MARK BARRIER CLB - COMMA) ;
 SELECT:plural-verb Prs IF (0C V) (0 Prs) (-1 (N Pl)) (NEGATE *-1 IM OR Mod OR Imprt BARRIER CLAUSE-BORDER) ;
 # An adverb stands before the verb, not before a plural: only applies to.
 SELECT:adverb-verb Sg3 IF (0 V) (0 (N Pl)) (-1C Adv) (-2 (N Sg) OR (Pron Sg) OR (Pron Sg3)) (1 CLB OR Pr OR Det OR Adv OR (Pron Acc) OR A) ;
@@ -779,7 +822,7 @@ SELECT:cs-pronoun CS IF (0 Pr) (1C (Pron Nom)) ;
 SELECT:cs-pronoun CS IF (0 Pr) (1 (Pron Pers)) (2 V) ;
 SELECT:pr-ing Pr IF (0 CS) (1C Ger OR PrsPrc) ;
 SELECT:cs-there CS IF (0 Pr) (1 ("there")) ;
-SELECT:cs-clause CS IF (0 Pr) (1 Det OR N OR A OR Num OR Pron) (*1C VFIN BARRIER CLAUSE-BORDER) (NEGATE *1 VFIN LINK -1 COMMA) ;
+SELECT:cs-clause CS IF (0 Pr) (1 Det OR N OR A OR Num OR Pron OR CODE-MARK OR UNKNOWN) (*1C VFIN BARRIER CLAUSE-BORDER) (NEGATE *1 VFIN LINK -1 COMMA) ;
 SELECT:pr-phrase Pr IF (0 CS) (1 PR-OBJECT) (NEGATE *1 VFIN OR Mod BARRIER CLAUSE-BORDER) ;
 SELECT:pr-phrase Pr IF (0 CS) (1C Det OR N OR A OR Num) (*1C COMMA BARRIER VFIN) ;
 SELECT:cs-as CS IF (0 ("as")) (1 PrfPrc OR ("necessary") OR ("applicable") OR ("possible") OR ("follow")) (NOT 2 N) ;
@@ -799,6 +842,7 @@ SELECT:plus Pr IF (0 ("plus") OR ("minus") OR ("versus") OR ("per")) (1 Num OR C
 SELECT:position-adjective A IF (0 Adv OR Pr) (0 A) (-1C Det OR A) (1C N) (NOT 0 Det) ;
 
 SELECT:pr-question Pr IF (0 Adv OR A) (1 ("how") OR ("what") OR ("which") OR ("whether") OR ("who")) ;
+SELECT:pr-code Pr IF (0 Adv OR A) (NOT 0 CS) (1 CODE-MARK) (NOT -1 Det) (NEGATE -1C A) ;
 SELECT:pr-object Pr IF (0 Adv OR A) (1C Det OR Num OR (Pron Acc) OR N OR Ger OR Symbol) (NOT 0 CS) (NOT -1 Det) (NEGATE -1C A) (NOT 1 ("that") OR Comp) ;
 SELECT:pr-object Pr IF (0 Adv OR A) (1 Det OR Num OR (Pron Acc) OR N OR A OR Ger OR LEFT-MARK) (NOT 0 CS OR Det) (NOT -1 Det) (NEGATE -1C A) (NOT 1 Pr OR CS OR CC) (NOT 1 V + Ind - N) ;
 REMOVE:adv-no-object Pr IF (0 Adv OR A) (1C CLB OR CC OR CS OR EOS OR VFIN OR IM) (NEGATE *-1 REL-WORD OR PrfPrc BARRIER CLB) ;

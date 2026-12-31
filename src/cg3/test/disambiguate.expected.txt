@@ -649,3 +649,176 @@ no	"no" Det Indef
 split	"split" A | "split" N Sg Nom | "split" V TV IV PrfPrc
 option	"option" N Sg Nom
 .	"." CLB
+# Exit Codes
+Exit	"exit" N Sg Nom
+Codes	"code" N Pl Nom
+# Wrong locale messages
+Wrong	"wrong" A
+locale	"locale" N Sg Nom
+messages	"message" N Pl Nom
+# Default `tool`.
+Default	"default" A | "default" N Sg Nom
+`	"`" PUNCT
+tool	"tool" N Sg Nom
+`	"`" PUNCT
+.	"." CLB
+# Output to file (text format)
+Output	"output" N Sg Nom
+to	"to" Pr
+file	"file" N Sg Nom
+(	"(" PUNCT LEFT
+text	"text" N Sg Nom
+format	"format" N Sg Nom
+)	")" PUNCT RIGHT
+# Use this exact name:
+Use	"use" V TV IV Imprt
+this	"this" Det Dem Sg
+exact	"exact" A
+name	"name" N Sg Nom
+:	":" CLB
+# Process, format, and check the files. Returns the text of the page.
+Process	"process" V TV IV Imprt
+,	"," CLB
+format	"format" V TV IV Imprt
+,	"," CLB
+and	"and" CC
+check	"check" V TV IV Imprt
+the	"the" Det Art Def
+files	"file" N Pl Nom
+.	"." CLB
+Returns	"return" V TV IV Ind Prs Sg3
+the	"the" Det Art Def
+text	"text" N Sg Nom
+of	"of" Pr
+the	"the" Det Art Def
+page	"page" N Sg Nom
+.	"." CLB
+# The copy is in the folder inside `lib`. Use tools like Zed. The users like the tool.
+The	"the" Det Art Def
+copy	"copy" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+in	"in" Pr
+the	"the" Det Art Def
+folder	"folder" N Sg Nom
+inside	"inside" Pr
+`	"`" PUNCT
+lib	"lib" ? N Guess
+`	"`" PUNCT
+.	"." CLB
+Use	"use" V TV IV Imprt
+tools	"tool" N Pl Nom
+like	"like" Pr
+Zed	"Zed" N Prop Sg Nom
+.	"." CLB
+The	"the" Det Art Def
+users	"user" N Pl Nom
+like	"like" V TV IV Ind Prs
+the	"the" Det Art Def
+tool	"tool" N Sg Nom
+.	"." CLB
+# The page shows the list with status badges showing the result. Clean the filter if you used the pump since you last cleaned it.
+The	"the" Det Art Def
+page	"page" N Sg Nom
+shows	"show" V TV IV Ind Prs Sg3
+the	"the" Det Art Def
+list	"list" N Sg Nom
+with	"with" Pr
+status	"status" N Sg Nom
+badges	"badge" N Pl Nom
+showing	"show" V TV IV PrsPrc
+the	"the" Det Art Def
+result	"result" N Sg Nom
+.	"." CLB
+Clean	"clean" V TV IV Imprt
+the	"the" Det Art Def
+filter	"filter" N Sg Nom
+if	"if" CS
+you	"you" Pron Pers Sg2 Nom
+used	"use" V TV IV Ind Prt
+the	"the" Det Art Def
+pump	"pump" N Sg Nom
+since	"since" CS
+you	"you" Pron Pers Sg2 Nom
+last	"last" Adv
+cleaned	"clean" V TV IV Ind Prt
+it	"it" Pron Pers Sg3 Neu Acc
+.	"." CLB
+# The same rule applies to page marks and labels. Status changes still need work.
+The	"the" Det Art Def
+same	"same" A
+rule	"rule" N Sg Nom
+applies	"apply" V TV IV Ind Prs Sg3
+to	"to" Pr
+page	"page" N Sg Nom
+marks	"mark" N Pl Nom
+and	"and" CC
+labels	"label" N Pl Nom
+.	"." CLB
+Status	"status" N Sg Nom
+changes	"change" N Pl Nom
+still	"still" Adv
+need	"need" V TV Imprt | "need" V TV Ind Prs
+work	"work" N Sg Nom
+.	"." CLB
+# Reads by name carry a tag. The report shows changes and results.
+Reads	"read" N Pl Nom
+by	"by" Pr
+name	"name" N Sg Nom
+carry	"carry" V TV IV Ind Prs
+a	"a" Det Art Indef Sg
+tag	"tag" N Sg Nom
+.	"." CLB
+The	"the" Det Art Def
+report	"report" N Sg Nom
+shows	"show" V TV IV Ind Prs Sg3
+changes	"change" N Pl Nom
+and	"and" CC
+results	"result" N Pl Nom
+.	"." CLB
+# Set it up. Take the cover off. Put the switch on the panel. Think about how it works.
+Set	"set" V TV IV Imprt
+it	"it" Pron Pers Sg3 Neu Acc
+up	"up" Adv
+.	"." CLB
+Take	"take" V TV IV Imprt
+the	"the" Det Art Def
+cover	"cover" N Sg Nom
+off	"off" Adv
+.	"." CLB
+Put	"put" V TV Imprt
+the	"the" Det Art Def
+switch	"switch" N Sg Nom
+on	"on" Pr
+the	"the" Det Art Def
+panel	"panel" N Sg Nom
+.	"." CLB
+Think	"think" V TV IV Imprt
+about	"about" Pr
+how	"how" Adv Interr
+it	"it" Pron Pers Sg3 Neu Nom
+works	"work" V TV IV Ind Prs Sg3
+.	"." CLB
+# It writes a file as `tool` does. Use it as `a`. Such a list is long.
+It	"it" Pron Pers Sg3 Neu Nom
+writes	"write" V TV IV Ind Prs Sg3
+a	"a" Det Art Indef Sg
+file	"file" N Sg Nom
+as	"as" CS
+`	"`" PUNCT
+tool	"tool" N Sg Nom
+`	"`" PUNCT
+does	"do" V TV IV Ind Prs Sg3
+.	"." CLB
+Use	"use" V TV IV Imprt
+it	"it" Pron Pers Sg3 Neu Acc
+as	"as" Pr
+`	"`" PUNCT
+a	"a" Det Art Indef Sg
+`	"`" PUNCT
+.	"." CLB
+Such	"such" Det Indef
+a	"a" Det Art Indef Sg
+list	"list" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+long	"long" A
+.	"." CLB
