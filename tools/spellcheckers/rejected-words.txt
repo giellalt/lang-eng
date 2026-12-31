@@ -1,0 +1,55 @@
+# Words that the spellers reject, although the analysers have them. Each one is rare in books,
+# and is a likely mistake for a word that is about a thousand times as frequent or more:
+# wether for whether.
+#
+# Leave out words that somebody writes in an ordinary or technical text, such as form or wye.
+ammino
+carful
+cental
+cocain
+continuos
+cristals
+discuses
+downstair
+eery
+funs
+larn
+larned
+larning
+laves
+leest
+loverly
+meany
+pases
+puled
+puling
+quicky
+rased
+rasing
+reding
+seid
+sene
+shart
+sharts
+spirt
+tatus
+teth
+theres
+tings
+tink
+tinking
+tinks
+tody
+upstair
+uts
+wared
+waring
+weer
+wether
+whin
+whish
+whishes
+wile
+withe
+wold
+yers

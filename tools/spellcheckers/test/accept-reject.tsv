@@ -79,6 +79,13 @@ groundwater	yes	yes	yes
 policymakers	yes	yes	yes
 café	yes	yes	yes
 hoodie	yes	yes	yes
+# Rare words that hide common mistakes
+wether	no	no	no
+wold	no	no	no
+theres	no	no	no
+discuses	no	no	no
+wye	yes	yes	yes
+anther	yes	yes	yes
 # Common mistakes
 teh	no	no	no
 recieve	no	no	no

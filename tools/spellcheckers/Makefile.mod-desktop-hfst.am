@@ -201,14 +201,20 @@ $(EN_VARIANTS:%=.generated/words.%.expressions.hfst): \
 		| $(HFST_PROJECT) $(HFST_FLAGS) --project=lower \
 		| $(HFST_REMOVE_EPSILONS) \
 		| $(HFST_MINIMIZE) -o $@
+# Without rare words that hide common mistakes:
+.generated/rejected-words.hfst: rejected-words.txt $(GENDIR)
+	$(AM_V_STR2FST)grep -v "^#" $< | $(HFST_STRINGS2FST) $(HFST_FLAGS) -j \
+		--format=openfst-tropical -o $@
 $(EN_VARIANTS:%=.generated/words.%.lexicon.hfst): \
 .generated/words.%.lexicon.hfst: .generated/words.%.forms.hfst \
 				.generated/words.%.expressions.hfst \
-				.generated/expression-words.allowed.hfst .generated/case-variants.hfst
+				.generated/expression-words.allowed.hfst .generated/case-variants.hfst \
+				.generated/rejected-words.hfst
 	$(AM_V_COMPOSE)$(HFST_COMPOSE) .generated/words.$*.expressions.hfst \
 			.generated/expression-words.allowed.hfst \
 		| $(HFST_SUBTRACT) - .generated/case-variants.hfst \
 		| $(HFST_DISJUNCT) $< - \
+		| $(HFST_SUBTRACT) - .generated/rejected-words.hfst \
 		| $(HFST_REMOVE_EPSILONS) \
 		| $(HFST_MINIMIZE) -o $@
 
