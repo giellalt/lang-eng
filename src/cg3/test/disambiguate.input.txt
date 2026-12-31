@@ -1,0 +1,20 @@
+The pump's running.
+The pump's running speed is 30 rpm.
+The valve's closed.
+The valve's closed position is clear.
+The pump's failed.
+Clean the pump's inlet. The pump's housing is new.
+It's a pump. That's open. There's oil. He's here. It's been open. Its cover is open.
+Let's stop. You'd stop. It'll stop.
+Test the pump. The test is complete. Do not test it.
+OPEN THE DOOR. THE DOOR IS OPEN. THE DOOR OPENS.
+If the light comes on, stop the test and tell the operator.
+To clean the filter, use a dry cloth. Cold air dries the filter.
+Tire wear increases at high speed. Heat causes damage to the seal.
+The pressure lines divide in the wing. The red marks show the limit.
+Make sure that the seal that you installed does not leak.
+Before you start the engine, do the checks. Before the test, drain the tank.
+The parts that you removed are damaged. The damage is caused by heat.
+Let the temperature of the part decrease. Let the fluid flow.
+Turn the switch on the panel. Turn on the light. The light is on.
+More oil is necessary. The pump is more efficient. This causes leaks. This cause is known.

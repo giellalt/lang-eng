@@ -1,0 +1,267 @@
+# The pump's running.
+The	"the" Det Art Def
+pump's	"pump" N Sg Nom Contr Clt/be
+running	"run" V TV IV PrsPrc
+.	"." CLB
+# The pump's running speed is 30 rpm.
+The	"the" Det Art Def
+pump's	"pump" N Sg Gen
+running	"run" V TV IV PrsPrc | "running" A | "running" N Sg Nom
+speed	"speed" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+30	"30" Num Arab
+rpm	"rpm" N Sg Nom
+.	"." CLB
+# The valve's closed.
+The	"the" Det Art Def
+valve's	"valve" N Sg Nom Contr Clt/be
+closed	"close" V TV IV PrfPrc | "closed" A
+.	"." CLB
+# The valve's closed position is clear.
+The	"the" Det Art Def
+valve's	"valve" N Sg Gen
+closed	"close" V TV IV PrfPrc | "closed" A
+position	"position" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+clear	"clear" A
+.	"." CLB
+# The pump's failed.
+The	"the" Det Art Def
+pump's	"pump" N Sg Nom Contr Clt/have
+failed	"fail" V TV IV PrfPrc
+.	"." CLB
+# Clean the pump's inlet. The pump's housing is new.
+Clean	"clean" V TV IV Imprt
+the	"the" Det Art Def
+pump's	"pump" N Sg Gen
+inlet	"inlet" N Sg Nom
+.	"." CLB
+The	"the" Det Art Def
+pump's	"pump" N Sg Gen
+housing	"housing" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+new	"new" A
+.	"." CLB
+# It's a pump. That's open. There's oil. He's here. It's been open. Its cover is open.
+It's	"it" Pron Pers Sg3 Neu Nom Contr Clt/be
+a	"a" Det Art Indef Sg
+pump	"pump" N Sg Nom
+.	"." CLB
+That's	"that" Pron Dem Sg Contr Clt/be
+open	"open" A
+.	"." CLB
+There's	"there" Pron Expl Contr Clt/be
+oil	"oil" N Sg Nom
+.	"." CLB
+He's	"he" Pron Pers Sg3 Msc Nom Contr Clt/be
+here	"here" Adv
+.	"." CLB
+It's	"it" Pron Pers Sg3 Neu Nom Contr Clt/have
+been	"be" V TV IV PrfPrc
+open	"open" A
+.	"." CLB
+Its	"its" Det Poss Sg3 Neu
+cover	"cover" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+open	"open" A
+.	"." CLB
+# Let's stop. You'd stop. It'll stop.
+Let's	"let" V TV Imprt Contr Clt/us
+stop	"stop" V TV IV Inf
+.	"." CLB
+You'd	"you" Pron Pers Sg2 Nom Contr Clt/would
+stop	"stop" V TV IV Inf
+.	"." CLB
+It'll	"it" Pron Pers Sg3 Neu Nom Contr Clt/will
+stop	"stop" V TV IV Inf
+.	"." CLB
+# Test the pump. The test is complete. Do not test it.
+Test	"test" V TV IV Imprt
+the	"the" Det Art Def
+pump	"pump" N Sg Nom
+.	"." CLB
+The	"the" Det Art Def
+test	"test" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+complete	"complete" A
+.	"." CLB
+Do	"do" V Aux Imprt
+not	"not" Adv Neg
+test	"test" V TV IV Inf
+it	"it" Pron Pers Sg3 Neu Acc
+.	"." CLB
+# OPEN THE DOOR. THE DOOR IS OPEN. THE DOOR OPENS.
+OPEN	"open" V TV IV Imprt
+THE	"the" Det Art Def
+DOOR	"door" N Sg Nom
+.	"." CLB
+THE	"the" Det Art Def
+DOOR	"door" N Sg Nom
+IS	"be" V TV IV Ind Prs Sg3
+OPEN	"open" A
+.	"." CLB
+THE	"the" Det Art Def
+DOOR	"door" N Sg Nom
+OPENS	"open" V TV IV Ind Prs Sg3
+.	"." CLB
+# If the light comes on, stop the test and tell the operator.
+If	"if" CS
+the	"the" Det Art Def
+light	"light" N Sg Nom
+comes on	"come on" V TV IV Ind Prs Sg3
+,	"," CLB
+stop	"stop" V TV IV Imprt
+the	"the" Det Art Def
+test	"test" N Sg Nom
+and	"and" CC
+tell	"tell" V TV IV Imprt
+the	"the" Det Art Def
+operator	"operator" N Sg Nom
+.	"." CLB
+# To clean the filter, use a dry cloth. Cold air dries the filter.
+To	"to" IM
+clean	"clean" V TV IV Inf
+the	"the" Det Art Def
+filter	"filter" N Sg Nom
+,	"," CLB
+use	"use" V TV IV Imprt
+a	"a" Det Art Indef Sg
+dry	"dry" A
+cloth	"cloth" N Sg Nom
+.	"." CLB
+Cold	"cold" A
+air	"air" N Sg Nom
+dries	"dry" V TV IV Ind Prs Sg3
+the	"the" Det Art Def
+filter	"filter" N Sg Nom
+.	"." CLB
+# Tire wear increases at high speed. Heat causes damage to the seal.
+Tire	"tire" N Sg Nom
+wear	"wear" N Sg Nom
+increases	"increase" V TV IV Ind Prs Sg3
+at	"at" Pr
+high	"high" A
+speed	"speed" N Sg Nom
+.	"." CLB
+Heat	"heat" N Sg Nom
+causes	"cause" V TV Ind Prs Sg3
+damage	"damage" N Sg Nom
+to	"to" Pr
+the	"the" Det Art Def
+seal	"seal" N Sg Nom
+.	"." CLB
+# The pressure lines divide in the wing. The red marks show the limit.
+The	"the" Det Art Def
+pressure	"pressure" N Sg Nom
+lines	"line" N Pl Nom
+divide	"divide" V TV IV Ind Prs
+in	"in" Pr
+the	"the" Det Art Def
+wing	"wing" N Sg Nom
+.	"." CLB
+The	"the" Det Art Def
+red	"red" A
+marks	"mark" N Pl Nom
+show	"show" V TV IV Ind Prs
+the	"the" Det Art Def
+limit	"limit" N Sg Nom
+.	"." CLB
+# Make sure that the seal that you installed does not leak.
+Make sure	"make sure" V IV Imprt
+that	"that" CS
+the	"the" Det Art Def
+seal	"seal" N Sg Nom
+that	"that" Pron Rel
+you	"you" Pron Pers Sg2 Nom
+installed	"install" V TV Ind Prt
+does	"do" V Aux Ind Prs Sg3
+not	"not" Adv Neg
+leak	"leak" V TV IV Inf
+.	"." CLB
+# Before you start the engine, do the checks. Before the test, drain the tank.
+Before	"before" CS
+you	"you" Pron Pers Sg2 Nom
+start	"start" V TV IV Ind Prs
+the	"the" Det Art Def
+engine	"engine" N Sg Nom
+,	"," CLB
+do	"do" V TV IV Imprt
+the	"the" Det Art Def
+checks	"check" N Pl Nom
+.	"." CLB
+Before	"before" Pr
+the	"the" Det Art Def
+test	"test" N Sg Nom
+,	"," CLB
+drain	"drain" V TV IV Imprt
+the	"the" Det Art Def
+tank	"tank" N Sg Nom
+.	"." CLB
+# The parts that you removed are damaged. The damage is caused by heat.
+The	"the" Det Art Def
+parts	"part" N Pl Nom
+that	"that" Pron Rel
+you	"you" Pron Pers Sg2 Nom
+removed	"remove" V TV Ind Prt
+are	"be" V Aux Ind Prs Pl
+damaged	"damage" V TV IV PrfPrc | "damaged" A
+.	"." CLB
+The	"the" Det Art Def
+damage	"damage" N Sg Nom
+is	"be" V Aux Ind Prs Sg3
+caused	"cause" V TV PrfPrc
+by	"by" Pr
+heat	"heat" N Sg Nom
+.	"." CLB
+# Let the temperature of the part decrease. Let the fluid flow.
+Let	"let" V TV IV Imprt
+the	"the" Det Art Def
+temperature	"temperature" N Sg Nom
+of	"of" Pr
+the	"the" Det Art Def
+part	"part" N Sg Nom
+decrease	"decrease" V TV IV Inf
+.	"." CLB
+Let	"let" V TV IV Imprt
+the	"the" Det Art Def
+fluid	"fluid" N Sg Nom
+flow	"flow" V TV IV Inf
+.	"." CLB
+# Turn the switch on the panel. Turn on the light. The light is on.
+Turn	"turn" V TV IV Imprt
+the	"the" Det Art Def
+switch	"switch" N Sg Nom
+on	"on" Pr
+the	"the" Det Art Def
+panel	"panel" N Sg Nom
+.	"." CLB
+Turn on	"turn on" V TV IV Imprt
+the	"the" Det Art Def
+light	"light" N Sg Nom
+.	"." CLB
+The	"the" Det Art Def
+light	"light" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+on	"on" A
+.	"." CLB
+# More oil is necessary. The pump is more efficient. This causes leaks. This cause is known.
+More	"more" Det Indef
+oil	"oil" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+necessary	"necessary" A
+.	"." CLB
+The	"the" Det Art Def
+pump	"pump" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+more	"more" Adv
+efficient	"efficient" A
+.	"." CLB
+This	"this" Pron Dem Sg
+causes	"cause" V TV Ind Prs Sg3
+leaks	"leak" N Pl Nom
+.	"." CLB
+This	"this" Det Dem Sg
+cause	"cause" N Sg Nom
+is	"be" V Aux Ind Prs Sg3
+known	"know" V TV IV PrfPrc | "known" A
+.	"." CLB

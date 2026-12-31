@@ -2,8 +2,10 @@
 ## Copyright: Sámediggi/Divvun/UiT
 ## Licence: GPL v3+
 
-# Uncomment and list here (space separated) all test scripts that should be run:
-#TESTS=pairs.sh 
+# All test scripts that should be run:
+TESTS=disambiguate.sh
+
+EXTRA_DIST=disambiguate.sh disambiguate.input.txt disambiguate.expected.txt
 
 # List tests that are presently (expected) failures here, ie things that should
 # be fixed *later*, but is not critical at the moment:
