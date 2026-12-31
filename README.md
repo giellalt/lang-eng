@@ -22,7 +22,8 @@ for building morphological analysers, proofing tools
 and dictionaries.
 
 The repository is under the [MIT License](LICENSE). The stems that are generated from Open
-English Wordnet are under the Creative Commons Attribution 4.0 International License.
+English Wordnet are under the Creative Commons Attribution 4.0 International License, and the
+word counts from Google Books under version 3.0 of that licence.
 [NOTICE](NOTICE) has the details, and lists a few other files with their own terms.
 
 What the analyser covers
@@ -81,6 +82,92 @@ From words to digits, both American and international English are accepted: *one
 five* and *one hundred and five*. From digits to words there is one answer, the
 international one. 5/6 is *the fifth of June*, and not *May sixth*.
 
+Spellers
+--------
+
+`./configure --enable-spellers` builds three spellers in `tools/spellcheckers`:
+
+| File | Accepts |
+|------|---------|
+| `en.zhfst` | both spellings |
+| `en-US.zhfst` | *color*, not *colour* |
+| `en-001.zhfst` | *colour*, not *color* |
+
+`--enable-hfst-mobile-speller` also builds `en-mobile.zhfst`, with the same words and
+suggestions as `en`.
+
+The spellers accept known words that are joined with a hyphen (*student-teacher*), but not
+the parts of a common word (*out-side*). They check one word at a time, so they also accept the
+frequent words and the names inside an expression: *vitro* in *in vitro*, *Angeles* in *Los
+Angeles*.
+
+Suggestions are ranked by how common the mistake is and how frequent the word is:
+
+- `strings.default.txt` has the common mistakes: letters that are missing, doubled or
+  exchanged, and patterns such as *-ible* for *-able* and *f* for *ph*. A misspelling can have
+  three of these mistakes. `editdist.default.txt` has the other letters. A misspelling with
+  one of those can have two mistakes.
+- `weights/google-books.tsv` has the counts of the words in books from 2000 on, from
+  [Google Books Ngrams](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html).
+  `en-US` uses the American counts, `en-001` the British ones, and `en` both.
+
+### How good they are
+
+`test/typos.tsv` has 3,922 misspellings with a correction. The error model was tuned on four
+fifths of them. These scores are for the other fifth:
+
+| Speller | Accepted | Correction not in lexicon | Correction is first | In the first five | In the first ten |
+|---------|---------:|--------------------------:|--------------------:|------------------:|-----------------:|
+| `en`     | 221 of 740 | 2 | 79 % | 91 % | 92 % |
+| `en-US`  | 213 of 740 | 19 | 81 % | 89 % | 93 % |
+| `en-001` | 218 of 740 | 2 | 81 % | 91 % | 92 % |
+
+`en` had 57 %, 77 % and 82 % before it had an English error model and word counts.
+
+*Accepted* are misspellings that are other English words, such as *were* for *where*. A speller
+does not see the sentence, so it cannot find those. The percentages are for the pairs that are
+left. A suggestion takes about 6 ms, and `en.zhfst` is 4.3 MB.
+
+Read these numbers with care. Nobody knows where the list comes from. It looks like it was made
+from texts of British school children, so it has more mistakes that sound like the word, and
+fewer slips of the keyboard, than the texts of adults.
+
+`make check` tests the words in `test/accept-reject.tsv` and the suggestions in
+`test/suggestions.tsv`. It also stops if the scores become worse than in `test/scores.json`. To
+see the scores, or to record better ones:
+
+```sh
+cd tools/spellcheckers
+cargo run --release --manifest-path ../../devtools/speller-score/Cargo.toml -- \
+    --typos test/typos.tsv en.zhfst en-US.zhfst en-001.zhfst
+```
+
+`--record test/scores.json` writes the scores, and `--list wrong` lists the pairs that need
+work. It never lists the fifth that is held back.
+
+### Counting the words again
+
+The counts are only for words that the lexicon has. After a change to the lexicon, count again:
+
+```sh
+make -C tools/spellcheckers google-books NGRAMS=/path/to/ngrams
+```
+
+The directory `ngrams` must have the 1-grams of version 20200217: the 14 files of American
+English in `eng-us`, and the 4 files of British English in `eng-gb` (12 GB together):
+
+```sh
+base=https://storage.googleapis.com/books/ngrams/books/20200217
+for i in $(seq -w 0 13); do
+    curl --create-dirs -o ngrams/eng-us/1-000$i-of-00014.gz $base/eng-us/1-000$i-of-00014.gz
+done
+for i in 0 1 2 3; do
+    curl --create-dirs -o ngrams/eng-gb/1-0000$i-of-00004.gz $base/eng-gb/1-0000$i-of-00004.gz
+done
+```
+
+`make missing-words` with the same `NGRAMS` lists the frequent words that the lexicon lacks.
+
 What is not there yet
 ---------------------
 
@@ -89,6 +176,7 @@ These parts build, but have no rules for English:
 - syntactic functions and dependencies, `functions.cg3` and `dependency.cg3` in `src/cg3`
 - hyphenation, `src/fst/syllabification/hyphenation.xfscript`
 - pronunciation, `src/fst/phonetics/txt2ipa.xfscript` and `tools/tts/text2phontext.regex`
+- slips on a phone keyboard: `en-mobile` has the same error model as `en`
 - the grammar checker, `tools/grammarcheckers/grammarchecker.cg3`, which only reports words
   that the speller does not know
 
@@ -249,3 +337,10 @@ The words come from Open English Wordnet. If you use them, cite it as well:
 > John P. McCrae, Alexandre Rademaker, Francis Bond, Ewa Rudnicka and Christiane
   Fellbaum. 2019. *English WordNet 2019 – An Open-Source WordNet for English*. In
   Proceedings of the 10th Global WordNet Conference (GWC 2019), Wrocław.
+
+The word counts in the spellers come from Google Books Ngrams. If you use them, cite it as
+well:
+
+> Jean-Baptiste Michel, Yuan Kui Shen, Aviva Presser Aiden, Adrian Veres, Matthew K. Gray, et
+  al. 2011. *Quantitative Analysis of Culture Using Millions of Digitized Books*. Science 331
+  (6014), pages 176–182.
