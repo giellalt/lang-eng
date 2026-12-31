@@ -103,6 +103,11 @@ the parts of a common word (*out-side*). They check one word at a time, so they 
 frequent words and the names inside an expression: *vitro* in *in vitro*, *Angeles* in *Los
 Angeles*.
 
+`rejected-words.txt` has 50 rare words that the analysers know but the spellers reject, because they
+are more often a mistake: *wether* for *whether*. Obscene words and insults are accepted, but never
+suggested. They have the tag `+Use/SpellNoSugg`, which `offensive.rs` in `devtools/oewn2lexc` gives
+them.
+
 Suggestions are ranked by how common the mistake is and how frequent the word is:
 
 - `strings.default.txt` has the common mistakes: letters that are missing, doubled or
@@ -115,14 +120,14 @@ Suggestions are ranked by how common the mistake is and how frequent the word is
 
 ### How good they are
 
-`test/typos.tsv` has 3,922 misspellings with a correction. The error model was tuned on four
+`test/typos.tsv` has 3,921 misspellings with a correction. The error model was tuned on four
 fifths of them. These scores are for the other fifth:
 
 | Speller | Accepted | Correction not in lexicon | Correction is first | In the first five | In the first ten |
 |---------|---------:|--------------------------:|--------------------:|------------------:|-----------------:|
-| `en`     | 221 of 740 | 2 | 79 % | 91 % | 92 % |
-| `en-US`  | 213 of 740 | 19 | 81 % | 89 % | 93 % |
-| `en-001` | 218 of 740 | 2 | 81 % | 91 % | 92 % |
+| `en`     | 220 of 740 | 2 | 79 % | 90 % | 93 % |
+| `en-US`  | 212 of 740 | 19 | 80 % | 88 % | 92 % |
+| `en-001` | 217 of 740 | 2 | 81 % | 91 % | 92 % |
 
 `en` had 57 %, 77 % and 82 % before it had an English error model and word counts.
 
@@ -133,6 +138,15 @@ left. A suggestion takes about 6 ms, and `en.zhfst` is 4.6 MB.
 Read these numbers with care. Nobody knows where the list comes from. It looks like it was made
 from texts of British school children, so it has more mistakes that sound like the word, and
 fewer slips of the keyboard, than the texts of adults.
+
+These scores need a [divvunspell](https://github.com/divvun/divvunspell) from 8 October 2026 or later. An
+older one does not read the settings in the archive (`config.json`), and puts the correction first
+for about ten in a hundred misspellings fewer. `divvunspell --version` gives the date; 1.0.0-beta.13
+without a date is too old. Take the build `dev-latest` from its releases, or:
+
+```sh
+cargo install --git https://github.com/divvun/divvunspell divvunspell-cli --features accuracy
+```
 
 `make check` tests the words in `test/accept-reject.tsv` and the suggestions in
 `test/suggestions.tsv`. It also stops if the scores become worse than in `test/scores.json`. To
