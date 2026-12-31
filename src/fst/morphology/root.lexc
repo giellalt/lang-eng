@@ -86,12 +86,14 @@ Multichar_Symbols  !!≈ # Definitions for @CODE@
  +Sem/Body       !!= * @CODE@ = Bodypart
  +Sem/Event      !!= * @CODE@ = Event
  +Sem/Feat       !!= * @CODE@ = Feature
+ +Sem/Fem        !!= * @CODE@ = Female name
  +Sem/Food       !!= * @CODE@ = Food
  +Sem/Geom       !!= * @CODE@ = Geometrical object
  +Sem/Group      !!= * @CODE@ = Animal or human group
  +Sem/Hum        !!= * @CODE@ = Human
  +Sem/Ideol      !!= * @CODE@ = Ideology, religion
  +Sem/Lang       !!= * @CODE@ = Language
+ +Sem/Mal        !!= * @CODE@ = Male name
  +Sem/Measr      !!= * @CODE@ = Measure
  +Sem/Money      !!= * @CODE@ = Has to do with money
  +Sem/Obj        !!= * @CODE@ = Object
@@ -102,12 +104,16 @@ Multichar_Symbols  !!≈ # Definitions for @CODE@
  +Sem/Plant      !!= * @CODE@ = Plant
  +Sem/Plc        !!= * @CODE@ = Place
  +Sem/Process    !!= * @CODE@ = Process
+ +Sem/Prod       !!= * @CODE@ = Product
  +Sem/Prod-ling  !!= * @CODE@ = Linguistic product
  +Sem/Rel        !!= * @CODE@ = Relation
  +Sem/State      !!= * @CODE@ = State
  +Sem/Substnc    !!= * @CODE@ = Substance
+ +Sem/Sur        !!= * @CODE@ = Surname
  +Sem/Time       !!= * @CODE@ = Time
+ +Sem/Tool-it    !!= * @CODE@ = Tool used in IT
  +Sem/Txt        !!= * @CODE@ = Text
+ +Sem/Veh        !!= * @CODE@ = Vehicle
 
 !! Derivations are classified under the morphophonetic form of the suffix, the
 !! source and target part-of-speech.
@@ -160,6 +166,7 @@ LEXICON Root
 0   Nouns       ;
 0   ExtraNouns  ;
 0   ProperNouns ;
+0   ExtraProperNouns ;
 0   WordnetNames ;
 0   Verbs       ;
 0   ExtraVerbs  ;

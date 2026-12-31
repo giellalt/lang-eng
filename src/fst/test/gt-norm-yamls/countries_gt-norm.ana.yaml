@@ -1,0 +1,453 @@
+Config:
+  hfst:
+    Gen: ../../generator-gt-norm.hfst
+    Morph: ../../analyser-gt-norm.hfst
+
+Tests:
+
+  Countries:
+    Afghanistan+N+Prop+Sem/Plc+Sg+Nom: Afghanistan
+    Albania+N+Prop+Sem/Plc+Sg+Nom: Albania
+    Algeria+N+Prop+Sem/Plc+Sg+Nom: Algeria
+    Andorra+N+Prop+Sem/Plc+Sg+Nom: Andorra
+    Angola+N+Prop+Sem/Plc+Sg+Nom: Angola
+    Antigua and Barbuda+N+Prop+Sem/Plc+Sg+Nom: Antigua and Barbuda
+    Argentina+N+Prop+Sem/Plc+Sg+Nom: Argentina
+    Armenia+N+Prop+Sem/Plc+Sg+Nom: Armenia
+    Australia+N+Prop+Sem/Plc+Sg+Nom: Australia
+    Austria+N+Prop+Sem/Plc+Sg+Nom: Austria
+    Azerbaijan+N+Prop+Sem/Plc+Sg+Nom: Azerbaijan
+    Bahamas+N+Prop+Sem/Plc+Sg+Nom: Bahamas
+    Bahrain+N+Prop+Sem/Plc+Sg+Nom: Bahrain
+    Bangladesh+N+Prop+Sem/Plc+Sg+Nom: Bangladesh
+    Barbados+N+Prop+Sem/Plc+Sg+Nom: Barbados
+    Belarus+N+Prop+Sem/Plc+Sg+Nom: Belarus
+    Belgium+N+Prop+Sem/Plc+Sg+Nom: Belgium
+    Belize+N+Prop+Sem/Plc+Sg+Nom: Belize
+    Benin+N+Prop+Sem/Plc+Sg+Nom: Benin
+    Bhutan+N+Prop+Sem/Plc+Sg+Nom: Bhutan
+    Bolivia+N+Prop+Sem/Plc+Sg+Nom: Bolivia
+    Bosnia+N+Prop+Sem/Plc+Sg+Nom: Bosnia
+    Bosnia and Herzegovina+N+Prop+Sem/Plc+Sg+Nom: Bosnia and Herzegovina
+    Botswana+N+Prop+Sem/Plc+Sg+Nom: Botswana
+    Brazil+N+Prop+Sem/Plc+Sg+Nom: Brazil
+    Brunei+N+Prop+Sem/Plc+Sg+Nom: Brunei
+    Bulgaria+N+Prop+Sem/Plc+Sg+Nom: Bulgaria
+    Burkina Faso+N+Prop+Sem/Plc+Sg+Nom: Burkina Faso
+    Burma+N+Prop+Sem/Plc+Sg+Nom: Burma
+    Burundi+N+Prop+Sem/Plc+Sg+Nom: Burundi
+    Cabo Verde+N+Prop+Sem/Plc+Sg+Nom: Cabo Verde
+    Cambodia+N+Prop+Sem/Plc+Sg+Nom: Cambodia
+    Cameroon+N+Prop+Sem/Plc+Sg+Nom: Cameroon
+    Canada+N+Prop+Sem/Plc+Sg+Nom: Canada
+    Cape Verde+N+Prop+Sem/Plc+Sg+Nom: Cape Verde
+    Central African Republic+N+Prop+Sem/Plc+Sg+Nom: Central African Republic
+    Chad+N+Prop+Sem/Lang+Sg+Nom: Chad
+    Chile+N+Prop+Sem/Plc+Sg+Nom: Chile
+    China+N+Prop+Sem/Plc+Sg+Nom: China
+    Colombia+N+Prop+Sem/Plc+Sg+Nom: Colombia
+    Comoros+N+Prop+Sem/Plc+Sg+Nom: Comoros
+    Congo+N+Prop+Sem/Plc+Sg+Nom: Congo
+    Congo-Brazzaville+N+Prop+Sem/Plc+Sg+Nom: Congo-Brazzaville
+    Congo-Kinshasa+N+Prop+Sem/Plc+Sg+Nom: Congo-Kinshasa
+    Costa Rica+N+Prop+Sem/Plc+Sg+Nom: Costa Rica
+    Cote d'Ivoire+N+Prop+Sem/Plc+Sg+Nom: Cote d'Ivoire
+    Croatia+N+Prop+Sem/Plc+Sg+Nom: Croatia
+    Cuba+N+Prop+Sem/Plc+Sg+Nom: Cuba
+    Cyprus+N+Prop+Sem/Plc+Sg+Nom: Cyprus
+    Czech Republic+N+Prop+Sem/Plc+Sg+Nom: Czech Republic
+    Czechia+N+Prop+Sem/Plc+Sg+Nom: Czechia
+    Côte d'Ivoire+N+Prop+Sem/Plc+Sg+Nom: Côte d'Ivoire
+    Democratic Republic of the Congo+N+Prop+Sem/Plc+Sg+Nom: Democratic Republic of the Congo
+    Denmark+N+Prop+Sem/Plc+Sg+Nom: Denmark
+    Djibouti+N+Prop+Sem/Plc+Sg+Nom: Djibouti
+    Dominica+N+Prop+Sem/Plc+Sg+Nom: Dominica
+    Dominican Republic+N+Prop+Sem/Plc+Sg+Nom: Dominican Republic
+    East Timor+N+Prop+Sem/Plc+Sg+Nom: East Timor
+    Ecuador+N+Prop+Sem/Plc+Sg+Nom: Ecuador
+    Egypt+N+Prop+Sem/Plc+Sg+Nom: Egypt
+    El Salvador+N+Prop+Sem/Plc+Sg+Nom: El Salvador
+    Equatorial Guinea+N+Prop+Sem/Plc+Sg+Nom: Equatorial Guinea
+    Eritrea+N+Prop+Sem/Plc+Sg+Nom: Eritrea
+    Estonia+N+Prop+Sem/Plc+Sg+Nom: Estonia
+    Eswatini+N+Prop+Sem/Plc+Sg+Nom: Eswatini
+    Ethiopia+N+Prop+Sem/Plc+Sg+Nom: Ethiopia
+    Fiji+N+Prop+Sem/Plc+Sg+Nom: Fiji
+    Finland+N+Prop+Sem/Plc+Sg+Nom: Finland
+    France+N+Prop+Sem/Plc+Sg+Nom: France
+    Gabon+N+Prop+Sem/Plc+Sg+Nom: Gabon
+    Gambia+N+Prop+Sem/Plc+Sg+Nom: Gambia
+    Georgia+N+Prop+Sem/Plc+Sg+Nom: Georgia
+    Germany+N+Prop+Sem/Plc+Sg+Nom: Germany
+    Ghana+N+Prop+Sem/Plc+Sg+Nom: Ghana
+    Greece+N+Prop+Sem/Plc+Sg+Nom: Greece
+    Grenada+N+Prop+Sem/Plc+Sg+Nom: Grenada
+    Guatemala+N+Prop+Sem/Plc+Sg+Nom: Guatemala
+    Guinea+N+Prop+Sem/Plc+Sg+Nom: Guinea
+    Guinea-Bissau+N+Prop+Sem/Plc+Sg+Nom: Guinea-Bissau
+    Guyana+N+Prop+Sem/Plc+Sg+Nom: Guyana
+    Haiti+N+Prop+Sem/Plc+Sg+Nom: Haiti
+    Herzegovina+N+Prop+Sem/Plc+Sg+Nom: Herzegovina
+    Honduras+N+Prop+Sem/Plc+Sg+Nom: Honduras
+    Hungary+N+Prop+Sem/Plc+Sg+Nom: Hungary
+    Iceland+N+Prop+Sem/Plc+Sg+Nom: Iceland
+    India+N+Prop+Sem/Plc+Sg+Nom: India
+    Indonesia+N+Prop+Sem/Plc+Sg+Nom: Indonesia
+    Iran+N+Prop+Sem/Plc+Sg+Nom: Iran
+    Iraq+N+Prop+Sem/Plc+Sg+Nom: Iraq
+    Ireland+N+Prop+Sem/Plc+Sg+Nom: Ireland
+    Israel+N+Prop+Sem/Plc+Sg+Nom: Israel
+    Italy+N+Prop+Sem/Plc+Sg+Nom: Italy
+    Ivory Coast+N+Prop+Sem/Plc+Sg+Nom: Ivory Coast
+    Jamaica+N+Prop+Sem/Plc+Sg+Nom: Jamaica
+    Japan+N+Prop+Sem/Plc+Sg+Nom: Japan
+    Jordan+N+Prop+Sem/Plc+Sg+Nom: Jordan
+    Kazakhstan+N+Prop+Sem/Plc+Sg+Nom: Kazakhstan
+    Kenya+N+Prop+Sem/Plc+Sg+Nom: Kenya
+    Kiribati+N+Prop+Sem/Plc+Sg+Nom: Kiribati
+    Kosovo+N+Prop+Sem/Plc+Sg+Nom: Kosovo
+    Kuwait+N+Prop+Sem/Plc+Sg+Nom: Kuwait
+    Kyrgyzstan+N+Prop+Sem/Plc+Sg+Nom: Kyrgyzstan
+    Laos+N+Prop+Sem/Plc+Sg+Nom: Laos
+    Latvia+N+Prop+Sem/Plc+Sg+Nom: Latvia
+    Lebanon+N+Prop+Sem/Plc+Sg+Nom: Lebanon
+    Lesotho+N+Prop+Sem/Plc+Sg+Nom: Lesotho
+    Liberia+N+Prop+Sem/Plc+Sg+Nom: Liberia
+    Libya+N+Prop+Sem/Plc+Sg+Nom: Libya
+    Liechtenstein+N+Prop+Sem/Plc+Sg+Nom: Liechtenstein
+    Lithuania+N+Prop+Sem/Plc+Sg+Nom: Lithuania
+    Luxembourg+N+Prop+Sem/Plc+Sg+Nom: Luxembourg
+    Macedonia+N+Prop+Sem/Plc+Sg+Nom: Macedonia
+    Madagascar+N+Prop+Sem/Plc+Sg+Nom: Madagascar
+    Malawi+N+Prop+Sem/Plc+Sg+Nom: Malawi
+    Malaysia+N+Prop+Sem/Plc+Sg+Nom: Malaysia
+    Maldives+N+Prop+Sem/Plc+Sg+Nom: Maldives
+    Mali+N+Prop+Sem/Plc+Sg+Nom: Mali
+    Malta+N+Prop+Sem/Plc+Sg+Nom: Malta
+    Marshall Islands+N+Prop+Sem/Plc+Sg+Nom: Marshall Islands
+    Mauritania+N+Prop+Sem/Plc+Sg+Nom: Mauritania
+    Mauritius+N+Prop+Sem/Plc+Sg+Nom: Mauritius
+    Mexico+N+Prop+Sem/Plc+Sg+Nom: Mexico
+    Micronesia+N+Prop+Sem/Plc+Sg+Nom: Micronesia
+    Moldova+N+Prop+Sem/Plc+Sg+Nom: Moldova
+    Monaco+N+Prop+Sem/Plc+Sg+Nom: Monaco
+    Mongolia+N+Prop+Sem/Plc+Sg+Nom: Mongolia
+    Montenegro+N+Prop+Sem/Plc+Sg+Nom: Montenegro
+    Morocco+N+Prop+Sem/Plc+Sg+Nom: Morocco
+    Mozambique+N+Prop+Sem/Plc+Sg+Nom: Mozambique
+    Myanmar+N+Prop+Sem/Plc+Sg+Nom: Myanmar
+    Namibia+N+Prop+Sem/Plc+Sg+Nom: Namibia
+    Nauru+N+Prop+Sem/Plc+Sg+Nom: Nauru
+    Nepal+N+Prop+Sem/Plc+Sg+Nom: Nepal
+    Netherlands+N+Prop+Sem/Plc+Sg+Nom: Netherlands
+    New Zealand+N+Prop+Sem/Plc+Sg+Nom: New Zealand
+    Nicaragua+N+Prop+Sem/Plc+Sg+Nom: Nicaragua
+    Niger+N+Prop+Sem/Plc+Sg+Nom: Niger
+    Nigeria+N+Prop+Sem/Plc+Sg+Nom: Nigeria
+    North Korea+N+Prop+Sem/Plc+Sg+Nom: North Korea
+    North Macedonia+N+Prop+Sem/Plc+Sg+Nom: North Macedonia
+    Norway+N+Prop+Sem/Plc+Sg+Nom: Norway
+    Oman+N+Prop+Sem/Plc+Sg+Nom: Oman
+    Pakistan+N+Prop+Sem/Plc+Sg+Nom: Pakistan
+    Palau+N+Prop+Sem/Plc+Sg+Nom: Palau
+    Palestine+N+Prop+Sem/Plc+Sg+Nom: Palestine
+    Panama+N+Prop+Sem/Plc+Sg+Nom: Panama
+    Papua New Guinea+N+Prop+Sem/Plc+Sg+Nom: Papua New Guinea
+    Paraguay+N+Prop+Sem/Plc+Sg+Nom: Paraguay
+    Peru+N+Prop+Sem/Plc+Sg+Nom: Peru
+    Philippines+N+Prop+Sem/Plc+Sg+Nom: Philippines
+    Poland+N+Prop+Sem/Plc+Sg+Nom: Poland
+    Portugal+N+Prop+Sem/Plc+Sg+Nom: Portugal
+    Qatar+N+Prop+Sem/Plc+Sg+Nom: Qatar
+    Republic of the Congo+N+Prop+Sem/Plc+Sg+Nom: Republic of the Congo
+    Romania+N+Prop+Sem/Plc+Sg+Nom: Romania
+    Russia+N+Prop+Sem/Plc+Sg+Nom: Russia
+    Russian Federation+N+Prop+Sem/Plc+Sg+Nom: Russian Federation
+    Rwanda+N+Prop+Sem/Plc+Sg+Nom: Rwanda
+    Saint Kitts and Nevis+N+Prop+Sem/Plc+Sg+Nom: Saint Kitts and Nevis
+    Saint Lucia+N+Prop+Sem/Plc+Sg+Nom: Saint Lucia
+    Saint Vincent and the Grenadines+N+Prop+Sem/Plc+Sg+Nom: Saint Vincent and the Grenadines
+    Samoa+N+Prop+Sem/Plc+Sg+Nom: Samoa
+    San Marino+N+Prop+Sem/Plc+Sg+Nom: San Marino
+    Sao Tome and Principe+N+Prop+Sem/Plc+Sg+Nom: Sao Tome and Principe
+    Saudi Arabia+N+Prop+Sem/Plc+Sg+Nom: Saudi Arabia
+    Senegal+N+Prop+Sem/Plc+Sg+Nom: Senegal
+    Serbia+N+Prop+Sem/Plc+Sg+Nom: Serbia
+    Seychelles+N+Prop+Sem/Plc+Sg+Nom: Seychelles
+    Sierra Leone+N+Prop+Sem/Plc+Sg+Nom: Sierra Leone
+    Singapore+N+Prop+Sem/Plc+Sg+Nom: Singapore
+    Slovakia+N+Prop+Sem/Plc+Sg+Nom: Slovakia
+    Slovenia+N+Prop+Sem/Plc+Sg+Nom: Slovenia
+    Solomon Islands+N+Prop+Sem/Plc+Sg+Nom: Solomon Islands
+    Somalia+N+Prop+Sem/Plc+Sg+Nom: Somalia
+    Somaliland+N+Prop+Sem/Plc+Sg+Nom: Somaliland
+    South Africa+N+Prop+Sem/Plc+Sg+Nom: South Africa
+    South Korea+N+Prop+Sem/Plc+Sg+Nom: South Korea
+    South Sudan+N+Prop+Sem/Plc+Sg+Nom: South Sudan
+    Spain+N+Prop+Sem/Plc+Sg+Nom: Spain
+    Sri Lanka+N+Prop+Sem/Plc+Sg+Nom: Sri Lanka
+    Sudan+N+Prop+Sem/Plc+Sg+Nom: Sudan
+    Suriname+N+Prop+Sem/Plc+Sg+Nom: Suriname
+    Swaziland+N+Prop+Sem/Plc+Sg+Nom: Swaziland
+    Sweden+N+Prop+Sem/Plc+Sg+Nom: Sweden
+    Switzerland+N+Prop+Sem/Plc+Sg+Nom: Switzerland
+    Syria+N+Prop+Sem/Plc+Sg+Nom: Syria
+    São Tomé and Príncipe+N+Prop+Sem/Plc+Sg+Nom: São Tomé and Príncipe
+    Taiwan+N+Prop+Sem/Plc+Sg+Nom: Taiwan
+    Tajikistan+N+Prop+Sem/Plc+Sg+Nom: Tajikistan
+    Tanzania+N+Prop+Sem/Plc+Sg+Nom: Tanzania
+    Thailand+N+Prop+Sem/Plc+Sg+Nom: Thailand
+    Timor-Leste+N+Prop+Sem/Plc+Sg+Nom: Timor-Leste
+    Togo+N+Prop+Sem/Plc+Sg+Nom: Togo
+    Tonga+N+Prop+Sem/Lang+Sg+Nom: Tonga
+    Trinidad and Tobago+N+Prop+Sem/Plc+Sg+Nom: Trinidad and Tobago
+    Tunisia+N+Prop+Sem/Plc+Sg+Nom: Tunisia
+    Turkey+N+Prop+Sem/Plc+Sg+Nom: Turkey
+    Turkiye+N+Prop+Sem/Plc+Sg+Nom: Turkiye
+    Turkmenistan+N+Prop+Sem/Plc+Sg+Nom: Turkmenistan
+    Tuvalu+N+Prop+Sem/Plc+Sg+Nom: Tuvalu
+    Türkiye+N+Prop+Sem/Plc+Sg+Nom: Türkiye
+    Uganda+N+Prop+Sem/Plc+Sg+Nom: Uganda
+    Ukraine+N+Prop+Sem/Plc+Sg+Nom: Ukraine
+    United Arab Emirates+N+Prop+Sem/Plc+Sg+Nom: United Arab Emirates
+    United Kingdom+N+Prop+Sem/Plc+Sg+Nom: United Kingdom
+    United States+N+Prop+Sem/Org+Sg+Nom: United States
+    United States of America+N+Prop+Sem/Plc+Sg+Nom: United States of America
+    Uruguay+N+Prop+Sem/Plc+Sg+Nom: Uruguay
+    Uzbekistan+N+Prop+Sem/Plc+Sg+Nom: Uzbekistan
+    Vanuatu+N+Prop+Sem/Plc+Sg+Nom: Vanuatu
+    Vatican City+N+Prop+Sem/Plc+Sg+Nom: Vatican City
+    Venezuela+N+Prop+Sem/Plc+Sg+Nom: Venezuela
+    Viet Nam+N+Prop+Sem/Plc+Sg+Nom: Viet Nam
+    Vietnam+N+Prop+Sem/Plc+Sg+Nom: Vietnam
+    Yemen+N+Prop+Sem/Plc+Sg+Nom: Yemen
+    Zambia+N+Prop+Sem/Plc+Sg+Nom: Zambia
+    Zimbabwe+N+Prop+Sem/Plc+Sg+Nom: Zimbabwe
+
+  Capitals and seats of government:
+    Abidjan+N+Prop+Sem/Plc+Sg+Nom: Abidjan
+    Abu Dhabi+N+Prop+Sem/Plc+Sg+Nom: Abu Dhabi
+    Abuja+N+Prop+Sem/Plc+Sg+Nom: Abuja
+    Accra+N+Prop+Sem/Plc+Sg+Nom: Accra
+    Addis Ababa+N+Prop+Sem/Plc+Sg+Nom: Addis Ababa
+    Algiers+N+Prop+Sem/Plc+Sg+Nom: Algiers
+    Amman+N+Prop+Sem/Plc+Sg+Nom: Amman
+    Amsterdam+N+Prop+Sem/Plc+Sg+Nom: Amsterdam
+    Andorra la Vella+N+Prop+Sem/Plc+Sg+Nom: Andorra la Vella
+    Ankara+N+Prop+Sem/Plc+Sg+Nom: Ankara
+    Antananarivo+N+Prop+Sem/Plc+Sg+Nom: Antananarivo
+    Apia+N+Prop+Sem/Plc+Sg+Nom: Apia
+    Ashgabat+N+Prop+Sem/Plc+Sg+Nom: Ashgabat
+    Asmara+N+Prop+Sem/Plc+Sg+Nom: Asmara
+    Astana+N+Prop+Sem/Plc+Sg+Nom: Astana
+    Asuncion+N+Prop+Sem/Plc+Sg+Nom: Asuncion
+    Asunción+N+Prop+Sem/Plc+Sg+Nom: Asunción
+    Athens+N+Prop+Sem/Plc+Sg+Nom: Athens
+    Baghdad+N+Prop+Sem/Plc+Sg+Nom: Baghdad
+    Baku+N+Prop+Sem/Plc+Sg+Nom: Baku
+    Bamako+N+Prop+Sem/Plc+Sg+Nom: Bamako
+    Bandar Seri Begawan+N+Prop+Sem/Plc+Sg+Nom: Bandar Seri Begawan
+    Bangkok+N+Prop+Sem/Plc+Sg+Nom: Bangkok
+    Bangui+N+Prop+Sem/Plc+Sg+Nom: Bangui
+    Banjul+N+Prop+Sem/Plc+Sg+Nom: Banjul
+    Basseterre+N+Prop+Sem/Plc+Sg+Nom: Basseterre
+    Beijing+N+Prop+Sem/Plc+Sg+Nom: Beijing
+    Beirut+N+Prop+Sem/Plc+Sg+Nom: Beirut
+    Belgrade+N+Prop+Sem/Plc+Sg+Nom: Belgrade
+    Belmopan+N+Prop+Sem/Plc+Sg+Nom: Belmopan
+    Berlin+N+Prop+Sem/Plc+Sg+Nom: Berlin
+    Bern+N+Prop+Sem/Plc+Sg+Nom: Bern
+    Berne+N+Prop+Sem/Plc+Sg+Nom: Berne
+    Bishkek+N+Prop+Sem/Plc+Sg+Nom: Bishkek
+    Bissau+N+Prop+Sem/Plc+Sg+Nom: Bissau
+    Bloemfontein+N+Prop+Sem/Plc+Sg+Nom: Bloemfontein
+    Bogota+N+Prop+Sem/Plc+Sg+Nom: Bogota
+    Bogotá+N+Prop+Sem/Plc+Sg+Nom: Bogotá
+    Brasilia+N+Prop+Sem/Plc+Sg+Nom: Brasilia
+    Brasília+N+Prop+Sem/Plc+Sg+Nom: Brasília
+    Bratislava+N+Prop+Sem/Plc+Sg+Nom: Bratislava
+    Brazzaville+N+Prop+Sem/Plc+Sg+Nom: Brazzaville
+    Bridgetown+N+Prop+Sem/Plc+Sg+Nom: Bridgetown
+    Brussels+N+Prop+Sem/Plc+Sg+Nom: Brussels
+    Bucharest+N+Prop+Sem/Plc+Sg+Nom: Bucharest
+    Budapest+N+Prop+Sem/Plc+Sg+Nom: Budapest
+    Buenos Aires+N+Prop+Sem/Plc+Sg+Nom: Buenos Aires
+    Bujumbura+N+Prop+Sem/Plc+Sg+Nom: Bujumbura
+    Cairo+N+Prop+Sem/Plc+Sg+Nom: Cairo
+    Canberra+N+Prop+Sem/Plc+Sg+Nom: Canberra
+    Cape Town+N+Prop+Sem/Plc+Sg+Nom: Cape Town
+    Caracas+N+Prop+Sem/Plc+Sg+Nom: Caracas
+    Castries+N+Prop+Sem/Plc+Sg+Nom: Castries
+    Chisinau+N+Prop+Sem/Plc+Sg+Nom: Chisinau
+    Chișinău+N+Prop+Sem/Plc+Sg+Nom: Chișinău
+    Colombo+N+Prop+Sem/Plc+Sg+Nom: Colombo
+    Conakry+N+Prop+Sem/Plc+Sg+Nom: Conakry
+    Copenhagen+N+Prop+Sem/Plc+Sg+Nom: Copenhagen
+    Cotonou+N+Prop+Sem/Plc+Sg+Nom: Cotonou
+    Dakar+N+Prop+Sem/Plc+Sg+Nom: Dakar
+    Damascus+N+Prop+Sem/Plc+Sg+Nom: Damascus
+    Dar es Salaam+N+Prop+Sem/Plc+Sg+Nom: Dar es Salaam
+    Delhi+N+Prop+Sem/Plc+Sg+Nom: Delhi
+    Dhaka+N+Prop+Sem/Plc+Sg+Nom: Dhaka
+    Dili+N+Prop+Sem/Plc+Sg+Nom: Dili
+    Djibouti City+N+Prop+Sem/Plc+Sg+Nom: Djibouti City
+    Dodoma+N+Prop+Sem/Plc+Sg+Nom: Dodoma
+    Doha+N+Prop+Sem/Plc+Sg+Nom: Doha
+    Dublin+N+Prop+Sem/Plc+Sg+Nom: Dublin
+    Dushanbe+N+Prop+Sem/Plc+Sg+Nom: Dushanbe
+    Freetown+N+Prop+Sem/Plc+Sg+Nom: Freetown
+    Funafuti+N+Prop+Sem/Plc+Sg+Nom: Funafuti
+    Gaborone+N+Prop+Sem/Plc+Sg+Nom: Gaborone
+    Georgetown+N+Prop+Sem/Plc+Sg+Nom: Georgetown
+    Gitega+N+Prop+Sem/Plc+Sg+Nom: Gitega
+    Guatemala City+N+Prop+Sem/Plc+Sg+Nom: Guatemala City
+    Hanoi+N+Prop+Sem/Plc+Sg+Nom: Hanoi
+    Harare+N+Prop+Sem/Plc+Sg+Nom: Harare
+    Havana+N+Prop+Sem/Plc+Sg+Nom: Havana
+    Helsinki+N+Prop+Sem/Plc+Sg+Nom: Helsinki
+    Honiara+N+Prop+Sem/Plc+Sg+Nom: Honiara
+    Islamabad+N+Prop+Sem/Plc+Sg+Nom: Islamabad
+    Jakarta+N+Prop+Sem/Plc+Sg+Nom: Jakarta
+    Jerusalem+N+Prop+Sem/Plc+Sg+Nom: Jerusalem
+    Juba+N+Prop+Sem/Plc+Sg+Nom: Juba
+    Kabul+N+Prop+Sem/Plc+Sg+Nom: Kabul
+    Kampala+N+Prop+Sem/Plc+Sg+Nom: Kampala
+    Kathmandu+N+Prop+Sem/Plc+Sg+Nom: Kathmandu
+    Katmandu+N+Prop+Sem/Plc+Sg+Nom: Katmandu
+    Khartoum+N+Prop+Sem/Plc+Sg+Nom: Khartoum
+    Kiev+N+Prop+Sem/Plc+Sg+Nom: Kiev
+    Kigali+N+Prop+Sem/Plc+Sg+Nom: Kigali
+    Kingston+N+Prop+Sem/Plc+Sg+Nom: Kingston
+    Kingstown+N+Prop+Sem/Plc+Sg+Nom: Kingstown
+    Kinshasa+N+Prop+Sem/Plc+Sg+Nom: Kinshasa
+    Kuala Lumpur+N+Prop+Sem/Plc+Sg+Nom: Kuala Lumpur
+    Kuwait City+N+Prop+Sem/Plc+Sg+Nom: Kuwait City
+    Kyiv+N+Prop+Sem/Plc+Sg+Nom: Kyiv
+    La Paz+N+Prop+Sem/Plc+Sg+Nom: La Paz
+    Libreville+N+Prop+Sem/Plc+Sg+Nom: Libreville
+    Lilongwe+N+Prop+Sem/Plc+Sg+Nom: Lilongwe
+    Lima+N+Prop+Sem/Plc+Sg+Nom: Lima
+    Lisbon+N+Prop+Sem/Plc+Sg+Nom: Lisbon
+    Ljubljana+N+Prop+Sem/Plc+Sg+Nom: Ljubljana
+    Lobamba+N+Prop+Sem/Plc+Sg+Nom: Lobamba
+    Lome+N+Prop+Sem/Plc+Sg+Nom: Lome
+    Lomé+N+Prop+Sem/Plc+Sg+Nom: Lomé
+    London+N+Prop+Sem/Plc+Sg+Nom: London
+    Luanda+N+Prop+Sem/Plc+Sg+Nom: Luanda
+    Lusaka+N+Prop+Sem/Plc+Sg+Nom: Lusaka
+    Luxembourg City+N+Prop+Sem/Plc+Sg+Nom: Luxembourg City
+    Madrid+N+Prop+Sem/Plc+Sg+Nom: Madrid
+    Majuro+N+Prop+Sem/Plc+Sg+Nom: Majuro
+    Malabo+N+Prop+Sem/Plc+Sg+Nom: Malabo
+    Male+N+Prop+Sem/Plc+Sg+Nom: Male
+    Malé+N+Prop+Sem/Plc+Sg+Nom: Malé
+    Managua+N+Prop+Sem/Plc+Sg+Nom: Managua
+    Manama+N+Prop+Sem/Plc+Sg+Nom: Manama
+    Manila+N+Prop+Sem/Plc+Sg+Nom: Manila
+    Maputo+N+Prop+Sem/Plc+Sg+Nom: Maputo
+    Maseru+N+Prop+Sem/Plc+Sg+Nom: Maseru
+    Mbabane+N+Prop+Sem/Plc+Sg+Nom: Mbabane
+    Melekeok+N+Prop+Sem/Plc+Sg+Nom: Melekeok
+    Mexico City+N+Prop+Sem/Plc+Sg+Nom: Mexico City
+    Minsk+N+Prop+Sem/Plc+Sg+Nom: Minsk
+    Mogadishu+N+Prop+Sem/Plc+Sg+Nom: Mogadishu
+    Monrovia+N+Prop+Sem/Plc+Sg+Nom: Monrovia
+    Montevideo+N+Prop+Sem/Plc+Sg+Nom: Montevideo
+    Moroni+N+Prop+Sem/Plc+Sg+Nom: Moroni
+    Moscow+N+Prop+Sem/Plc+Sg+Nom: Moscow
+    Muscat+N+Prop+Sem/Plc+Sg+Nom: Muscat
+    N'Djamena+N+Prop+Sem/Plc+Sg+Nom: N'Djamena
+    Nairobi+N+Prop+Sem/Plc+Sg+Nom: Nairobi
+    Nassau+N+Prop+Sem/Plc+Sg+Nom: Nassau
+    Naypyidaw+N+Prop+Sem/Plc+Sg+Nom: Naypyidaw
+    New Delhi+N+Prop+Sem/Plc+Sg+Nom: New Delhi
+    Ngerulmud+N+Prop+Sem/Plc+Sg+Nom: Ngerulmud
+    Niamey+N+Prop+Sem/Plc+Sg+Nom: Niamey
+    Nicosia+N+Prop+Sem/Plc+Sg+Nom: Nicosia
+    Nouakchott+N+Prop+Sem/Plc+Sg+Nom: Nouakchott
+    Nuku'alofa+N+Prop+Sem/Plc+Sg+Nom: Nuku'alofa
+    Nur-Sultan+N+Prop+Sem/Plc+Sg+Nom: Nur-Sultan
+    Nusantara+N+Prop+Sem/Plc+Sg+Nom: Nusantara
+    Oslo+N+Prop+Sem/Plc+Sg+Nom: Oslo
+    Ottawa+N+Prop+Sem/Plc+Sg+Nom: Ottawa
+    Ouagadougou+N+Prop+Sem/Plc+Sg+Nom: Ouagadougou
+    Palikir+N+Prop+Sem/Plc+Sg+Nom: Palikir
+    Panama City+N+Prop+Sem/Plc+Sg+Nom: Panama City
+    Paramaribo+N+Prop+Sem/Plc+Sg+Nom: Paramaribo
+    Paris+N+Prop+Sem/Plc+Sg+Nom: Paris
+    Phnom Penh+N+Prop+Sem/Plc+Sg+Nom: Phnom Penh
+    Podgorica+N+Prop+Sem/Plc+Sg+Nom: Podgorica
+    Port Louis+N+Prop+Sem/Plc+Sg+Nom: Port Louis
+    Port Moresby+N+Prop+Sem/Plc+Sg+Nom: Port Moresby
+    Port Vila+N+Prop+Sem/Plc+Sg+Nom: Port Vila
+    Port of Spain+N+Prop+Sem/Plc+Sg+Nom: Port of Spain
+    Port-au-Prince+N+Prop+Sem/Plc+Sg+Nom: Port-au-Prince
+    Porto-Novo+N+Prop+Sem/Plc+Sg+Nom: Porto-Novo
+    Prague+N+Prop+Sem/Plc+Sg+Nom: Prague
+    Praia+N+Prop+Sem/Plc+Sg+Nom: Praia
+    Pretoria+N+Prop+Sem/Plc+Sg+Nom: Pretoria
+    Pristina+N+Prop+Sem/Plc+Sg+Nom: Pristina
+    Putrajaya+N+Prop+Sem/Plc+Sg+Nom: Putrajaya
+    Pyongyang+N+Prop+Sem/Plc+Sg+Nom: Pyongyang
+    Quito+N+Prop+Sem/Plc+Sg+Nom: Quito
+    Rabat+N+Prop+Sem/Plc+Sg+Nom: Rabat
+    Ramallah+N+Prop+Sem/Plc+Sg+Nom: Ramallah
+    Rangoon+N+Prop+Sem/Plc+Sg+Nom: Rangoon
+    Reykjavik+N+Prop+Sem/Plc+Sg+Nom: Reykjavik
+    Reykjavík+N+Prop+Sem/Plc+Sg+Nom: Reykjavík
+    Riga+N+Prop+Sem/Plc+Sg+Nom: Riga
+    Riyadh+N+Prop+Sem/Plc+Sg+Nom: Riyadh
+    Rome+N+Prop+Sem/Plc+Sg+Nom: Rome
+    Roseau+N+Prop+Sem/Plc+Sg+Nom: Roseau
+    San Jose+N+Prop+Sem/Plc+Sg+Nom: San Jose
+    San José+N+Prop+Sem/Plc+Sg+Nom: San José
+    San Salvador+N+Prop+Sem/Plc+Sg+Nom: San Salvador
+    Sana'a+N+Prop+Sem/Plc+Sg+Nom: Sana'a
+    Sanaa+N+Prop+Sem/Plc+Sg+Nom: Sanaa
+    Santiago+N+Prop+Sem/Plc+Sg+Nom: Santiago
+    Santo Domingo+N+Prop+Sem/Plc+Sg+Nom: Santo Domingo
+    Sarajevo+N+Prop+Sem/Plc+Sg+Nom: Sarajevo
+    Seoul+N+Prop+Sem/Plc+Sg+Nom: Seoul
+    Singapore+N+Prop+Sem/Plc+Sg+Nom: Singapore
+    Skopje+N+Prop+Sem/Plc+Sg+Nom: Skopje
+    Sofia+N+Prop+Sem/Plc+Sg+Nom: Sofia
+    Sri Jayawardenepura Kotte+N+Prop+Sem/Plc+Sg+Nom: Sri Jayawardenepura Kotte
+    St. George's+N+Prop+Sem/Plc+Sg+Nom: St. George's
+    St. John's+N+Prop+Sem/Plc+Sg+Nom: St. John's
+    Stockholm+N+Prop+Sem/Plc+Sg+Nom: Stockholm
+    Sucre+N+Prop+Sem/Plc+Sg+Nom: Sucre
+    Suva+N+Prop+Sem/Plc+Sg+Nom: Suva
+    São Tomé+N+Prop+Sem/Plc+Sg+Nom: São Tomé
+    Taipei+N+Prop+Sem/Plc+Sg+Nom: Taipei
+    Tallinn+N+Prop+Sem/Plc+Sg+Nom: Tallinn
+    Tarawa+N+Prop+Sem/Plc+Sg+Nom: Tarawa
+    Tashkent+N+Prop+Sem/Plc+Sg+Nom: Tashkent
+    Tbilisi+N+Prop+Sem/Plc+Sg+Nom: Tbilisi
+    Tegucigalpa+N+Prop+Sem/Plc+Sg+Nom: Tegucigalpa
+    Teheran+N+Prop+Sem/Plc+Sg+Nom: Teheran
+    Tehran+N+Prop+Sem/Plc+Sg+Nom: Tehran
+    Tel Aviv+N+Prop+Sem/Plc+Sg+Nom: Tel Aviv
+    Thimphu+N+Prop+Sem/Plc+Sg+Nom: Thimphu
+    Tirana+N+Prop+Sem/Plc+Sg+Nom: Tirana
+    Tokyo+N+Prop+Sem/Plc+Sg+Nom: Tokyo
+    Tripoli+N+Prop+Sem/Plc+Sg+Nom: Tripoli
+    Tunis+N+Prop+Sem/Plc+Sg+Nom: Tunis
+    Ulaanbaatar+N+Prop+Sem/Plc+Sg+Nom: Ulaanbaatar
+    Ulan Bator+N+Prop+Sem/Plc+Sg+Nom: Ulan Bator
+    Vaduz+N+Prop+Sem/Plc+Sg+Nom: Vaduz
+    Valletta+N+Prop+Sem/Plc+Sg+Nom: Valletta
+    Victoria+N+Prop+Sem/Hum+Sg+Nom: Victoria
+    Vienna+N+Prop+Sem/Plc+Sg+Nom: Vienna
+    Vientiane+N+Prop+Sem/Plc+Sg+Nom: Vientiane
+    Vilnius+N+Prop+Sem/Plc+Sg+Nom: Vilnius
+    Warsaw+N+Prop+Sem/Plc+Sg+Nom: Warsaw
+    Washington+N+Prop+Sem/Plc+Sg+Nom: Washington
+    Wellington+N+Prop+Sem/Hum+Sg+Nom: Wellington
+    Windhoek+N+Prop+Sem/Plc+Sg+Nom: Windhoek
+    Yamoussoukro+N+Prop+Sem/Plc+Sg+Nom: Yamoussoukro
+    Yangon+N+Prop+Sem/Plc+Sg+Nom: Yangon
+    Yaounde+N+Prop+Sem/Plc+Sg+Nom: Yaounde
+    Yaoundé+N+Prop+Sem/Plc+Sg+Nom: Yaoundé
+    Yaren+N+Prop+Sem/Plc+Sg+Nom: Yaren
+    Yerevan+N+Prop+Sem/Plc+Sg+Nom: Yerevan
+    Zagreb+N+Prop+Sem/Plc+Sg+Nom: Zagreb

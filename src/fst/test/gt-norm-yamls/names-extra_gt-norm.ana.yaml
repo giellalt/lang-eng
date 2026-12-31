@@ -1,0 +1,28 @@
+Config:
+  hfst:
+    Gen: ../../generator-gt-norm.hfst
+    Morph: ../../analyser-gt-norm.hfst
+
+Tests:
+
+  In capitals:
+    São Paulo+N+Prop+Sem/Plc+Sg+Nom: SÃO PAULO
+    Zürich+N+Prop+Sem/Plc+Sg+Nom: ZÜRICH
+    Łódź+N+Prop+Sem/Plc+Sg+Nom: ŁÓDŹ
+    Nguyễn+N+Prop+Sem/Sur+Sg+Nom: NGUYỄN
+    Brendan+N+Prop+Sem/Mal+Sg+Nom: BRENDAN
+
+  A word but not a name:
+    ~Apple+N+Prop+Sem/Org+Sg+Nom: apple
+    apple+N+Sg+Nom: [apple, Apple]
+    ~Go+N+Prop+Sem/Lang+Sg+Nom: go
+    ~Target+N+Prop+Sem/Org+Sg+Nom: target
+    ~Shell+N+Prop+Sem/Org+Sg+Nom: shell
+    ~Frank+N+Prop+Sem/Mal+Sg+Nom: frank
+    ~Mark+N+Prop+Sem/Hum+Sg+Nom: mark
+
+  Not a name without its capitals:
+    brendan+?: brendan
+    boeing+?: boeing
+    youtube+?: youtube
+    são paulo+?: são paulo

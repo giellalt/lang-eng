@@ -13,7 +13,7 @@ Tests:
     travel+V+Area/001+TV+IV+Ind+Prt: travelled
 
   Names:
-    June+N+Prop+Sem/Time+Sg+Nom: June
+    June+N+Prop+Sem/Time+Sem/Fem+Sg+Nom: June
     Python+N+Prop+Sem/Lang+Sem/Hum+Sg+Nom: Python
     US+N+Prop+Sem/Plc+Sg+Nom: US
     FAA+N+Prop+Sem/Org+Sg+Nom: FAA
@@ -29,6 +29,12 @@ Tests:
     Kansas+N+Prop+Sem/Hum+Sem/Lang+Sem/Plc+Sg+Nom: Kansas
     United States+N+Prop+Sem/Org+Sem/Plc+Sg+Nom: United States
     Europe+N+Prop+Sem/Org+Sem/Group+Sem/Plc+Sg+Nom: Europe
+
+  Names written by hand:
+    Jordan+N+Prop+Sem/Plc+Sem/Mal+Sem/Fem+Sem/Sur+Sg+Nom: Jordan
+    Cameron+N+Prop+Sem/Mal+Sem/Fem+Sem/Sur+Sg+Nom: Cameron
+    Swift+N+Prop+Sem/Sur+Sem/Lang+Sem/Tool-it+Sg+Nom: Swift
+    Apple+N+Prop+Sem/Org+Sg+Nom: Apple
 
   Ordinary nouns that are spelled like a name do not:
     Lincoln+N+Sem/Ani+Sg+Nom: Lincoln

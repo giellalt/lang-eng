@@ -149,10 +149,25 @@ impl Stems {
     }
 }
 
-fn noun_stems(nouns: &Lexicon) -> Stems {
+/// The names in the lexc file that is written by hand. Their entries there have all tags, so
+/// the generated files leave them out.
+fn names_by_hand(path: &Path) -> Result<HashSet<String>, Box<dyn Error>> {
+    let text = fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    Ok(text
+        .lines()
+        .filter(|line| !line.starts_with('!'))
+        .filter_map(|line| line.split_once("+N+Prop"))
+        .map(|(lemma, _)| lemma.replace('%', ""))
+        .collect())
+}
+
+fn noun_stems(nouns: &Lexicon, by_hand: &HashSet<String>) -> Stems {
     let plurals = Plurals::new(nouns);
     let mut out = Stems::new("Nouns", "Nouns", &STANDARD);
     for (lemma, entry) in nouns {
+        if entry.name.is_some() && by_hand.contains(lemma) {
+            continue;
+        }
         let tags = format!("+N{}{}", area_tag(entry.area), semantic_tags(entry));
         let class = nouns::class_of(lemma).lexicon();
         let plural = |form: &str, out: &mut Stems| {
@@ -181,9 +196,12 @@ fn noun_stems(nouns: &Lexicon) -> Stems {
     out
 }
 
-fn name_stems(names: &instances::Names) -> Stems {
+fn name_stems(names: &instances::Names, by_hand: &HashSet<String>) -> Stems {
     let mut out = Stems::new("Names of individuals", "WordnetNames", &PLUS);
     for (lemma, name) in &names.names {
+        if by_hand.contains(lemma) {
+            continue;
+        }
         let tags = format!("+N+Prop{}", name.tags.concat());
         let in_s = lemma.ends_with('s');
         if name.number.singular {
@@ -446,13 +464,18 @@ fn run() -> Result<(), Box<dyn Error>> {
     let report = area::assign(&mut wordnet);
     let removed = closed_class::remove(&mut wordnet);
     let stems = morphology.join("stems");
-    noun_stems(&wordnet.nouns).finish(&stems.join("nouns.lexc"), wordnet.nouns.len())?;
+    let by_hand = names_by_hand(&stems.join("propernouns-extra.lexc"))?;
+    noun_stems(&wordnet.nouns, &by_hand).finish(&stems.join("nouns.lexc"), wordnet.nouns.len())?;
     verb_stems(&wordnet.verbs).finish(&stems.join("verbs.lexc"), wordnet.verbs.len())?;
     adjective_stems(&wordnet).finish(&stems.join("adjectives.lexc"), wordnet.adjectives.len())?;
     adverb_stems(&wordnet).finish(&stems.join("adverbs.lexc"), wordnet.adverbs.len())?;
-    name_stems(&individuals).finish(
+    name_stems(&individuals, &by_hand).finish(
         &stems.join("propernouns-wordnet.lexc"),
-        individuals.names.len(),
+        individuals
+            .names
+            .keys()
+            .filter(|lemma| !by_hand.contains(*lemma))
+            .count(),
     )?;
     println!("left out, covered by the closed-class lexicons:");
     for pos in data::Pos::ALL {

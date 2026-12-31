@@ -32,9 +32,11 @@ What the analyser covers
 The nouns, verbs, adjectives and adverbs, about 136,000 of them, are generated from
 [Open English Wordnet](https://en-word.net), 2026 edition. About 15,000 names of people,
 places, organisations, events and books come from its 2026+ edition, which has the same
-words and also names. Pronouns, determiners, prepositions, conjunctions, auxiliaries,
-numerals and contractions are written by hand, and so are words that Wordnet lacks, many
-from aircraft maintenance and software.
+words and also names. About 12,000 more names are written by hand: given names and
+surnames from many countries, places, companies, aircraft and programs. Pronouns,
+determiners, prepositions, conjunctions, auxiliaries, numerals and contractions are written
+by hand too, and so are words that Wordnet lacks, many from aircraft maintenance and
+software.
 
 There are three models. One lexicon has the words of both spellings, and the other two
 are filtered from it:
@@ -57,12 +59,12 @@ Known limits:
 - A word carries the semantic tags of all its senses, so common words have many.
 - Wordnet does not say which adjectives compare with *-er* and *-est*. The lexicon has some
   forms that nobody uses, such as *bronzer*.
-- The names are those in an encyclopedia: *London*, *Thames*, *Albert Einstein*, *Einstein*.
-  Most other names are missing: small places, most companies and products, and given names
-  and surnames that no famous person has alone (*Brendan*).
-- Full names are not divided. *Marie Curie* and *Curie* are in the lexicon, *Marie* is not.
+- Names of small places, small companies and new products are missing, and so are rare
+  surnames. No list of names is complete.
+- Names with `#`, such as the programming language *C#*, are missing, because `#` is a
+  word boundary in the lexicon.
 - At the start of a sentence, a name that is also a word is taken as the word: *Reading*
-  in *Reading is a town*.
+  in *Reading is a town*, *Trump* in *Trump won*.
 
 Numbers, dates and symbols
 --------------------------
@@ -126,7 +128,7 @@ fifths of them. These scores are for the other fifth:
 
 *Accepted* are misspellings that are other English words, such as *were* for *where*. A speller
 does not see the sentence, so it cannot find those. The percentages are for the pairs that are
-left. A suggestion takes about 6 ms, and `en.zhfst` is 4.3 MB.
+left. A suggestion takes about 6 ms, and `en.zhfst` is 4.6 MB.
 
 Read these numbers with care. Nobody knows where the list comes from. It looks like it was made
 from texts of British school children, so it has more mistakes that sound like the word, and
@@ -187,8 +189,9 @@ Changing the lexicon
 --------------------
 
 Add words to the files that are written by hand, in `src/fst/morphology/stems`:
-`nouns-extra.lexc`, `verbs-extra.lexc`, `adjectives-extra.lexc`, `adverbs-extra.lexc` and
-`propernouns.lexc`.
+`nouns-extra.lexc`, `verbs-extra.lexc`, `adjectives-extra.lexc`, `adverbs-extra.lexc`,
+`propernouns.lexc` and `propernouns-extra.lexc`. The generator leaves out the names in
+`propernouns-extra.lexc`, so give a name there all its tags, and generate the files again.
 
 `nouns.lexc`, `verbs.lexc`, `adjectives.lexc`, `adverbs.lexc` and
 `propernouns-wordnet.lexc` are generated; do not edit them. Change the generator in

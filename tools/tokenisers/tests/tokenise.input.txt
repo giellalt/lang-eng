@@ -20,3 +20,5 @@ He lives in Washington D.C. The city is big. Washington, D.C. is a city. Martin 
 Dr. Bell met Mr. Brown and others, e.g. J.R.R. Tolkien. Bell et al. wrote it.
 The White House is white. THE WHITE HOUSE IS WHITE. The white house is white.
 THIS IS THE GROUP ID. FIND THE CENTER OF MASS. Stop.
+Pratt & Whitney and AT&T make engines and telephones. The Boeing 737 MAX flew to São Paulo. SÃO PAULO IS LARGE.
+It is in C++ and Objective-C. Windows 10 runs Visual Studio Code. He read the New York Times in Côte d'Ivoire. Ask Apple Inc. The end.

@@ -1,0 +1,35 @@
+Config:
+  hfst:
+    Gen: ../../generator-gt-norm.hfst
+    Morph: ../../analyser-gt-norm.hfst
+
+Tests:
+
+  People:
+    Brendan+N+Prop+Sem/Mal+Sg+Nom: Brendan
+    Jennifer+N+Prop+Sem/Fem+Sg+Gen: Jennifer's
+    Garcia+N+Prop+Sem/Sur+Sg+Nom: Garcia
+    García+N+Prop+Sem/Sur+Sg+Nom: García
+    O'Sullivan+N+Prop+Sem/Sur+Sg+Gen: O'Sullivan's
+    Nichols+N+Prop+Sem/Sur+Sg+Gen: [Nichols's, Nichols']
+
+  Letters with an accent:
+    São Paulo+N+Prop+Sem/Plc+Sg+Nom: São Paulo
+    Zürich+N+Prop+Sem/Plc+Sg+Gen: Zürich's
+    Łódź+N+Prop+Sem/Plc+Sg+Nom: Łódź
+    Côte d'Ivoire+N+Prop+Sem/Plc+Sg+Nom: Côte d'Ivoire
+    Türkiye+N+Prop+Sem/Plc+Sg+Nom: Türkiye
+
+  Companies and products:
+    Boeing+N+Prop+Sem/Org+Sg+Nom: Boeing
+    Pratt & Whitney+N+Prop+Sem/Org+Sg+Gen: Pratt & Whitney's
+    AT&T+N+Prop+Sem/Org+Sg+Nom: AT&T
+    Boeing 737+N+Prop+Sem/Veh+Pl+Nom: Boeing 737s
+    A320neo+N+Prop+Sem/Veh+Sg+Nom: A320neo
+    Kubernetes+N+Prop+Sem/Tool-it+Sg+Nom: Kubernetes
+    macOS+N+Prop+Sem/Tool-it+Sg+Nom: macOS
+    MacBook+N+Prop+Sem/Prod+Pl+Nom: MacBooks
+
+  Peoples:
+    Kosovar+A: Kosovar
+    Kosovar+N+Pl+Nom: Kosovars
