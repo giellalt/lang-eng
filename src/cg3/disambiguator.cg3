@@ -20,7 +20,7 @@
 # Real ambiguity stays. A participle after "be" keeps its adjective reading
 # beside the participle: "the seal is damaged" can be either.
 
-DELIMITERS = "<.>" "<!>" "<?>" "<...>" "<¶>" List ;
+DELIMITERS = "<.>" "<!>" "<?>" "<...>" "¶" List ;
 SOFT-DELIMITERS = "<;>" ;
 
 SETS
@@ -167,6 +167,8 @@ REMOVE:not-capital CAPITAL-LEMMA - ("I") IF (0 ("<[a-z].*>"r)) (0 LOWER-LEMMA) ;
 
 # ---- Two readings that say the same ----
 
+# Someone, nothing, everything.
+REMOVE:pronoun-noun N IF (0 (Pron Indef)) (NOT 0 Num) ;
 REMOVE:list-marker PUNCT IF (0 (List)) ;
 
 REMOVE:hyphen CmpHyph IF (0 (*) - CmpHyph) ;
@@ -762,6 +764,11 @@ SECTION
 # ==================================================================== #
 #   5  What is most likely
 # ==================================================================== #
+
+# A line without a full stop, article or pronoun is a heading: Pump test.
+LIST STOP-MARK = "<.>" "<!>" "<?>" "<:>" "<;>" "<,>" ;
+SET SENTENCE-WORD = Det OR Pron OR CS OR SURE-FINITE OR Num ;
+REMOVE:heading VERBAL IF (0 N) (NEGATE *1 STOP-MARK OR SENTENCE-WORD) (NEGATE *-1 STOP-MARK OR SENTENCE-WORD) (NEGATE *-1C V) (NEGATE *1C VFIN) (NEGATE -1 BOS LINK 1 EOS) ;
 
 # A word that can be a noun before a noun is part of a compound: test
 # equipment, the oil pressure gauge.

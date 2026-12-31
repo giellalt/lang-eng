@@ -265,3 +265,32 @@ cause	"cause" N Sg Nom
 is	"be" V Aux Ind Prs Sg3
 known	"know" V TV IV PrfPrc | "known" A
 .	"." CLB
+# Someone is here. Nothing moves.
+Someone	"someone" Pron Indef Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+here	"here" Adv
+.	"." CLB
+Nothing	"nothing" Adv | "nothing" Pron Indef Sg Nom
+moves	"move" V TV IV Ind Prs Sg3
+.	"." CLB
+# Oil filter removal and installation
+Oil filter	"oil filter" N Sg Nom
+removal	"removal" N Sg Nom
+and	"and" CC
+installation	"installation" N Sg Nom
+# Make sure that the display goes off. Turn the knob to make the lever move back.
+Make sure	"make sure" V IV Imprt
+that	"that" CS
+the	"the" Det Art Def
+display	"display" N Sg Nom
+goes off	"go off" V IV Ind Prs Sg3
+.	"." CLB
+Turn	"turn" V TV IV Imprt
+the	"the" Det Art Def
+knob	"knob" N Sg Nom
+to	"to" IM
+make	"make" V TV IV Inf
+the	"the" Det Art Def
+lever	"lever" N Sg Nom
+move back	"move back" V TV IV Inf
+.	"." CLB
