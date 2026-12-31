@@ -1,0 +1,36 @@
+Config:
+  hfst:
+    Gen: ../transcriptor-clock-digit2text.filtered.lookup.hfstol
+
+Tests:
+
+  12-hour times:
+    "2:00": two o'clock
+    "02:00": two o'clock
+    "2:05": two oh five
+    "2:10": two ten
+    "2:30": two thirty
+    "2.30": two thirty
+    "11:59": eleven fifty-nine
+    "12:00": twelve o'clock
+    "12:45": twelve forty-five
+
+  24-hour times:
+    "13:00": thirteen hundred
+    "14:05": fourteen oh five
+    "14:30": fourteen thirty
+    "20:00": twenty hundred
+    "23:59": twenty-three fifty-nine
+
+  Midnight:
+    "00:00": midnight
+    "24:00": midnight
+    "00:05": twelve oh five a.m.
+    "0:30": twelve thirty a.m.
+
+  With a.m. and p.m.:
+    2 pm: two p.m.
+    2pm: two p.m.
+    "2:00 pm": two p.m.
+    "2:30 p.m.": two thirty p.m.
+    "11:45 AM": eleven forty-five a.m.

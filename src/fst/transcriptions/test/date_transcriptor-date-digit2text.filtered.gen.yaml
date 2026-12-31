@@ -1,0 +1,37 @@
+Config:
+  hfst:
+    Gen: ../transcriptor-date-digit2text.filtered.lookup.hfstol
+
+Tests:
+
+  The day first:
+    31/12: the thirty-first of December
+    31/12/2026: the thirty-first of December twenty twenty-six
+    31.12.2026: the thirty-first of December twenty twenty-six
+    31-12-2026: the thirty-first of December twenty twenty-six
+    01/05/1984: the first of May nineteen eighty-four
+
+  The month first:
+    12/31: December thirty-first
+    12/31/2026: December thirty-first twenty twenty-six
+
+  When both are possible, the day is first:
+    5/6: the fifth of June
+    05/06/2005: the fifth of June two thousand and five
+
+  With the name of the month:
+    31 December: the thirty-first of December
+    31st December 1999: the thirty-first of December nineteen ninety-nine
+    1st of May: the first of May
+    5 Dec 2010: the fifth of December twenty ten
+    December 31: December thirty-first
+    December 31, 2026: December thirty-first twenty twenty-six
+    Dec. 5: December fifth
+
+  Two-digit years:
+    1/5/84: the first of May eighty-four
+    1/5/05: the first of May oh five
+
+  The end of the month:
+    29/2: the twenty-ninth of February
+    30/4: the thirtieth of April

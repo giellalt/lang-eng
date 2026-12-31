@@ -1,0 +1,19 @@
+Config:
+  hfst:
+    Gen: ../transcriptor-numbers-text2digit.filtered.lookup.hfstol
+
+Tests:
+
+  International and American English:
+    one hundred and five: "105"
+    one hundred five: "105"
+    one thousand and five: ["1005", "1,005"]
+    one thousand five: ["1005", "1,005"]
+    three quarters: 3/4
+    three fourths: 3/4
+
+  Others:
+    nineteen: "19"
+    twenty-first: 21st
+    three point zero five: "3.05"
+    minus five: ["-5", "−5"]

@@ -15,6 +15,9 @@
 ## You should have received a copy of the GNU General Public License
 ## along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+# build before test
+SUBDIRS=. test
+
 ####### Source file defs: ########
 
 #! @param GT_TRANSCRIPTIONS_SRCS required, the source files for orthographic
@@ -36,6 +39,17 @@ GT_CUSTOM_TARGETS=
 
 ### BEGIN: Custom build rules: ###
 
+# The dates of text-to-speech are those of transcriptor-date-digit2text.lexc and, from
+# transcriptor-ttsdate-digit2text.lexc, years on their own. This puts the second file
+# in the place of the line LEXICON Root in the first, whose lexicons it uses:
+.generated/transcriptor-ttsdate-digit2text.lexc: \
+			transcriptor-date-digit2text.lexc \
+			transcriptor-ttsdate-digit2text.lexc $(GENDIR)
+	$(AM_V_GEN)$(SED) -e "/^LEXICON Root/r $(srcdir)/transcriptor-ttsdate-digit2text.lexc" \
+		-e "/^LEXICON Root/d" $(srcdir)/transcriptor-date-digit2text.lexc > $@
+
+# Deleted after use, or `make docs` makes a page of it:
+.INTERMEDIATE: .generated/transcriptor-ttsdate-digit2text.lexc
 
 ### END: Custom build rules: ###
 

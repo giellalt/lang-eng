@@ -1,0 +1,10 @@
+Config:
+  hfst:
+    Gen: ../transcriptor-date-text2digit.filtered.lookup.hfstol
+
+Tests:
+
+  International and American English:
+    the thirty-first of May: [31/05, 31/5, 31 May, 31st May, 31st of May]
+    May thirty-first: [05/31, 5/31, May 31, May 31st]
+    May twelfth: [05/12, 5/12, May 12, May 12th]

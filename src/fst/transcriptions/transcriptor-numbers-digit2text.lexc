@@ -12,344 +12,258 @@
 ! Other licensing options are available upon request, please contact
 ! giellatekno@uit.no or divvun@hum.uit.no
 
+!! # English numbers
+
+!! | Digits | Words |
+!! |--------|-------|
+!! | 105 | *one hundred and five* |
+!! | 1,005,000 | *one million five thousand* |
+!! | 21st | *twenty-first* |
+!! | 3.05 | *three point zero five* |
+!! | -5 | *minus five* |
+!! | 3/4 | *three quarters* |
+!! | 10-20 | *ten to twenty* |
+
+!! Whole numbers go to 999,999,999,999, with or without commas between the
+!! thousands. Years are in transcriptor-date-digit2text.lexc.
+
+!! International English has *and* before the last two digits, American English
+!! often does not: *one hundred five*. The American form has the tag +Use/NG, so
+!! that `text2digit` accepts both and `digit2text` gives only the first.
+
 Multichar_Symbols
 
-  +Use/NG    ! Do not generate, for isme-ped.fst and apertium
-  +String    ! Tag to denote non-numeric strings
-  +NumNum    ! Tag to denote real numbers in one form or another
+ +Use/NG  !!≈ * @CODE@ = accepted, but not generated
+
+! Flag diacritics:
+! The three digits that are being read, so that all groups can share one set of
+! number words:
+ @P.GROUP.BILLIONS@   @R.GROUP.BILLIONS@
+ @P.GROUP.MILLIONS@   @R.GROUP.MILLIONS@
+ @P.GROUP.THOUSANDS@  @R.GROUP.THOUSANDS@
+ @P.GROUP.ONES@       @R.GROUP.ONES@
+! Commas are between all groups or between none:
+ @U.COMMAS.YES@ @U.COMMAS.NO@ @C.COMMAS@
+! A range has two ends and no more, so that *2026-12-31* is not a range:
+ @P.RANGE.YES@ @D.RANGE@
+
 
 LEXICON Root
+         Number ;
+ -:minus%            Number ;
+ −:minus%            Number ;
+ %+:plus%            Number ;
+ ±:plus% or% minus%  Number ;
 
-!These 4 lines are for TTS, they are commented out.
-!< %+String [a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|q|y|z|â|ê|î|ô|A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z|Â|Ê|Î|Ô]* > ENDLEX ; ! This first line is to allow all letter strings.
-!+NumNum NUMBERSECTION ;
-!+NumNum ENDLEXSECTION ;
-!LEXICON NUMBERSECTION
+LEXICON Number
+ @P.GROUP.BILLIONS@:@P.GROUP.BILLIONS@    FirstGroup ;
+ @P.GROUP.MILLIONS@:@P.GROUP.MILLIONS@    FirstGroup ;
+ @P.GROUP.THOUSANDS@:@P.GROUP.THOUSANDS@  FirstGroup ;
+ @P.GROUP.ONES@:@P.GROUP.ONES@            FirstGroup ;
+ %0:zero       AfterNumber ;
+ %0th:zeroth   # ;
+ %.:point%     Decimals ;     ! .5
 
-HUNDREDSM ;		! 200M
-1:mitâtahtomitanaw%   HUNDREDM ;	! 100M
-1:mitâtahtomtanaw%   HUNDREDM ;	! 100M
-TENSM ;			! 20-99M
-TEENSM ;		! 10-19M
-ONESM ;			! 1-9M
-!HUNDREDST ;		! 200000-999999 NB
-1:mitâtahtomitanaw  HUNDREDT ;	! 100000-100999
-1:mitâtahtomtanaw HUNDREDT ;	! 100000-100999
-TENST ;			! 20000-99999,10000-10999
-TEENST ;		! 11000-19999
-ONEST ;			! 2000-9999
-1:peyak% kihci% mitâtahtomtanaw THOUSAND ;
-1:peyak% kihci% mitâtahtomitanaw THOUSAND ;
-UNDERTHOUSAND ;		! 100-999
-TENS ;			! 20-99
-TEENS ;			! 10-19
-ONES ;			! 1-9
-NEARLY ;			! 29-99
+!! ## Three digits
 
-LEXICON HUNDREDSM
-2:nîso  CUODIM ;
-3:nisto CUODIM ;
-4:newo CUODIM ; ! Google: 459
-5:nîyânan CUODIM ;
-6:nikotwâsik CUODIM ;
-7:tepakohp CUODIM ;
-8:ayinânew CUODIM ;
-9:kekâmitâtaht CUODIM ;
+LEXICON FirstGroup   !!= * @CODE@ 1 to 999, with no zero in front
+ 1:one      One ;
+ 1st:first  Ordinal ;
+            TwoToNine ;
+            Tens ;
+            Hundreds ;
 
-LEXICON CUODIM
-:mitâtahtomitanaw HUNDREDM ;
-:mitâtahtomtanaw HUNDREDM ;
+LEXICON LaterGroup   !!= * @CODE@ 001 to 999
+ %0:  TwoDigits ;
+      Hundreds ;
 
-LEXICON HUNDREDM
-      TENSM ;
-      TEENSM ;
-%0:   ONESM ;
-%0%0: MILJON ;
+LEXICON Hundreds
+ 1:one%    Hundred ;
+ 2:two%    Hundred ;
+ 3:three%  Hundred ;
+ 4:four%   Hundred ;
+ 5:five%   Hundred ;
+ 6:six%    Hundred ;
+ 7:seven%  Hundred ;
+ 8:eight%  Hundred ;
+ 9:nine%   Hundred ;
 
-LEXICON TEENSM
-1:luhkie TEENM ;
+LEXICON Hundred
+ %0%0:hundred          GroupName ;
+ %0%0th:hundredth      Ordinal ;
+ :hundred% and%        TwoDigits ;
+ :hundred+Use/NG%      TwoDigits ;
 
-LEXICON TEENM
-1:peyak     LOHKAIM ;
-2:nîso   LOHKAIM ;
-3:nisto    LOHKAIM ;
-4:newo LOHKAIM ;
-5:nîyânan   LOHKAIM ;
-6:nikotwâsik   LOHKAIM ;
-7:tepakohp LOHKAIM ;
-8:ayinânew LOHKAIM ;
-9:kekâmitâtaht   LOHKAIM ;
+LEXICON TwoDigits    !!= * @CODE@ 01 to 99
+ %01:one     GroupName ;
+ %01st:first Ordinal ;
+ %0:         TwoToNine ;
+             Tens ;
 
-LEXICON LOHKAIM
-MILJON ;
+LEXICON TwoToNine
+ 2:two       GroupName ;
+ 3:three     GroupName ;
+ 4:four      GroupName ;
+ 5:five      GroupName ;
+ 6:six       GroupName ;
+ 7:seven     GroupName ;
+ 8:eight     GroupName ;
+ 9:nine      GroupName ;
+ 2nd:second  Ordinal ;
+ 3rd:third   Ordinal ;
+ 4th:fourth  Ordinal ;
+ 5th:fifth   Ordinal ;
+ 6th:sixth   Ordinal ;
+ 7th:seventh Ordinal ;
+ 8th:eighth  Ordinal ;
+ 9th:ninth   Ordinal ;
 
-LEXICON TENSM
-1%0:luhkie MILJON ;
-2:nîso   TENM ;
-3:nisto    TENM ;
-4:newo TENM ;
-5:nîyânan   TENM ;
-6:nikotwâsik   TENM ;
-7:tepakohp TENM ;
-8:ayinânew TENM ;
-9:kekâmitâtaht   TENM ;
+LEXICON Tens         !!= * @CODE@ 10 to 99
+ 1%0:ten           GroupName ;
+ 11:eleven         GroupName ;
+ 12:twelve         GroupName ;
+ 13:thirteen       GroupName ;
+ 14:fourteen       GroupName ;
+ 15:fifteen        GroupName ;
+ 16:sixteen        GroupName ;
+ 17:seventeen      GroupName ;
+ 18:eighteen       GroupName ;
+ 19:nineteen       GroupName ;
+ 2:twenty          Unit ;
+ 3:thirty          Unit ;
+ 4:forty           Unit ;
+ 5:fifty           Unit ;
+ 6:sixty           Unit ;
+ 7:seventy         Unit ;
+ 8:eighty          Unit ;
+ 9:ninety          Unit ;
+ 1%0th:tenth       Ordinal ;
+ 11th:eleventh     Ordinal ;
+ 12th:twelfth      Ordinal ;
+ 13th:thirteenth   Ordinal ;
+ 14th:fourteenth   Ordinal ;
+ 15th:fifteenth    Ordinal ;
+ 16th:sixteenth    Ordinal ;
+ 17th:seventeenth  Ordinal ;
+ 18th:eighteenth   Ordinal ;
+ 19th:nineteenth   Ordinal ;
+ 2%0th:twentieth   Ordinal ;
+ 3%0th:thirtieth   Ordinal ;
+ 4%0th:fortieth    Ordinal ;
+ 5%0th:fiftieth    Ordinal ;
+ 6%0th:sixtieth    Ordinal ;
+ 7%0th:seventieth  Ordinal ;
+ 8%0th:eightieth   Ordinal ;
+ 9%0th:ninetieth   Ordinal ;
 
-LEXICON TENM
-%0:luhkie MILJON ;
-:luhkie   ONESM ;
+LEXICON Unit
+ %0:          GroupName ;
+ 1:-one       GroupName ;
+ 1st:-first   Ordinal ;
+ :-           TwoToNine ;
 
-LEXICON ONESM
-1:akte% miljon%  OVERTHOUSANDS ;
-2:nîso         MILJON ;
-3:nisto          MILJON ;
-4:newo       MILJON ;
-5:nîyânan         MILJON ;
-6:nikotwâsik         MILJON ;
-7:tepakohp       MILJON ;
-8:ayinânew       MILJON ;
-9:kekâmitâtaht         MILJON ; 
+!! ## Groups of three digits
 
-LEXICON MILJON
-:% miljona%  OVERTHOUSANDS ;
+LEXICON GroupName
+ @R.GROUP.BILLIONS@:@R.GROUP.BILLIONS@% billion    Millions ;
+ @R.GROUP.MILLIONS@:@R.GROUP.MILLIONS@% million    Thousands ;
+ @R.GROUP.THOUSANDS@:@R.GROUP.THOUSANDS@% thousand Ones ;
+ @R.GROUP.ONES@:@R.GROUP.ONES@                      AfterNumber ;
+ @R.GROUP.ONES@:@R.GROUP.ONES@                      Fraction ;
 
-! =================
-! Under the million
-! =================
+LEXICON One          !!= * @CODE@ the number 1: *one third*, but *two thirds*
+ @R.GROUP.BILLIONS@:@R.GROUP.BILLIONS@% billion    Millions ;
+ @R.GROUP.MILLIONS@:@R.GROUP.MILLIONS@% million    Thousands ;
+ @R.GROUP.THOUSANDS@:@R.GROUP.THOUSANDS@% thousand Ones ;
+ @R.GROUP.ONES@:@R.GROUP.ONES@                      AfterNumber ;
+ @R.GROUP.ONES@:@R.GROUP.ONES@                      FractionOfOne ;
 
-LEXICON OVERTHOUSANDS
-HUNDREDST ;		! x00.000.000
-1:mitâtahtomitanaw HUNDREDT ;	! 100.000.000
-1:mitâtahtomtanaw HUNDREDT ;	! 100.000.000
-%0: TENST ;		!  20.000.000
-%0: TEENST ;		!  10.000.000
-%0%0: ONEST ;		!   2.000.000
-%0%01:peyak% kihci% mitâtahtomtanaw THOUSAND ;
-%0%01:peyak% kihci% mitâtahtomitanaw THOUSAND ;
-%0%0%0: UNDERTHOUSAND ;	
-%0%0%0%0: TENS ;
-%0%0%0%0: TEENS ;
-%0%0%0%0%0: ONES ;
-%0%0%0%0%0%0: ENDLEX ;	!  x000000
+LEXICON Millions
+ @U.COMMAS.NO@:@U.COMMAS.NO@     Millions3 ;
+ @U.COMMAS.YES@,:@U.COMMAS.YES@  Millions3 ;
 
-LEXICON HUNDREDST
-2:nîso   CUODIT ;	! 200000-299999
-3:nisto    CUODIT ;	! 300000-399999
-4:newo CUODIT ;	! 400000-499999
-5:nîyânan   CUODIT ;	! 500000-599999
-6:nikotwâsik   CUODIT ;	! 600000-699999
-7:tepakohp CUODIT ;	! 700000-799999
-8:ayinânew CUODIT ;	! 800000-899999
-9:kekâmitâtaht   CUODIT ;	! 900000-999999
+LEXICON Millions3
+ %0%0%0:                                  Thousands ;
+ @P.GROUP.MILLIONS@:@P.GROUP.MILLIONS@%   LaterGroup ;
 
-LEXICON CUODIT
-:mitâtahtomitanaw HUNDREDT ;	! 100000-199999
-:mitâtahtomtanaw HUNDREDT ;	! 100000-199999
+LEXICON Thousands
+ @U.COMMAS.NO@:@U.COMMAS.NO@     Thousands3 ;
+ @U.COMMAS.YES@,:@U.COMMAS.YES@  Thousands3 ;
 
-LEXICON HUNDREDT	! X = 1-9, Y = 0-9
-:%  TENST ;			! X2XYYY, X10YYY
-TEENST ;		! X1XYYY
-%01:akte THOUSANDS ;
-%0: ONEST ;		! XX0YYY
-%0%0: THOUSANDS ;	! X00YYY
+LEXICON Thousands3
+ %0%0%0:                                    Ones ;
+ @P.GROUP.THOUSANDS@:@P.GROUP.THOUSANDS@%   LaterGroup ;
 
-LEXICON TEENST
-1:luhkie   TEENT ;
-1%0:luhkie THOUSANDS ;
+LEXICON Ones
+ @U.COMMAS.NO@:@U.COMMAS.NO@     Ones3 ;
+ @U.COMMAS.YES@,:@U.COMMAS.YES@  Ones3 ;
 
-LEXICON TEENT
-1:peyak     LOHKAIT ;
-2:nîso   LOHKAIT ;
-3:nisto    LOHKAIT ;
-4:newo LOHKAIT ;
-5:nîyânan   LOHKAIT ;
-6:nikotwâsik   LOHKAIT ;
-7:tepakohp LOHKAIT ;
-8:ayinânew LOHKAIT ;
-9:kekâmitâtaht   LOHKAIT ;
+LEXICON Ones3        !!= * @CODE@ *one thousand and five*, American *one thousand five*
+ %0%0%0:                                            AfterNumber ;
+ %0%0%0th:th                                        # ;
+ @P.GROUP.ONES@:@P.GROUP.ONES@%                     Hundreds ;
+ @P.GROUP.ONES@%0:@P.GROUP.ONES@% and%             TwoDigits ;
+ @P.GROUP.ONES@%0:@P.GROUP.ONES@+Use/NG%            TwoDigits ;
 
-LEXICON LOHKAIT
-THOUSANDS ;
+LEXICON Ordinal
+ @R.GROUP.ONES@:@R.GROUP.ONES@  # ;
 
-LEXICON TENST
-2:nîs   TANAW ;
-3:nistomi    TANAW ;
-4:nemi TANAW ;
-5:nîyânanomi   TANAW ;
-6:nikotwâsomi   TANAW ;
-7:tepakohpimi TANAW ;
-8:ayinânewomi TANAW ;
-9:kekâmitâtahtomi   TANAW ;
-9:kâmitâtahtomi   TANAW ;
+!! ## After a whole number
 
-LEXICON TANAW
-%0:tanaw%  ENDLEX ;
-:tanaw%  ONESTONEXT ;
+LEXICON AfterNumber
+                # ;
+ %.:% point%   Decimals ;
+                Range ;
 
-LEXICON TENT
-%0: THOUSANDS ;
-1:akte THOUSANDS ; ! error sma
-ONEST ;
+LEXICON Decimals     !!= * @CODE@ read one by one: 3.05 is *three point zero five*
+ %0:zero   MoreDecimals ;
+ 1:one     MoreDecimals ;
+ 2:two     MoreDecimals ;
+ 3:three   MoreDecimals ;
+ 4:four    MoreDecimals ;
+ 5:five    MoreDecimals ;
+ 6:six     MoreDecimals ;
+ 7:seven   MoreDecimals ;
+ 8:eight   MoreDecimals ;
+ 9:nine    MoreDecimals ;
 
-LEXICON ONEST
-2:nîso%  THOUSANDS ;
-3:nisto%  THOUSANDS ;
-4:newo%  THOUSANDS ;
-5:nîyânan%  THOUSANDS ;
-6:nikotwâsik%  THOUSANDS ;
-7:tepakohp%  THOUSANDS ;
-8:ayinânew%  THOUSANDS ;
-9:kekâmitâtaht%  THOUSANDS ;
+LEXICON MoreDecimals
+      # ;
+ :%   Decimals ;
+      Range ;
 
-LEXICON THOUSANDS      ! x > 1
-:kihci% mitâtahtomtanaw THOUSAND ;
-:kihci% mitâtahtomitanaw THOUSAND ;
+LEXICON Range
+ @D.RANGE@@P.RANGE.YES@@C.COMMAS@-:@D.RANGE@@P.RANGE.YES@@C.COMMAS@% to%   Number ;
+ @D.RANGE@@P.RANGE.YES@@C.COMMAS@–:@D.RANGE@@P.RANGE.YES@@C.COMMAS@% to%   Number ;
 
-LEXICON THOUSAND
-:% ayiwâk%  UNDERTHOUSAND ;	   ! 1100-1999
-%0:% ayiwâk%  TENS ;	   ! 1020-1099
-%0:% ayiwâk%  TEENS ;	   ! 1010-1019
-%0%0:% ayiwâk%  ONES ;	   ! 1001-1009
-%0%0%0: ENDLEX ;	   ! 1000
+!! The denominators are the common ones, so that *24/7* and *9/11* are not read as
+!! fractions.
+LEXICON FractionOfOne
+ /2:% half                # ;
+ /3:% third               # ;
+ /4:% quarter             # ;
+ /4:% fourth+Use/NG       # ;
+ /5:% fifth               # ;
+ /6:% sixth               # ;
+ /8:% eighth              # ;
+ /1%0:% tenth             # ;
+ /16:% sixteenth          # ;
+ /32:% thirty-second      # ;
+ /64:% sixty-fourth       # ;
+ /1%0%0:% hundredth       # ;
 
-!===========================
-!Here starts the 999 numbers
-!===========================
+LEXICON Fraction
+ /2:% halves              # ;
+ /3:% thirds              # ;
+ /4:% quarters            # ;
+ /4:% fourths+Use/NG      # ;
+ /5:% fifths              # ;
+ /6:% sixths              # ;
+ /8:% eighths             # ;
+ /1%0:% tenths            # ;
+ /16:% sixteenths         # ;
+ /32:% thirty-seconds     # ;
+ /64:% sixty-fourths      # ;
+ /1%0%0:% hundredths      # ;
 
-LEXICON UNDERTHOUSAND
-HUNDREDS ;
-1:mitâtahtomitanaw%  HUNDRED ;
-1:mitâtahtomtanaw%  HUNDRED ;
-
-LEXICON HUNDREDS
-2:nîso%    CUODI ;
-3:nisto%     CUODI ;
-4:newo%  CUODI ;
-5:nîyânano%    CUODI ;  !OBS
-6:nikotwâsiko%    CUODI ;
-7:tepakohpo%  CUODI ;
-8:ayinânewo%  CUODI ;
-9:kekâmitâtahto%    CUODI ;
-
-LEXICON CUODI
-:mitâtahtomitanaw%    HUNDRED ;
-:mitâtahtomtanaw%   HUNDRED ;
-
-LEXICON HUNDRED
-:ayiwâk%   TENS ;
-:ayiwâk%   TEENS ;
-%0:ayiwâk%    ONES ;
-%0%0: ENDLEX ;
-
-
-LEXICON TENS
-1%0:mitâtaht ENDLEX ;
-1%0%.:låhkede ENDLEX ;
-2:nîs TEN ;
-2:nîsi TEN ;
-3:nistomi TEN ;
-4:nemi TEN ;
-5:nîyânanomi TEN ;
-6:nikotwâsomi TEN ;
-7:tepakohpimi TEN ;
-8:ayinânewomi TEN ;
-9:kekâmitâtahtomi TEN ;
-
-LEXICON TEN 
-%0%.:låhkede ENDLEX ; ! låhkede to be removed or replaced
-:tanaw%  ONESTONEXT ;
-%0:tanaw%  ENDLEX ;
-
-LEXICON NEARLY
-29:kekâc% nistôm NEARLY-TEN ;
-39:kekâc% newôm NEARLY-TEN ;
-49:kekâc% nîyânôm NEARLY-TEN ;
-59:kekâc% nikotwâsom NEARLY-TEN ;
-69:kekâc% tepakohpim NEARLY-TEN ;
-79:kekâc% ayinânewom NEARLY-TEN ;
-89:kekâc% kekâ% mitâtahtom NEARLY-TEN ;
-90:kekâ% mitâtahtom NEARLY-TEN ;
-99:kekâ% mitatahtomtanaw% ayiwâk% kekâ% mitâtaht ENDLEX ;
-29:kekâc-nistomi NEARLY-TEN ;
-39:kekâc-nemi NEARLY-TEN ;
-49:kekâc-nîyânanomi NEARLY-TEN ;
-59:kekâc-nikotwâsomi NEARLY-TEN ;
-69:kekâc-tepakohpimi NEARLY-TEN ;
-79:kekâc-ayinânewomi NEARLY-TEN ;
-79:kekâc-ayenânewomi NEARLY-TEN ;
-89:kekâc-kekâ-mitâtahtomi NEARLY-TEN ;
-90:kekâ-mitatahtomi NEARLY-TEN ;
-99:kekâ-mitatahtomitanaw% kekâ-mitâtaht ENDLEX ;
-
-LEXICON NEARLY-TEN
-:tanaw ENDLEX ;
-
-
-
-LEXICON ONESTONEXT
-1:peyakosâp ENDLEX ;
-2:nîsosâp ENDLEX ;
-3:nistosâp ENDLEX ;
-4:newosâp ENDLEX ;
-5:niyânanosâp ENDLEX ;
-6:nikotwâsosâp ENDLEX ;
-7:tepakohposâp ENDLEX ;
-8:ayinânewosâp ENDLEX ;
-9:kekâmitâtahtosâp ENDLEX ;
-1:peyako-sâp ENDLEX ;
-2:nîso-sâp ENDLEX ;
-3:nisto-sâp ENDLEX ;
-4:newo-sâp ENDLEX ;
-5:niyânano-sâp ENDLEX ;
-6:nikotwâso-sâp ENDLEX ;
-7:tepakohp-sâp ENDLEX ;
-8:ayinânewo-sâp ENDLEX ;
-9:kekâc% nîstanaw ENDLEX ;
-:ayiwâk%  CARDINAL ;
-
-
-LEXICON TEENS
-11:peyakosâp ENDLEX ;
-12:nîsosâp ENDLEX ;
-13:nistosâp ENDLEX ;
-14:newosâp ENDLEX ;
-15:niyânanosâp ENDLEX ;
-16:nikotwâsosâp ENDLEX ;
-17:tepakohposâp ENDLEX ;
-18:ayinânewosâp ENDLEX ;
-19:kekâmitâtahtosâp ENDLEX ;
-19:kekâc% nîstanaw ENDLEX ;
-
-LEXICON ONES
-CARDINAL ;
-
-LEXICON CARDINAL
-1:peyak ENDLEX ;
-2:nîso ENDLEX ;
-3:nisto ENDLEX ;
-4:newo ENDLEX ;
-5:niyânan ENDLEX ;
-6:nikotwâsik ENDLEX ;
-7:tepakohp ENDLEX ;
-8:ayinânew ENDLEX ;
-8:ayenânew ENDLEX ;
-9:kekâmitâtaht ENDLEX ;
-
-
-!LEXICON ENDLEX
-! ENDLEX ;
-! ENDLEXSECTION ;
-!
-!LEXICON ENDLEXSECTION  ! these are not spellchecked!!!
-!                  ENDLEX ;
-!! % komma% :,      Root ;
-!! % tjuohkkis% :%. Root ;
-!! % kolon% :%:     Root ;
-!! % sárggis% :%-   Root ; 
-! % la% :%=         Root ; 
-! % gráda% :%°      Root ; 
-! % paragráfa% :§   Root ; 
-!! % násti% :%*     Root ; 
-! % ja% :&          Root ; 
-
-LEXICON ENDLEX
- # ;
+! vim: set ft=xfst-lexc:

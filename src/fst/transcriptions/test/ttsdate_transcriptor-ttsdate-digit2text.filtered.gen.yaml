@@ -1,0 +1,22 @@
+Config:
+  hfst:
+    Gen: ../transcriptor-ttsdate-digit2text.filtered.lookup.hfstol
+
+Tests:
+
+  Years:
+    "1984": nineteen eighty-four
+    "2005": two thousand and five
+    "2026": twenty twenty-six
+    "2010": twenty ten
+    "2000": two thousand
+    "1900": nineteen hundred
+    "1905": nineteen oh five
+    "1066": ten sixty-six
+    "1005": ten oh five
+    "1000": one thousand
+    "2100": twenty-one hundred
+
+  Dates:
+    31/12: the thirty-first of December
+    12/31/1984: December thirty-first nineteen eighty-four

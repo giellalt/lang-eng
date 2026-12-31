@@ -1,18 +1,8 @@
-! Tags to be appended to an fst to get spell-relax tags:
-define spellrelax [
- â (->) a "aaX" ,
- ê (->) e "aaX" ,
- î (->) i "aaX" ,
- ô (->) o "aaX" ,
- a (->) â "aaX" ,
- i (->) î "aaX" ,
- o (->) ô "aaX" || _ ?* "^a2aa" ];
+# Applied to the text side of the text-to-digit and text-to-symbol transcriptors.
+# English has no spelling rules here yet.
+#
+# This only makes these transcriptors accept the forms with the tag +Use/NG, which
+# are not generated: "one hundred five". giella-core removes the usage tags that
+# are in the lexicon, but no word there has +Use/NG.
 
-define Restr1 "^a2aa" => "aaX" ?* _ ;
-
-define Clean "aaX" -> 0,
-           "^a2aa" -> 0;
-
-read regex spellrelax .o.
-           Restr1     .o.
-           Clean ;
+read regex [ "+Use/NG" -> 0 ] ;

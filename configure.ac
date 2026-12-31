@@ -210,6 +210,7 @@ gt_NEED_SHARED([mul], [shared-mul], [giella-shared-mul], [0.0.3])
 
 # Call a function that lists all files that should be processed by autoconf:
 gt_CONFIG_FILES
+AC_CONFIG_FILES([src/fst/transcriptions/test/Makefile])
 
 ##########################################################
 ##### BEGIN: Add language-specific list of files to ######

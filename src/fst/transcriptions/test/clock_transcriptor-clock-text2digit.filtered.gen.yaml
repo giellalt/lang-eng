@@ -1,0 +1,17 @@
+Config:
+  hfst:
+    Gen: ../transcriptor-clock-text2digit.filtered.lookup.hfstol
+
+Tests:
+
+  The hour first:
+    two thirty: ["2:30", "2.30", "02:30", "02.30"]
+    fourteen thirty: ["14:30", "14.30"]
+    midnight: ["0:00", "00:00", "24:00"]
+    noon: "12:00"
+
+  The hour last:
+    half past two: ["2:30", "2.30", "02:30", "02.30", "14:30", "14.30"]
+    quarter to one: ["12:45", "12.45", "00:45", "00.45"]
+    ten past eleven: ["11:10", "11.10", "23:10", "23.10"]
+    ten after eleven: ["11:10", "11.10", "23:10", "23.10"]

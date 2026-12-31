@@ -12,144 +12,307 @@
 ! Other licensing options are available upon request, please contact
 ! giellatekno@uit.no or divvun@hum.uit.no
 
-! ================= !
-! The Finnish dates !
-! ================= !
+!! # English dates
 
+!! | Digits | Words |
+!! |--------|-------|
+!! | 31/12, 31/12/2026 | *the thirty-first of December*, *... twenty twenty-six* |
+!! | 12/31, 12/31/2026 | *December thirty-first*, *... twenty twenty-six* |
+!! | 31 December 2026 | *the thirty-first of December twenty twenty-six* |
+!! | December 31, 2026 | *December thirty-first twenty twenty-six* |
 
-! 12.8.
-! Borgekuun guoktelot beaivi
+!! International English writes the day first, American English the month. Both are
+!! accepted, and each is read the way it is written. When both are possible,
+!! `digit2text` gives the international one: 5/6 is *the fifth of June*. The American
+!! *May sixth* has the tag +Use/NG, so that only `text2digit` has it.
+
+!! Days that a month does not have are not accepted: 31/4. A date that starts with
+!! the year, 2026-12-31, is not accepted either.
+
+!! transcriptor-ttsdate-digit2text.lexc uses the lexicons in this file.
 
 Multichar_Symbols
 
+ +Use/NG  !!≈ * @CODE@ = accepted, but not generated
 
-+Use/NG ! For substandard month names used in Oahpa
-+Use/NA ! For substandard month names used in Oahpa
-! They will be accepted but not generated.
- 
+! Flag diacritics:
+! The order of the day and the month, and whether the month is in digits:
+ @P.ORDER.DAY@    @R.ORDER.DAY@
+ @P.ORDER.MONTH@  @R.ORDER.MONTH@
+ @P.MONTHS.DIGITS@ @R.MONTHS.DIGITS@
+ @P.MONTHS.WORDS@  @R.MONTHS.WORDS@
+! The month is first, but the digits could also be a day and a month:
+ @P.UNCLEAR.YES@ @D.UNCLEAR@ @R.UNCLEAR@
+! The character between the numbers is the same everywhere in the date:
+ @P.BETWEEN.SLASH@  @R.BETWEEN.SLASH@
+ @P.BETWEEN.STOP@   @R.BETWEEN.STOP@
+ @P.BETWEEN.HYPHEN@ @R.BETWEEN.HYPHEN@
+! The day must be in the month:
+ @P.DAY.30@ @P.DAY.31@ @D.DAY.30@ @D.DAY.31@
+ @P.LENGTH.29@ @P.LENGTH.30@ @D.LENGTH.29@ @D.LENGTH.30@
+
+
 LEXICON Root
- DAYS ;
-! ZERODAY ; !If we want digits, this path adds 0
+ Date ;
 
-!LEXICON ZERODAY !If we want digits, this lexicon adds 0
-! :%0 SINGLEDAYS ; 
- 
-LEXICON DAYS !This lexicon makes it possible to add 0
-1:1%  EHAKIMIHT-1 ;
-1st:1%  EHAKIMIHT-ST ;
-2:2%  EHAKIMIHT-1 ;
-2nd:2%  EHAKIMIHT-ST ;
-3:3%  EHAKIMIHT-1 ;
-3rd:3%  EHAKIMIHT-ST ;
-4:4%  EHAKIMIHT ;
-5:5%  EHAKIMIHT ;
-6:6%  EHAKIMIHT ;
-7:7%  EHAKIMIHT ;
-8:8%  EHAKIMIHT ;
-9:9%  EHAKIMIHT ;
-1%0:1%0%  EHAKIMIHT ;
-11:11%  EHAKIMIHT ;
-12:12%  EHAKIMIHT ;
-13:13%  EHAKIMIHT ;
-14:14%  EHAKIMIHT ;
-15:15%  EHAKIMIHT ;
-16:16%  EHAKIMIHT ;
-17:17%  EHAKIMIHT ;
-18:18%  EHAKIMIHT ;
-19:19%  EHAKIMIHT ;
-2%0:2%0%  EHAKIMIHT ;
-21:21%  EHAKIMIHT-1 ;
-21st:21%  EHAKIMIHT-ST ;
-22:22%  EHAKIMIHT-1 ;
-22nd:22%  EHAKIMIHT-ST ;
-23:23%  EHAKIMIHT-1 ;
-23rd:23%  EHAKIMIHT-ST ;
-24:24%  EHAKIMIHT ;
-25:25%  EHAKIMIHT ;
-26:26%  EHAKIMIHT ;
-27:27%  EHAKIMIHT ;
-28:28%  EHAKIMIHT ;
-29:29%  EHAKIMIHT ;
-3%0:3%0%  EHAKIMIHT30 ;
-3%0th:3%0%  EHAKIMIHT30-ST ;
-3%1:3%1%  EHAKIMIHT31 ;
-3%1st:3%1%  EHAKIMIHT31-ST ;
+LEXICON Date
+ @P.ORDER.DAY@@P.MONTHS.DIGITS@:@P.ORDER.DAY@@P.MONTHS.DIGITS@the%                        Day ;
+ @P.ORDER.DAY@@P.MONTHS.WORDS@:@P.ORDER.DAY@@P.MONTHS.WORDS@the%                          Day ;
+ @P.ORDER.MONTH@@P.MONTHS.DIGITS@@P.UNCLEAR.YES@:@P.ORDER.MONTH@@P.MONTHS.DIGITS@@P.UNCLEAR.YES@ Month ;
+ @P.ORDER.MONTH@@P.MONTHS.WORDS@:@P.ORDER.MONTH@@P.MONTHS.WORDS@                          Month ;
 
-LEXICON EHAKIMIHT
-  EHAKIMIHT-1 ;
-th:  EHAKIMIHT-ST ;
+!! ## Days
 
-LEXICON EHAKIMIHT-1
-%.% :ehakimiht%  29MONTHS ; !5. September
-%.:ehakimiht%  29MONTHS ; !5.September
-% :ehakimiht%  29MONTHS ; !5 September
+LEXICON Day
+ @D.UNCLEAR@:@D.UNCLEAR@          Day1to12 ;
+ @R.UNCLEAR@:@R.UNCLEAR@+Use/NG   Day1to12 ;
+                                  Day13to31 ;
 
-LEXICON EHAKIMIHT-ST
-% of% :ehakimiht%  29MONTHS ; !5 September
+LEXICON Day1to12
+ %0:             Day1to9 ;
+                 Day1to9 ;
+ 1%0:tenth       Th ;
+ 11:eleventh     Th ;
+ 12:twelfth      Th ;
 
+LEXICON Day1to9
+ 1:first         St ;
+ 2:second        Nd ;
+ 3:third         Rd ;
+ 4:fourth        Th ;
+ 5:fifth         Th ;
+ 6:sixth         Th ;
+ 7:seventh       Th ;
+ 8:eighth        Th ;
+ 9:ninth         Th ;
 
-LEXICON 29MONTHS
-February:mikisowipîsimohk ENDLEX ; 
-April:ayikipîsimohk ENDLEX ;
-June:opâskâwewowipîsimohk ENDLEX ; 
-September:onôcihitowipîsimohk ENDLEX ; 
-January:kisepîsimohk ENDLEX ; 
-March:niskipîsimohk ENDLEX ; 
-May:opiniyâwewowipîsimohk ENDLEX ;
-July:opaskowipîsimohk ENDLEX ;
-August:ohpahowipîsimohk ENDLEX ; 
-October:kaskatinowipîsimohk ENDLEX ;
-December:manitow% kîsikan% pîsimohk ENDLEX ; 
-December:pawahcakinasîs ENDLEX ; 
-November:iyikopîwipîsimohk ENDLEX ; 
+LEXICON Day13to31
+ 13:thirteenth     Th ;
+ 14:fourteenth     Th ;
+ 15:fifteenth      Th ;
+ 16:sixteenth      Th ;
+ 17:seventeenth    Th ;
+ 18:eighteenth     Th ;
+ 19:nineteenth     Th ;
+ 2%0:twentieth     Th ;
+ 21:twenty-first   St ;
+ 22:twenty-second  Nd ;
+ 23:twenty-third   Rd ;
+ 24:twenty-fourth  Th ;
+ 25:twenty-fifth   Th ;
+ 26:twenty-sixth   Th ;
+ 27:twenty-seventh Th ;
+ 28:twenty-eighth  Th ;
+ 29:twenty-ninth   Th ;
+ @D.LENGTH.29@@P.DAY.30@3%0:@D.LENGTH.29@@P.DAY.30@thirtieth                      Th ;
+ @D.LENGTH.29@@D.LENGTH.30@@P.DAY.31@31:@D.LENGTH.29@@D.LENGTH.30@@P.DAY.31@thirty-first  St ;
 
-LEXICON EHAKIMIHT30
-%.%  :ehakimiht%  30MONTHS ; !5. September
-%.:ehakimiht%  30MONTHS ;!5.September
-% :ehakimiht%  30MONTHS ; !5 September
+LEXICON St           !!= * @CODE@ *1 December, 1st December, 1st of December*
+                                          AfterDay ;
+ @R.MONTHS.WORDS@st:@R.MONTHS.WORDS@      AfterSuffix ;
 
-LEXICON EHAKIMIHT30-ST
-% of% :ehakimiht%  30MONTHS ; !5 September
+LEXICON Nd
+                                          AfterDay ;
+ @R.MONTHS.WORDS@nd:@R.MONTHS.WORDS@      AfterSuffix ;
 
+LEXICON Rd
+                                          AfterDay ;
+ @R.MONTHS.WORDS@rd:@R.MONTHS.WORDS@      AfterSuffix ;
 
-LEXICON 30MONTHS
-April:ayikipîsimohk ENDLEX ;
-June:opâskâwewowipîsimohk ENDLEX ; 
-September:onôcihitowipîsimohk ENDLEX ;
-November:iyikopîwipîsimohk ENDLEX ; 
-January:kisepîsimohk ENDLEX ; 
-March:niskipîsimohk ENDLEX ; 
-May:opiniyâwewowipîsimohk ENDLEX ;
-July:opaskowipîsimohk ENDLEX ;
-August:ohpahowipîsimohk ENDLEX ; 
-October:kaskatinowipîsimohk ENDLEX ; 
-December:manitow% kîsikan% pîsimohk ENDLEX ;
-December:pawahcakinasîs ENDLEX ;
-October:kaskatinowipîsimohk ENDLEX ; 
-December:manitow% kîsikan% pîsimohk ENDLEX ;
-December:pawahcakinasîs ENDLEX ;
+LEXICON Th
+                                          AfterDay ;
+ @R.MONTHS.WORDS@th:@R.MONTHS.WORDS@      AfterSuffix ;
 
+LEXICON AfterSuffix
+                                          AfterDay ;
+ @R.ORDER.DAY@% of% :@R.ORDER.DAY@% of%   Month ;
 
-LEXICON EHAKIMIHT31
-%.% :ehakimiht%   31MONTHS ; !5. January
-%.:ehakimiht%   31MONTHS ; !5.January
-% :ehakimiht%  31MONTHS ; !5 January
+LEXICON AfterDay
+ @R.ORDER.DAY@@R.MONTHS.DIGITS@:@R.ORDER.DAY@@R.MONTHS.DIGITS@% of%                       DaySeparator ;
+ @R.ORDER.DAY@@R.MONTHS.WORDS@% :@R.ORDER.DAY@@R.MONTHS.WORDS@% of%                       Month ;
+ @R.ORDER.MONTH@:@R.ORDER.MONTH@                                                          AfterDate ;
 
-LEXICON EHAKIMIHT31-ST
-% of% :ehakimiht%  31MONTHS ; !5 September
+LEXICON DaySeparator    !!= * @CODE@ 31/12/2026, 31.12.2026, 31-12-2026
+ @P.BETWEEN.SLASH@/:@P.BETWEEN.SLASH@     Month ;
+ @P.BETWEEN.STOP@%.:@P.BETWEEN.STOP@      Month ;
+ @P.BETWEEN.HYPHEN@-:@P.BETWEEN.HYPHEN@   Month ;
 
+!! ## Months
 
-LEXICON 31MONTHS
-January:kisepîsimohk ENDLEX ;
-March:niskipîsimohk ENDLEX ;
-May:opiniyâwewowipîsimohk ENDLEX ;
-July:opaskowipîsimohk ENDLEX ;
-August:ohpahowipîsimohk ENDLEX ;
-October:kaskatinowipîsimohk ENDLEX ;
-December:manitow% kîsikan% pîsimohk ENDLEX ;
-December:pawahcakinasîs ENDLEX ;
+LEXICON Month
+ @R.MONTHS.DIGITS@:@R.MONTHS.DIGITS@      MonthDigits ;
+ @R.MONTHS.WORDS@:@R.MONTHS.WORDS@        MonthWords ;
 
-  
-LEXICON ENDLEX
- # ;
-! # ; ! sloppy punctuation
+LEXICON MonthDigits
+ %0:             Month1to9 ;
+                 Month1to9 ;
+ 1%0:October     Month31 ;
+ 11:November     Month30 ;
+ 12:December     Month31 ;
+
+LEXICON Month1to9
+ 1:January       Month31 ;
+ 2:February      Month29 ;
+ 3:March         Month31 ;
+ 4:April         Month30 ;
+ 5:May           Month31 ;
+ 6:June          Month30 ;
+ 7:July          Month31 ;
+ 8:August        Month31 ;
+ 9:September     Month30 ;
+
+LEXICON MonthWords
+ January:January       Month31 ;
+ February:February     Month29 ;
+ March:March           Month31 ;
+ April:April           Month30 ;
+ May:May               Month31 ;
+ June:June             Month30 ;
+ July:July             Month31 ;
+ August:August         Month31 ;
+ September:September   Month30 ;
+ October:October       Month31 ;
+ November:November     Month30 ;
+ December:December     Month31 ;
+ Jan:January           ShortMonth31 ;
+ Feb:February          ShortMonth29 ;
+ Mar:March             ShortMonth31 ;
+ Apr:April             ShortMonth30 ;
+ Jun:June              ShortMonth30 ;
+ Jul:July              ShortMonth31 ;
+ Aug:August            ShortMonth31 ;
+ Sep:September         ShortMonth30 ;
+ Sept:September        ShortMonth30 ;
+ Oct:October           ShortMonth31 ;
+ Nov:November          ShortMonth30 ;
+ Dec:December          ShortMonth31 ;
+
+LEXICON ShortMonth29    !!= * @CODE@ *Feb* or *Feb.*
+     Month29 ;
+ %.: Month29 ;
+
+LEXICON ShortMonth30
+     Month30 ;
+ %.: Month30 ;
+
+LEXICON ShortMonth31
+     Month31 ;
+ %.: Month31 ;
+
+LEXICON Month29
+ @D.DAY.30@@D.DAY.31@@P.LENGTH.29@:@D.DAY.30@@D.DAY.31@@P.LENGTH.29@   AfterMonth ;
+
+LEXICON Month30
+ @D.DAY.31@@P.LENGTH.30@:@D.DAY.31@@P.LENGTH.30@                       AfterMonth ;
+
+LEXICON Month31
+                                                                       AfterMonth ;
+
+LEXICON AfterMonth
+ @R.ORDER.DAY@:@R.ORDER.DAY@                                           AfterDate ;
+ @R.ORDER.MONTH@@R.MONTHS.DIGITS@:@R.ORDER.MONTH@@R.MONTHS.DIGITS@%    MonthSeparator ;
+ @R.ORDER.MONTH@@R.MONTHS.WORDS@% :@R.ORDER.MONTH@@R.MONTHS.WORDS@%    Day ;
+
+LEXICON MonthSeparator  !!= * @CODE@ 12/31/2026, 12-31-2026
+ @P.BETWEEN.SLASH@/:@P.BETWEEN.SLASH@     Day ;
+ @P.BETWEEN.HYPHEN@-:@P.BETWEEN.HYPHEN@   Day ;
+
+!! ## After the day and the month
+
+LEXICON AfterDate
+ @R.MONTHS.WORDS@:@R.MONTHS.WORDS@                           # ;
+ @R.MONTHS.WORDS@% :@R.MONTHS.WORDS@%                        Year ;
+ @R.MONTHS.WORDS@@R.ORDER.MONTH@,% :@R.MONTHS.WORDS@@R.ORDER.MONTH@%   Year ;
+ @R.BETWEEN.SLASH@:@R.BETWEEN.SLASH@                         # ;
+ @R.BETWEEN.SLASH@/:@R.BETWEEN.SLASH@%                       YearInDigits ;
+ @R.BETWEEN.STOP@%.:@R.BETWEEN.STOP@%                        YearInDigits ;
+ @R.BETWEEN.HYPHEN@-:@R.BETWEEN.HYPHEN@%                     YearInDigits ;
+
+LEXICON YearInDigits    !!= * @CODE@ 31/12/2026, 31/12/26
+                Year ;
+                LastTwoDigits ;
+ %0:oh%         YearUnits ;
+
+!! ## Years, 1000 to 2999
+
+LEXICON Year            !!= * @CODE@ *nineteen eighty-four*, *two thousand and five*
+ 1%0%0%0:one% thousand                 # ;
+ 1%0%0:ten% oh%                        YearUnits ;
+ 1%0%0:one% thousand% and+Use/NG%      YearUnits ;
+ 1%0%0:one% thousand+Use/NG%           YearUnits ;
+ 1%0:ten%                              LastTwoDigits ;
+ 2%0%0%0:two% thousand                 # ;
+ 2%0%0:two% thousand% and%             YearUnits ;
+ 2%0%0:two% thousand+Use/NG%           YearUnits ;
+ 2%0%0:twenty% oh+Use/NG%              YearUnits ;
+ 2%0:twenty%                           LastTwoDigits ;
+ 2%0:two% thousand% and+Use/NG%        LastTwoDigits ;
+ 2%0:two% thousand+Use/NG%             LastTwoDigits ;
+ 11:eleven           Century ;
+ 12:twelve           Century ;
+ 13:thirteen         Century ;
+ 14:fourteen         Century ;
+ 15:fifteen          Century ;
+ 16:sixteen          Century ;
+ 17:seventeen        Century ;
+ 18:eighteen         Century ;
+ 19:nineteen         Century ;
+ 21:twenty-one       Century ;
+ 22:twenty-two       Century ;
+ 23:twenty-three     Century ;
+ 24:twenty-four      Century ;
+ 25:twenty-five      Century ;
+ 26:twenty-six       Century ;
+ 27:twenty-seven     Century ;
+ 28:twenty-eight     Century ;
+ 29:twenty-nine      Century ;
+
+LEXICON Century         !!= * @CODE@ *nineteen hundred*, *nineteen oh five*
+ %0%0:% hundred                        # ;
+ %0:% oh%                              YearUnits ;
+ :%                                    LastTwoDigits ;
+ %0:% hundred% and+Use/NG%             YearUnits ;
+ %0:% hundred+Use/NG%                  YearUnits ;
+ :% hundred% and+Use/NG%               LastTwoDigits ;
+ :% hundred+Use/NG%                    LastTwoDigits ;
+
+LEXICON LastTwoDigits   !!= * @CODE@ 10 to 99
+ 1%0:ten             # ;
+ 11:eleven           # ;
+ 12:twelve           # ;
+ 13:thirteen         # ;
+ 14:fourteen         # ;
+ 15:fifteen          # ;
+ 16:sixteen          # ;
+ 17:seventeen        # ;
+ 18:eighteen         # ;
+ 19:nineteen         # ;
+ 2%0:twenty          # ;
+ 3%0:thirty          # ;
+ 4%0:forty           # ;
+ 5%0:fifty           # ;
+ 6%0:sixty           # ;
+ 7%0:seventy         # ;
+ 8%0:eighty          # ;
+ 9%0:ninety          # ;
+ 2:twenty-           YearUnits ;
+ 3:thirty-           YearUnits ;
+ 4:forty-            YearUnits ;
+ 5:fifty-            YearUnits ;
+ 6:sixty-            YearUnits ;
+ 7:seventy-          YearUnits ;
+ 8:eighty-           YearUnits ;
+ 9:ninety-           YearUnits ;
+
+LEXICON YearUnits
+ 1:one               # ;
+ 2:two               # ;
+ 3:three             # ;
+ 4:four              # ;
+ 5:five              # ;
+ 6:six               # ;
+ 7:seven             # ;
+ 8:eight             # ;
+ 9:nine              # ;
+
+! vim: set ft=xfst-lexc:

@@ -12,205 +12,245 @@
 ! Other licensing options are available upon request, please contact
 ! giellatekno@uit.no or divvun@hum.uit.no
 
-! ==================== !
-! The Plains Cree clock !
-! ==================== !
+!! # English clock times
 
-! Note! This is NOT checked with native speakers nor
-! textbooks, just based upon guessing from a dictionary.
+!! | Digits | Words | Also accepted |
+!! |--------|-------|---------------|
+!! | 2:00 | *two o'clock* | |
+!! | 2:05 | *two oh five* | *five past two*, *five after two* |
+!! | 2:30 | *two thirty* | *half past two* |
+!! | 14:30 | *fourteen thirty* | *two thirty p.m.* |
+!! | 14:00 | *fourteen hundred* | *two p.m.*, *two o'clock* |
+!! | 2:30 pm | *two thirty p.m.* | |
+!! | 00:00 | *midnight* | |
+!! | 00:30 | *twelve thirty a.m.* | *half past twelve* |
+
+!! A full stop can stand for the colon: *2.30*. The hour and then the minutes is the
+!! same in American and international English, so that is what `digit2text` gives. The
+!! forms in the last column have the tag +Use/NG: only `text2digit` has them.
 
 Multichar_Symbols
 
-@U.TIME.1@ 
-@U.TIME.2@ 
-@U.TIME.3@ 
-@U.TIME.4@ 
-@U.TIME.5@ 
-@U.TIME.6@ 
-@U.TIME.7@ 
-@U.TIME.8@ 
-@U.TIME.9@ 
-@U.TIME.10@ 
-@U.TIME.11@ 
-@U.TIME.12@ 
-+Use/NA
-+Use/NG
+ +Use/NG  !!≈ * @CODE@ = accepted, but not generated
+
+! Flag diacritics:
+! What can follow the hour: *a.m.* or *p.m.* after a 12-hour time, nothing after a
+! 24-hour time:
+ @P.HOURS.12@ @P.HOURS.24@ @P.HOURS.AM@ @P.HOURS.PM@
+ @R.HOURS.12@ @R.HOURS.24@ @R.HOURS.AM@ @R.HOURS.PM@
+! The hour comes first in *2:30*, but last in *half past two*:
+ @U.TIME.1@ @U.TIME.2@ @U.TIME.3@ @U.TIME.4@  @U.TIME.5@  @U.TIME.6@
+ @U.TIME.7@ @U.TIME.8@ @U.TIME.9@ @U.TIME.10@ @U.TIME.11@ @U.TIME.12@
 
 
 LEXICON Root
+                                        HourFirst ;
+ :+Use/NG                               HourLast ;
 
-! Allowing sloppy 2:30 in answer
-@U.TIME.1@1:@U.TIME.1@+Use/NA     AFTpunkt ;    !01:00 - 01:19
-@U.TIME.2@1:@U.TIME.2@+Use/NA     BEFpunkt ;    !01:20 - 01:59
-@U.TIME.2@2:@U.TIME.2@+Use/NA     AFTpunkt ;    !02:00 - 02:19
-@U.TIME.3@2:@U.TIME.3@+Use/NA     BEFpunkt ;    !02:20 - 02:59
-@U.TIME.3@3:@U.TIME.3@+Use/NA     AFTpunkt ;    !03:00 - 03:19
-@U.TIME.4@3:@U.TIME.4@+Use/NA     BEFpunkt ;    !03:20 - 03:59
-@U.TIME.4@4:@U.TIME.4@+Use/NA     AFTpunkt ;    !04:00 - 04:19
-@U.TIME.5@4:@U.TIME.5@+Use/NA     BEFpunkt ;    !04:20 - 04:59
-@U.TIME.5@5:@U.TIME.5@+Use/NA     AFTpunkt ;    !05:00 - 05:19
-@U.TIME.6@5:@U.TIME.6@+Use/NA     BEFpunkt ;    !05:20 - 05:59
-@U.TIME.6@6:@U.TIME.6@+Use/NA     AFTpunkt ;    !06:00 - 06:19
-@U.TIME.7@6:@U.TIME.7@+Use/NA     BEFpunkt ;    !06:20 - 06:59
-@U.TIME.7@7:@U.TIME.7@+Use/NA     AFTpunkt ;    !07:00 - 07:19
-@U.TIME.8@7:@U.TIME.8@+Use/NA     BEFpunkt ;    !07:20 - 07:59
-@U.TIME.8@8:@U.TIME.8@+Use/NA     AFTpunkt ;    !08:00 - 08:19
-@U.TIME.9@8:@U.TIME.9@+Use/NA     BEFpunkt ;    !08:20 - 08:59
-@U.TIME.9@9:@U.TIME.9@+Use/NA     AFTpunkt ;    !09:00 - 09:19
-@U.TIME.10@9:@U.TIME.10@+Use/NA   BEFpunkt ;    !09:20 - 09:59
+LEXICON HourFirst
+ @P.HOURS.12@:@P.HOURS.12@              Hour1to11 ;
+ @P.HOURS.12@12:@P.HOURS.12@twelve      Minutes ;
+ @P.HOURS.24@:@P.HOURS.24@              Hour13to23 ;
+ @P.HOURS.AM@%0:@P.HOURS.AM@twelve      Minutes ;
+ @P.HOURS.AM@%0%0:@P.HOURS.AM@twelve    Minutes ;
+ %0%:%0%0:midnight                      # ;
+ %0%0%:%0%0:midnight                    # ;
+ 24%:%0%0:midnight                      # ;
+ 12%:%0%0:noon+Use/NG                   # ;
+ 12%:%0%0:midday+Use/NG                 # ;
+! 24-hour times read as 12-hour times:
+ @P.HOURS.AM@:@P.HOURS.AM@+Use/NG       Hour1to11 ;
+ @P.HOURS.PM@:@P.HOURS.PM@+Use/NG       Hour12to23as12 ;
 
-! Correct is 02:30
-@U.TIME.1@%01:@U.TIME.1@     AFTpunkt ;    !01:00 - 01:19
-@U.TIME.2@%01:@U.TIME.2@     BEFpunkt ;    !01:20 - 01:59
-@U.TIME.2@%02:@U.TIME.2@     AFTpunkt ;    !02:00 - 02:19
-@U.TIME.3@%02:@U.TIME.3@     BEFpunkt ;    !02:20 - 02:59
-@U.TIME.3@%03:@U.TIME.3@     AFTpunkt ;    !03:00 - 03:19
-@U.TIME.4@%03:@U.TIME.4@    BEFpunkt ;    !03:20 - 03:59
-@U.TIME.4@%04:@U.TIME.4@    AFTpunkt ;    !04:00 - 04:19
-@U.TIME.5@%04:@U.TIME.5@     BEFpunkt ;    !04:20 - 04:59
-@U.TIME.5@%05:@U.TIME.5@    AFTpunkt ;    !05:00 - 05:19
-@U.TIME.6@%05:@U.TIME.6@     BEFpunkt ;    !05:20 - 05:59
-@U.TIME.6@%06:@U.TIME.6@    AFTpunkt ;    !06:00 - 06:19
-@U.TIME.7@%06:@U.TIME.7@     BEFpunkt ;    !06:20 - 06:59
-@U.TIME.7@%07:@U.TIME.7@     AFTpunkt ;    !07:00 - 07:19
-@U.TIME.8@%07:@U.TIME.8@    BEFpunkt ;    !07:20 - 07:59
-@U.TIME.8@%08:@U.TIME.8@     AFTpunkt ;    !08:00 - 08:19
-@U.TIME.9@%08:@U.TIME.9@    BEFpunkt ;    !08:20 - 08:59
-@U.TIME.9@%09:@U.TIME.9@     AFTpunkt ;    !09:00 - 09:19
-@U.TIME.10@%09:@U.TIME.10@   BEFpunkt ;    !09:20 - 09:59
+LEXICON Hour1to11
+ %0:         Hour1to9 ;
+             Hour1to9 ;
+ 1%0:ten     Minutes ;
+ 11:eleven   Minutes ;
 
-@U.TIME.10@1%0:@U.TIME.10@   AFTpunkt ;     !10:00 - 10:19
-@U.TIME.11@1%0:@U.TIME.11@   BEFpunkt ;     !10:20 - 10:59
-@U.TIME.11@11:@U.TIME.11@    AFTpunkt ;     !11:00 - 11:59
-@U.TIME.12@11:@U.TIME.12@    BEFpunkt ;     !11:19 - 11:59
-@U.TIME.12@12:@U.TIME.12@    BEFpunkt ;     !11:19 - 11:59
-@U.TIME.12@%0%0:@U.TIME.12@    BEFpunkt ;     !11:19 - 11:59
-12%:%0%0:nîsosâp     TIPAHIKAN        ;     !12:00
-12%.%0%0:nîsosâp+Use/NA       TIPAHIKAN        ;     !12.00
-12:nîsosâp+Use/NA       TIPAHIKAN        ;     !12.00
-12%:%0%0:âpihtâkîsikâw+Use/NA        NOON        ;     !12:00
-12%.%0%0:âpihtâkîsikâw+Use/NA        NOON        ;     !12.00
-12:âpihtâkîsikâw+Use/NA       NOON        ;     !12.00
-12%:%0%0:âpihtâtipiskâw+Use/NA        NOON        ;     !12:00
-12%.%0%0:âpihtâtipiskâw+Use/NA        NOON        ;     !12.00
-12:âpihtâtipiskâw+Use/NA       NOON        ;     !12.00
+LEXICON Hour1to9
+ 1:one       Minutes ;
+ 2:two       Minutes ;
+ 3:three     Minutes ;
+ 4:four      Minutes ;
+ 5:five      Minutes ;
+ 6:six       Minutes ;
+ 7:seven     Minutes ;
+ 8:eight     Minutes ;
+ 9:nine      Minutes ;
 
+LEXICON Hour13to23
+ 13:thirteen      Minutes ;
+ 14:fourteen      Minutes ;
+ 15:fifteen       Minutes ;
+ 16:sixteen       Minutes ;
+ 17:seventeen     Minutes ;
+ 18:eighteen      Minutes ;
+ 19:nineteen      Minutes ;
+ 2%0:twenty       Minutes ;
+ 21:twenty-one    Minutes ;
+ 22:twenty-two    Minutes ;
+ 23:twenty-three  Minutes ;
 
+LEXICON Hour12to23as12
+ 12:twelve   Minutes ;
+ 13:one      Minutes ;
+ 14:two      Minutes ;
+ 15:three    Minutes ;
+ 16:four     Minutes ;
+ 17:five     Minutes ;
+ 18:six      Minutes ;
+ 19:seven    Minutes ;
+ 2%0:eight   Minutes ;
+ 21:nine     Minutes ;
+ 22:ten      Minutes ;
+ 23:eleven   Minutes ;
 
-LEXICON BEFpunkt
-%::+Use/NA BEF ;
-%.:+Use/NA BEF ;
+LEXICON Minutes
+ %::         Minutes2 ;
+ %.:         Minutes2 ;
+ @R.HOURS.12@:@R.HOURS.12@                 AmPm ;    ! 2 pm
 
-LEXICON AFTpunkt
-%:: AFT ;  ! 2:00 = göökte
-%.: AFT ;  ! 2.00 = göökte
-:  HOUR ;  ! 2    = göökte
+LEXICON Minutes2
+ @R.HOURS.12@%0%0:@R.HOURS.12@% o'clock    # ;
+ @R.HOURS.12@%0%0:@R.HOURS.12@             AmPm ;
+ @R.HOURS.24@%0%0:@R.HOURS.24@% hundred    # ;
+ @R.HOURS.AM@%0%0:@R.HOURS.AM@+Use/NG      AfterMinutes ;
+ @R.HOURS.PM@%0%0:@R.HOURS.PM@             AfterMinutes ;
+ @R.HOURS.PM@%0%0:@R.HOURS.PM@% o'clock    # ;
+ %0:% oh%    MinuteUnits ;
+ 1%0:% ten        AfterMinutes ;
+ 11:% eleven      AfterMinutes ;
+ 12:% twelve      AfterMinutes ;
+ 13:% thirteen    AfterMinutes ;
+ 14:% fourteen    AfterMinutes ;
+ 15:% fifteen     AfterMinutes ;
+ 16:% sixteen     AfterMinutes ;
+ 17:% seventeen   AfterMinutes ;
+ 18:% eighteen    AfterMinutes ;
+ 19:% nineteen    AfterMinutes ;
+ 2%0:% twenty     AfterMinutes ;
+ 3%0:% thirty     AfterMinutes ;
+ 4%0:% forty      AfterMinutes ;
+ 5%0:% fifty      AfterMinutes ;
+ 2:% twenty-      MinuteUnits ;
+ 3:% thirty-      MinuteUnits ;
+ 4:% forty-       MinuteUnits ;
+ 5:% fifty-       MinuteUnits ;
 
-LEXICON BEF
-3%0:                      HALFHOUR ;
-31:nîstanaw% kekâmitâtahtosâp%  TO ;
-32:nîstanaw% ayinânewosâp%  TO ;
-33:nîstanaw% tepakohposâp%  TO ;
-34:nîstanaw% nikotwâsosâp%  TO ;
-35:nîstanaw% nîyânanosâp%  TO ;
-36:nîstanaw% newosâp%  TO ;
-37:nîstanaw% nistosâp%  TO ;
-38:nîstanaw% nîsosâp%  TO ; 
-39:nîstanaw% peyakosâp%  TO ;
-4%0:nîstanaw%  TO ;
-41:kîkâmitâtahtosâp%  TO ;
-42:ayinânewosâp%  TO ;
-43:tepakohposâp%  TO ;
-44:nikotwâsiksâp%  TO ;
-45:niyânanosâp%  TO ;
-46:newosâposâp%  TO ;
-47:nistosâp%  TO ;
-48:nîsosâp%  TO ;
-49:peyakosâp%  TO ;
-5%0:mitâtaht%  TO ;
-51:kîkâmitâtaht%  TO ;
-52:ayinânew%  TO ;
-53:tepakohp%  TO ;
-54:nikotwâsik%  TO ;
-55:niyânan%  TO ;  
-56:newo%  TO ;  
-57:nisto%  TO ;
-58:nîso%  TO ; 
-59:peyak%  TO ;
+LEXICON MinuteUnits
+ 1:one       AfterMinutes ;
+ 2:two       AfterMinutes ;
+ 3:three     AfterMinutes ;
+ 4:four      AfterMinutes ;
+ 5:five      AfterMinutes ;
+ 6:six       AfterMinutes ;
+ 7:seven     AfterMinutes ;
+ 8:eight     AfterMinutes ;
+ 9:nine      AfterMinutes ;
 
-LEXICON AFT
-%0%0:  HOUR ;
-%01:peyak%  OVER ;
-%02:nîso%  OVER ;
-%03:nisto%  OVER ;
-%04:newo%  OVER ;
-%05:nîyânan%  OVER ;
-%06:nikotwâsik%  OVER ;
-%07:tepakohp%  OVER ;
-%08:ayinânew%  OVER ;
-%09:kekâmitâtaht%  OVER ;
-1%0:mitâtaht%  OVER ;
-11:peyakosâp%  OVER ;
-12:nîsosâp%  OVER ;
-13:nistosâp%  OVER ;
-14:newosâposâp%  OVER ;
-15:niyânanosâp%  OVER ; 
-16:nikotwâsiksâp%  OVER ;
-17:tepakohposâp%  OVER ;
-18:ayinânewosâp%  OVER ;
-19:kîkâmitâtahtosâp%  OVER ;
-2%0:nîstanaw%  OVER ;
-21:nîstanaw% peyakosâp%  OVER ;
-22:nîstanaw% nîsosâp%  OVER ;
-23:nîstanaw% nistosâp%  OVER ;
-24:nîstanaw% newosâp%  OVER ;
-25:nîstanaw% nîyânanosâp%  OVER ;  
-26:nîstanaw% nikotwâosâp%  OVER ;  
-27:nîstanaw% tepakohposâp%  OVER ;
-28:nîstanaw% ayinânewosâp%  OVER ; 
-29:nîstanaw% kekâmitâtahtosâp%  OVER ;
+LEXICON AfterMinutes
+ @R.HOURS.12@:@R.HOURS.12@         # ;
+ @R.HOURS.12@:@R.HOURS.12@         AmPm ;
+ @R.HOURS.24@:@R.HOURS.24@         # ;
+ @R.HOURS.AM@:@R.HOURS.AM@% a.m.   # ;
+ @R.HOURS.PM@:@R.HOURS.PM@% p.m.   # ;
 
-LEXICON TO
- :cipahikanis% pâmayes%  HOUR ;
+LEXICON AmPm
+ % :%  AmPm2 ;
+ :%  AmPm2 ;
 
-LEXICON OVER
- :cipahikanis% mîyâskam%  HOUR ;
+LEXICON AmPm2
+ am:a.m.     # ;
+ a.m.:a.m.   # ;
+ AM:a.m.     # ;
+ A.M.:a.m.   # ;
+ pm:p.m.     # ;
+ p.m.:p.m.   # ;
+ PM:p.m.     # ;
+ P.M.:p.m.   # ;
 
-LEXICON HALFHOUR
-@U.TIME.1@:nîsosâp@U.TIME.1@          HALF ;           
-@U.TIME.2@:peyak@U.TIME.2@         HALF ;         
-@U.TIME.3@:nîso@U.TIME.3@          HALF ;          
-@U.TIME.4@:nisto@U.TIME.4@       HALF ;       
-@U.TIME.5@:newo@U.TIME.5@         HALF ;         
-@U.TIME.6@:nîyânan@U.TIME.6@         HALF ;         
-@U.TIME.7@:nikotwâsik@U.TIME.7@       HALF ;       
-@U.TIME.8@:tepakohp@U.TIME.8@       HALF ;       
-@U.TIME.9@:ayinânew@U.TIME.9@         HALF ;         
-@U.TIME.10@:kekâmitâtaht@U.TIME.10@       HALF ;       
-@U.TIME.11@:mitâtaht@U.TIME.11@   HALF ;   
-@U.TIME.12@:peyakosâp@U.TIME.12@     HALF ; 
+!! ## The hour last: *half past two*, *quarter to three*
 
-LEXICON HALF
- :% mînâpihtaw # ; !Not obligatory to add tipahikan
- :% mînâpihtaw TIPAHIKAN ; 
+LEXICON HourLast
+ %0:                            HourDigits1to9 ;
+                                HourDigits1to9 ;
+ @U.TIME.10@1%0:@U.TIME.10@     PastOrTo ;
+ @U.TIME.11@11:@U.TIME.11@      PastOrTo ;
+ @U.TIME.12@12:@U.TIME.12@      PastOrTo ;
+ @U.TIME.1@13:@U.TIME.1@        PastOrTo ;
+ @U.TIME.2@14:@U.TIME.2@        PastOrTo ;
+ @U.TIME.3@15:@U.TIME.3@        PastOrTo ;
+ @U.TIME.4@16:@U.TIME.4@        PastOrTo ;
+ @U.TIME.5@17:@U.TIME.5@        PastOrTo ;
+ @U.TIME.6@18:@U.TIME.6@        PastOrTo ;
+ @U.TIME.7@19:@U.TIME.7@        PastOrTo ;
+ @U.TIME.8@2%0:@U.TIME.8@       PastOrTo ;
+ @U.TIME.9@21:@U.TIME.9@        PastOrTo ;
+ @U.TIME.10@22:@U.TIME.10@      PastOrTo ;
+ @U.TIME.11@23:@U.TIME.11@      PastOrTo ;
+ @U.TIME.12@%0%0:@U.TIME.12@    PastOrTo ;
 
+LEXICON HourDigits1to9
+ @U.TIME.1@1:@U.TIME.1@         PastOrTo ;
+ @U.TIME.2@2:@U.TIME.2@         PastOrTo ;
+ @U.TIME.3@3:@U.TIME.3@         PastOrTo ;
+ @U.TIME.4@4:@U.TIME.4@         PastOrTo ;
+ @U.TIME.5@5:@U.TIME.5@         PastOrTo ;
+ @U.TIME.6@6:@U.TIME.6@         PastOrTo ;
+ @U.TIME.7@7:@U.TIME.7@         PastOrTo ;
+ @U.TIME.8@8:@U.TIME.8@         PastOrTo ;
+ @U.TIME.9@9:@U.TIME.9@         PastOrTo ;
 
-LEXICON HOUR
-@U.TIME.1@:peyak@U.TIME.1@          TIPAHIKAN ;           
-@U.TIME.2@:nîso@U.TIME.2@         TIPAHIKAN ;         
-@U.TIME.3@:nisto@U.TIME.3@          TIPAHIKAN ;          
-@U.TIME.4@:newo@U.TIME.4@       TIPAHIKAN ;       
-@U.TIME.5@:nîyânan@U.TIME.5@         TIPAHIKAN ;         
-@U.TIME.6@:nikotwâsik@U.TIME.6@         TIPAHIKAN ;         
-@U.TIME.7@:tepakohp@U.TIME.7@       TIPAHIKAN ;       
-@U.TIME.8@:ayinânew@U.TIME.8@       TIPAHIKAN ;       
-@U.TIME.9@:kekâmitâtaht@U.TIME.9@         TIPAHIKAN ;         
-@U.TIME.10@:mitâtaht@U.TIME.10@       TIPAHIKAN ;       
-@U.TIME.11@:peyakosâp@U.TIME.11@   TIPAHIKAN ;   
-@U.TIME.12@:nîsosâp@U.TIME.12@     TIPAHIKAN ; 
+LEXICON PastOrTo
+ %::                            PastOrTo2 ;
+ %.:                            PastOrTo2 ;
 
-LEXICON TIPAHIKAN
- :% tipahikan # ;
+LEXICON PastOrTo2
+ %05:five                       Past ;
+ 1%0:ten                        Past ;
+ 15:quarter                     Past ;
+ 15:a% quarter                  Past ;
+ 2%0:twenty                     Past ;
+ 25:twenty-five                 Past ;
+ 3%0:half% past%                Hour ;
+ 35:twenty-five% to%            NextHour ;
+ 4%0:twenty% to%                NextHour ;
+ 45:quarter% to%                NextHour ;
+ 45:a% quarter% to%             NextHour ;
+ 5%0:ten% to%                   NextHour ;
+ 55:five% to%                   NextHour ;
 
-LEXICON NOON
- : # ;
+LEXICON Past        !!= * @CODE@ *ten past two*, American also *ten after two*
+ :% past%                       Hour ;
+ :% after%                      Hour ;
+
+LEXICON Hour
+ @U.TIME.1@:@U.TIME.1@one       # ;
+ @U.TIME.2@:@U.TIME.2@two       # ;
+ @U.TIME.3@:@U.TIME.3@three     # ;
+ @U.TIME.4@:@U.TIME.4@four      # ;
+ @U.TIME.5@:@U.TIME.5@five      # ;
+ @U.TIME.6@:@U.TIME.6@six       # ;
+ @U.TIME.7@:@U.TIME.7@seven     # ;
+ @U.TIME.8@:@U.TIME.8@eight     # ;
+ @U.TIME.9@:@U.TIME.9@nine      # ;
+ @U.TIME.10@:@U.TIME.10@ten     # ;
+ @U.TIME.11@:@U.TIME.11@eleven  # ;
+ @U.TIME.12@:@U.TIME.12@twelve  # ;
+
+LEXICON NextHour     !!= * @CODE@ 2:45 is *quarter to three*
+ @U.TIME.1@:@U.TIME.1@two       # ;
+ @U.TIME.2@:@U.TIME.2@three     # ;
+ @U.TIME.3@:@U.TIME.3@four      # ;
+ @U.TIME.4@:@U.TIME.4@five      # ;
+ @U.TIME.5@:@U.TIME.5@six       # ;
+ @U.TIME.6@:@U.TIME.6@seven     # ;
+ @U.TIME.7@:@U.TIME.7@eight     # ;
+ @U.TIME.8@:@U.TIME.8@nine      # ;
+ @U.TIME.9@:@U.TIME.9@ten       # ;
+ @U.TIME.10@:@U.TIME.10@eleven  # ;
+ @U.TIME.11@:@U.TIME.11@twelve  # ;
+ @U.TIME.12@:@U.TIME.12@one     # ;
+
+! vim: set ft=xfst-lexc:
