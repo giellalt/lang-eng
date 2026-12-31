@@ -10,6 +10,12 @@ srcdir=${srcdir:-.}
 tokenisers=../../../tools/tokenisers
 tokeniser=$tokenisers/tokeniser-disamb-gt-desc.pmhfst
 [ -r "$tokeniser" ] || tokeniser=$tokenisers/tokeniser-gramcheck-gt-desc.pmhfst
+for tool in hfst-tokenise vislcg3 cg-mwesplit; do
+    if ! command -v "$tool" > /dev/null; then
+        echo "$0: $tool is not on the PATH, skipping"
+        exit 77
+    fi
+done
 if [ ! -r "$tokeniser" ]; then
     echo "$0: no tokeniser has been built, skipping"
     exit 77
