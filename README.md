@@ -226,9 +226,10 @@ know, and these mistakes, nearly always with the correct form as a suggestion:
 | Pronouns, comparison, apostrophes | *between you and I*, *him went*, *more better*, *less pumps*, *dont* |
 | Marks and spaces | a space before a comma or full stop, no space after one, two spaces, a small letter at the start of a sentence |
 
-It says nothing about style. These are not mistakes for it: the passive voice, a split
-infinitive, *they* for one person, *who* for *whom*, a sentence that begins with *And*, *it is
-me*, a crew or a company that *are* late, a double negative, *likelier* and *stupider*.
+It says nothing about style, if you do not ask for it (*Formal text*, below). These are not
+mistakes for it: the passive voice, a split infinitive, *they* for one person, *who* for *whom*,
+a sentence that begins with *And*, *it is me*, a crew or a company that *are* late, a double
+negative, *likelier* and *stupider*.
 
 *Informations*, *equipments* and similar plurals get a mild message: some subject fields have
 them.
@@ -245,6 +246,66 @@ worse than a mistake that nobody finds. So the checker misses many mistakes:
 - missing words, missing commas, wrong prepositions and wrong tenses
 - a sentence in which a word is not in the dictionary, often
 - a small letter at the start of a paragraph, because that can be an item of a list
+
+### Formal text
+
+The checker can also mark contractions and informal words. They are correct English, so these
+notes are off. To turn them on, set the style:
+
+```sh
+echo "It's late, and I gotta go." \
+    | divvun-runtime run -p tools/grammarcheckers/bundle.drb -c 'style="style=formal"'
+```
+
+| Name | Marks | Suggests |
+|------|-------|----------|
+| `formal-contraction` | *don't*, *it's*, *I'd*, *shouldn't've*, *let's*, *the pump's running* | The full form for the context: *it is late*, *it has gone wrong*; *I would go*, *I had gone*. Both, if it is not certain. In a question the words move: *Do you not know?* |
+| `formal-informal-form` | *gonna*, *wanna*, *gotta*, *gimme*, *lemme*, *kinda*, *sorta*, *dunno*, *coulda*, *y'all*, *ain't*, *'cause*, *'til* and similar | The full form with the right verb: *I have to*, *she has to*, *he is not* |
+| `formal-word` | *yeah*, *nope*, *guys*, *cops*, *ten bucks*, *asap*, *btw*, *thx*, *pls* and similar | A neutral word, if there is one |
+| `formal-punctuation` | *!!*, *?!*, *???* | One mark |
+
+Each message starts with "Informal", and says that this is not a mistake. To turn one kind off,
+write its name in the `ignore` list:
+
+```sh
+divvun-runtime run -p tools/grammarcheckers/bundle.drb -c 'style="style=formal"' \
+    -c 'suggestions={"ignore":["formal-word"]}' < text.txt
+```
+
+An editor can do the same, because all the names start with `formal-`. The `.zcheck` has the
+messages, but cannot turn the notes on.
+
+The notes leave these alone: the genitive (*the pump's cover*), *o'clock*, *ma'am*, names such as
+*O'Brien* and *Domino's*, text in quotation marks, and code between backticks. Code in a block
+between lines of three backticks is not recognised in full.
+
+In the fifth of Open English Wordnet that was held back (*How good it is*, below), formal mode
+gives these results:
+
+- 231 of the 242 contractions have a note. Of the other 11, 10 are in quotation marks, and one is
+  *Chok'd*. None of the 250 nouns and names with *'s* has one.
+- All full forms in a fixed sample of 100 suggestions are right. Claude, an AI model, judged them,
+  and no person has checked that.
+- The flags for real mistakes are the same with the notes and without them.
+
+Wordnet has very few informal words, so `grammar-score mistakes` also puts them in, one at a
+time:
+
+| Put in | Tried | Found | Suggestion | Wrong |
+|--------|------:|------:|-----------:|------:|
+| *don't* for *do not*, *it's* for *it is* | 307 | 99 % | 303 of 304 | 2 |
+| *he's gone* for *he has gone*, *I'd gone* for *I had gone* | 31 | 100 % | 30 of 31 | 0 |
+| *gonna*, *wanna*, *gotta*, *coulda*, *kinda*, *ain't*, *'cause*, *'til* | 124 | 99 % | 118 of 123 | 0 |
+| *guys*, *cops*, *yeah*, *asap*, *btw*, *pls*, *booze*, *anyways*, *thru* | 139 | 97 % | 135 of 135 | 1 |
+| *!!*, *??*, *?!* | 174 | 100 % | 174 of 174 | 0 |
+
+Faults that are known:
+
+- *The dog's barked all night* has no note, because *the dog's* can also be a genitive.
+- If the subject is far away, *gotta* can get the wrong verb: *many people in the world has to*.
+  *Ain't they got it?* gives *are they not*.
+- A quotation in straight single marks, *'don't go'*, is not recognised. A quotation mark that
+  nobody closes hides the notes up to the end of the paragraph.
 
 ### How good it is
 
@@ -284,7 +345,7 @@ is the number of flags on other words.
 | your / you're | 107 | 66 % | 66 % | 71 of 71 | 0 |
 | its / it's | 87 | 60 % | 66 % | 57 of 57 | 0 |
 | whose / who's | 8 | 25 % | 25 % | 2 of 2 | 0 |
-| then / than | 59 | 66 % | 66 % | 39 of 39 | 1 |
+| then / than | 59 | 66 % | 68 % | 40 of 40 | 1 |
 | to / too | 400 | 58 % | 58 % | 232 of 232 | 2 |
 | of / off | 400 | 38 % | 52 % | 210 of 210 | 0 |
 | lose / loose | 2 | 100 % | 100 % | 2 of 2 | 0 |
@@ -302,17 +363,17 @@ is the number of flags on other words.
 | determiner with the noun | 400 | 74 % | 75 % | 283 of 300 | 4 |
 | a, much, many with the noun | 38 | 100 % | 100 % | 37 of 38 | 0 |
 | a / an | 400 | 98 % | 98 % | 391 of 391 | 1 |
-| verb after can, must | 400 | 66 % | 66 % | 266 of 266 | 1 |
+| verb after can, must | 400 | 66 % | 66 % | 265 of 265 | 1 |
 | verb after to | 400 | 66 % | 66 % | 262 of 263 | 0 |
 | verb after have | 100 | 45 % | 45 % | 45 of 45 | 1 |
-| verb after be | 184 | 35 % | 51 % | 94 of 94 | 1 |
+| verb after be | 184 | 35 % | 52 % | 95 of 95 | 1 |
 | verb after do, did | 66 | 92 % | 92 % | 61 of 61 | 1 |
-| I seen, he done | 400 | 0 % | 86 % | 334 of 345 | 6 |
+| I seen, he done | 400 | 0 % | 90 % | 351 of 362 | 6 |
 | I knowed, she teached | 343 | 0 % | 99 % | 332 of 338 | 0 |
 | informations, furnitures | 43 | 0 % | 72 % | 31 of 31 | 6 |
 | the same word twice | 400 | 94 % | 94 % | 375 of 375 | 0 |
 | I / me, he / him | 400 | 78 % | 78 % | 310 of 310 | 5 |
-| more better | 43 | 74 % | 74 % | 32 of 32 | 0 |
+| more better | 43 | 74 % | 77 % | 33 of 33 | 0 |
 | dont, cant | 143 | 94 % | 94 % | 134 of 134 | 4 |
 | space before a mark | 400 | 99 % | 99 % | 395 of 395 | 0 |
 | no space after a mark | 400 | 90 % | 90 % | 361 of 361 | 1 |
@@ -344,10 +405,12 @@ $SCORE score tests/realistic.txt
 $SCORE correct --wordnet /tmp/wordnet/src/yaml --list all            # the false alarms
 $SCORE mistakes --wordnet /tmp/wordnet/src/yaml --list missed        # what it does not find
 $SCORE mistakes --wordnet /tmp/wordnet/src/yaml --held-out
+$SCORE formal --wordnet /tmp/wordnet/src/yaml --held-out --judge 100 # the notes for formal text
 ```
 
 `--sample 8000` makes this quicker. The rules are in `grammarchecker.cg3`, which explains how
-they work, and the messages in `errors-en.ftl` and `errors.source.xml`.
+they work, and those for formal text in `formal.cg3`. The messages are in `errors-en.ftl` and
+`errors.source.xml`.
 
 What is not there yet
 ---------------------
