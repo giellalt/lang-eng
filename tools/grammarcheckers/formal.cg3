@@ -71,9 +71,7 @@ SET PLAIN = (*) - (<quoted>) - MISTAKE ;
 # These can stand between the short verb and the word that shows what it is.
 LIST BETWEEN = "<not>"i "<never>"i "<already>"i "<just>"i "<always>"i "<also>"i "<only>"i "<now>"i "<still>"i "<really>"i "<probably>"i "<all>"i "<both>"i "<since>"i "<finally>"i "<ever>"i "<recently>"i "<long>"i "<often>"i "<soon>"i ("[a-z]+ly"r Adv) ;
 SET NOT-BETWEEN = (*) - BETWEEN ;
-LIST S-FORM-WORD = "<(?:he|she|it|that|this|there|here|what|who|where|when|why|how|everything|nothing|something|everyone|everybody|someone|somebody|anyone|anybody|nobody)['’]s>"ri ;
-LIST INDEFINITE = "<(?:everyone|everybody|someone|somebody|anyone|anybody|nobody)['’]s>"ri ;
-LIST THING-S = "<(?:everything|nothing|something)['’]s>"ri ;
+LIST S-FORM-WORD = "<(?:he|she|it|that|this|there|here|what|who|where|when|why|how)['’]s>"ri ;
 LIST D-FORM = "<.+['’]d>"ri ;
 LIST WH-S = "<(?:what|who|where|when|why|how)['’]s>"ri ;
 LIST WH-D = "<(?:what|where|when|why|how)['’]d>"ri ;
@@ -88,72 +86,24 @@ ADD:simple (&formal-contraction) TARGET PLAIN + SIMPLE-FORM - YALL IF (0 FORMAL)
 ADD:it (&formal-contraction) TARGET PLAIN + IT-FORM IF (0 FORMAL) ;
 ADD:lets (&formal-contraction) TARGET PLAIN + ("<let['’]s>"ri) IF (0 FORMAL) ;
 ADD:d (&formal-contraction) TARGET PLAIN + D-FORM + (Contr) - YALL - TYPO IF (0 FORMAL) ;
-ADD:s (&formal-contraction) TARGET PLAIN + S-FORM-WORD - INDEFINITE - THING-S IF (0 FORMAL) ;
-# Something's wrong, but not something's value.
-ADD:s (&formal-contraction) TARGET PLAIN + THING-S IF (0 FORMAL) (NEGATE *1 N BARRIER (*) - IN-PHRASE LINK NOT -1 COMMA) ;
-ADD:s (&formal-contraction) TARGET PLAIN + THING-S IF (0 FORMAL) (1 MAY-A LINK NOT 1 N OR A) ;
-# The pump's running, but not the pump's cover. What comes after the noun decides.
-# No note for the children's, because short "is" and "has" do not go with a plural.
-SET NOUN-S = PLAIN + ("<.+['’]s>"ri) - YALL - S-FORM-WORD - ("<let['’]s>"ri) - ("<one['’]s>"ri) - (N Pl) - ("people") - ("police") ;
-# These can stand alone, so "the grocer's closed at six" can be two things.
-LIST ALONE = "<(?:grocer|greengrocer|baker|butcher|doctor|dentist|barber|hairdresser|chemist|newsagent|florist|tailor|vet|jeweller|jeweler|stationer|optician|fishmonger|ironmonger|bookmaker|year|month|week|day|night|evening|morning|season|summer|winter|spring|autumn|century|today|yesterday|tomorrow|tonight)['’]s>"ri ;
-# These are adverbs here, and not a noun of what is before them: it's gone home.
-LIST ADVERB-HERE = "<(?:today|tonight|yesterday|tomorrow|home|well|fast)>"ri ;
-LIST PARTICLE = "<(?:up|down|out|off|over|away|back|through)>"ri ;
-# The dog's barked all night: a verb, because no noun that comes after it can belong to the dog.
-# But: the dog's barked commands, the dog's chewed up toy, the pump's built in parts are old.
-SET ENDED-VERB = (V Ind) - MAY-ADV OR (V Prt) - MAY-ADV OR (Mod) ;
-SET ONLY-DONE-WORD = MAY-V-DONE - MAY-N ;
-ADD:verb-here (<verb-here>) TARGET ONLY-DONE-WORD IF (0 FORMAL) (*-1 NOUN-S BARRIER NOT-BETWEEN) (NEGATE *1 N - ADVERB-HERE BARRIER (*) - IN-PHRASE - PARTICLE - COMMA LINK NOT -1 COMMA) (NOT 1 ENDED-VERB - DONE) (NEGATE 1 NUM LINK NOT 0 (Card)) (NEGATE 1 ("in") OR ("on") LINK *1 ENDED-VERB - MAY-N BARRIER CLB OR CS OR REL OR SUBJECT OR CC) ;
-ADD:verb-here (<verb-here>) TARGET ONLY-DONE-WORD - (<verb-here>) IF (0 FORMAL) (*-1 NOUN-S BARRIER NOT-BETWEEN) (1 (Num Card)) (2 N-PL) ;
-ADD:verb-here (<verb-here>) TARGET MAY-V-ING - MAY-N IF (0 FORMAL) (*-1 NOUN-S BARRIER NOT-BETWEEN) (NEGATE *1 N - ADVERB-HERE BARRIER (*) - IN-PHRASE - PARTICLE - COMMA LINK NOT -1 COMMA) (NEGATE *1 ENDED-VERB BARRIER CLB OR CS OR REL OR SUBJECT) (NEGATE *1 MAY-V-PAST BARRIER CLB OR CS OR REL OR SUBJECT LINK NOT 1 N) (NOT 1 ("<of>"i)) ;
-# The bird's flying away: with an adverb after it, "flying" is not the noun.
-ADD:verb-here (<verb-here>) TARGET (V PrsPrc) + MAY-N IF (0 FORMAL) (1 ADV) (*-1 NOUN-S BARRIER NOT-BETWEEN) (NEGATE *1 N - ADVERB-HERE BARRIER (*) - IN-PHRASE - PARTICLE - COMMA LINK NOT -1 COMMA) (NEGATE *1 ENDED-VERB BARRIER CLB OR CS OR REL OR SUBJECT) (NEGATE *1 MAY-V-PAST BARRIER CLB OR CS OR REL OR SUBJECT LINK NOT 1 N) (NOT 1 ("<of>"i)) ;
-# A friend of the boss's failed: after a preposition the verb can be one for the friend.
-ADD:noun-s (&formal-contraction) TARGET NOUN-S - ALONE - (Prop) - CAPITAL IF (0 FORMAL) (*1 (<verb-here>) BARRIER NOT-BETWEEN LINK 0 MAY-V-DONE) (NEGATE *-1 PR OR BE BARRIER CLB OR CS OR REL) ;
-# Domino's delivered the pizza: a name can stand alone too. But: Tom's gone.
-ADD:noun-s (&formal-contraction) TARGET NOUN-S IF (0 FORMAL) (*1 (<verb-here>) BARRIER NOT-BETWEEN LINK 0 MAY-V-DONE LINK NOT 0 MAY-V-PAST) (NEGATE *-1 PR OR BE BARRIER CLB OR CS OR REL) ;
-# The train's leaving at six. But: I heard the train's leaving, the train's leaving was late.
-ADD:noun-s (&formal-contraction) TARGET NOUN-S IF (0 FORMAL) (*1 (<verb-here>) BARRIER NOT-BETWEEN LINK 0 MAY-V-ING) (NEGATE *-1 PR OR V BARRIER CLB OR CS OR REL) ;
-# The boss's here, the fault's mine.
-LIST HERE = "<here>"i "<there>"i "<away>"i ;
-LIST MINE = "<(?:mine|yours|ours|hers|theirs|something|nothing|everything|somebody|someone|nobody)>"ri ;
-ADD:noun-s (&formal-contraction) TARGET NOUN-S IF (0 FORMAL) (1 HERE OR MINE LINK 1 CLB OR CC OR CS OR PR OR IM OR ADV OR ADVERB-HERE) (NEGATE *-1 PR OR V BARRIER CLB OR CS OR REL) (NEGATE *1 ENDED-VERB BARRIER CLB OR CS OR REL OR SUBJECT OR CC) ;
-ADD:noun-s (&formal-contraction) TARGET NOUN-S OR PLAIN + ("<one['’]s>"ri) IF (0 FORMAL) (1 ("<been>"i) OR ("<got>"i) OR ("<become>"i)) ;
-# The pump's not hot. But: it is my brother's not mine.
-ADD:noun-s (&formal-contraction) TARGET NOUN-S IF (0 FORMAL) (1 ("not")) (NEGATE *-1 BE BARRIER CLB OR CS OR REL) ;
-ADD:noun-s (&formal-contraction) TARGET NOUN-S + (Contr) IF (0 FORMAL) (1 ARTICLE OR HIS OR ("<this>"i) OR ("<that>"i) OR ("<no>"i)) (NEGATE *-1 PR BARRIER CLB OR CS OR REL OR V) ;
-# After a verb or a preposition it is the genitive: the cost of the pump's running. Before a
-# noun too: the pump's old and noisy motor.
-ADD:noun-s (&formal-contraction) TARGET NOUN-S + (Contr) IF (0 FORMAL) (0C (Contr)) (NEGATE *-1 V OR PR BARRIER CLB OR CS OR REL) (NEGATE *1 N BARRIER (*) - A - ADV - CC - DONE - ING - NUM - (Det Indef) - ("<most>"i) - ("<more>"i) - COMMA LINK NOT -1 ARTICLE OR COMMA) (NEGATE 0 ALONE OR (Prop) OR CAPITAL LINK *1 MAY-V-PAST BARRIER NOT-BETWEEN) (1 WORD) (NEGATE *1 ENDED-VERB - DONE BARRIER CLB OR CS OR REL OR SUBJECT OR CC) (NEGATE 1 MAY-V-ING LINK *1 MAY-V-PAST BARRIER CLB OR CS OR REL OR SUBJECT LINK NOT 1 N) (NEGATE 1 MAY-V-ING LINK 1 ("<of>"i)) ;
-ADD:noun-s (&formal-contraction) TARGET PLAIN + INDEFINITE + (Contr) IF (0 FORMAL) (1 ADV OR ING OR DONE OR DET OR PR OR NOT OR A) (NOT 1 N) (NEGATE 1 A LINK 1 N) ;
+ADD:s (&formal-contraction) TARGET PLAIN + S-FORM-WORD IF (0 FORMAL) ;
+# The pump's running, but not the pump's cover: the disambiguator chooses. There is no note for
+# the children's, because short "is" and "has" do not go with a plural.
+ADD:noun-s (&formal-contraction) TARGET PLAIN + ("<.+['’]s>"ri) - YALL - S-FORM-WORD - ("<let['’]s>"ri) - (N Pl) - ("people") - ("police") IF (0 FORMAL) (0C (Contr)) ;
 
-# It's late: is. It's been late: has.
+# It's late: is. It's been late: has. It's closed: both are possible, and the disambiguator keeps both.
 LIST S-TAG = <is> <has> <does> <is-first> ;
 LIST HAS-WORD = "<been>"i "<got>"i "<had>"i "<become>"i "<gotten>"i "<gotta>"i "<(?:got|been|had|become|gotten) .+>"ri ;
 # These have no passive: it's happened, it's gone wrong.
-LIST NO-PASSIVE = "happen" "arrive" "die" "appear" "disappear" "fall" "rise" "come" "go" "begin" "sleep" "vanish" "occur" "emerge" "last" "belong" "seem" "stay" "remain" "exist" "land"
-    "bark" "fail" "howl" "growl" "whine" "cry" "laugh" "smile" "sneeze" "cough" "snore" "yawn" "sob" "weep" "bleed" "sweat" "shiver" "tremble" "faint" "collapse" "explode" "erupt" "evaporate" "rot" "bloom" "thrive" "flourish" "depart" "expire" "hesitate" "kneel" "stand" "sit" "wait" "work" "swim" "jump" "wander" "crawl" "struggle" "suffer" "behave" "complain" "insist" "persist" "react" "respond" "reply" "vomit" "wither" "cease" "dwindle" "deteriorate" "fluctuate"
-    "(?:go|come|fall|die|grow|run|arise) .+"r ;
-# The door's closed: it is closed, or it has closed. The first one is more likely.
-LIST BY-ITSELF = "close" "open" "break" "stop" "start" "finish" "end" "freeze" "melt" "burn" "crack" "burst" "tear" "split" "bend" "dry" "boil" "cool" "heat" "cook" "bake" "move" "turn" "change" "improve" "develop" "increase" "decrease" "expand" "shrink" "grow" "widen" "empty" "fill" "clear" "settle" "sink" "spill" "spread" "jam" "leak" "stick" "separate" "fade" "rust" "ripen" "harden" "soften" "thicken" "dissolve" "lose" ;
+LIST NO-PASSIVE = "happen" "arrive" "die" "appear" "disappear" "fall" "rise" "come" "go" "begin" "sleep" "vanish" "occur" "emerge" "last" "belong" "seem" "stay" "remain" "exist" "bark" "fail" "(?:go|come|fall|die|grow|run|arise) .+"r ;
 # It's called the kernel: a passive, although a noun comes after it.
 LIST NAMING = "call" "name" "consider" "elect" "appoint" "deem" "entitle" "title" "dub" ;
-LIST GIVING = "give" "show" "teach" "offer" "pay" "ask" "tell" "send" "award" "deny" ;
 SET S-SHORT = (&formal-contraction) + ("<.+['’]s>"ri) - ("<let['’]s>"ri) ;
 ADD:does (<does>) TARGET S-SHORT + WH-S IF (1 SUBJECT OR ("<it>"i) OR ("<you>"i)) (2 MAY-V-BASE) (NOT 2 MAY-V-ING OR MAY-V-DONE) ;
-ADD:has (<has>) TARGET S-SHORT IF (*1 HAS-WORD BARRIER NOT-BETWEEN) ;
 ADD:has (<has>) TARGET S-SHORT - S-TAG + WH-S IF (1 SUBJECT OR ("<it>"i) OR ("<you>"i)) (2 DONE) ;
-ADD:has (<has>) TARGET S-SHORT - S-TAG IF (*1 MAY-V-DONE BARRIER NOT-BETWEEN LINK 0 (V) LINK 0 NO-PASSIVE) (NEGATE *1 ("<gone>"i) BARRIER NOT-BETWEEN LINK NEGATE 1 WORD) ;
-ADD:both (<has> <is>) TARGET S-SHORT - S-TAG IF (*1 ("<gone>"i) BARRIER NOT-BETWEEN) ;
-ADD:has (<has>) TARGET S-SHORT - S-TAG IF (*1 DONE BARRIER NOT-BETWEEN LINK 0 NAMING LINK 1 OBJECT) ;
-ADD:both (<has> <is>) TARGET S-SHORT - S-TAG IF (*1 DONE BARRIER NOT-BETWEEN LINK 0 GIVING LINK 1 DET OR PRON OR NUM) ;
-ADD:has (<has>) TARGET S-SHORT - S-TAG IF (*1 DONE BARRIER NOT-BETWEEN LINK NOT 0 NAMING OR GIVING LINK 1 DET OR OBJECT OR (Pron Dem) OR (Refl) OR ("<it>"i) OR ("<you>"i)) ;
-# He's eaten cold food: has. He's dealt with it, he's acquired new powers: both are possible.
-ADD:has (<has>) TARGET S-SHORT - S-TAG IF (*1 DONE BARRIER NOT-BETWEEN LINK NOT 0 NAMING OR GIVING OR MAY-A LINK 1 N OR A OR NUM) ;
-ADD:both (<has> <is> <is-first>) TARGET S-SHORT - S-TAG IF (*1 DONE BARRIER NOT-BETWEEN LINK 0 MAY-A LINK 0 BY-ITSELF) ;
-ADD:both (<has> <is>) TARGET S-SHORT - S-TAG IF (*1 DONE BARRIER NOT-BETWEEN LINK NOT 0 NAMING OR MAY-A) ;
-ADD:both (<has> <is>) TARGET S-SHORT - S-TAG IF (*1 DONE BARRIER NOT-BETWEEN LINK 0 MAY-A LINK NOT 0 NAMING LINK 1 A LINK 1 N OR A) ;
+ADD:both (<has> <is>) TARGET S-SHORT - S-TAG IF (0 (Clt/have)) (0 (Clt/be)) ;
+ADD:is-first (<is-first>) TARGET S-SHORT + (<has> <is>) IF (*1 DONE BARRIER NOT-BETWEEN LINK 0 MAY-A) ;
+ADD:has (<has>) TARGET S-SHORT - S-TAG IF (0 (Clt/have)) ;
 ADD:is (<is>) TARGET S-SHORT - S-TAG ;
 
 # I'd go: would. I'd gone, I'd better go, I'd no idea: had.

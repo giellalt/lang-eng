@@ -198,10 +198,29 @@ The {pump's|pump has} failed three times.
 The {bird's|bird has} broken its wing.
 The {boss's|boss has} called me twice.
 {Tom's|Tom has} gone home.
+{Tom's|Tom has} failed the test.
+Her {husband's|husband has} left.
+My {sister's|sister has} married a doctor.
+The {dog's|dog has} run away.
+The {team's|team has} lost it.
+The {storm's|storm has} hit the coast.
+The {boss's|boss has} cut our pay.
+The {captain's|captain is} dead.
+The {cat's|cat has} caught mice before.
+The {king's|king has} had enough.
+{Nobody's|Nobody has} seen it.
 {Something's|Something is} wrong.
 The dog's broken leg is bad.
 I heard the dog's barked commands.
 The dog's run was short.
+Her husband's left hand hurts.
+The team's lost luggage arrived.
+My sister's married name is Jones.
+The boss's cut of the money was large.
+We saw the barber's cut and liked it.
+Tom's failed attempt cost us a lot.
+The children's been ill.
+Nobody's fault is clear.
 The company's finished products are good.
 The company's finished, polished products are good.
 The company's finished and polished products are good.
@@ -218,9 +237,10 @@ The dog's chewed up toy is old.
 The machine's built in parts are good.
 The man from the grocer's called yesterday.
 A friend of the boss's failed the test.
-The grocer's closed at six.
+The {grocer's|grocer is} closed at six.
 Last year's sold well.
 Lowe's failed to open.
+McDonald's closed two shops.
 Domino's delivered the pizza.
 A {man's|man has} got to go.
 The team's away games are hard.
