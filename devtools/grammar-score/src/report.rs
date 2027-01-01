@@ -58,7 +58,7 @@ fn show(text: &str, flag: &Flag) -> String {
 
 /// Puts each kind of mistake into the correct sentences, and counts what the checker finds.
 pub fn mistakes(
-    checker: &Checker,
+    checker: &mut Checker,
     texts: Vec<String>,
     part: Part,
     limit: usize,
@@ -93,6 +93,7 @@ pub fn mistakes(
         tried.sort_by_key(|mistake| (hash(&mistake.wrong), mistake.span.start));
         tried.truncate(limit);
         let texts: Vec<&str> = tried.iter().map(|mistake| mistake.wrong.as_str()).collect();
+        checker.formal = kind.id.starts_with("formal-");
         let answers = checker.flags(&texts)?;
         let (mut found, mut right, mut wrong) = (0, 0, 0);
         for (mistake, flags) in tried.iter().zip(&answers) {
@@ -106,6 +107,8 @@ pub fn mistakes(
             let others = flags
                 .iter()
                 .filter(|flag| !is_it(flag) && flag.id != SPELLING)
+                // The sentence can have other contractions.
+                .filter(|flag| !kind.id.starts_with("formal-") || !flag.id.starts_with("formal-"))
                 .count();
             found += usize::from(own.is_some());
             right += usize::from(is_right);

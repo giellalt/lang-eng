@@ -358,6 +358,31 @@ pub const KINDS: &[Kind] = &[
         id: "capital-at-start",
         make: |s, _| small_start(s),
     },
+    Kind {
+        name: "do not as don't, it is as it's",
+        id: "formal-contraction",
+        make: |s, _| informal(s, &SHORT_FORMS),
+    },
+    Kind {
+        name: "he has gone as he's gone",
+        id: "formal-contraction",
+        make: |s, _| short_have(s),
+    },
+    Kind {
+        name: "gonna, gotta, ain't, 'cause",
+        id: "formal-informal-form",
+        make: |s, _| informal(s, &SPOKEN_FORMS),
+    },
+    Kind {
+        name: "guys, cops, yeah, asap",
+        id: "formal-word",
+        make: |s, _| informal(s, &INFORMAL_WORDS),
+    },
+    Kind {
+        name: "!!, ??, ?!",
+        id: "formal-punctuation",
+        make: |s, _| more_marks(s),
+    },
 ];
 
 /// One item of a list. The same item for the same sentence, each time.
@@ -925,4 +950,146 @@ fn mass_plural(sentence: &Sentence) -> Vec<Mistake> {
         }
     }
     pick(sentence, out)
+}
+
+/// Formal words, and the short form for them that formal text does not have.
+const SHORT_FORMS: [(&str, &str); 34] = [
+    ("do not", "don't"),
+    ("does not", "doesn't"),
+    ("did not", "didn't"),
+    ("is not", "isn't"),
+    ("are not", "aren't"),
+    ("was not", "wasn't"),
+    ("were not", "weren't"),
+    ("has not", "hasn't"),
+    ("have not", "haven't"),
+    ("had not", "hadn't"),
+    ("cannot", "can't"),
+    ("could not", "couldn't"),
+    ("will not", "won't"),
+    ("would not", "wouldn't"),
+    ("should not", "shouldn't"),
+    ("must not", "mustn't"),
+    ("I am", "I'm"),
+    ("you are", "you're"),
+    ("we are", "we're"),
+    ("they are", "they're"),
+    ("he is", "he's"),
+    ("she is", "she's"),
+    ("it is", "it's"),
+    ("there is", "there's"),
+    ("that is", "that's"),
+    ("I will", "I'll"),
+    ("he will", "he'll"),
+    ("they will", "they'll"),
+    ("I would", "I'd"),
+    ("he would", "he'd"),
+    ("she would", "she'd"),
+    ("they would", "they'd"),
+    ("could have", "could've"),
+    ("let us", "let's"),
+];
+
+const SPOKEN_FORMS: [(&str, &str); 16] = [
+    ("going to", "gonna"),
+    ("want to", "wanna"),
+    ("wants to", "wanna"),
+    ("have to", "gotta"),
+    ("has to", "gotta"),
+    ("could have", "coulda"),
+    ("should have", "shoulda"),
+    ("would have", "woulda"),
+    ("kind of", "kinda"),
+    ("sort of", "sorta"),
+    ("am not", "ain't"),
+    ("is not", "ain't"),
+    ("are not", "ain't"),
+    ("has not", "ain't"),
+    ("because", "'cause"),
+    ("until", "'til"),
+];
+
+const INFORMAL_WORDS: [(&str, &str); 10] = [
+    ("people", "guys"),
+    ("police officer", "cop"),
+    ("police officers", "cops"),
+    ("yes", "yeah"),
+    ("as soon as possible", "asap"),
+    ("by the way", "btw"),
+    ("please", "pls"),
+    ("alcohol", "booze"),
+    ("anyway", "anyways"),
+    ("through", "thru"),
+];
+
+/// The words of a text in place of other ones, where no letter is before or after them.
+fn informal(sentence: &Sentence, pairs: &[(&str, &str)]) -> Vec<Mistake> {
+    let lower = sentence.text.to_lowercase();
+    if lower.len() != sentence.text.len() {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    for (formal, form) in pairs {
+        for (at, _) in lower.match_indices(&formal.to_lowercase()) {
+            let end = at + formal.len();
+            let is_letter = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric() || c == '-');
+            let has_letters = is_letter(lower[..at].chars().next_back())
+                || is_letter(lower[end..].chars().next());
+            // "People" before a noun, and "going to London", are different things.
+            let next = sentence.words.iter().find(|word| word.span.start >= end);
+            let fits = match *form {
+                "gonna" | "wanna" | "gotta" => next.is_some_and(|word| word.is(&["V", "Inf"])),
+                "ain't" => next.is_some_and(|word| !word.can_be(&["V"]) || *formal == "has not"),
+                "she's" | "he's" | "it's" | "I'd" | "he'd" | "she'd" | "they'd" => next.is_some(),
+                _ => true,
+            };
+            // "People's" has no informal form, and 'cause does not show a capital.
+            let is_odd = lower[end..].starts_with(['\'', '’']) || at == 0 && form.starts_with('\'');
+            if !has_letters && !is_odd && fits {
+                out.push(sentence.with(at..end, &like(&sentence.text[at..end], form)));
+            }
+        }
+    }
+    pick(sentence, out)
+}
+
+/// "He has gone" as "he's gone", and "he had gone" as "he'd gone": "have" must be the auxiliary.
+fn short_have(sentence: &Sentence) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, pair) in sentence.words.windows(2).enumerate() {
+        let [subject, have] = pair else { continue };
+        let end = match have.form.as_str() {
+            "has" => "'s",
+            "had" => "'d",
+            "have" => "'ve",
+            _ => continue,
+        };
+        let is_before_verb = sentence
+            .words
+            .get(index + 2)
+            .is_some_and(|next| next.is(&["V", "PrfPrc"]));
+        if is_before_verb && subject.is(&["Pron", "Pers", "Nom"]) {
+            let short = format!("{}{end}", subject.form);
+            out.push(sentence.with(subject.span.start..have.span.end, &short));
+        }
+    }
+    pick(sentence, out)
+}
+
+fn more_marks(sentence: &Sentence) -> Vec<Mistake> {
+    let Some(last) = sentence
+        .words
+        .last()
+        .filter(|word| word.is_form(&["!", "?"]))
+    else {
+        return Vec::new();
+    };
+    let marks = match (last.form.as_str(), hash(&sentence.text) % 3) {
+        ("!", 0) => "!!!",
+        ("!", _) => "!!",
+        (_, 0) => "??",
+        (_, 1) => "?!",
+        _ => "???",
+    };
+    vec![sentence.with(last.span.clone(), marks)]
 }

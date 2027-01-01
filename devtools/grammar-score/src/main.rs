@@ -6,6 +6,7 @@
 //! grammar-score --bundle bundle.drb correct --wordnet DIRECTORY
 //! grammar-score --bundle bundle.drb correct FILE...
 //! grammar-score --bundle bundle.drb mistakes --wordnet DIRECTORY
+//! grammar-score --bundle bundle.drb formal --wordnet DIRECTORY
 //! ```
 //!
 //! - `tests` checks sentences that are written by hand. `make check` runs it.
@@ -16,6 +17,10 @@
 //!   the checker finds. `--rule ID` takes one error only, `--limit 400` is the number of
 //!   sentences for each kind of mistake, and `--list` shows those that are `missed` or `found`,
 //!   those with other `suggestions`, or those with a `wrong` flag.
+//! - `formal` counts the notes about style in formal text: the contractions in the examples of
+//!   Wordnet that get one, and the genitives that get one by mistake. `--list` shows those that
+//!   are `missed`, the `nouns`, or all notes with one ID. `--judge 100` shows a hundred
+//!   suggestions, always the same ones, for a person to judge.
 //!
 //! `--sample 8000` takes only so many sentences, always the same ones, which is quicker.
 //!
@@ -29,6 +34,7 @@
 
 mod checker;
 mod corpus;
+mod formal;
 mod mistakes;
 mod report;
 mod stream;
@@ -51,6 +57,7 @@ struct Options {
     rule: Option<String>,
     list: Option<String>,
     limit: Option<usize>,
+    judge: Option<usize>,
     sample: Option<usize>,
     files: Vec<PathBuf>,
 }
@@ -71,6 +78,7 @@ fn options() -> Result<Options> {
             "--rule" => found.rule = Some(value()?),
             "--list" => found.list = Some(value()?),
             "--limit" => found.limit = Some(value()?.parse()?),
+            "--judge" => found.judge = Some(value()?.parse()?),
             "--sample" => found.sample = Some(value()?.parse()?),
             _ if arg.starts_with('-') => return Err(format!("unknown argument {arg}").into()),
             _ if found.command.is_empty() => found.command = arg,
@@ -115,10 +123,14 @@ fn main() -> Result<()> {
             }
             report::correct(&checker, &texts, "files", list)
         }
+        "formal" => {
+            let judge = options.judge.unwrap_or(0);
+            formal::measure(&mut checker, &wordnet()?, part.name(), judge, list)
+        }
         "mistakes" => {
             let limit = options.limit.unwrap_or(400);
             report::mistakes(
-                &checker,
+                &mut checker,
                 wordnet()?,
                 part,
                 limit,
@@ -126,8 +138,9 @@ fn main() -> Result<()> {
                 list,
             )
         }
-        other => {
-            Err(format!("unknown command “{other}”: tests, score, correct or mistakes").into())
-        }
+        other => Err(format!(
+            "unknown command “{other}”: tests, score, correct, mistakes or formal"
+        )
+        .into()),
     }
 }
