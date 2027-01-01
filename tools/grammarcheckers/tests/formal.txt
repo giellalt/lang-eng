@@ -172,3 +172,57 @@ He said 'it's late and we {can't|cannot} stay.
 {Ain't you|Are you not} tired?
 {Ain't it|Is it not} called that?
 Why {ain't he|has he not} told us?
+
+# What comes after the noun shows whether it has a short verb.
+[formal-contraction]
+The {dog's|dog has} barked all night.
+The {pump's|pump has} failed.
+The {train's|train is} leaving at six.
+My {brother's|brother has} been ill.
+The {door's|door is} not closed.
+The {door's|door has} not closed.
+The {door's|door is} closed.
+The {door's|door has} closed.
+The {dog's|dog has} never barked.
+The {pump's|pump has} already failed.
+The {dog's|dog is} in the garden.
+The {boss's|boss is} here.
+The {fault's|fault is} mine.
+The {dog's|dog is} barking all night.
+The {dog's|dog is} chasing the cat.
+The {bird's|bird is} flying away.
+The {model's|model is} trained on text.
+I think the {dog's|dog has} barked all night.
+The {company's|company has} finished many products.
+The {pump's|pump has} failed three times.
+The {bird's|bird has} broken its wing.
+The {boss's|boss has} called me twice.
+{Tom's|Tom has} gone home.
+{Something's|Something is} wrong.
+The dog's broken leg is bad.
+I heard the dog's barked commands.
+The dog's run was short.
+The company's finished products are good.
+The company's finished, polished products are good.
+The company's finished and polished products are good.
+The dog's is red.
+We were at the doctor's in town.
+The doctor's in town is closed.
+The car is my brother's and not mine.
+It is my brother's, not mine.
+The dog's barking kept us awake.
+The dog's barking all night kept us awake.
+The dog's chasing the cat annoyed me.
+He hates the dog's barking all night.
+The dog's chewed up toy is old.
+The machine's built in parts are good.
+The man from the grocer's called yesterday.
+A friend of the boss's failed the test.
+The grocer's closed at six.
+Last year's sold well.
+Lowe's failed to open.
+Domino's delivered the pizza.
+A {man's|man has} got to go.
+The team's away games are hard.
+The starved child's belly protuberated.
+It controls something's value.
