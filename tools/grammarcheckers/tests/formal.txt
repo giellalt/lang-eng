@@ -151,3 +151,14 @@ He said that they are {gonna|going to} stop.
 “It's late. I can't stay. Let's go!” he said.
 ‘It is late,’ he said, and we {can't|cannot} stay.
 The boys’ room is cold, and {it's|it is} dark.
+
+[formal-contraction]
+He said 'don't go' to me.
+'Don't go!' he said, and we {can't|cannot}.
+She said 'It's late. Don't go.' and left.
+He said 'I don't like dogs' and {it's|it is} late.
+He said 'the dogs' owners don't care' and left.
+They run 'round the dogs' yard, and {don't|do not} stop.
+In the '90s {it's|it is} the dogs' turn.
+He said "the 'don't go' sign isn't here" and left.
+He said 'it's late and we {can't|cannot} stay.

@@ -14,6 +14,9 @@ BEFORE-SECTIONS
 
 LIST FORMAL = (VAR:style=formal) ;
 
+# The words that can stand between a genitive and its noun: the pump's old and very noisy motor.
+SET IN-PHRASE = A - DET OR ADV - DET OR CC OR DONE OR ING OR NUM OR MAY-A - DET ;
+
 # ---- Quotations and code ----
 #
 # “ and ” show which one they are. A straight mark opens if there is a space before it and
@@ -38,6 +41,23 @@ ADD:close (<close>) TARGET ("’") IF (0 FORMAL) (0 (VAR:in-quote)) (NEGATE *-1 
 SET PAIR-MARK = ANY-QUOTE OR ("‘") OR ("’" <close>) ;
 ADD:quoted (<quoted>) TARGET (*) - PAIR-MARK IF (0 FORMAL) (*-1 PAIR-MARK LINK 0 (<open>)) ;
 ADD:quoted (<quoted>) TARGET (*) - PAIR-MARK IF (0 FORMAL) (0 (VAR:in-quote)) (NEGATE *-1 PAIR-MARK) ;
+# 'Don't go': a straight single mark is an apostrophe too. It opens a quotation only if a mark
+# that can close one comes after it, in this paragraph: 'til the dogs' dinner has no quotation.
+LIST SINGLE = "'" ;
+LIST NEW-PARAGRAPH = <firstWordOfParagraph> "¶" ;
+LIST SHORTENED = "<cause>"i "<til>"i "<till>"i "<bout>"i "<round>"i "<n>"i "<em>"i ;
+SET SINGLE-OPEN = SINGLE + (<openMark>) ;
+SET SINGLE-CLOSE = SINGLE - (<openMark>) - (<spaceBefore>) ;
+# He said 'I like dogs' and left: the last word has the mark.
+LIST WITH-MARK = "<.+s'>"r ;
+ADD:open (<open>) TARGET SINGLE-OPEN - (<quoted>) IF (0 FORMAL) (NOT 1 SHORTENED OR NUM) (*1W SINGLE-CLOSE BARRIER SINGLE-OPEN OR NEW-PARAGRAPH) ;
+ADD:open (<open>) TARGET SINGLE-OPEN - (<quoted>) - (<open>) IF (0 FORMAL) (NOT 1 SHORTENED OR NUM) (*1 WITH-MARK BARRIER SINGLE-OPEN LINK NOT *1 N BARRIER (*) - IN-PHRASE) ;
+ADD:close (<close>) TARGET SINGLE-CLOSE IF (0 FORMAL) (*-1 SINGLE LINK 0 (<open>)) ;
+ADD:close (<close>) TARGET SINGLE-CLOSE IF (0 FORMAL) (0 (VAR:in-single)) (NEGATE *-1 SINGLE) ;
+ADD:close (<close>) TARGET WITH-MARK IF (0 FORMAL) (*-1 SINGLE LINK 0 (<open>)) (NEGATE *1W SINGLE-CLOSE BARRIER SINGLE-OPEN OR NEW-PARAGRAPH) (NEGATE *1 N BARRIER (*) - IN-PHRASE) ;
+SET SINGLE-PAIR = SINGLE + (<open>) OR SINGLE + (<close>) OR WITH-MARK + (<close>) ;
+ADD:quoted (<quoted>) TARGET (*) - SINGLE-PAIR IF (0 FORMAL) (*-1 SINGLE-PAIR LINK 0 (<open>)) ;
+ADD:quoted (<quoted>) TARGET (*) - SINGLE-PAIR IF (0 FORMAL) (0 (VAR:in-single)) (NEGATE *-1 SINGLE-PAIR) ;
 ADD:open (<open>) TARGET TICK IF (0 FORMAL) (NEGATE *-1 TICK) (*1 TICK) ;
 ADD:open (<open>) TARGET TICK IF (0 FORMAL) (*-1 TICK LINK NOT 0 (<open>)) (*1 TICK) ;
 ADD:quoted (<quoted>) TARGET (*) - TICK IF (0 FORMAL) (*-1 TICK LINK 0 (<open>)) ;
@@ -198,6 +218,10 @@ SETVARIABLE:in-quote (in-quote) (1) (<<<) IF (0 FORMAL) (NOT 0 PAIR-MARK) (*-1 P
 REMVARIABLE:out-of-quote (in-quote) (<<<) IF (0 (<close>)) ;
 REMVARIABLE:out-of-quote (in-quote) (<<<) IF (*-1 PAIR-MARK LINK 0 (<close>)) ;
 REMVARIABLE:out-of-quote (in-quote) ("¶") ;
+SETVARIABLE:in-quote (in-single) (1) (<<<) IF (0 FORMAL) (NOT 0 SINGLE-PAIR) (*-1 SINGLE-PAIR LINK 0 (<open>)) ;
+REMVARIABLE:out-of-quote (in-single) (<<<) IF (0 SINGLE-PAIR) (0 (<close>)) ;
+REMVARIABLE:out-of-quote (in-single) (<<<) IF (*-1 SINGLE-PAIR LINK 0 (<close>)) ;
+REMVARIABLE:out-of-quote (in-single) ("¶") ;
 
 # ---- The full forms ----
 
