@@ -1,0 +1,56 @@
+{
+  "en": {
+    "held-out": {
+      "pairs": 60,
+      "missing": 0,
+      "accepted": 0,
+      "first": 54,
+      "first-five": 59,
+      "first-ten": 59
+    },
+    "tuning": {
+      "pairs": 240,
+      "missing": 0,
+      "accepted": 0,
+      "first": 218,
+      "first-five": 235,
+      "first-ten": 239
+    }
+  },
+  "en-001": {
+    "held-out": {
+      "pairs": 60,
+      "missing": 0,
+      "accepted": 0,
+      "first": 54,
+      "first-five": 59,
+      "first-ten": 59
+    },
+    "tuning": {
+      "pairs": 240,
+      "missing": 0,
+      "accepted": 0,
+      "first": 216,
+      "first-five": 235,
+      "first-ten": 239
+    }
+  },
+  "en-US": {
+    "held-out": {
+      "pairs": 60,
+      "missing": 0,
+      "accepted": 0,
+      "first": 54,
+      "first-five": 59,
+      "first-ten": 59
+    },
+    "tuning": {
+      "pairs": 240,
+      "missing": 0,
+      "accepted": 0,
+      "first": 219,
+      "first-five": 235,
+      "first-ten": 239
+    }
+  }
+}

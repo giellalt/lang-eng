@@ -26,6 +26,7 @@ endif # WANT_SPELLERS
 XFAIL_TESTS=test-speller-variants.sh
 
 EXTRA_DIST=accept-reject.tsv suggestions.tsv never-suggested.tsv no-hyphen.tsv scores.json \
+           typing-slips.tsv typing-scores.json \
            typos.tsv typos-US.tsv typos-001.tsv \
            desktopspeller-gt-norm-yamls
 

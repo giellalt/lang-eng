@@ -5,6 +5,7 @@
 //! speller-score --typos typos.tsv --guard scores.json ...  stops if a score is worse
 //! speller-score --typos typos.tsv --record scores.json ... writes the scores
 //! speller-score --typos typos.tsv --list wrong en.zhfst    pairs with their suggestions
+//! speller-score --make-slips google-books.tsv en.zhfst ... a new list of typing slips
 //! ```
 //!
 //! `--list` takes `wrong` (the correction is not the first suggestion), `accepted` (the
@@ -18,6 +19,7 @@
 
 mod guard;
 mod score;
+mod slips;
 mod speller;
 mod typos;
 
@@ -35,7 +37,12 @@ struct Options {
     guard: Option<PathBuf>,
     record: Option<PathBuf>,
     list: Option<String>,
+    /// The file with the words and their counts.
+    make_slips: Option<PathBuf>,
 }
+
+/// How many typing slips to make.
+const SLIPS: usize = 300;
 
 fn options() -> Result<Options, String> {
     let mut found = Options::default();
@@ -47,11 +54,13 @@ fn options() -> Result<Options, String> {
             "--guard" => found.guard = Some(value()?.into()),
             "--record" => found.record = Some(value()?.into()),
             "--list" => found.list = Some(value()?),
+            "--make-slips" => found.make_slips = Some(value()?.into()),
             _ if arg.starts_with('-') => return Err(format!("unknown argument {arg}")),
             _ => found.spellers.push(arg.into()),
         }
     }
-    if found.typos.as_os_str().is_empty() || found.spellers.is_empty() {
+    let has_list = !found.typos.as_os_str().is_empty() || found.make_slips.is_some();
+    if !has_list || found.spellers.is_empty() {
         return Err("--typos and one speller or more are required".into());
     }
     Ok(found)
@@ -59,6 +68,14 @@ fn options() -> Result<Options, String> {
 
 fn main() -> Result<(), Box<dyn Error>> {
     let options = options()?;
+    if let Some(counts) = &options.make_slips {
+        let spellers: Result<Vec<Speller>, String> = options
+            .spellers
+            .iter()
+            .map(|path| Speller::new(path))
+            .collect();
+        return slips::print(SLIPS, counts, &spellers?);
+    }
     let pairs = typos::read(&options.typos)?;
     let mut scores = guard::Scores::new();
     println!("{}", score::HEADER);
