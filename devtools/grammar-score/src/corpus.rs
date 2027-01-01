@@ -16,9 +16,12 @@ pub enum Part {
 }
 
 impl Part {
-    /// Every fifth sentence is held back. The same sentence is always in the same part.
+    /// A fifth of the sentences is held back. The same sentence is always in the same part.
+    ///
+    /// The first rules were written without the fifth with the remainder 0. It was read at the
+    /// end, so the next rules were written without the fifth with the remainder 1.
     pub fn of(text: &str) -> Self {
-        if hash(text).is_multiple_of(5) {
+        if hash(text) % 5 == 1 {
             Self::HeldOut
         } else {
             Self::Tuning

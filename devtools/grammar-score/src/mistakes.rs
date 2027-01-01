@@ -90,6 +90,13 @@ impl Forms {
         Self(forms)
     }
 
+    /// Whether the verb has one form for two uses: put, read, cut.
+    fn same(&self, word: &Word, one: &'static str, other: &'static str) -> bool {
+        let form = |key| self.0.get(&(word.lemma().to_owned(), key));
+        form(other).is_some()
+            && form(other).is_some_and(|f| Some(f) == form(one) || f == word.lemma())
+    }
+
     /// The form of the word, if it is not the form that it has now.
     fn other(&self, word: &Word, key: &'static str) -> Option<&str> {
         let lemma = word.lemma();
@@ -247,6 +254,11 @@ pub const KINDS: &[Kind] = &[
         make: main_verb,
     },
     Kind {
+        name: "two subjects with and",
+        id: "agreement-verb",
+        make: |s, _| two_subjects(s),
+    },
+    Kind {
         name: "determiner with the noun",
         id: "agreement-noun",
         make: determiner,
@@ -285,6 +297,21 @@ pub const KINDS: &[Kind] = &[
         name: "verb after do, did",
         id: "verb-after-do",
         make: after_do,
+    },
+    Kind {
+        name: "I seen, he done",
+        id: "verb-past",
+        make: past,
+    },
+    Kind {
+        name: "I knowed, she teached",
+        id: "verb-past",
+        make: |s, _| regular_past(s),
+    },
+    Kind {
+        name: "informations, furnitures",
+        id: "plural-of-mass-noun",
+        make: |s, _| mass_plural(s),
     },
     Kind {
         name: "the same word twice",
@@ -419,7 +446,9 @@ fn main_verb(sentence: &Sentence, forms: &Forms) -> Vec<Mistake> {
             continue;
         }
         let key = if word.is(&["Sg3"]) { "inf" } else { "sg3" };
-        if let Some(form) = forms.other(word, key) {
+        // "He put it" is correct: the past has the form of the infinitive.
+        let is_past = key == "inf" && forms.same(word, "inf", "prt");
+        if let Some(form) = forms.other(word, key).filter(|_| !is_past) {
             out.push(sentence.with_word(index, form));
         }
     }
@@ -780,4 +809,120 @@ fn small_start(sentence: &Sentence) -> Vec<Mistake> {
     wrong.replace_range(place.clone(), &right[place.clone()].to_lowercase());
     let span = place.start..place.start + first.form.len();
     vec![Mistake { wrong, right, span }]
+}
+
+/// "The pump and the valve is": the verb of two subjects, in the form for one.
+fn two_subjects(sentence: &Sentence) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate() {
+        if !word.is(&["V", "Ind"]) || index < 3 {
+            continue;
+        }
+        let before = &sentence.words[..index];
+        let is_noun = |w: &Word| w.is(&["N", "Nom"]);
+        let is_in_phrase =
+            |w: &&Word| w.is(&["N"]) || w.is(&["A"]) || w.is(&["Det"]) || w.is_form(&["and"]);
+        let phrase = before.iter().rev().take_while(is_in_phrase).count();
+        let phrase = &before[index - phrase..];
+        let Some(and) = phrase.iter().rposition(|w| w.is_form(&["and"])) else {
+            continue;
+        };
+        let has_nouns = and > 0 && is_noun(&phrase[and - 1]) && phrase.last().is_some_and(is_noun);
+        if !has_nouns || phrase.len() != index {
+            continue;
+        }
+        for (one, many) in NUMBER_PAIRS {
+            if word.is_form(&[many]) {
+                out.push(sentence.with_word(index, one));
+            }
+        }
+    }
+    pick(sentence, out)
+}
+
+/// "He seen it", "they been there": the participle for the past.
+fn past(sentence: &Sentence, forms: &Forms) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for pair in sentence.words.windows(2).enumerate() {
+        let (index, [subject, verb]) = pair else {
+            continue;
+        };
+        let is_start = index == 0 || !sentence.words[index - 1].can_be(&["V"]);
+        if !is_start || !subject.is(&["Pron", "Pers", "Nom"]) || !verb.is(&["V", "Ind", "Prt"]) {
+            continue;
+        }
+        if let Some(form) = forms.other(verb, "prf").filter(|_| !verb.can_be(&["Mod"])) {
+            out.push(sentence.with_word(index + 1, form));
+        }
+    }
+    pick(sentence, out)
+}
+
+const REGULAR: [(&str, &str); 24] = [
+    ("knew", "knowed"),
+    ("threw", "throwed"),
+    ("grew", "growed"),
+    ("blew", "blowed"),
+    ("drew", "drawed"),
+    ("caught", "catched"),
+    ("taught", "teached"),
+    ("bought", "buyed"),
+    ("brought", "bringed"),
+    ("went", "goed"),
+    ("ran", "runned"),
+    ("came", "comed"),
+    ("took", "taked"),
+    ("gave", "gived"),
+    ("ate", "eated"),
+    ("wrote", "writed"),
+    ("broke", "breaked"),
+    ("chose", "choosed"),
+    ("fell", "falled"),
+    ("felt", "feeled"),
+    ("found", "finded"),
+    ("made", "maked"),
+    ("said", "sayed"),
+    ("thought", "thinked"),
+];
+
+fn regular_past(sentence: &Sentence) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate() {
+        for (right, wrong) in REGULAR {
+            if word.is_form(&[right]) && word.is(&["V"]) {
+                out.push(sentence.with_word(index, wrong));
+            }
+        }
+    }
+    pick(sentence, out)
+}
+
+const NO_PLURAL: [(&str, &str); 10] = [
+    ("information", "informations"),
+    ("equipment", "equipments"),
+    ("furniture", "furnitures"),
+    ("advice", "advices"),
+    ("software", "softwares"),
+    ("feedback", "feedbacks"),
+    ("luggage", "luggages"),
+    ("homework", "homeworks"),
+    ("traffic", "traffics"),
+    ("knowledge", "knowledges"),
+];
+
+fn mass_plural(sentence: &Sentence) -> Vec<Mistake> {
+    let mut out = Vec::new();
+    for (index, word) in sentence.words.iter().enumerate() {
+        // In "software company" the plural is a different mistake.
+        let is_last = sentence
+            .words
+            .get(index + 1)
+            .is_none_or(|next| !next.can_be(&["N"]));
+        for (right, wrong) in NO_PLURAL {
+            if is_last && word.is_form(&[right]) {
+                out.push(sentence.with_word(index, wrong));
+            }
+        }
+    }
+    pick(sentence, out)
 }

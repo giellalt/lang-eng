@@ -9,6 +9,7 @@
 //! ```
 
 use std::collections::BTreeMap;
+use std::ops::Range;
 use std::path::Path;
 
 use crate::Result;
@@ -25,6 +26,8 @@ struct Test {
     /// The mistake can have a different correction, or none.
     any_suggestion: bool,
     place: String,
+    /// Where the mistake is in the text.
+    span: Range<usize>,
 }
 
 fn read(path: &Path, text: &str) -> Result<Vec<Test>> {
@@ -36,7 +39,7 @@ fn read(path: &Path, text: &str) -> Result<Vec<Test>> {
             path.file_name().unwrap_or_default().display(),
             number + 1
         );
-        if line.trim().is_empty() || line.starts_with("# ") {
+        if line.trim().is_empty() || line.starts_with('#') {
             continue;
         }
         if let Some(name) = line.strip_prefix('[').and_then(|l| l.strip_suffix(']')) {
@@ -50,6 +53,7 @@ fn read(path: &Path, text: &str) -> Result<Vec<Test>> {
             right: None,
             any_suggestion: false,
             place,
+            span: 0..0,
         };
         if let Some((before, rest)) = line.split_once('{') {
             let parts = rest.split_once('}').and_then(|(pair, after)| {
@@ -61,6 +65,7 @@ fn read(path: &Path, text: &str) -> Result<Vec<Test>> {
             test.text = format!("{before}{wrong}{after}");
             test.right = Some(format!("{before}{right}{after}"));
             test.any_suggestion = right.is_empty();
+            test.span = before.len()..before.len() + wrong.len();
         }
         tests.push(test);
     }
@@ -92,6 +97,52 @@ fn problem(test: &Test, flags: &[Flag]) -> Option<String> {
     let is_right = |flag: &&Flag| flag.corrected(&test.text).contains(right);
     (!test.any_suggestion && !own.iter().any(is_right))
         .then(|| format!("has a different suggestion: {}", show(&own)))
+}
+
+/// Counts what the checker says about sentences that are not a test: how many mistakes it finds,
+/// with any error that is on the mistake, and how many correct sentences it flags.
+pub fn score(checker: &Checker, paths: &[std::path::PathBuf]) -> Result<()> {
+    let mut tests = Vec::new();
+    for path in paths {
+        tests.extend(read(path, &std::fs::read_to_string(path)?)?);
+    }
+    let texts: Vec<&str> = tests.iter().map(|test| test.text.as_str()).collect();
+    let answers = checker.flags(&texts)?;
+    let (mut wrong, mut found, mut right, mut correct, mut alarms) = (0, 0, 0, 0, 0);
+    for (test, flags) in tests.iter().zip(&answers) {
+        let grammar = || flags.iter().filter(|flag| flag.id != SPELLING);
+        let shown: Vec<String> = grammar()
+            .map(|f| {
+                format!(
+                    "{} on “{}” {:?}",
+                    f.id,
+                    &test.text[f.span.clone()],
+                    f.suggestions
+                )
+            })
+            .collect();
+        if let Some(good) = &test.right {
+            wrong += 1;
+            let is_on =
+                |flag: &Flag| flag.span.start < test.span.end && flag.span.end > test.span.start;
+            let is_found = grammar().any(is_on);
+            let is_right = grammar().any(|flag| flag.corrected(&test.text).contains(good));
+            found += usize::from(is_found);
+            right += usize::from(is_right);
+            if !is_right {
+                println!("not corrected: {}\n    {}", test.text, shown.join("; "));
+            }
+        } else {
+            correct += 1;
+            alarms += usize::from(grammar().next().is_some());
+            if !shown.is_empty() {
+                println!("false alarm: {}\n    {}", test.text, shown.join("; "));
+            }
+        }
+    }
+    println!("{wrong} with a mistake: {found} found, {right} with the right suggestion");
+    println!("{correct} correct: {alarms} with a flag");
+    Ok(())
 }
 
 /// Runs the tests, and says which do not pass.

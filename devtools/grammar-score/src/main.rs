@@ -2,12 +2,14 @@
 //!
 //! ```text
 //! grammar-score --bundle bundle.drb tests FILE...
+//! grammar-score --bundle bundle.drb score FILE...
 //! grammar-score --bundle bundle.drb correct --wordnet DIRECTORY
 //! grammar-score --bundle bundle.drb correct FILE...
 //! grammar-score --bundle bundle.drb mistakes --wordnet DIRECTORY
 //! ```
 //!
 //! - `tests` checks sentences that are written by hand. `make check` runs it.
+//! - `score` counts the mistakes that it finds in such sentences, when they need not all pass.
 //! - `correct` counts the flags on correct text: the examples of Open English Wordnet, or text
 //!   and Markdown files. `--list ID` or `--list all` shows them.
 //! - `mistakes` puts one mistake at a time into the examples of Wordnet and counts those that
@@ -18,7 +20,7 @@
 //! `--sample 8000` takes only so many sentences, always the same ones, which is quicker.
 //!
 //! `--wordnet` is the directory `src/yaml` of `english-wordnet-2026-json.zip`, which README.md
-//! says where to get. Every fifth sentence is held back: `--held-out` uses that part, and the
+//! says where to get. A fifth of the sentences is held back: `--held-out` uses that part, and the
 //! other part is used without it. Do not write rules from what the held-out part shows.
 //!
 //! `--bundle` can also be a directory with a `pipeline.ts`, with `--pipeline` for the name of
@@ -102,6 +104,7 @@ fn main() -> Result<()> {
     let list = options.list.as_deref();
     match options.command.as_str() {
         "tests" => tests::check(&checker, &options.files),
+        "score" => tests::score(&checker, &options.files),
         "correct" if options.files.is_empty() => {
             report::correct(&checker, &wordnet()?, part.name(), list)
         }
@@ -123,6 +126,8 @@ fn main() -> Result<()> {
                 list,
             )
         }
-        other => Err(format!("unknown command “{other}”: tests, correct or mistakes").into()),
+        other => {
+            Err(format!("unknown command “{other}”: tests, score, correct or mistakes").into())
+        }
     }
 }
