@@ -42,6 +42,11 @@ undemanded+A:undemanded   A ;
 carbon-fiber+A+Area/US:carbon-fiber   A ;
 carbon-fibre+A+Area/001:carbon-fibre   A ;
 
+!! Short forms in messages:
+tba+A:tba                                          A ;
+tbc+A:tbc                                          A ;
+tbd+A:tbd                                          A ;
+
 !! Software:
 appendable+A:appendable                            A ;
 multipart+A:multipart                              A ;

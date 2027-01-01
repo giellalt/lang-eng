@@ -51,6 +51,9 @@ unlatch+V+TV+IV:unlatch                       V_PASS ;
 wet-motor+V+TV:wet-motor                      V_WALK ;
 wire-lock+V+TV:wire-lock                      V_WALK ;
 
+!! Short forms in messages:
+rsvp+V+IV:rsvp                                     V_WALK ;
+
 !! Software:
 alias+V+TV:alias                                   V_PASS ;
 vectorize+V+TV:vectorize                           V_BAKE ;

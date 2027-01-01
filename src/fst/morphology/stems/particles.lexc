@@ -47,4 +47,7 @@ yikes+Interj:yikes      # ;
 yuck+Interj:yuck        # ;
 yup+Interj:yup          # ;
 
+lol+Interj:lol          # ;
+omg+Interj:omg          # ;
+
 ! vim: set ft=xfst-lexc:

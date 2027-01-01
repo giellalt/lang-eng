@@ -11,6 +11,15 @@ inboard+Adv+Sem/Plc:inboard   ADV ;
 outboard+Adv+Sem/Plc:outboard   ADV ;
 yes+Adv:yes   ADV ;
 
+!! Short forms in messages:
+aka+Adv:aka        ADV ;
+asap+Adv+Sem/Time:asap   ADV ;
+btw+Adv:btw        ADV ;
+fyi+Adv:fyi        ADV ;
+imho+Adv:imho      ADV ;
+imo+Adv:imo        ADV ;
+tbh+Adv:tbh        ADV ;
+
 !! Software:
 asynchronously+Adv:asynchronously                  ADV ;
 declaratively+Adv:declaratively                    ADV ;

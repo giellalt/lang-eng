@@ -63,6 +63,11 @@ mbar+N+Sem/Measr:mbar    N_SG ;
 °C+N+Sem/Measr:°C        N_SG ;
 °F+N+Sem/Measr:°F        N_SG ;
 
+!! Short forms in messages:
+diy+N+Sem/Act:diy                                  N_SG ;
+faq+N+Sem/Prod-ling:faq                            N_DOG ;
+rsvp+N+Sem/Prod-ling:rsvp                          N_DOG ;
+
 !! Software:
 backoff+N+Sem/Act:backoff                          N_DOG ;
 bitfield+N+Sem/Obj:bitfield                        N_DOG ;
