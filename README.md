@@ -200,22 +200,27 @@ know, and these mistakes, nearly always with the correct form as a suggestion:
 | Kind | Mistakes |
 |------|----------|
 | A word for a different word | *were* / *where*, *their* / *there* / *they're*, *your* / *you're*, *its* / *it's*, *whose* / *who's*, *then* / *than*, *to* / *too*, *of* / *off*, *lose* / *loose*, *affect* / *effect*, *accept* / *except*, *quiet* / *quite*, *passed* / *past*, *whether* / *weather*, *lead* / *led*, *advice* / *advise*, *could of* |
-| Agreement | *the pumps is*, *he don't*, *there is many*, *this pumps*, *two pump*, *many information*, *a hour*, *an user*, *a FAA rule* |
-| Verb forms | *can runs*, *must to go*, *to went*, *has went*, *is went*, *did not went* |
+| Agreement | *the pumps is*, *he don't*, *the train leave at six*, *the pump and the valve is*, *there is many*, *this pumps*, *two pump*, *many information*, *informations*, *a hour*, *an user*, *a FAA rule* |
+| Verb forms | *can runs*, *must to go*, *to went*, *has went*, *could've went*, *is went*, *did not went*, *I seen*, *he done*, *I knowed* |
 | Doubled words | *the the*. Not *had had* or *that that*. |
 | Pronouns, comparison, apostrophes | *between you and I*, *him went*, *more better*, *less pumps*, *dont* |
 | Marks and spaces | a space before a comma or full stop, no space after one, two spaces, a small letter at the start of a sentence |
 
 It says nothing about style. These are not mistakes for it: the passive voice, a split
 infinitive, *they* for one person, *who* for *whom*, a sentence that begins with *And*, *it is
-me*, a crew that *are* late.
+me*, a crew or a company that *are* late, a double negative, *likelier* and *stupider*.
+
+*Informations*, *equipments* and similar plurals get a mild message: some subject fields have
+them.
 
 A rule fires only where the words around the mistake are certain, because a false alarm is
 worse than a mistake that nobody finds. So the checker misses many mistakes:
 
-- a verb far from its subject, or with *and*, *or* or a clause between them: *the man who called
-  are here*
-- most verbs that are also nouns: *the new dean call meetings*
+- a verb far from its subject, or with a clause between them: *the man who called are here*
+- a verb that is also a noun, if nothing after it shows that it is the verb: *the new dean call
+  meetings*. It finds *the new dean call meetings every week*.
+- two subjects that can be one thing, and names: *my friend and colleague is*, *Tom and Dick is
+  late*
 - a word for a different word where both are possible: *the lid of the box*, *the lid off the box*
 - missing words, missing commas, wrong prepositions and wrong tenses
 - a sentence in which a word is not in the dictionary, often
@@ -223,68 +228,86 @@ worse than a mistake that nobody finds. So the checker misses many mistakes:
 
 ### How good it is
 
-The correct text is the example sentences of Open English Wordnet, 49,920 of them. The rules
-were written with four fifths. In the other fifth, the part that is held back, 9 of 9,962
-sentences have a flag: **0.09 for each 100 sentences**. 4 of those 9 are real mistakes in
-Wordnet, such as *he tried to memorizes*. In the four fifths, 16 of 39,958 sentences have a flag,
-and 14 of those are real mistakes.
+The correct text is the example sentences of Open English Wordnet, 49,920 of them. The rules were
+written in two rounds, and each round held back a different fifth of the sentences. Nobody looked
+at that part until the rules of the round were ready:
 
-In 12,724 paragraphs of README and documentation files from open-source projects there are 49
-flags, of which 46 are real mistakes. That text was read while the rules were written, so
+| Round | Held back | With a flag | For each 100 | Real mistakes in Wordnet |
+|-------|----------:|------------:|-------------:|-------------------------:|
+| First rules | 9,962 | 9 | 0.09 | 4 |
+| All rules | 9,861 | 4 | **0.04** | 4 |
+
+The fifth of the second round was open during the first one, so it is new only for the rules of
+the second round: *I seen*, *informations*, two subjects with *and*, verbs that are also nouns,
+short forms with *'ve* and *'d*, and the changes to *its*, *off*, *is went* and *the pumps is*.
+In the other four fifths, 20 of 40,059 sentences have a flag, and 14 of those are real
+mistakes, such as *he tried to memorizes*.
+
+In 12,724 paragraphs of README and documentation files from open-source projects there are 52
+flags, of which 47 are real mistakes. That text was read while the rules were written, so
 it is not a clean test.
 
-`grammar-score` also puts one mistake at a time into the correct sentences. These are the
-results for the part that is held back. *Suggestion* is how often a suggestion gives the
-original sentence. *Wrong* is the number of flags on other words.
+`tests/realistic.txt` has 40 ordinary sentences, like those in email and reports, half of them
+with one mistake. They were written before the second round. The checker then found 10 of the 20
+mistakes. After the round it found 18, and 20 after two faults that they showed were repaired. It
+never flagged a correct one.
 
-| Mistake | Tried | Found | | Suggestion | Wrong |
-|---------|------:|------:|----:|------:|------:|
-| were / where | 227 | 138 | 61 % | 138 | 1 |
-| their / there / they're | 400 | 281 | 70 % | 281 | 0 |
-| your / you're | 131 | 93 | 71 % | 93 | 0 |
-| its / it's | 84 | 49 | 58 % | 49 | 0 |
-| whose / who's | 3 | 2 | 67 % | 2 | 0 |
-| then / than | 66 | 48 | 73 % | 48 | 1 |
-| to / too | 400 | 245 | 61 % | 245 | 3 |
-| of / off | 400 | 160 | 40 % | 160 | 1 |
-| lose / loose | 10 | 5 | 50 % | 5 | 0 |
-| affect / effect | 24 | 15 | 62 % | 15 | 0 |
-| accept / except | 19 | 14 | 74 % | 14 | 0 |
-| quiet / quite | 19 | 7 | 37 % | 7 | 0 |
-| passed / past | 25 | 11 | 44 % | 11 | 0 |
-| whether / weather | 25 | 22 | 88 % | 22 | 0 |
-| lead / led | 13 | 4 | 31 % | 4 | 0 |
-| advice / advise | 6 | 6 | 100 % | 6 | 0 |
-| could of | 11 | 10 | 91 % | 10 | 0 |
-| be, have, do with the subject | 400 | 204 | 51 % | 204 | 0 |
-| other verbs with the subject | 400 | 123 | 31 % | 123 | 2 |
-| determiner with the noun | 400 | 295 | 74 % | 273 | 7 |
-| a, much, many with the noun | 42 | 39 | 93 % | 37 | 1 |
-| a / an | 400 | 396 | 99 % | 396 | 1 |
-| verb after can, must | 400 | 257 | 64 % | 257 | 2 |
-| verb after to | 400 | 271 | 68 % | 271 | 1 |
-| verb after have | 112 | 60 | 54 % | 60 | 1 |
-| verb after be | 176 | 63 | 36 % | 63 | 4 |
-| verb after do, did | 90 | 85 | 94 % | 84 | 0 |
-| the same word twice | 400 | 374 | 94 % | 374 | 0 |
-| I / me, he / him | 400 | 313 | 78 % | 313 | 4 |
-| more better | 32 | 22 | 69 % | 22 | 0 |
-| dont, cant | 163 | 152 | 93 % | 151 | 4 |
-| space before a mark | 400 | 395 | 99 % | 395 | 0 |
-| no space after a mark | 400 | 354 | 88 % | 354 | 3 |
-| two spaces | 400 | 395 | 99 % | 393 | 0 |
-| small letter at the start | 400 | 229 | 57 % | 229 | 1 |
+`grammar-score` also puts one mistake at a time into the correct sentences. These are the
+results for the part that the second round held back. *Before* is the result of the first rules
+on the same sentences. *Suggestion* is how often a suggestion gives the original sentence. *Wrong*
+is the number of flags on other words.
+
+| Mistake | Tried | Before | Found | Suggestion | Wrong |
+|---------|------:|-------:|------:|-----------:|------:|
+| were / where | 211 | 64 % | 64 % | 136 of 136 | 0 |
+| their / there / they're | 400 | 64 % | 66 % | 260 of 262 | 0 |
+| your / you're | 107 | 66 % | 66 % | 71 of 71 | 0 |
+| its / it's | 87 | 60 % | 66 % | 57 of 57 | 0 |
+| whose / who's | 8 | 25 % | 25 % | 2 of 2 | 0 |
+| then / than | 59 | 66 % | 66 % | 39 of 39 | 1 |
+| to / too | 400 | 58 % | 58 % | 232 of 232 | 2 |
+| of / off | 400 | 38 % | 52 % | 210 of 210 | 0 |
+| lose / loose | 2 | 100 % | 100 % | 2 of 2 | 0 |
+| affect / effect | 25 | 80 % | 80 % | 20 of 20 | 0 |
+| accept / except | 14 | 79 % | 79 % | 11 of 11 | 0 |
+| quiet / quite | 19 | 53 % | 53 % | 10 of 10 | 0 |
+| passed / past | 18 | 56 % | 56 % | 10 of 10 | 0 |
+| whether / weather | 31 | 94 % | 94 % | 29 of 29 | 0 |
+| lead / led | 30 | 33 % | 33 % | 10 of 10 | 1 |
+| advice / advise | 4 | 75 % | 75 % | 3 of 3 | 0 |
+| could of | 10 | 90 % | 90 % | 9 of 9 | 0 |
+| be, have, do with the subject | 400 | 50 % | 62 % | 248 of 248 | 0 |
+| other verbs with the subject | 400 | 30 % | 41 % | 163 of 163 | 1 |
+| two subjects with and | 9 | 0 % | 33 % | 3 of 3 | 0 |
+| determiner with the noun | 400 | 74 % | 75 % | 283 of 300 | 4 |
+| a, much, many with the noun | 38 | 100 % | 100 % | 37 of 38 | 0 |
+| a / an | 400 | 98 % | 98 % | 391 of 391 | 1 |
+| verb after can, must | 400 | 66 % | 66 % | 266 of 266 | 1 |
+| verb after to | 400 | 66 % | 66 % | 262 of 263 | 0 |
+| verb after have | 100 | 45 % | 45 % | 45 of 45 | 1 |
+| verb after be | 184 | 35 % | 51 % | 94 of 94 | 1 |
+| verb after do, did | 66 | 92 % | 92 % | 61 of 61 | 1 |
+| I seen, he done | 400 | 0 % | 86 % | 334 of 345 | 6 |
+| I knowed, she teached | 343 | 0 % | 99 % | 332 of 338 | 0 |
+| informations, furnitures | 43 | 0 % | 72 % | 31 of 31 | 6 |
+| the same word twice | 400 | 94 % | 94 % | 375 of 375 | 0 |
+| I / me, he / him | 400 | 78 % | 78 % | 310 of 310 | 5 |
+| more better | 43 | 74 % | 74 % | 32 of 32 | 0 |
+| dont, cant | 143 | 94 % | 94 % | 134 of 134 | 4 |
+| space before a mark | 400 | 99 % | 99 % | 395 of 395 | 0 |
+| no space after a mark | 400 | 90 % | 90 % | 361 of 361 | 1 |
+| two spaces | 400 | 99 % | 99 % | 390 of 395 | 1 |
+| small letter at the start | 400 | 52 % | 52 % | 209 of 209 | 1 |
 
 Read these numbers with care:
 
-- Four rules were limited after this count, because of false alarms that it showed. The numbers are
-  from before that.
-- The mistakes are made by a program. It cannot see that *he put* for *he puts* is still
-  correct, so for some kinds 100 % is not possible.
+- The mistakes are made by a program. It cannot see that some of them are correct English too, so
+  for some kinds 100 % is not possible.
 - The sentences are examples from a dictionary: short, and about all subjects. Real texts have
   longer sentences, and more than one mistake in some of them.
 - Some kinds are rare in Wordnet, so the numbers for them say little: *whose*, *lose*,
-  *advice*, *lead*. *Less* for *fewer* is not in the table at all, because the part has no *fewer*.
+  *advice*, *could of*, two subjects with *and*. *Less* for *fewer* is not in the table at all,
+  because the part has no *fewer*.
 - *Wrong* and the false alarms do not count the words that the speller does not know. In
   Wordnet about 1 sentence in 100 has one.
 - Claude, an AI model, wrote the rules and judged which flags are real mistakes. No person has checked
@@ -297,6 +320,7 @@ that are correct but look like it. To count again, get Wordnet as in *Changing t
 cd tools/grammarcheckers
 cargo build --release --manifest-path ../../devtools/grammar-score/Cargo.toml
 SCORE=../../devtools/grammar-score/target/release/grammar-score
+$SCORE score tests/realistic.txt
 $SCORE correct --wordnet /tmp/wordnet/src/yaml --list all            # the false alarms
 $SCORE mistakes --wordnet /tmp/wordnet/src/yaml --list missed        # what it does not find
 $SCORE mistakes --wordnet /tmp/wordnet/src/yaml --held-out
