@@ -1,0 +1,73 @@
+# Forty sentences as people write them in email and reports. They were written before the
+# second round of rules, to see what those rules do with ordinary text. This is not a test that
+# must pass: README.md has the score.
+#
+# grammar-score counts a sentence with a mistake as found if any error is on the mistake.
+
+[agreement-verb]
+Thanks for the update, but the numbers in the report {is|are} not the ones I sent you.
+Both the invoice and the delivery note {was|were} missing when we opened the box.
+My manager {ask|asks} me for this every week, so please send it today.
+The new version of the app {crash|crashes} every time I open the settings page.
+
+[verb-past]
+I {seen|saw} your message this morning, but I was in a meeting until noon.
+We {done|did} the test twice and got the same result both times.
+
+[plural-of-mass-noun]
+Please send me all the {informations|information} you have about the new supplier.
+We ordered the office {furnitures|furniture} in March and it still has not arrived.
+
+[word-its-its]
+The printer on the second floor has lost {it's|its} connection again.
+Let me know if {its|it's} OK to move the meeting to Thursday.
+
+[word-of-off]
+Can you please switch {of|off} the heating before you leave on Friday?
+Most {off|of} the customers we called did not know about the change.
+
+[verb-after-be]
+The parts were {deliver|delivered} to the wrong address last Tuesday.
+
+[verb-after-have]
+I have {wrote|written} to them three times and nobody has answered.
+
+[word-your-youre]
+I hope {your|you're} feeling better, and that we see you back in the office soon.
+
+[word-then-than]
+The repair took longer {then|than} we expected, because one part was out of stock.
+
+[word-to-too]
+It is {to|too} late to change the order now, but we can send it back.
+
+[word-their-there]
+The team in Oslo will send {there|their} comments by the end of the week.
+
+[article-a-an]
+We have {a|an} issue with the login page that only some users see.
+
+[verb-after-do]
+Sorry, I didn't {saw|see} that you had already booked the room.
+
+[correct]
+Thanks for the update, and sorry that it took me so long to get back to you.
+The numbers in the report are the ones that finance gave us last month.
+Bread and butter is all we had left by the time the last guests came.
+Research and development is the largest cost in this year's budget.
+My manager and I are going to look at it together on Monday morning.
+The company are moving to a new building next year, so expect some noise.
+If I were you, I would ask them to send a new one before the holiday.
+What the customer needs is a clear answer, not another form to fill in.
+I have seen the draft, and most of it looks fine to me.
+The work we have done on the old system was not wasted.
+Each driver and each vehicle has a card that must be shown at the gate.
+Someone left their keys on my desk, so please tell me if they are yours.
+The data is in the shared folder, but the figures in it are from last year.
+Let us know whether it's easier for you to meet before or after lunch.
+The list of open questions is at the end of the document.
+Turn off the lights when you go, and leave the key with the guard.
+He asked that the contract be sent to his lawyer first.
+There is a pump and two valves in the box, as well as the manual.
+Neither the supplier nor the customers were told about the delay.
+Smith and Sons has been our supplier for more than twenty years.
