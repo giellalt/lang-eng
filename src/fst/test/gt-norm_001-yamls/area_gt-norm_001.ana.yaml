@@ -18,7 +18,10 @@ Tests:
     defence+N+Sg+Nom: defence
     organise+V+TV+IV+Inf: organise
 
+    cruel+A+Comp: crueller
+
   Spelling of the other region:
+    crueler+?: crueler
     color+?: color
     colorless+?: colorless
     fiber+?: fiber

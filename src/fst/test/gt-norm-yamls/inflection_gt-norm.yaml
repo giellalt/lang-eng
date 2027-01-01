@@ -85,3 +85,26 @@ Tests:
     large+A+Superl: largest
     good+A+Comp: better
     bad+A+Superl: worst
+    tired+A+Comp: tireder
+    winning+A+Superl: winningest
+    curious+A+Comp: curiouser
+    loyal+A+Superl: [loyalest, loyallest]
+    often+Adv+Comp: oftener
+
+  Words of two syllables compare with -er and -est:
+    likely+A+Comp: likelier
+    sincere+A+Superl: sincerest
+    profound+A+Superl: profoundest
+    pleasant+A+Comp: pleasanter
+    mature+A+Comp: maturer
+    obscure+A+Comp: obscurer
+    solid+A+Superl: solidest
+    honest+A+Comp: honester
+    modern+A+Superl: modernest
+    dopey+A+Comp: dopier
+    wrong+A+Comp: wronger
+
+  So do their opposites in un-:
+    unlucky+A+Superl: unluckiest
+    unhappy+A+Comp: unhappier
+    unlikely+A+Superl: unlikeliest

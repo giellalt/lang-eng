@@ -32,3 +32,16 @@ Tests:
     oxens+?: oxens
     bacterias+?: bacterias
     datas+?: datas
+    drived+?: drived
+
+  Adjectives that do not compare, and nouns that are no comparative:
+    expensiver+?: expensiver
+    carefuller+?: carefuller
+    handmader+?: handmader
+    foreign+A+Comp: []
+
+  Misspellings that Wordnet lists:
+    publically+?: publically
+    humourous+?: humourous
+    lense+?: lense
+    negociate+?: negociate

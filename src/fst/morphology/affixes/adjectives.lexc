@@ -1,7 +1,7 @@
 !! Adjective and adverb comparison
 !  -------------------------------
-!! Short English adjectives, and a few adverbs, compare with -er and -est.
-!! The others compare with *more* and *most* and have one form.
+!! English adjectives of one or two syllables, and a few longer ones and adverbs, compare
+!! with -er and -est. The others compare with *more* and *most* and have one form.
 
 LEXICON A     !!= * @CODE@ *expensive*
  # ;
@@ -28,6 +28,20 @@ LEXICON A_BIG     !!= * @CODE@ *big, bigger, biggest*
  # ;
  :%^C2CC%>er COMPARATIVE ;
  :%^C2CC%>est SUPERLATIVE ;
+
+LEXICON A_CRUEL   !!= * @CODE@ *cruel, crueller, cruellest*, with one l in America
+ # ;
++Area/001:%^C2CC%>er COMPARATIVE ;
++Area/001:%^C2CC%>est SUPERLATIVE ;
++Area/US:%>er COMPARATIVE ;
++Area/US:%>est SUPERLATIVE ;
+
+LEXICON A_LOYAL   !!= * @CODE@ *loyal, loyaler, loyalest*, also with two l outside America
+ # ;
++Area/001:%^C2CC%>er COMPARATIVE ;
++Area/001:%^C2CC%>est SUPERLATIVE ;
+ :%>er COMPARATIVE ;
+ :%>est SUPERLATIVE ;
 
 LEXICON ADV_LONG    !!= * @CODE@ *long, longer, longest*
  # ;

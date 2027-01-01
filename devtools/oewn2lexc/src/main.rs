@@ -360,7 +360,8 @@ fn compared(out: &mut Stems, lemma: &str, tags: &str, prefix: &str, c: adjective
     }
 }
 
-fn adjective_stems(wordnet: &Wordnet) -> Stems {
+/// Past and participle forms that differ from their verb.
+fn participles(wordnet: &Wordnet) -> HashSet<String> {
     let mut participles = HashSet::new();
     for lemma in wordnet.verbs.keys().filter(|l| !l.contains([' ', '-'])) {
         let p = verbs::paradigm(lemma, &wordnet.verbs);
@@ -372,19 +373,26 @@ fn adjective_stems(wordnet: &Wordnet) -> Stems {
                 .filter(|f| f != lemma),
         );
     }
+    participles
+}
+
+fn adjective_stems(wordnet: &Wordnet, words: &adjectives::Words) -> Stems {
     let mut out = Stems::new("Adjectives", "Adjectives", &STANDARD);
     for (lemma, entry) in &wordnet.adjectives {
-        let c = adjectives::compare(lemma, entry, &|w| participles.contains(w));
+        let c = adjectives::compare(lemma, entry, words);
         let tags = format!("+A{}", area_tag(entry.area));
         compared(&mut out, lemma, &tags, "A", c);
     }
     out
 }
 
-fn adverb_stems(wordnet: &Wordnet) -> Stems {
+fn adverb_stems(wordnet: &Wordnet, words: &adjectives::Words) -> Stems {
     let mut out = Stems::new("Adverbs", "Adverbs", &STANDARD);
     for (lemma, entry) in &wordnet.adverbs {
-        let c = adjectives::compare_adverb(lemma, entry, &wordnet.adjectives);
+        if adjectives::COMPARATIVES_OF_ADVERBS.contains(&lemma.as_str()) {
+            continue;
+        }
+        let c = adjectives::compare_adverb(lemma, entry, words);
         compared(
             &mut out,
             lemma,
@@ -478,8 +486,13 @@ fn run() -> Result<(), Box<dyn Error>> {
     let by_hand = names_by_hand(&stems.join("propernouns-extra.lexc"))?;
     noun_stems(&wordnet.nouns, &by_hand).finish(&stems.join("nouns.lexc"), wordnet.nouns.len())?;
     verb_stems(&wordnet.verbs).finish(&stems.join("verbs.lexc"), wordnet.verbs.len())?;
-    adjective_stems(&wordnet).finish(&stems.join("adjectives.lexc"), wordnet.adjectives.len())?;
-    adverb_stems(&wordnet).finish(&stems.join("adverbs.lexc"), wordnet.adverbs.len())?;
+    let words = adjectives::Words {
+        wordnet: &wordnet,
+        participles: &participles(&wordnet),
+    };
+    adjective_stems(&wordnet, &words)
+        .finish(&stems.join("adjectives.lexc"), wordnet.adjectives.len())?;
+    adverb_stems(&wordnet, &words).finish(&stems.join("adverbs.lexc"), wordnet.adverbs.len())?;
     name_stems(&individuals, &by_hand).finish(
         &stems.join("propernouns-wordnet.lexc"),
         individuals
