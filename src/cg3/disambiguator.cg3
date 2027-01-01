@@ -127,6 +127,7 @@ SET MAINVERB = V - Aux - Mod ;
 # A verb that is finite whatever else is true, for the tests "is there a
 # finite verb in this clause?"
 LIST Clt/be = Clt/be ;
+LIST Clt/do = Clt/do ;
 LIST Clt/have = Clt/have ;
 LIST Clt/will = Clt/will ;
 LIST Clt/would = Clt/would ;
@@ -466,6 +467,9 @@ REMOVE:s-is Clt/have IF (0 Clt/be) (1 A OR PrfPrc + TV) (NOT 1 PrfPrc + HAS-DONE
 REMOVE:s-is Clt/have IF (0 Clt/be) (1C Adv) (NOT 2 PrfPrc) ;
 REMOVE:d-would Clt/have IF (0 Clt/would) (1 Inf OR NOT) ;
 REMOVE:d-had Clt/would IF (0 Clt/have) (1 PrfPrc) (NOT 1 Inf) ;
+# Did. Where'd you go? But: how'd you like to go?
+SELECT:d-did Clt/do IF (1C (Pron Nom)) (2 Inf) (NOT 2 ("like") OR ("love")) ;
+REMOVE:d-did Clt/do IF (NOT 1 (Pron Nom) OR Det OR (Prop)) ;
 
 # ---- Continue cleaning the part ----
 

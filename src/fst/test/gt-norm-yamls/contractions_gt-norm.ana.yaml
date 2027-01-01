@@ -17,3 +17,34 @@ Tests:
     it+Pron+Pers+Sg3+Neu+Nom+Contr+Clt/be: it's
     can+V+Mod+Ind+Prs+Neg+Contr: can't
     we+Pron+Pers+Pl1+Nom+Contr+Clt/be: we're
+    what+Pron+Interr+Contr+Clt/have: what've
+    be+V+Aux+Ind+Prs+Sg1+Neg+Contr: amn't
+    may+V+Mod+Ind+Prs+Contr+Clt/have: may've
+    how+Adv+Interr+Contr+Clt/be: how're
+    why+Adv+Interr+Contr+Clt/do: why'd
+    someone+Pron+Indef+Sg+Contr+Clt/will: someone'll
+
+  Two of them:
+    shall+V+Mod+Ind+Prt+Neg+Contr+Clt/have: shouldn't've
+    can+V+Mod+Ind+Prt+Neg+Contr+Clt/have: couldn't've
+    must+V+Mod+Ind+Prs+Neg+Contr+Clt/have: mustn't've
+    I+Pron+Pers+Sg1+Nom+Contr+Clt/would+Clt/have: I'd've
+    they+Pron+Pers+Pl3+Nom+Contr+Clt/would+Clt/have: they'd've
+    there+Pron+Expl+Contr+Clt/would+Clt/have: there'd've
+    who+Pron+Interr+Nom+Contr+Clt/would+Clt/have: who'd've
+
+  It in front of a verb:
+    be+V+Aux+Ind+Prs+Sg3+Contr+Clt/it: "'tis"
+    be+V+Aux+Ind+Prt+Sg3+Contr+Clt/it: ["'twas", "'Twas"]
+
+  Informal:
+    y'all+Pron+Pers+Pl2+Nom+Contr+Clt/have: y'all've
+    gonna+V+Mod+PrsPrc+Contr: [gonna, Gonna]
+    let+V+TV+Imprt+Contr+Clt/me: lemme
+    know+V+TV+Ind+Prs+Neg+Contr: dunno
+    coulda+V+Mod+Ind+Prt+Contr+Clt/have: coulda
+
+  No apostrophe, or a wrong one:
+    could'nt+?: could'nt
+    shouldnt've+?: shouldnt've
+    shouldn'tve+?: shouldn'tve

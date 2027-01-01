@@ -5,8 +5,14 @@
 !! do+V+Aux+Ind+Prs+Neg+Contr, *it's* is it+Pron+...+Contr+Clt/be or
 !! +Contr+Clt/have. *'s* after a noun, a name or a pronoun like *someone* has these
 !! readings and that of a genitive.
+!! *'tis* is be+V+Aux+Ind+Prs+Sg3+Contr+Clt/it, because *it's* has the other analysis.
+!!
+!! *Gonna*, *y'all* and the other informal words that stand for two words are lemmas of
+!! their own, so that no generator writes *coulda* for *could've*. GiellaLT has no tag for
+!! style.
 
 LEXICON Contractions
+be+V+Aux+Ind+Prs+Sg1:amn't       NOT ;
 be+V+Aux+Ind+Prs+Sg3:isn't       NOT ;
 be+V+Aux+Ind+Prs+Sg2:aren't      NOT ;
 be+V+Aux+Ind+Prs+Pl:aren't       NOT ;
@@ -22,25 +28,51 @@ do+V+Aux+Ind+Prs:don't           NOT ;
 do+V+Aux+Imprt:don't             NOT ;
 do+V+Aux+Ind+Prs+Sg3:doesn't     NOT ;
 do+V+Aux+Ind+Prt:didn't          NOT ;
-can+V+Mod+Ind+Prs:can't          NOT ;
-can+V+Mod+Ind+Prt:couldn't       NOT ;
-may+V+Mod+Ind+Prs:mayn't         NOT ;
-may+V+Mod+Ind+Prt:mightn't       NOT ;
-shall+V+Mod+Area/001+Ind+Prs:shan't   NOT ;
-shall+V+Mod+Ind+Prt:shouldn't    NOT ;
-will+V+Mod+Ind+Prs:won't         NOT ;
-will+V+Mod+Ind+Prt:wouldn't      NOT ;
-must+V+Mod+Ind+Prs:mustn't       NOT ;
-need+V+Mod+Ind+Prs:needn't       NOT ;
+can+V+Mod+Ind+Prs:can't          NOT_HAVE ;
+can+V+Mod+Ind+Prt:couldn't       NOT_HAVE ;
+may+V+Mod+Ind+Prs:mayn't         NOT_HAVE ;
+may+V+Mod+Ind+Prt:mightn't       NOT_HAVE ;
+shall+V+Mod+Area/001+Ind+Prs:shan't   NOT_HAVE ;
+shall+V+Mod+Ind+Prt:shouldn't    NOT_HAVE ;
+will+V+Mod+Ind+Prs:won't         NOT_HAVE ;
+will+V+Mod+Ind+Prt:wouldn't      NOT_HAVE ;
+must+V+Mod+Ind+Prs:mustn't       NOT_HAVE ;
+need+V+Mod+Ind+Prs:needn't       NOT_HAVE ;
 dare+V+Mod+Ind+Prs:daren't       NOT ;
-ought+V+Mod+Ind+Prs:oughtn't     NOT ;
+ought+V+Mod+Ind+Prs:oughtn't     NOT_HAVE ;
 
 can+V+Mod+Ind+Prt:could          HAVE ;
+may+V+Mod+Ind+Prs:may            HAVE ;
 may+V+Mod+Ind+Prt:might          HAVE ;
 shall+V+Mod+Ind+Prt:should       HAVE ;
 will+V+Mod+Ind+Prt:would         HAVE ;
 must+V+Mod+Ind+Prs:must          HAVE ;
 let+V+TV+Imprt+Contr+Clt/us:let's   # ;
+let+V+TV+Imprt+Contr+Clt/me:lemme   # ;
+give+V+TV+Imprt+Contr+Clt/me:gimme  # ;
+know+V+TV+Ind+Prs+Neg+Contr:dunno   # ;
+
+be+V+Aux+Ind+Prs+Sg3:'tis        IT ;
+be+V+Aux+Ind+Prt+Sg3:'twas       IT ;
+be+V+Aux+Ind+Prt:'twere          IT ;
+will+V+Mod+Ind+Prs:'twill        IT ;
+will+V+Mod+Ind+Prt:'twould       IT ;
+be+V+Aux+Ind+Prs+Sg3+Neg:'tisn't    IT ;
+be+V+Aux+Ind+Prt+Sg3+Neg:'twasn't   IT ;
+
+gonna+V+Mod+PrsPrc+Contr:gonna   # ;
+wanna+V+Mod+Ind+Prs+Contr:wanna  # ;
+wanna+V+Mod+Inf+Contr:wanna      # ;
+gotta+V+Mod+Ind+Prs+Contr:gotta  # ;
+gotta+V+Mod+PrfPrc+Contr:gotta   # ;
+hafta+V+Mod+Ind+Prs+Contr:hafta  # ;
+hafta+V+Mod+Inf+Contr:hafta      # ;
+oughta+V+Mod+Ind+Prs+Contr:oughta   # ;
+coulda+V+Mod+Ind+Prt+Contr+Clt/have:coulda   # ;
+mighta+V+Mod+Ind+Prt+Contr+Clt/have:mighta   # ;
+musta+V+Mod+Ind+Prs+Contr+Clt/have:musta     # ;
+shoulda+V+Mod+Ind+Prt+Contr+Clt/have:shoulda   # ;
+woulda+V+Mod+Ind+Prt+Contr+Clt/have:woulda   # ;
 
 I+Pron+Pers+Sg1+Nom+Contr+Clt/be:I'm   # ;
 I+Pron+Pers+Sg1+Nom:I            HAVE_WILL_WOULD ;
@@ -55,25 +87,52 @@ we+Pron+Pers+Pl1+Nom:we          ARE ;
 we+Pron+Pers+Pl1+Nom:we          HAVE_WILL_WOULD ;
 they+Pron+Pers+Pl3+Nom:they      ARE ;
 they+Pron+Pers+Pl3+Nom:they      HAVE_WILL_WOULD ;
+outta+Pr+Contr:outta             # ;
+'em+Pron+Pers+Pl3+Acc:'em        # ;
+
+y'all+Pron+Pers+Pl2+Nom:y'all    # ;
+y'all+Pron+Pers+Pl2+Acc:y'all    # ;
+y'all+Pron+Pers+Pl2+Gen:y'all%>'s   # ;
+y'all+Pron+Pers+Pl2+Nom:y'all    ARE ;
+y'all+Pron+Pers+Pl2+Nom:y'all    HAVE_WILL_WOULD ;
 there+Pron+Expl:there            ARE ;
 there+Pron+Expl:there            HAVE ;
 there+Pron+Expl:there            IS_WILL_WOULD ;
+this+Pron+Dem+Sg:this            WILL_WOULD ;
 that+Pron+Dem+Sg:that            IS_WILL_WOULD ;
 that+Pron+Rel:that               IS_WILL_WOULD ;
-who+Pron+Interr+Nom:who          IS_WILL_WOULD ;
-who+Pron+Interr+Nom:who          HAVE ;
+that+Pron+Rel:that               HAVE ;
+who+Pron+Interr+Nom:who          QUESTION ;
 who+Pron+Rel+Nom:who             IS_WILL_WOULD ;
+who+Pron+Rel+Nom:who             ARE ;
 who+Pron+Rel+Nom:who             HAVE ;
-what+Pron+Interr:what            IS_WILL_WOULD ;
-what+Pron+Interr:what            ARE ;
-how+Adv+Interr:how               IS_WILL_WOULD ;
-when+Adv+Interr:when             IS ;
-where+Adv+Interr:where           IS ;
-why+Adv+Interr:why               IS ;
+what+Pron+Interr:what            QUESTION ;
+how+Adv+Interr:how               QUESTION ;
+when+Adv+Interr:when             QUESTION ;
+where+Adv+Interr:where           QUESTION ;
+why+Adv+Interr:why               QUESTION ;
 here+Adv:here                    IS ;
+
+anybody+Pron+Indef+Sg:anybody    WILL_WOULD ;
+anyone+Pron+Indef+Sg:anyone      WILL_WOULD ;
+everybody+Pron+Indef+Sg:everybody   WILL_WOULD ;
+everyone+Pron+Indef+Sg:everyone  WILL_WOULD ;
+everything+Pron+Indef+Sg:everything   WILL_WOULD ;
+nobody+Pron+Indef+Sg:nobody      WILL_WOULD ;
+nothing+Pron+Indef+Sg:nothing    WILL_WOULD ;
+somebody+Pron+Indef+Sg:somebody  WILL_WOULD ;
+someone+Pron+Indef+Sg:someone    WILL_WOULD ;
+something+Pron+Indef+Sg:something   WILL_WOULD ;
 
 LEXICON NOT
 +Neg+Contr:           # ;
+
+LEXICON NOT_HAVE      !!= * @CODE@ *couldn't, couldn't've*
+ NOT ;
++Neg+Contr+Clt/have:'ve   # ;
+
+LEXICON IT            !!= * @CODE@ *'tis*
++Contr+Clt/it:        # ;
 
 LEXICON IS
 +Contr+Clt/be:%>'s     # ;
@@ -89,6 +148,7 @@ LEXICON WILL_WOULD
 +Contr+Clt/will:'ll   # ;
 +Contr+Clt/would:'d   # ;
 +Contr+Clt/have:'d    # ;
++Contr+Clt/would+Clt/have:'d've   # ;
 
 LEXICON IS_WILL_WOULD
  IS ;
@@ -97,5 +157,11 @@ LEXICON IS_WILL_WOULD
 LEXICON HAVE_WILL_WOULD
  HAVE ;
  WILL_WOULD ;
+
+LEXICON QUESTION      !!= * @CODE@ *how's, how're, how've, how'd*
+ IS_WILL_WOULD ;
+ ARE ;
+ HAVE ;
++Contr+Clt/do:'d      # ;
 
 ! vim: set ft=xfst-lexc:

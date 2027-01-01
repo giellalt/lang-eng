@@ -70,7 +70,7 @@ Multichar_Symbols  !!≈ # Definitions for @CODE@
  +Aux +Mod
 !! Contracted forms, and what is contracted onto the word:
  +Contr
- +Clt/be +Clt/have +Clt/will +Clt/would +Clt/us
+ +Clt/be +Clt/do +Clt/have +Clt/will +Clt/would +Clt/it +Clt/me +Clt/us
 !! Special multiword units are analysed with:
  +Multi
 !! Non-dictionary words can be recognised with:
