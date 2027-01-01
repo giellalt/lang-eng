@@ -14,6 +14,8 @@ export default function engGramRelease(entry: StringEntry): Command {
     err_model_path: "errmodel.default.hfst",
   });
   x = cg3.vislcg3("disamb", x, { model_path: "disambiguator.bin" });
+  // -c 'style="style=formal"' turns on the notes about contractions and informal words.
+  x = cg3.streamcmd("style", x, { key: "SETVAR" });
   x = cg3.vislcg3("spell-sugg-filtering", x, { model_path: "spellchecker.bin" });
   x = cg3.vislcg3("gramcheck", x, { model_path: "grammarchecker.bin" });
   return divvun.suggest("suggestions", x, { model_path: "generator-gramcheck-gt-norm.hfstol" });
@@ -33,6 +35,8 @@ export function localTest_dev(entry: StringEntry): Command {
     err_model_path: "@./errmodel.default.hfst",
   });
   x = cg3.vislcg3("disamb", x, { model_path: "@../../src/cg3/disambiguator.cg3" });
+  // -c 'style="style=formal"' turns on the notes about contractions and informal words.
+  x = cg3.streamcmd("style", x, { key: "SETVAR" });
   x = cg3.vislcg3("spell-sugg-filtering", x, { model_path: "@./spellchecker.cg3" });
   x = cg3.vislcg3("gramcheck", x, { model_path: "@./grammarchecker.cg3" });
   return divvun.suggest("suggestions", x, { model_path: "@./generator-gramcheck-gt-norm.hfstol" });
@@ -52,6 +56,8 @@ export function localTestTrace_dev(entry: StringEntry): Command {
     err_model_path: "@./errmodel.default.hfst",
   });
   x = cg3.vislcg3("disamb", x, { model_path: "@../../src/cg3/disambiguator.cg3", config: { trace: true } });
+  // -c 'style="style=formal"' turns on the notes about contractions and informal words.
+  x = cg3.streamcmd("style", x, { key: "SETVAR" });
   x = cg3.vislcg3("spell-sugg-filtering", x, { model_path: "@./spellchecker.cg3", config: { trace: true } });
   x = cg3.vislcg3("gramcheck", x, { model_path: "@./grammarchecker.cg3", config: { trace: true } });
   return divvun.suggest("suggestions", x, { model_path: "@./generator-gramcheck-gt-norm.hfstol" });

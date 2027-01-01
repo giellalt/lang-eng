@@ -56,6 +56,8 @@ pub struct Checker {
     /// A bundle, or a directory with a `pipeline.ts`.
     pub bundle: PathBuf,
     pub pipeline: Option<String>,
+    /// Whether the notes about style are on.
+    pub formal: bool,
 }
 
 impl Checker {
@@ -65,6 +67,7 @@ impl Checker {
             runtime: runtime.map_or_else(|| "divvun-runtime".into(), PathBuf::from),
             bundle,
             pipeline,
+            formal: false,
         }
     }
 
@@ -146,6 +149,9 @@ impl Checker {
         command.args(["run", "--path"]).arg(&self.bundle);
         if let Some(pipeline) = &self.pipeline {
             command.args(["--skip-check", "--pipeline", pipeline]);
+        }
+        if self.formal {
+            command.args(["--config", "style=\"style=formal\""]);
         }
         let mut child = command
             .args(extra)

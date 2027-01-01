@@ -82,7 +82,7 @@ fn options() -> Result<Options> {
 
 fn main() -> Result<()> {
     let options = options()?;
-    let checker = Checker::new(options.bundle.clone(), options.pipeline.clone());
+    let mut checker = Checker::new(options.bundle.clone(), options.pipeline.clone());
     let part = if options.held_out {
         Part::HeldOut
     } else {
@@ -103,7 +103,7 @@ fn main() -> Result<()> {
     };
     let list = options.list.as_deref();
     match options.command.as_str() {
-        "tests" => tests::check(&checker, &options.files),
+        "tests" => tests::check(&mut checker, &options.files),
         "score" => tests::score(&checker, &options.files),
         "correct" if options.files.is_empty() => {
             report::correct(&checker, &wordnet()?, part.name(), list)

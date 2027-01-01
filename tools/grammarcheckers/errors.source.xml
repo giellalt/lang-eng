@@ -345,4 +345,40 @@
     </body>
   </error>
 
+  <error id="formal-contraction">
+    <header>
+      <title xml:lang="en">Informal: short form</title>
+    </header>
+    <body>
+      <description xml:lang="en">“$1” is correct, but it is a short form. Formal text writes “€1”.</description>
+    </body>
+  </error>
+
+  <error id="formal-informal-form">
+    <header>
+      <title xml:lang="en">Informal: spoken form</title>
+    </header>
+    <body>
+      <description xml:lang="en">“$1” is how people say it. Formal text writes “€1”.</description>
+    </body>
+  </error>
+
+  <error id="formal-word">
+    <header>
+      <title xml:lang="en">Informal: word</title>
+    </header>
+    <body>
+      <description xml:lang="en">“$1” is not a mistake, but it is an informal word. Formal text has a neutral word here.</description>
+    </body>
+  </error>
+
+  <error id="formal-punctuation">
+    <header>
+      <title xml:lang="en">Informal: more than one mark</title>
+    </header>
+    <body>
+      <description xml:lang="en">This is not a mistake, but formal text has one mark at the end of a sentence.</description>
+    </body>
+  </error>
+
 </errors>

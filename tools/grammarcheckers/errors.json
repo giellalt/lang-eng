@@ -188,5 +188,25 @@
     {
       "id": "capital-at-start"
     }
+  ],
+  "formal-contraction": [
+    {
+      "id": "formal-contraction"
+    }
+  ],
+  "formal-informal-form": [
+    {
+      "id": "formal-informal-form"
+    }
+  ],
+  "formal-word": [
+    {
+      "id": "formal-word"
+    }
+  ],
+  "formal-punctuation": [
+    {
+      "id": "formal-punctuation"
+    }
   ]
 }

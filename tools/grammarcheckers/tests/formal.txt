@@ -1,0 +1,153 @@
+# Notes for formal text. `grammar-score tests` runs each sentence without formal mode, when it
+# must say nothing about style, and with it.
+
+[formal-contraction]
+{It's|It is} late.
+{It's|It has} been a long day.
+{It's|It has} gone wrong.
+{It's|It is} gone.
+{It's|It has} gone.
+{He's|He has} broken the cup.
+{He's|He is} tired of it.
+{It's|It is} called the kernel.
+{He's|He has} dealt with it.
+{He's|He is} dealt with it.
+{He's|He has} acquired new powers.
+{He's|He is} acquired new powers.
+{He's|He has} written it.
+{Who's|Who is} there?
+{What's|What does} he want?
+{I'd|I would} go if I could.
+{I'd|I had} gone home.
+{I'd|I had} better go now.
+{I'd|I would} rather stay.
+{I'd|I had} no idea.
+{They'd|They would} never do that.
+{Where'd|Where did} he go?
+{We've|We have} seen it.
+{They'll|They will} be late.
+{I'm|I am} here.
+{You're|You are} right.
+I {don't|do not} know.
+We {can't|cannot} go.
+We {won't|will not} go.
+We {shan't|shall not} go.
+You {shouldn't've|should not have} gone.
+{I'd've|I would have} gone.
+{Let's|Let us} go home.
+{'Tis|It is} true.
+{Don't you|Do you not} know?
+{Can't we|Can we not} stop it?
+Why {don't they|do they not} stop it?
+It is late, {isn't it|is it not}?
+{Isn't the pump|Is the pump not} hot?
+{Isn't the sports car|Is the sports car not} fast?
+{Won't the old pump|Will the old pump not} stop?
+The {pump's|pump is} running.
+He said that it {isn't|is not} here.
+It is late.
+The pump's cover is hot.
+James's car is here.
+The dogs' owner is here.
+The pump's running speed is high.
+It is six o'clock, ma'am.
+Mr. O'Brien went to Domino's.
+Lowe's is a shop.
+He said "I can't go" and left.
+He said “I can't go. I'm late.” and left.
+She answered ‘I don't know’ to all of us.
+Write `don't` in the file.
+Everyone's job is here.
+One's own car is best.
+The children's rooms are cold.
+Ask for the manager's name.
+
+[formal-informal-form]
+We are {gonna|going to} stop.
+I {gonna|am going to} stop.
+They {gonna|are going to} stop.
+I {wanna|want to} go.
+I {gotta|have to} go.
+She {gotta|has to} go.
+She often {gotta|has to} go.
+I have {gotta|got to} go.
+{Gimme|Give me} the book.
+{Lemme|Let me} see it.
+It is {kinda|kind of} late.
+I {dunno|do not know} him.
+We {coulda|could have} stopped it.
+We {shoulda|should have} stopped it.
+It {woulda|would have} helped.
+{Y'all|You} are late.
+I {ain't|am not} late.
+He {ain't|is not} here.
+They {ain't|are not} here.
+People {ain't|are not} happy.
+A box of pumps {ain't|are not} heavy.
+A box of pumps {ain't|is not} heavy.
+The pump and the fan {ain't|are not} new.
+The pump and the fan {ain't|is not} new.
+I {ain't|have not} got it.
+She {ain't|has not} got it.
+He stopped {'cause|because} it was late.
+Wait {'til|until} he comes.
+We know {'em|them}.
+He said "I gotta go" and left.
+The cause of it is clear.
+The word 'cause' is a noun.
+The bout was short.
+They have to go, and we want to stay.
+
+[formal-word]
+{Yeah|Yes}, that is right.
+{Nope|No}, that is wrong.
+The {guys|people} are here.
+The {cops|police officers} came.
+It costs ten {bucks|dollars}.
+Send it {asap|as soon as possible}.
+It is late, {btw|by the way}.
+{Thx|} for the help.
+Send it to me {pls|please}.
+He came {anyways|anyway}.
+The guy ropes of the tent are loose.
+Guy came late.
+The bucks in the forest are old.
+We copped out of it.
+The kids are okay, and we have a lot of time.
+That is a quid pro quo.
+He shouted "yeah" and left.
+
+[formal-punctuation]
+It is late{!!|!}
+Are you here{?!|?}
+What is that{???|?}
+What is that{!?|?}
+Stop it{!!!|!}
+It is late!
+Are you here? Stop!
+Wait ... and then stop.
+He shouted "stop!" and left.
+
+[formal-contraction]
+{Don't dogs|Do dogs not} bark?
+{Isn't that pump|Is that pump not} old?
+{Aren't we|Are we not} asking too much?
+{Aren't there|Are there not} two of them?
+My {brother's|brother has} got a car.
+She is tired because {she's|she is} tied up at work.
+He is tall, and {she's|she is} not.
+We were at the doctor's the other day.
+The irony of Ireland's copying the nation is clear.
+The company's many offices are closed.
+Verdi's earliest and most famous opera is long.
+
+[formal-informal-form]
+{Ain't it|Is it not} late?
+Why {ain't they|are they not} here?
+He said that they are {gonna|going to} stop.
+
+[formal-contraction]
+‘Don't you feel well?’ his mother asked. ‘You can't go.’
+“It's late. I can't stay. Let's go!” he said.
+‘It is late,’ he said, and we {can't|cannot} stay.
+The boys’ room is cold, and {it's|it is} dark.

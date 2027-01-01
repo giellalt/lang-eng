@@ -123,3 +123,19 @@ two-spaces = Two spaces
 
 capital-at-start = Small letter at the start of a sentence
     .desc = A sentence starts with a capital letter.
+
+# ---- Formal text ----
+#
+# These are notes about style, and not mistakes. formal.cg3 says how to turn them on.
+
+formal-contraction = Informal: short form
+    .desc = “{$1}” is correct, but it is a short form. Formal text writes “€1”.
+
+formal-informal-form = Informal: spoken form
+    .desc = “{$1}” is how people say it. Formal text writes “€1”.
+
+formal-word = Informal: word
+    .desc = “{$1}” is not a mistake, but it is an informal word. Formal text has a neutral word here.
+
+formal-punctuation = Informal: more than one mark
+    .desc = This is not a mistake, but formal text has one mark at the end of a sentence.

@@ -1,0 +1,342 @@
+# Style notes for formal text. grammarchecker.cg3 includes this file.
+#
+# Contractions and informal words are correct English, so these rules are off. They run only
+# if the variable "style" is "formal":
+#
+#   divvun-runtime run -p bundle.drb -c 'style="style=formal"'
+#
+# Every name starts with "formal-", so that an editor can turn each kind off, or show it in a
+# different way from a mistake.
+#
+# Text in quotation marks and code is what somebody else wrote, so it gets no note.
+
+BEFORE-SECTIONS
+
+LIST FORMAL = (VAR:style=formal) ;
+
+# ---- Quotations and code ----
+#
+# “ and ” show which one they are. A straight mark opens if there is a space before it and
+# none after it. The variable keeps a quotation open in the next sentence.
+
+LIST STRAIGHT = "\"" ;
+LIST OPENS = "“" "«" ;
+LIST CLOSES = "”" "»" ;
+LIST TICK = "`" ;
+SET ANY-QUOTE = STRAIGHT OR OPENS OR CLOSES ;
+ADD:open (<open>) TARGET OPENS IF (0 FORMAL) ;
+ADD:close (<close>) TARGET CLOSES IF (0 FORMAL) ;
+ADD:open (<open>) TARGET STRAIGHT IF (0 FORMAL) (0 (<openMark>)) ;
+ADD:close (<close>) TARGET STRAIGHT IF (0 FORMAL) (0 (<closeMark>)) ;
+ADD:close (<close>) TARGET STRAIGHT - (<open>) - (<close>) IF (0 FORMAL) (*-1 ANY-QUOTE LINK 0 (<open>)) ;
+ADD:close (<close>) TARGET STRAIGHT - (<open>) - (<close>) IF (0 FORMAL) (NEGATE *-1 ANY-QUOTE) (0 (VAR:in-quote)) ;
+ADD:open (<open>) TARGET STRAIGHT - (<open>) - (<close>) IF (0 FORMAL) ;
+# ‘Gonna’: this closing mark is also an apostrophe, so it must have an opening mark before it.
+ADD:open (<open>) TARGET ("‘") IF (0 FORMAL) (NOT 1 NUM) ;
+ADD:close (<close>) TARGET ("’") IF (0 FORMAL) (*-1 ("‘")) ;
+ADD:close (<close>) TARGET ("’") IF (0 FORMAL) (0 (VAR:in-quote)) (NEGATE *-1 ANY-QUOTE OR ("‘")) ;
+SET PAIR-MARK = ANY-QUOTE OR ("‘") OR ("’" <close>) ;
+ADD:quoted (<quoted>) TARGET (*) - PAIR-MARK IF (0 FORMAL) (*-1 PAIR-MARK LINK 0 (<open>)) ;
+ADD:quoted (<quoted>) TARGET (*) - PAIR-MARK IF (0 FORMAL) (0 (VAR:in-quote)) (NEGATE *-1 PAIR-MARK) ;
+ADD:open (<open>) TARGET TICK IF (0 FORMAL) (NEGATE *-1 TICK) (*1 TICK) ;
+ADD:open (<open>) TARGET TICK IF (0 FORMAL) (*-1 TICK LINK NOT 0 (<open>)) (*1 TICK) ;
+ADD:quoted (<quoted>) TARGET (*) - TICK IF (0 FORMAL) (*-1 TICK LINK 0 (<open>)) ;
+
+# A word that has a real mistake gets no note about style too.
+LIST MISTAKE = &agreement-verb &no-apostrophe &word-its-its &word-their-there &word-your-youre &word-whose-whos &word-could-of &verb-after-have &verb-after-modal &verb-after-be &verb-after-do &verb-past ;
+SET PLAIN = (*) - (<quoted>) - MISTAKE ;
+
+# ---- Contractions ----
+
+# These can stand between the short verb and the word that shows what it is.
+LIST BETWEEN = "<not>"i "<never>"i "<already>"i "<just>"i "<always>"i "<also>"i "<only>"i "<now>"i "<still>"i "<really>"i "<probably>"i "<all>"i "<both>"i "<since>"i "<finally>"i "<ever>"i "<recently>"i "<long>"i "<often>"i "<soon>"i "[a-z]+ly"r ;
+SET NOT-BETWEEN = (*) - BETWEEN ;
+LIST S-FORM-WORD = "<(?:he|she|it|that|this|there|here|what|who|where|when|why|how|everything|nothing|something|everyone|everybody|someone|somebody|anyone|anybody|nobody)['’]s>"ri ;
+LIST INDEFINITE = "<(?:everyone|everybody|someone|somebody|anyone|anybody|nobody)['’]s>"ri ;
+LIST D-FORM = "<.+['’]d>"ri ;
+LIST WH-S = "<(?:what|who|where|when|why|how)['’]s>"ri ;
+LIST WH-D = "<(?:what|where|when|why|how)['’]d>"ri ;
+LIST NT-FORM = "<.+n['’]t>"ri ;
+LIST AINT = "<ain['’]t>"ri ;
+LIST SIMPLE-FORM = "<(?:.+)['’](?:m|re|ve|ll|d['’]ve)>"ri ;
+LIST IT-FORM = "<['’]t(?:is|was|were|will|would|isn['’]t|wasn['’]t)>"ri ;
+LIST YALL = "<y['’]all.*>"ri ;
+
+ADD:nt (&formal-contraction) TARGET PLAIN + NT-FORM - AINT - IT-FORM IF (0 FORMAL) ;
+ADD:simple (&formal-contraction) TARGET PLAIN + SIMPLE-FORM - YALL IF (0 FORMAL) ;
+ADD:it (&formal-contraction) TARGET PLAIN + IT-FORM IF (0 FORMAL) ;
+ADD:lets (&formal-contraction) TARGET PLAIN + ("<let['’]s>"ri) IF (0 FORMAL) ;
+ADD:d (&formal-contraction) TARGET PLAIN + D-FORM + (Contr) - YALL - TYPO IF (0 FORMAL) ;
+ADD:s (&formal-contraction) TARGET PLAIN + S-FORM-WORD - INDEFINITE IF (0 FORMAL) ;
+# The pump's running, but not the pump's cover.
+ADD:noun-s (&formal-contraction) TARGET PLAIN + ("<.+['’]s>"ri) - YALL - S-FORM-WORD - ("<let['’]s>"ri) IF (0 FORMAL) (1 ("not") OR ("<been>"i) OR ("<got>"i) OR ("<become>"i)) ;
+ADD:noun-s (&formal-contraction) TARGET PLAIN + ("<.+['’]s>"ri) + (Contr) - YALL - S-FORM-WORD - ("<let['’]s>"ri) IF (0 FORMAL) (1 ARTICLE OR HIS OR ("<this>"i) OR ("<that>"i) OR ("<no>"i)) (NEGATE *-1 PR BARRIER CLB OR CS OR REL OR V) ;
+# After a verb or a preposition it is the genitive: the cost of the pump's running. Before a
+# noun too: the pump's old and noisy motor.
+ADD:noun-s (&formal-contraction) TARGET PLAIN + ("<.+['’]s>"ri) + (Contr) - YALL - S-FORM-WORD - ("<one['’]s>"ri) - ("<let['’]s>"ri) IF (0 FORMAL) (0C (Contr)) (NEGATE *-1 V OR PR BARRIER CLB OR CS OR REL) (NEGATE *1 N BARRIER (*) - A - ADV - CC - DONE - ING - NUM - (Det Indef) - ("<most>"i) - ("<more>"i) LINK NOT -1 ARTICLE) (1 WORD) ;
+ADD:noun-s (&formal-contraction) TARGET PLAIN + INDEFINITE + (Contr) IF (0 FORMAL) (1 ADV OR ING OR DONE OR DET OR PR OR NOT OR A) (NOT 1 N) (NEGATE 1 A LINK 1 N) ;
+
+# It's late: is. It's been late: has.
+LIST S-TAG = <is> <has> <does> ;
+LIST HAS-WORD = "<been>"i "<got>"i "<had>"i "<become>"i "<gotten>"i "<gotta>"i "<(?:got|been|had|become|gotten) .+>"ri ;
+# These have no passive: it's happened, it's gone wrong.
+LIST NO-PASSIVE = "happen" "arrive" "die" "appear" "disappear" "fall" "rise" "come" "go" "begin" "sleep" "vanish" "occur" "emerge" "last" "belong" "seem" "stay" "remain" "exist" "(?:go|come|fall|die|grow|run|arise) .+"r ;
+# It's called the kernel: a passive, although a noun comes after it.
+LIST NAMING = "call" "name" "consider" "elect" "appoint" "deem" "entitle" "title" "dub" ;
+LIST GIVING = "give" "show" "teach" "offer" "pay" "ask" "tell" "send" "award" "deny" ;
+SET S-SHORT = (&formal-contraction) + ("<.+['’]s>"ri) - ("<let['’]s>"ri) ;
+ADD:does (<does>) TARGET S-SHORT + WH-S IF (1 SUBJECT OR ("<it>"i) OR ("<you>"i)) (2 MAY-V-BASE) (NOT 2 MAY-V-ING OR MAY-V-DONE) ;
+ADD:has (<has>) TARGET S-SHORT IF (*1 HAS-WORD BARRIER NOT-BETWEEN) ;
+ADD:has (<has>) TARGET S-SHORT - S-TAG + WH-S IF (1 SUBJECT OR ("<it>"i) OR ("<you>"i)) (2 DONE) ;
+ADD:has (<has>) TARGET S-SHORT - S-TAG IF (*1 MAY-V-DONE BARRIER NOT-BETWEEN LINK 0 (V) LINK 0 NO-PASSIVE) (NEGATE *1 ("<gone>"i) BARRIER NOT-BETWEEN LINK NEGATE 1 WORD) ;
+ADD:both (<has> <is>) TARGET S-SHORT - S-TAG IF (*1 ("<gone>"i) BARRIER NOT-BETWEEN) ;
+ADD:both (<has> <is>) TARGET S-SHORT - S-TAG IF (*1 DONE BARRIER NOT-BETWEEN LINK 0 GIVING LINK 1 DET OR PRON OR NUM) ;
+ADD:has (<has>) TARGET S-SHORT - S-TAG IF (*1 DONE BARRIER NOT-BETWEEN LINK NOT 0 NAMING OR GIVING LINK 1 DET OR OBJECT OR (Pron Dem) OR (Refl) OR ("<it>"i) OR ("<you>"i)) ;
+# He's eaten cold food: has. He's dealt with it, he's acquired new powers: both are possible.
+ADD:has (<has>) TARGET S-SHORT - S-TAG IF (*1 DONE BARRIER NOT-BETWEEN LINK NOT 0 NAMING OR GIVING OR MAY-A LINK 1 N OR A OR NUM) ;
+ADD:both (<has> <is>) TARGET S-SHORT - S-TAG IF (*1 DONE BARRIER NOT-BETWEEN LINK NOT 0 NAMING OR MAY-A) ;
+ADD:both (<has> <is>) TARGET S-SHORT - S-TAG IF (*1 DONE BARRIER NOT-BETWEEN LINK 0 MAY-A LINK NOT 0 NAMING LINK 1 A LINK 1 N OR A) ;
+ADD:is (<is>) TARGET S-SHORT - S-TAG ;
+
+# I'd go: would. I'd gone, I'd better go, I'd no idea: had.
+LIST D-TAG = <would> <had> <did> ;
+SET D-SHORT = (&formal-contraction) + D-FORM ;
+ADD:did (<did> <would>) TARGET D-SHORT + WH-D IF (1 SUBJECT OR ("<it>"i) OR ("<you>"i)) (*2 MAY-V-BASE BARRIER NOT-BETWEEN) ;
+ADD:had (<had>) TARGET D-SHORT + WH-D IF (1 SUBJECT OR ("<it>"i) OR ("<you>"i)) (*2 MAY-V-DONE BARRIER NOT-BETWEEN) ;
+ADD:had (<had>) TARGET D-SHORT - D-TAG IF (1 ("<better>"i) OR ("<best>"i)) ;
+ADD:would (<would>) TARGET D-SHORT - D-TAG IF (1 ("<rather>"i) OR ("<sooner>"i) OR ("<like>"i) OR ("<love>"i) OR ("<have>"i) OR ("<be>"i)) ;
+ADD:both (<would> <had>) TARGET D-SHORT - D-TAG IF (*1 MAY-V-BASE BARRIER NOT-BETWEEN LINK 0 MAY-V-DONE) ;
+ADD:would (<would>) TARGET D-SHORT - D-TAG IF (*1 MAY-V-BASE BARRIER NOT-BETWEEN) (NOT 1 DET) ;
+ADD:had (<had>) TARGET D-SHORT - D-TAG IF (*1 MAY-V-DONE BARRIER NOT-BETWEEN) ;
+ADD:had (<had>) TARGET D-SHORT - D-TAG IF (1 DET OR NUM OR PRON OR N OR A) ;
+ADD:both (<would> <had>) TARGET D-SHORT - D-TAG ;
+
+# Don't you know? Do you not know? The "not" goes after the subject.
+LIST QUESTION-END = "?" "!" ;
+SET BEFORE-VERB = START OR COMMA OR ASKS OR CC OR ("<whom>"i) OR ("<which>"i) OR ("<then>"i) ;
+SET IN-SUBJECT = A OR N OR DET OR ("<this>"i) OR ("<that>"i) OR ("<these>"i) OR ("<those>"i) ;
+SET PRONOUN-AFTER = SUBJECT OR ("<it>"i) OR ("<you>"i) OR ("<there>"i) OR ("<that>"i) OR ("<this>"i) OR ("<these>"i) OR ("<those>"i) ;
+SET NOT-SHORT = (&formal-contraction) + NT-FORM ;
+ADD:asks (<asks>) TARGET NOT-SHORT IF (-1 BEFORE-VERB) (1 PRONOUN-AFTER) (NEGATE 1 (Dem) LINK 1 N) (*1 ("?")) ;
+ADD:asks (<asks>) TARGET NOT-SHORT - ("<don['’]t>"ri) IF (-1 BEFORE-VERB) (1 PRONOUN-AFTER) (NEGATE 1 (Dem) LINK 1 N) (*1 ("!")) ;
+ADD:subject (<subject-end>) TARGET PRONOUN-AFTER IF (-1 (<asks>)) ;
+ADD:asks (<asks>) TARGET NOT-SHORT - (<asks>) IF (-1 START OR ASKS) (*1 N BARRIER (*) - IN-SUBJECT) (*1 ("?")) ;
+# In "won't the pump stop" the last noun is the verb. After a form of "be" it is not.
+SET BE-NOT = ("<(?:is|are|was|were)n['’]t>"ri) ;
+# Isn't the sports car fast? The subject ends before what can be its predicate.
+ADD:candidate (<may-end>) TARGET (*) IF (0 MAY-N) (*-1 (<asks>) BARRIER (*) - MAY-N - IN-SUBJECT LINK 0 BE-NOT) (1 MAY-A OR MAY-ADV OR MAY-V-ING OR MAY-V-DONE OR DET OR PR OR PRON) ;
+ADD:subject (<subject-end>) TARGET (<may-end>) IF (NEGATE *1 (<may-end>)) ;
+ADD:subject (<subject-end>) TARGET N IF (*-1 (<asks>) BARRIER (*) - IN-SUBJECT LINK 0 BE-NOT) (NOT 1 N OR (N Gen)) (NEGATE *-1 (<may-end>)) (NOT 0 (<may-end>)) ;
+ADD:subject (<subject-end>) TARGET (*) IF (0 MAY-N) (*-1 (<asks>) BARRIER (*) - IN-SUBJECT LINK NOT 0 BE-NOT) (1 MAY-V-BASE OR MAY-V-DONE) (NEGATE *2 MAY-V-BASE OR MAY-V-DONE BARRIER (*) - MAY-N) ;
+# Don't you dare: a command.
+ADD:dont-you (<command>) TARGET NOT-SHORT + ("<don['’]t>"ri) - (<asks>) IF (-1 START) (1 ("<you>"i)) (2 MAY-V-BASE) ;
+
+# ---- Forms of speech ----
+
+LIST GONNA = "<gonna>"i ;
+LIST WANNA = "<wanna>"i ;
+LIST GOTTA = "<gotta>"i ;
+LIST HAFTA = "<hafta>"i ;
+LIST DUNNO = "<dunno>"i ;
+LIST A-HAVE = "<(?:could|should|would|might|must)a>"ri ;
+LIST OTHER-SPOKEN = "<oughta>"i "<gimme>"i "<lemme>"i "<kinda>"i "<sorta>"i "<outta>"i "<lotta>"i "<['’]em>"ri "<c['’]mon>"ri ;
+ADD:spoken (&formal-informal-form) TARGET PLAIN + GONNA OR PLAIN + WANNA OR PLAIN + GOTTA OR PLAIN + HAFTA OR PLAIN + DUNNO OR PLAIN + A-HAVE OR PLAIN + OTHER-SPOKEN OR PLAIN + AINT OR PLAIN + YALL IF (0 FORMAL) ;
+# 'Cause, 'til, 'bout: the tokeniser has the apostrophe as a word. 'Cause and effect' is a quotation.
+LIST CUT = "<cause>"i "<til>"i "<bout>"i "<till>"i ;
+LIST APOSTROPHE = "'" "’" "‘" ;
+ADD:cut (&formal-informal-form) TARGET PLAIN + CUT IF (0 FORMAL) (-1 APOSTROPHE) (NOT 0 (<spaceBefore>)) (NOT 1 CC OR CLB) (NEGATE *1 APOSTROPHE) (NEGATE -1 APOSTROPHE LINK NOT 0 (<openMark>)) ;
+
+# The subject chooses the form of "ain't".
+SET THEY-SUBJECT = ("<you>"i) OR ("<we>"i) OR ("<they>"i) OR ("<these>"i) OR ("<those>"i) OR YALL OR N-PL OR ("people") OR ("police") ;
+SET HE-SUBJECT = HE-SHE OR ("<it>"i) OR ("<this>"i) OR ("<that>"i) OR ("<who>"i) OR ("<what>"i) OR N-SG - ("people") - ("police") OR SOMEONE ;
+LIST AINT-TAG = <am-not> <is-not> <are-not> ;
+SET AINT-SHORT = (&formal-informal-form) + AINT ;
+ADD:aint (<am-not>) TARGET AINT-SHORT IF (-1 ("<I>")) ;
+# A box of pumps ain't, the pump and the fan ain't: the nearest noun need not be the subject.
+ADD:aint (<is-not> <are-not>) TARGET AINT-SHORT - AINT-TAG IF (-1 N) (*-1 PR OR CC BARRIER CLB OR V OR CS) ;
+ADD:aint (<are-not>) TARGET AINT-SHORT - AINT-TAG IF (*-1 THEY-SUBJECT BARRIER NOT-BETWEEN) ;
+ADD:aint (<are-not>) TARGET AINT-SHORT - AINT-TAG IF (-1 ("<there>"i)) (*1C N-PL BARRIER (*) - A - DET - NUM) ;
+ADD:aint (<is-not>) TARGET AINT-SHORT - AINT-TAG IF (*-1 HE-SUBJECT OR ("<there>"i) BARRIER NOT-BETWEEN) ;
+ADD:aint (<are-not>) TARGET AINT-SHORT - AINT-TAG IF (1 THEY-SUBJECT) ;
+ADD:aint (<is-not>) TARGET AINT-SHORT - AINT-TAG ;
+# Ain't it nice? Is it not nice?
+ADD:asks (<asks>) TARGET AINT-SHORT IF (-1 BEFORE-VERB) (1 PRONOUN-AFTER) (*1 QUESTION-END) ;
+ADD:subject (<subject-end>) TARGET PRONOUN-AFTER IF (-1 (&formal-informal-form <asks>)) ;
+# Ain't got, ain't seen him: have not.
+ADD:aint-have (<have-not>) TARGET AINT-SHORT IF (*1 HAS-WORD BARRIER NOT-BETWEEN - ("<yet>"i)) ;
+ADD:aint-have (<have-not>) TARGET AINT-SHORT IF (1 MAY-V-DONE) (2 DET OR OBJECT OR ("<it>"i) OR ("<you>"i) OR ("<nothing>"i) OR ("<no>"i)) ;
+ADD:aint-have (<have-not>) TARGET AINT-SHORT IF (1 DONE) (1 NO-PASSIVE) ;
+
+# ---- Informal words ----
+
+LIST YES-WORD = "<yeah>"i "<yep>"i "<yup>"i ;
+LIST NO-WORD = "<nope>"i "<nah>"i ;
+LIST GUYS = "<guys>"i ;
+LIST GUY = "<guy>" ;
+LIST ROPE = "rope" "wire" "line" "anchor" "mast" ;
+LIST COPS = "<cops>"i ;
+LIST COP = "<cop>" ;
+LIST MONEY-WORD = "<bucks>"i "<quid>"i ;
+LIST CHAT = "<asap>"i "<btw>"i "<thx>"i "<thanx>"i "<pls>" "<Pls>" "<plz>"i "<ppl>" "<cuz>"i "<coz>"i "<tho>" "<altho>"i "<thru>"i "<nite>" "<idk>" "<imho>"i "<tbh>" "<gr8>"i "<b4>" "<lol>"i "<lmao>"i "<rofl>"i "<omg>"i "<brb>"i "<ttyl>"i ;
+LIST OTHER-WORD = "<anyways>"i "<telly>"i "<booze>"i "<dude>"i "<dudes>"i "<bloke>"i "<blokes>"i ;
+ADD:word (&formal-word) TARGET PLAIN + YES-WORD OR PLAIN + NO-WORD OR PLAIN + CHAT OR PLAIN + OTHER-WORD IF (0 FORMAL) (NEGATE 0 ("<thru>"i) LINK -1 ("drive") OR ("-")) ;
+ADD:guys (&formal-word) TARGET PLAIN + GUYS OR PLAIN + GUY IF (0 FORMAL) (NEGATE *1 ROPE BARRIER CLB) (NEGATE *-1 ROPE) (NOT 1 ROPE) (NOT 0C (V)) ;
+ADD:cops (&formal-word) TARGET PLAIN + COPS OR PLAIN + COP IF (0 FORMAL) (0 N) (NOT 1 ("<out>"i)) ;
+ADD:bucks (&formal-word) TARGET PLAIN + MONEY-WORD IF (0 FORMAL) (-1 NUM OR ("<few>"i) OR ("<a few>"i) OR ("million") OR ("billion") OR ("thousand") OR ("hundred") OR ("grand") OR ("<big>"i) OR ("<many>"i)) ;
+
+# ---- More than one mark ----
+
+LIST END-MARK = "!" "?" ;
+# The next mark starts a new sentence for the grammar, so it is in the next window.
+SET NOT-END-MARK = (*) - END-MARK - (>>>) ;
+ADD:marks (&formal-punctuation) TARGET END-MARK IF (0 FORMAL) (0 (<noSpaceAfterMark>)) (*1W END-MARK BARRIER NOT-END-MARK) (NEGATE *-1W (*) - (>>>) LINK 0 END-MARK LINK 0 (<noSpaceAfterMark>)) ;
+
+AFTER-SECTIONS
+
+# A quotation that is still open at the end of the sentence goes on in the next one.
+SETVARIABLE:in-quote (in-quote) (1) (<<<) IF (0 FORMAL) (NOT 0 PAIR-MARK) (*-1 PAIR-MARK LINK 0 (<open>)) ;
+REMVARIABLE:out-of-quote (in-quote) (<<<) IF (0 (<close>)) ;
+REMVARIABLE:out-of-quote (in-quote) (<<<) IF (*-1 PAIR-MARK LINK 0 (<close>)) ;
+REMVARIABLE:out-of-quote (in-quote) ("¶") ;
+
+# ---- The full forms ----
+
+COPY:f (SUGGESTWF VSTR:"$1not"S) TARGET ("<(can)['’]t>"ri &formal-contraction) - (<asks>) ;
+COPY:f (SUGGESTWF VSTR:"$1ill\ not"S) TARGET ("<(w)on['’]t>"ri &formal-contraction) - (<asks>) ;
+COPY:f (SUGGESTWF VSTR:"$1all\ not"S) TARGET ("<(sh)an['’]t>"ri &formal-contraction) - (<asks>) ;
+SET ODD-NT = ("<(?:can|won|shan)['’]t>"ri) ;
+COPY:f (SUGGESTWF VSTR:"$1\ not"S) TARGET ("<(.+)n['’]t>"ri &formal-contraction) - (<asks>) - ODD-NT - IT-FORM ;
+# Is the pump not hot? The verb, and the last word of the subject with "not".
+COPY:f (SUGGESTWF VSTR:"$1"S) TARGET ("<(can)['’]t>"ri &formal-contraction <asks>) ;
+COPY:f (SUGGESTWF VSTR:"$1ill"S) TARGET ("<(w)on['’]t>"ri &formal-contraction <asks>) ;
+COPY:f (SUGGESTWF VSTR:"$1all"S) TARGET ("<(sh)an['’]t>"ri &formal-contraction <asks>) ;
+COPY:f (SUGGESTWF VSTR:"$1"S) TARGET ("<(.+)n['’]t>"ri &formal-contraction <asks>) - ODD-NT ;
+COPY:f (SUGGESTWF co&formal-contraction VSTR:"$1\ not"S) TARGET ("<(.+)>"r <subject-end>) IF (*-1 (&formal-contraction <asks>)) ;
+ADDRELATION:f (RIGHT) (&formal-contraction <asks>) TO (*1 (<subject-end>)) ;
+COPY:f (SUGGESTWF co&formal-informal-form VSTR:"$1\ not"S) TARGET ("<(.+)>"r <subject-end>) IF (-1 (&formal-informal-form <asks>)) ;
+ADDRELATION:f (RIGHT) (&formal-informal-form <asks>) TO (1 (<subject-end>)) ;
+ADDRELATION:f (DELETE1) (&formal-contraction <command>) TO (1 ("<you>"i)) ;
+
+COPY:f (SUGGESTWF VSTR:"$1\ not\ have"S) TARGET ("<(.+)n['’]t['’]ve>"ri &formal-contraction) - ("<(?:can|won|shan)['’]t['’]ve>"ri) ;
+COPY:f (SUGGESTWF VSTR:"$1not\ have"S) TARGET ("<(can)['’]t['’]ve>"ri &formal-contraction) ;
+COPY:f (SUGGESTWF VSTR:"$1ill\ not\ have"S) TARGET ("<(w)on['’]t['’]ve>"ri &formal-contraction) ;
+COPY:f (SUGGESTWF VSTR:"$1all\ not\ have"S) TARGET ("<(sh)an['’]t['’]ve>"ri &formal-contraction) ;
+COPY:f (SUGGESTWF VSTR:"$1\ would\ have"S) TARGET ("<([^'’]+)['’]d['’]ve>"ri &formal-contraction) ;
+COPY:f (SUGGESTWF VSTR:"$1\ am"S) TARGET ("<(.+)['’]m>"ri &formal-contraction) ;
+COPY:f (SUGGESTWF VSTR:"$1\ are"S) TARGET ("<(.+)['’]re>"ri &formal-contraction) ;
+COPY:f (SUGGESTWF VSTR:"$1\ have"S) TARGET ("<([^'’]+)['’]ve>"ri &formal-contraction) ;
+COPY:f (SUGGESTWF VSTR:"$1\ will"S) TARGET ("<(.+)['’]ll>"ri &formal-contraction) ;
+COPY:f (SUGGESTWF VSTR:"$1\ us"S) TARGET ("<(let)['’]s>"ri &formal-contraction) ;
+COPY:f (<spelled> <W:0> SUGGESTWF VSTR:"$1\ did"S) TARGET ("<(.+)['’]d>"ri &formal-contraction <did>) - (SUGGESTWF) ;
+COPY:f (<spelled> <W:1> SUGGESTWF VSTR:"$1\ would"S) TARGET ("<(.+)['’]d>"ri &formal-contraction <would>) - (SUGGESTWF) ;
+COPY:f (<spelled> <W:2> SUGGESTWF VSTR:"$1\ had"S) TARGET ("<(.+)['’]d>"ri &formal-contraction <had>) - (SUGGESTWF) ;
+COPY:f (<spelled> <W:1> SUGGESTWF VSTR:"$1\ does"S) TARGET ("<(.+)['’]s>"ri &formal-contraction <does>) - (SUGGESTWF) ;
+COPY:f (<spelled> <W:1> SUGGESTWF VSTR:"$1\ has"S) TARGET ("<(.+)['’]s>"ri &formal-contraction <has>) - (SUGGESTWF) ;
+COPY:f (<spelled> <W:2> SUGGESTWF VSTR:"$1\ is"S) TARGET ("<(.+)['’]s>"ri &formal-contraction <is>) - (SUGGESTWF) ;
+COPY:f (SUGGESTWF VSTR:"it\ $1"S) TARGET ("<['’]t(is|was|were|will|would)>"ri &formal-contraction) IF (NOT -1 START) ;
+COPY:f (SUGGESTWF VSTR:"It\ $1"S) TARGET ("<['’]t(is|was|were|will|would)>"ri &formal-contraction) IF (-1 START) ;
+COPY:f (SUGGESTWF VSTR:"it\ $1\ not"S) TARGET ("<['’]t(is|was)n['’]t>"ri &formal-contraction) IF (NOT -1 START) ;
+COPY:f (SUGGESTWF VSTR:"It\ $1\ not"S) TARGET ("<['’]t(is|was)n['’]t>"ri &formal-contraction) IF (-1 START) ;
+
+# I'm gonna: going to. I gonna: am going to. I gotta: I have to. I've gotta: I have got to.
+SET IS-BEFORE = BE OR (Clt/be) OR NT-FORM OR AINT ;
+COPY:f (SUGGESTWF VSTR:"$1oing\ to"S) TARGET ("<(g)onna>"ri &formal-informal-form) IF (*-1 IS-BEFORE BARRIER (*) - ADV - SUBJECT - NOT - ("<you>"i) - ("<it>"i) - N) ;
+COPY:f (SUGGESTWF VSTR:"am\ $1oing\ to"S) TARGET ("<(g)onna>"ri &formal-informal-form) - (SUGGESTWF) IF (-1 ("<I>")) ;
+COPY:f (SUGGESTWF VSTR:"is\ $1oing\ to"S) TARGET ("<(g)onna>"ri &formal-informal-form) IF (-1 HE-SUBJECT) (NEGATE *-1 IS-BEFORE) ;
+COPY:f (SUGGESTWF VSTR:"are\ $1oing\ to"S) TARGET ("<(g)onna>"ri &formal-informal-form) IF (-1 THEY-SUBJECT) (NEGATE *-1 IS-BEFORE) ;
+COPY:f (SUGGESTWF VSTR:"$1oing\ to"S) TARGET ("<(g)onna>"ri &formal-informal-form) IF (NOT -1 ("<I>") OR HE-SUBJECT OR THEY-SUBJECT) (NEGATE *-1 IS-BEFORE) ;
+SET WANTS-VERB = MAY-V-BASE OR ("<be>"i) ;
+COPY:f (SUGGESTWF VSTR:"$1ant\ to"S) TARGET ("<(w)anna>"ri &formal-informal-form) IF (1 WANTS-VERB) (NOT -1 HE-SUBJECT) ;
+COPY:f (SUGGESTWF VSTR:"$1ants\ to"S) TARGET ("<(w)anna>"ri &formal-informal-form) IF (1 WANTS-VERB) (-1 HE-SUBJECT) (NEGATE *-1 DO OR MOD) ;
+COPY:f (SUGGESTWF VSTR:"$1ant\ to"S) TARGET ("<(w)anna>"ri &formal-informal-form) IF (1 WANTS-VERB) (-1 HE-SUBJECT) (*-1 DO OR MOD) ;
+COPY:f (SUGGESTWF VSTR:"$1ant\ a"S) TARGET ("<(w)anna>"ri &formal-informal-form) IF (NOT 1 WANTS-VERB) ;
+SET HAVE-BEFORE = HAVE OR SHORT-HAVE OR (Clt/have) ;
+COPY:f (SUGGESTWF "got\ to"S) TARGET (GOTTA &formal-informal-form) OR ("<gotta>"i &formal-informal-form) IF (-1 HAVE-BEFORE) (1 WANTS-VERB) ;
+COPY:f (SUGGESTWF "got\ a"S) TARGET ("<gotta>"i &formal-informal-form) IF (-1 HAVE-BEFORE) (NOT 1 WANTS-VERB) ;
+COPY:f (SUGGESTWF "has\ to"S) TARGET ("<(?:gotta|hafta)>"ri &formal-informal-form) IF (*-1 HE-SUBJECT BARRIER NOT-BETWEEN) (NOT -1 HAVE-BEFORE) (1 WANTS-VERB) ;
+COPY:f (SUGGESTWF "have\ to"S) TARGET ("<(?:gotta|hafta)>"ri &formal-informal-form) IF (NEGATE *-1 HE-SUBJECT BARRIER NOT-BETWEEN) (NOT -1 HAVE-BEFORE) (1 WANTS-VERB) ;
+COPY:f (SUGGESTWF "have\ a"S) TARGET ("<gotta>"i &formal-informal-form) IF (NOT -1 HAVE-BEFORE) (NOT 1 WANTS-VERB) ;
+COPY:f (SUGGESTWF "do\ not\ know"S) TARGET ("<dunno>"i &formal-informal-form) IF (-1 SUBJECT OR ("<you>"i) OR N-PL) (NOT -1 HE-SHE) ;
+COPY:f (SUGGESTWF "does\ not\ know"S) TARGET ("<dunno>"i &formal-informal-form) IF (-1 HE-SUBJECT) ;
+COPY:f (SUGGESTWF "I\ do\ not\ know"S) TARGET ("<dunno>"i &formal-informal-form) IF (NOT -1 SUBJECT OR ("<you>"i) OR N) ;
+COPY:f (SUGGESTWF VSTR:"$1\ have"S) TARGET ("<(could|should|would|might|must)a>"ri &formal-informal-form) ;
+COPY:f (SUGGESTWF VSTR:"$1ught\ to"S) TARGET ("<(o)ughta>"ri &formal-informal-form) ;
+COPY:f (SUGGESTWF VSTR:"$1ive\ me"S) TARGET ("<(g)imme>"ri &formal-informal-form) ;
+COPY:f (SUGGESTWF VSTR:"$1et\ me"S) TARGET ("<(l)emme>"ri &formal-informal-form) ;
+COPY:f (SUGGESTWF VSTR:"$1ind\ of"S) TARGET ("<(k)inda>"ri &formal-informal-form) ;
+COPY:f (SUGGESTWF VSTR:"$1ort\ of"S) TARGET ("<(s)orta>"ri &formal-informal-form) ;
+COPY:f (SUGGESTWF VSTR:"$1ut\ of"S) TARGET ("<(o)utta>"ri &formal-informal-form) ;
+COPY:f (SUGGESTWF VSTR:"$1ot\ of"S) TARGET ("<(l)otta>"ri &formal-informal-form) ;
+COPY:f (SUGGESTWF VSTR:"$1ome\ on"S) TARGET ("<(c)['’]mon>"ri &formal-informal-form) ;
+COPY:f (SUGGESTWF "them"S) TARGET ("<['’]em>"ri &formal-informal-form) ;
+COPY:f (SUGGESTWF "you"S) TARGET ("<y['’]all>"r &formal-informal-form) ;
+COPY:f (SUGGESTWF "You"S) TARGET ("<Y['’]all>"r &formal-informal-form) ;
+COPY:f (SUGGESTWF VSTR:"$1ou\ are"S) TARGET ("<(y)['’]all['’]re>"ri &formal-informal-form) ;
+COPY:f (SUGGESTWF VSTR:"$1our"S) TARGET ("<(y)['’]all['’]s>"ri &formal-informal-form) ;
+COPY:f (SUGGESTWF VSTR:"$1ou\ have"S) TARGET ("<(y)['’]all['’]ve>"ri &formal-informal-form) ;
+COPY:f (SUGGESTWF VSTR:"$1ou\ will"S) TARGET ("<(y)['’]all['’]ll>"ri &formal-informal-form) ;
+COPY:f (SUGGESTWF "am\ not"S) TARGET (&formal-informal-form <am-not>) - (<have-not>) IF (NOT -1 START) (NEGATE 0 (<asks>)) ;
+COPY:f (SUGGESTWF "Am\ not"S) TARGET (&formal-informal-form <am-not>) - (<have-not>) IF (-1 START) (NEGATE 0 (<asks>)) ;
+COPY:f (SUGGESTWF "am"S) TARGET (&formal-informal-form <am-not>) - (<have-not>) IF (NOT -1 START) (0 (<asks>)) ;
+COPY:f (SUGGESTWF "Am"S) TARGET (&formal-informal-form <am-not>) - (<have-not>) IF (-1 START) (0 (<asks>)) ;
+COPY:f (SUGGESTWF "is\ not"S) TARGET (&formal-informal-form <is-not>) - (<have-not>) IF (NOT -1 START) (NEGATE 0 (<asks>)) ;
+COPY:f (SUGGESTWF "Is\ not"S) TARGET (&formal-informal-form <is-not>) - (<have-not>) IF (-1 START) (NEGATE 0 (<asks>)) ;
+COPY:f (SUGGESTWF "is"S) TARGET (&formal-informal-form <is-not>) - (<have-not>) IF (NOT -1 START) (0 (<asks>)) ;
+COPY:f (SUGGESTWF "Is"S) TARGET (&formal-informal-form <is-not>) - (<have-not>) IF (-1 START) (0 (<asks>)) ;
+COPY:f (SUGGESTWF "are\ not"S) TARGET (&formal-informal-form <are-not>) - (<have-not>) IF (NOT -1 START) (NEGATE 0 (<asks>)) ;
+COPY:f (SUGGESTWF "Are\ not"S) TARGET (&formal-informal-form <are-not>) - (<have-not>) IF (-1 START) (NEGATE 0 (<asks>)) ;
+COPY:f (SUGGESTWF "are"S) TARGET (&formal-informal-form <are-not>) - (<have-not>) IF (NOT -1 START) (0 (<asks>)) ;
+COPY:f (SUGGESTWF "Are"S) TARGET (&formal-informal-form <are-not>) - (<have-not>) IF (-1 START) (0 (<asks>)) ;
+COPY:f (SUGGESTWF "have\ not"S) TARGET (&formal-informal-form <am-not> <have-not>) OR (&formal-informal-form <are-not> <have-not>) IF (NOT -1 START) (NEGATE 0 (<asks>)) ;
+COPY:f (SUGGESTWF "Have\ not"S) TARGET (&formal-informal-form <am-not> <have-not>) OR (&formal-informal-form <are-not> <have-not>) IF (-1 START) (NEGATE 0 (<asks>)) ;
+COPY:f (SUGGESTWF "have"S) TARGET (&formal-informal-form <am-not> <have-not>) OR (&formal-informal-form <are-not> <have-not>) IF (NOT -1 START) (0 (<asks>)) ;
+COPY:f (SUGGESTWF "Have"S) TARGET (&formal-informal-form <am-not> <have-not>) OR (&formal-informal-form <are-not> <have-not>) IF (-1 START) (0 (<asks>)) ;
+COPY:f (SUGGESTWF "has\ not"S) TARGET (&formal-informal-form <is-not> <have-not>) IF (NOT -1 START) (NEGATE 0 (<asks>)) ;
+COPY:f (SUGGESTWF "Has\ not"S) TARGET (&formal-informal-form <is-not> <have-not>) IF (-1 START) (NEGATE 0 (<asks>)) ;
+COPY:f (SUGGESTWF "has"S) TARGET (&formal-informal-form <is-not> <have-not>) IF (NOT -1 START) (0 (<asks>)) ;
+COPY:f (SUGGESTWF "Has"S) TARGET (&formal-informal-form <is-not> <have-not>) IF (-1 START) (0 (<asks>)) ;
+COPY:f (SUGGESTWF "because"S) TARGET ("<cause>" &formal-informal-form) ;
+COPY:f (SUGGESTWF "Because"S) TARGET ("<Cause>" &formal-informal-form) ;
+COPY:f (SUGGESTWF "until"S) TARGET ("<till?>"r &formal-informal-form) ;
+COPY:f (SUGGESTWF "Until"S) TARGET ("<Till?>"r &formal-informal-form) ;
+COPY:f (SUGGESTWF VSTR:"a$1"S) TARGET ("<(bout)>"ri &formal-informal-form) ;
+ADDRELATION:f (DELETE1) (&formal-informal-form) + CUT TO (-1 APOSTROPHE) ;
+
+# ---- Neutral words ----
+
+APPEND:f ("yes" Adv &formal-word SUGGESTWF "yes"S) TARGET YES-WORD - ("<[YN].*>"r) IF (0 (&formal-word)) ;
+APPEND:f ("yes" Adv &formal-word SUGGESTWF "Yes"S) TARGET YES-WORD - ("<[yn].*>"r) IF (0 (&formal-word)) ;
+APPEND:f ("no" Adv &formal-word SUGGESTWF "no"S) TARGET NO-WORD - ("<[YN].*>"r) IF (0 (&formal-word)) ;
+APPEND:f ("no" Adv &formal-word SUGGESTWF "No"S) TARGET NO-WORD - ("<[yn].*>"r) IF (0 (&formal-word)) ;
+APPEND:f ("people" N Sg Nom &formal-word SUGGEST) TARGET GUYS OR ("<dudes>"i) OR ("<ppl>") IF (0 (&formal-word)) ;
+APPEND:f ("man" N Sg Nom &formal-word SUGGEST) TARGET GUY OR ("<dude>"i) OR ("<bloke>"i) IF (0 (&formal-word)) ;
+APPEND:f ("man" N Pl Nom &formal-word SUGGEST) TARGET ("<blokes>"i) IF (0 (&formal-word)) ;
+APPEND:f ("police officer" N Pl Nom &formal-word SUGGEST) TARGET COPS IF (0 (&formal-word)) ;
+APPEND:f ("police officer" N Sg Nom &formal-word SUGGEST) TARGET COP IF (0 (&formal-word)) ;
+APPEND:f ("dollar" N Pl Nom &formal-word SUGGEST) TARGET ("<bucks>"i) IF (0 (&formal-word)) ;
+APPEND:f ("pound" N Pl Nom &formal-word SUGGEST) TARGET ("<quid>"i) IF (0 (&formal-word)) ;
+APPEND:f ("television" N Sg Nom &formal-word SUGGEST) TARGET ("<telly>"i) IF (0 (&formal-word)) ;
+APPEND:f ("alcohol" N Sg Nom &formal-word SUGGEST) TARGET ("<booze>"i) IF (0 (&formal-word)) ;
+APPEND:f ("anyway" Adv &formal-word SUGGEST) TARGET ("<anyways>"i) IF (0 (&formal-word)) ;
+APPEND:f ("please" Adv &formal-word SUGGEST) TARGET ("<pls>") OR ("<Pls>") OR ("<plz>"i) IF (0 (&formal-word)) ;
+APPEND:f ("because" CS &formal-word SUGGEST) TARGET ("<cuz>"i) OR ("<coz>"i) IF (0 (&formal-word)) ;
+APPEND:f ("though" CS &formal-word SUGGEST) TARGET ("<tho>") IF (0 (&formal-word)) ;
+APPEND:f ("although" CS &formal-word SUGGEST) TARGET ("<altho>"i) IF (0 (&formal-word)) ;
+APPEND:f ("through" Pr &formal-word SUGGEST) TARGET ("<thru>"i) IF (0 (&formal-word)) ;
+APPEND:f ("night" N Sg Nom &formal-word SUGGEST) TARGET ("<nite>") IF (0 (&formal-word)) ;
+APPEND:f ("great" A &formal-word SUGGEST) TARGET ("<gr8>"i) IF (0 (&formal-word)) ;
+APPEND:f ("before" CS &formal-word SUGGEST) TARGET ("<b4>") IF (0 (&formal-word)) ;
+APPEND:f ("asap" Adv &formal-word SUGGESTWF "as\ soon\ as\ possible"S) TARGET ("<asap>"i) IF (0 (&formal-word)) ;
+APPEND:f ("btw" Adv &formal-word SUGGESTWF "by\ the\ way"S) TARGET ("<btw>"i) IF (0 (&formal-word)) ;
+APPEND:f ("thx" Interj &formal-word SUGGESTWF "thank\ you"S) TARGET ("<thx>"i) OR ("<thanx>"i) IF (0 (&formal-word)) ;
+APPEND:f ("idk" Interj &formal-word SUGGESTWF "I\ do\ not\ know"S) TARGET ("<idk>") IF (0 (&formal-word)) ;
+APPEND:f ("imho" Adv &formal-word SUGGESTWF "in\ my\ opinion"S) TARGET ("<imho>"i) IF (0 (&formal-word)) ;
+APPEND:f ("tbh" Adv &formal-word SUGGESTWF "to\ be\ honest"S) TARGET ("<tbh>") IF (0 (&formal-word)) ;
+
+# ---- One mark ----
+
+# What?! What??? One question mark, if there is one.
+COPY:f (SUGGESTWF "?"S) TARGET ("!" &formal-punctuation) IF (*1W ("?") BARRIER NOT-END-MARK) ;
+ADDRELATION:f (DELETE1) (&formal-punctuation) TO (*1W END-MARK BARRIER NOT-END-MARK) ;
+ADDRELATION:f (DELETE1) (&formal-punctuation) TO (*1W END-MARK BARRIER NOT-END-MARK LINK *1W END-MARK BARRIER NOT-END-MARK) ;
+ADDRELATION:f (DELETE1) (&formal-punctuation) TO (*1W END-MARK BARRIER NOT-END-MARK LINK *1W END-MARK BARRIER NOT-END-MARK LINK *1W END-MARK BARRIER NOT-END-MARK) ;

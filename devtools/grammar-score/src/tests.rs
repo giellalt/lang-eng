@@ -145,25 +145,44 @@ pub fn score(checker: &Checker, paths: &[std::path::PathBuf]) -> Result<()> {
     Ok(())
 }
 
-/// Runs the tests, and says which do not pass.
-pub fn check(checker: &Checker, paths: &[std::path::PathBuf]) -> Result<()> {
+/// The notes about style have names that start like this.
+const FORMAL: &str = "formal-";
+
+/// Runs the tests twice, without the notes about style and with them, and says which do not pass.
+///
+/// A note must be there only if it is on. The mistakes must be the same both times.
+pub fn check(checker: &mut Checker, paths: &[std::path::PathBuf]) -> Result<()> {
     let mut tests = Vec::new();
     for path in paths {
         tests.extend(read(path, &std::fs::read_to_string(path)?)?);
     }
     let texts: Vec<&str> = tests.iter().map(|test| test.text.as_str()).collect();
-    let answers = checker.flags(&texts)?;
+    let mut answers = Vec::new();
+    for formal in [false, true] {
+        checker.formal = formal;
+        answers.push(checker.flags(&texts)?);
+    }
     let mut failed = 0;
     let mut counts: BTreeMap<&str, [usize; 2]> = BTreeMap::new();
-    for (test, flags) in tests.iter().zip(&answers) {
+    for (index, test) in tests.iter().enumerate() {
         counts.entry(&test.id).or_default()[usize::from(test.right.is_none())] += 1;
         // The words of a test need not be in the lexicon.
-        let flags: Vec<Flag> = flags
-            .iter()
-            .filter(|flag| flag.id != SPELLING || test.id == SPELLING)
-            .cloned()
-            .collect();
-        if let Some(problem) = problem(test, &flags) {
+        let is_style = test.id.starts_with(FORMAL);
+        let counts_here = |flag: &&Flag| {
+            (flag.id != SPELLING || test.id == SPELLING) && flag.id.starts_with(FORMAL) == is_style
+        };
+        let found = |answers: &Vec<Vec<Flag>>| -> Vec<Flag> {
+            answers[index].iter().filter(counts_here).cloned().collect()
+        };
+        let (plain, formal) = (found(&answers[0]), found(&answers[1]));
+        let problem = if is_style && !plain.is_empty() {
+            Some("must say nothing about style if the text is not formal".to_owned())
+        } else if !is_style && plain != formal {
+            Some("has other mistakes in formal text".to_owned())
+        } else {
+            problem(test, &formal)
+        };
+        if let Some(problem) = problem {
             failed += 1;
             println!("{}: {}\n    {problem}", test.place, test.text);
         }

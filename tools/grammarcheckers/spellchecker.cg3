@@ -12,7 +12,10 @@ LIST NO-SPACE = "<([a-z][a-z]+)\\.((?:The|It|This|That|These|Those|He|She|We|The
 LIST KNOWED = "<(?:know|throw|grow|draw|catch|teach|buy|bring|go|runn|com|tak|giv|eat|writ|break|choos|fall|feel|find|mak|say|think|send|spend|tell|sell|stand|understand|speak|steal|los|keep|sleep|cutt|hitt|shutt)ed>"ri ;
 LIST AIRCRAFTS = "<(?:aircraft|spacecraft|hovercraft|offspring)s>"r ;
 
-ADD:spelled (&typo &SUGGESTWF) (<spelled>) - NO-APOSTROPHE - NO-SPACE - KNOWED - AIRCRAFTS ;
+# In formal text formal.cg3 has a note for these, with the word to use.
+LIST INFORMAL = "<(?:gonna|wanna|gotta|hafta|dunno|gimme|lemme|kinda|sorta|outta|lotta|oughta|(?:could|should|would|might|must)a)>"ri "<(?:yeah|yep|yup|nope|nah|asap|btw|thx|thanx|pls|plz|ppl|cuz|coz|tho|altho|thru|nite|idk|imho|tbh|gr8|b4|lol|lmao|rofl|omg|brb|ttyl|anyways|telly|booze|dudes?|blokes?|til|bout)>"ri "<y['’]all.*>"ri "<['’]em>"ri "<c['’]mon>"ri ;
+
+ADD:spelled (&typo &SUGGESTWF) (<spelled>) - NO-APOSTROPHE - NO-SPACE - KNOWED - AIRCRAFTS IF (NEGATE 0 (VAR:style=formal) LINK 0 INFORMAL) ;
 
 ADD:Err/Orth (&typo) (Err/Orth) (NOT 0 (*) - (Err/Orth)) ;
 COPY:Err/Orth (&SUGGEST) EXCEPT (Ex/N Ex/V Ex/A Ex/IV Ex/TV Err/Orth) TARGET (Err/Orth &typo) ;
