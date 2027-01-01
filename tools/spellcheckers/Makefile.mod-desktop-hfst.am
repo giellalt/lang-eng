@@ -393,14 +393,32 @@ SWAP_WEIGHT=6.5
 		| $(HFST_CONCATENATE) .generated/anystar.hfst - \
 		| $(HFST_CONCATENATE) - .generated/anystar.hfst -o $@
 
+# A key beside the right one. It costs less than other changes of a letter, which are in
+# editdist.default.txt, but more than a change of a vowel.
+NEIGHBOUR_WEIGHT=8.5
+.generated/neighbours.hfst: keyboard.qwerty.txt .generated/anystar.hfst
+	$(AM_V_STR2FST)$(AWK) -F'\t' -v weight=$(NEIGHBOUR_WEIGHT) ' \
+		/^#/ { next } \
+		{ \
+			for (i = 1; i <= length($$2); i++) { \
+				key = substr($$2, i, 1); \
+				if ($$1 key !~ /^[aeiouy][aeiouy]$$/) print $$1 ":" key "\t" weight \
+			} \
+		}' $< \
+		| $(HFST_STRINGS2FST) $(HFST_FLAGS) -j --format=openfst-tropical \
+		| $(HFST_CONCATENATE) .generated/anystar.hfst - \
+		| $(HFST_CONCATENATE) - .generated/anystar.hfst -o $@
+
 # A misspelling can have EDIT_DISTANCE mistakes of any kind, or three common ones, which are
 # in strings.default.txt and accents.default.txt. Three of any kind take ten times as long.
 .generated/common-mistakes.hfst: .generated/strings.all.default.desktop.hfst \
 				.generated/accents.hfst
 	$(AM_V_UNION)$(HFST_DISJUNCT) $^ -o $@
 .generated/editdist.all.default.desktop.hfst: .generated/common-mistakes.hfst \
-				.generated/swaps.hfst .generated/editdist.default.hfst
+				.generated/swaps.hfst .generated/neighbours.hfst \
+				.generated/editdist.default.hfst
 	$(AM_V_UNION)$(HFST_DISJUNCT) $< .generated/swaps.hfst \
+		| $(HFST_DISJUNCT) - .generated/neighbours.hfst \
 		| $(HFST_DISJUNCT) - .generated/editdist.default.hfst \
 		| $(HFST_REPEAT) -f 1 -t $(EDIT_DISTANCE) -o $@.any
 	$(AM_V_UNION)$(HFST_REPEAT) -f 3 -t 3 $< \

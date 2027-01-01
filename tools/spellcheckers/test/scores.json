@@ -6,13 +6,13 @@
       "accepted": 220,
       "first": 408,
       "first-five": 466,
-      "first-ten": 477
+      "first-ten": 476
     },
     "tuning": {
       "pairs": 3181,
       "missing": 6,
       "accepted": 1087,
-      "first": 1603,
+      "first": 1601,
       "first-five": 1869,
       "first-ten": 1926
     }
@@ -22,7 +22,7 @@
       "pairs": 740,
       "missing": 2,
       "accepted": 217,
-      "first": 419,
+      "first": 418,
       "first-five": 470,
       "first-ten": 479
     },
@@ -30,7 +30,7 @@
       "pairs": 3181,
       "missing": 6,
       "accepted": 1059,
-      "first": 1642,
+      "first": 1639,
       "first-five": 1893,
       "first-ten": 1960
     }
@@ -42,13 +42,13 @@
       "accepted": 212,
       "first": 406,
       "first-five": 448,
-      "first-ten": 467
+      "first-ten": 464
     },
     "tuning": {
       "pairs": 3181,
       "missing": 69,
       "accepted": 1045,
-      "first": 1591,
+      "first": 1589,
       "first-five": 1850,
       "first-ten": 1908
     }
