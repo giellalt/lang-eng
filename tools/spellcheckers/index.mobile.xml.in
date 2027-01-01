@@ -15,7 +15,7 @@
   </acceptor>
   <errmodel id="errmodel.default.hfst">
     <title>@GLANGUAGE@ error model</title>
-    <description>Error model for @GLANGUAGE@, possibly with adaptions to mobile phone keyboards.</description>
+    <description>Error model for @GLANGUAGE@.</description>
         <type type="default"/>
         <model>errormodel.default.hfst</model>
     </errmodel>

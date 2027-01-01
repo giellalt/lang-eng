@@ -18,7 +18,9 @@ while IFS=$'\t' read -r mistake word ; do
 done < <(grep -v '^#' "$MISTAKES")
 
 spellers=(en en-US en-001)
-test -f "@abs_builddir@/../en-mobile.zhfst" && spellers+=(en-mobile)
+for speller in en en-US en-001 ; do
+    test -f "@abs_builddir@/../$speller-mobile.zhfst" && spellers+=("$speller-mobile")
+done
 
 failed=0
 for speller in "${spellers[@]}" ; do

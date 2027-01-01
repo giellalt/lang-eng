@@ -25,5 +25,17 @@ CLEANFILES+=$(AREA_TEST_ZHFST_FILES)
 
 $(AREA_TEST_ZHFST_FILES): $(GTLANG)-%.zhfst: $(GTLANG2)-%.zhfst
 	$(AM_V_GEN)ln -f $< $@
+
+# The same spellers for phones, in archives without compression. giella-core only makes the one
+# for all spellings. The name before -mobile.zhfst is the language tag of the package.
+if WANT_HFST_MOBILE_SPELLER
+AREA_MOBILE_ZHFST_FILES=$(AREAS:%=$(GTLANG2)-%-mobile.zhfst)
+mobilespeller_DATA+=$(AREA_MOBILE_ZHFST_FILES)
+CLEANFILES+=$(AREA_MOBILE_ZHFST_FILES)
+
+$(AREA_MOBILE_ZHFST_FILES): %-mobile.zhfst: %.zhfst
+	$(AM_V_at)rm -f $@
+	$(AM_V_ZIP)cd build/$< && $(ZIP) $(MOB_ZIPFLAGS) ../../$@ *
+endif # WANT_HFST_MOBILE_SPELLER
 endif # CAN_HFST
 endif # WANT_SPELLERS

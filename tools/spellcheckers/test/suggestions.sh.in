@@ -21,11 +21,13 @@ if ! diff -q <("$DIVVUNSPELL" suggest --archive "$ARCHIVE" teh 2>/dev/null) \
 fi
 
 spellers=(en en-US en-001)
-test -f "@abs_builddir@/../en-mobile.zhfst" && spellers+=(en-mobile)
+for speller in en en-US en-001 ; do
+    test -f "@abs_builddir@/../$speller-mobile.zhfst" && spellers+=("$speller-mobile")
+done
 
 failed=0
 for speller in "${spellers[@]}" ; do
-    expected=$(awk -F'\t' -v speller=$speller \
+    expected=$(awk -F'\t' -v speller="${speller%-mobile}" \
         '!/^#/ && ($3 == "" || $3 == speller) { print $1 "\t" $2 }' "$MISTAKES")
     words=()
     while IFS=$TAB read -r word _ ; do
