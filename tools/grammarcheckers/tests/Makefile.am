@@ -16,7 +16,7 @@ TESTS=sentences.sh
 # be fixed *later*, but is not critical at the moment:
 XFAIL_TESTS=
 
-EXTRA_DIST=sentences.sh.in words.txt agreement.txt verbs.txt other.txt
+EXTRA_DIST=sentences.sh.in words.txt agreement.txt verbs.txt other.txt realistic.txt
 
 endif # WANT_GRAMCHECK
 
