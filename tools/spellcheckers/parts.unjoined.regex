@@ -1,0 +1,8 @@
+# Pronouns and contractions, which the hyphen rule does not join to other words. "I" and "mine"
+# are also a Roman numeral and a noun: type-I, mine-clearing.
+[ $"+Contr"
+  | [ $"+Pron" & $[ "+Pers" | "+Refl" | "+Poss" | "+Rel" | "+Interr" | "+Dem" | "+Expl" ] ]
+  | [ $"+Det" & $"+Poss" ] ]
+- $"+N"
+- [ {I} "+Pron" "+Pers" "+Sg1" "+Nom" ]
+- [ {mine} "+Pron" ~$"+Contr" ] ;

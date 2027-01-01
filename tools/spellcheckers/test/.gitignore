@@ -1,5 +1,6 @@
 /accept-reject.sh
 /never-suggested.sh
+/no-hyphen.sh
 /speller-score
 /suggestion-scores.sh
 /suggestions.sh

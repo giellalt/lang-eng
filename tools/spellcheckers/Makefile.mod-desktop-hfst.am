@@ -267,15 +267,38 @@ UNSPLIT_PART_COUNT=1000000
 						print left "-" right \
 				} \
 		}' $< | LC_ALL=C sort > $@
-.generated/split-words.%.hfst: .generated/split-words.txt .generated/words.%.lexicon.hfst
+# No part can be a pronoun or a contraction: it-based, shouldn't-he. And an offensive word with a
+# hyphen must keep the weight that it has in the lexicon. The regular expressions have the tags,
+# which GT_SPELLER_HFST does not have any more.
+TAGGED_SPELLER_HFST=.generated/generator-desktopspeller-gt-norm-tag_weighted.hfst
+.generated/%.unjoined.hfst: %.unjoined.regex $(TAGGED_SPELLER_HFST)
+	$(AM_V_COMPOSE)$(HFST_REGEXP2FST) -S $(HFST_FLAGS) $(HFST_FORMAT) -i $< \
+		| $(HFST_COMPOSE) -F -1 - -2 $(TAGGED_SPELLER_HFST) \
+		| $(HFST_PROJECT) $(HFST_FLAGS) --project=lower \
+		| $(HFST_ELIMINATE_FLAGS) \
+		| $(HFST_FST2FST) --format=openfst-tropical \
+		| $(HFST_REWEIGHT) --multiplier=0 \
+		| $(HFST_REMOVE_EPSILONS) \
+		| $(HFST_DETERMINIZE) \
+		| $(HFST_MINIMIZE) -o $@
+# All words that the hyphen rule must not make:
+.generated/unjoined.hfst: .generated/split-words.txt .generated/parts.unjoined.hfst \
+				.generated/offensive.unjoined.hfst
 	$(AM_V_STR2FST)$(HFST_STRINGS2FST) $(HFST_FLAGS) -j --format=openfst-tropical $< \
-		| $(HFST_MINIMIZE) -o $@.all
-	$(AM_V_RGX2FST)echo "~[ @\"$@.all\" - @\".generated/words.$*.lexicon.hfst\" ]" \
+		| $(HFST_MINIMIZE) -o $@.split
+	$(AM_V_RGX2FST)echo "[ @\"$@.split\" | [ @\".generated/offensive.unjoined.hfst\" & \$$%- ] \
+			| [ ( ?* %- ) [ @\".generated/parts.unjoined.hfst\" .o. [ %' (->) %’ ] ].l ( %- ?* ) ] \
+				& \$$%- ]" \
 		| $(HFST_REGEXP2FST) $(HFST_FLAGS) --format=openfst-tropical -o $@
-	$(AM_V_at)rm -f $@.all
+	$(AM_V_at)rm -f $@.split
+.generated/joined.hfst: .generated/unjoined.hfst
+	$(AM_V_RGX2FST)echo "~@\"$<\"" \
+		| $(HFST_REGEXP2FST) $(HFST_FLAGS) --format=openfst-tropical -o $@
 
 $(EN_VARIANTS:%=.generated/words.%.joined.hfst): \
-.generated/words.%.joined.hfst: .generated/words.%.weighted.hfst .generated/split-words.%.hfst
+.generated/words.%.joined.hfst: .generated/words.%.weighted.hfst .generated/joined.hfst \
+				.generated/unjoined.hfst
+	$(AM_V_COMPOSE)$(HFST_COMPOSE) $< .generated/unjoined.hfst -o $@.lexicon
 	$(AM_V_GEN)$(HFST_FST2TXT) $< | $(AWK) -F'\t' -v OFS='\t' \
 		-v join=$(JOIN_WEIGHT) -v prefixes="$(JOIN_PREFIXES)" ' \
 		{ print } \
@@ -295,11 +318,36 @@ $(EN_VARIANTS:%=.generated/words.%.joined.hfst): \
 			} \
 		}' \
 		| $(HFST_TXT2FST) --format=openfst-tropical \
-		| $(HFST_COMPOSE) - .generated/split-words.$*.hfst -o $@
+		| $(HFST_COMPOSE) - .generated/joined.hfst \
+		| $(HFST_DISJUNCT) - $@.lexicon -o $@
+	$(AM_V_at)rm -f $@.lexicon
+
+# Models, files, identifiers in programs and keys, as in the tokenisers. The spellers accept
+# them, but CODE_WEIGHT is too high for a suggestion.
+CODE_WEIGHT=50000
+CODES=$(addprefix .generated/codes-,$(addsuffix .hfst,Model File Path Program Key))
+$(CODES): .generated/codes-%.hfst: $(top_srcdir)/tools/tokenisers/codes.xfscript $(GENDIR)
+	$(AM_V_HXFST)printf "regex $* ;\nsave stack $@\nquit\n" | cat $< - \
+		| $(HFST_XFST) -p $(MORE_VERBOSITY) --format=openfst-tropical
+.generated/codes.hfst: $(CODES)
+	$(AM_V_RGX2FST)echo "( [ %' | %’ ] s )" \
+		| $(HFST_REGEXP2FST) $(HFST_FLAGS) --format=openfst-tropical -o $@.genitive
+	$(AM_V_RGX2FST)echo "[]::$(CODE_WEIGHT)" \
+		| $(HFST_REGEXP2FST) $(HFST_FLAGS) --format=openfst-tropical -o $@
+	$(AM_V_UNION)for codes in $^ ; do \
+		$(HFST_CONCATENATE) $$codes $@.genitive | $(HFST_MINIMIZE) -o $@.class ; \
+		if test -f $@.all ; then \
+			$(HFST_DISJUNCT) $@.all $@.class -o $@.new && mv -f $@.new $@.all ; \
+		else mv -f $@.class $@.all ; fi ; \
+	done
+	$(AM_V_at)$(HFST_CONCATENATE) $@ $@.all -o $@.new && mv -f $@.new $@
+	$(AM_V_at)rm -f $@.genitive $@.class $@.all
 
 $(EN_VARIANTS:%=.generated/acceptor.%.hfst): \
-.generated/acceptor.%.hfst: .generated/words.%.joined.hfst .generated/easteregg.%.desktop.hfst
+.generated/acceptor.%.hfst: .generated/words.%.joined.hfst .generated/codes.hfst \
+				.generated/easteregg.%.desktop.hfst
 	$(AM_V_UNION)$(HFST_DISJUNCT) $< .generated/easteregg.$*.desktop.hfst \
+		| $(HFST_DISJUNCT) - .generated/codes.hfst \
 		| $(HFST_PUSH_WEIGHTS) --push=initial \
 		| $(HFST_FST2FST) $(HFST_FLAGS) -f olw -o $@
 
@@ -356,6 +404,22 @@ SWAP_WEIGHT=6.5
 		| $(HFST_DISJUNCT) $@.any - -o $@
 	$(AM_V_at)rm -f $@.any
 
+# A hyphen that is missing: icecream. editdist.default.txt and strings.default.txt do not put in
+# a hyphen, because all words that the hyphen rule can make would be suggestions then. So this
+# has the words of the lexicon that have a hyphen, without some or all of their hyphens.
+MISSING_HYPHEN_WEIGHT=2.5
+.generated/missing-hyphens.hfst: .generated/words.default.lexicon.hfst \
+				.generated/offensive.unjoined.hfst
+	$(AM_V_RGX2FST)echo "[ [ [ \\\\\" \" ]* %- [ \\\\\" \" ]* ] - @\".generated/offensive.unjoined.hfst\" ] \
+			.o. @\"$<\" .o. [ \\\\%- | %- | %-:0::$(MISSING_HYPHEN_WEIGHT) ]*" \
+		| $(HFST_REGEXP2FST) $(HFST_FLAGS) --format=openfst-tropical \
+		| $(HFST_INVERT) -o $@
+
+# The wrong forms of irregular words, and other whole words, from devtools/oewn2lexc.
+.generated/wordnet-mistakes.hfst: words.wordnet.txt $(GENDIR)
+	$(AM_V_STR2FST)grep -v "^#" $< | $(HFST_STRINGS2FST) $(HFST_FLAGS) -j \
+		--format=openfst-tropical -o $@
+
 # The spellers of the areas have the same error model, and only differ in the version that
 # they give for the word nuvviDspeller:
 AREA_WORDS_FILES=$(AREAS:%=words.%.txt)
@@ -365,8 +429,11 @@ $(AREA_WORDS_FILES): words.default.txt
 # The rule in giella-core determinises the error model, which makes this one 40 times as large.
 $(EN_VARIANTS:%=.generated/errmodel.%.hfst): \
 .generated/errmodel.%.hfst: .generated/words.%.desktop.hfst $(MAYBE_WORDS2EMOJIS) \
+				.generated/wordnet-mistakes.hfst .generated/missing-hyphens.hfst \
 				.generated/editdist.all.default.desktop.hfst
 	$(AM_V_UNION)$(HFST_DISJUNCT) $< $(MAYBE_WORDS2EMOJIS) \
+		| $(HFST_DISJUNCT) - .generated/wordnet-mistakes.hfst \
+		| $(HFST_DISJUNCT) - .generated/missing-hyphens.hfst \
 		| $(HFST_DISJUNCT) - .generated/editdist.all.default.desktop.hfst \
 		| $(HFST_PUSH_WEIGHTS) --push=initial \
 		| $(HFST_FST2FST) $(HFST_FLAGS) -f olw -o $@

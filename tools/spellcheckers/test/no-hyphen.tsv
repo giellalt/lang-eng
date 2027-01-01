@@ -1,0 +1,16 @@
+# Words without a hyphen that must not get a suggestion that only the hyphen rule makes, such as
+# shouldn't-he, he-dive and there-dive. The second column has the suggestions with a hyphen that
+# are right, because they are in the lexicon.
+shouldn't've
+shouldnt've
+he'd've
+there'd've
+therd've
+wouldv'e
+hadent
+costeffective	cost-effective
+longterm	long-term
+outragous
+tommorow
+studentteacher
+somthing

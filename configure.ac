@@ -224,6 +224,8 @@ AC_CONFIG_FILES([tools/spellcheckers/test/suggestions.sh], \
       [chmod a+x tools/spellcheckers/test/suggestions.sh])
 AC_CONFIG_FILES([tools/spellcheckers/test/never-suggested.sh], \
       [chmod a+x tools/spellcheckers/test/never-suggested.sh])
+AC_CONFIG_FILES([tools/spellcheckers/test/no-hyphen.sh], \
+      [chmod a+x tools/spellcheckers/test/no-hyphen.sh])
 AC_CONFIG_FILES([tools/spellcheckers/test/suggestion-scores.sh], \
       [chmod a+x tools/spellcheckers/test/suggestion-scores.sh])
 

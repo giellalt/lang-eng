@@ -28,7 +28,6 @@ x	9
 y	9
 z	9
 '	9
--	9
 
 ## Transition pairs + weight - section separator:
 @@

@@ -1,0 +1,23 @@
+#!/bin/bash
+# The words in no-hyphen.tsv have no suggestion with a hyphen, except those of the second column.
+
+DIVVUNSPELL=@DIVVUNSPELL@
+WORDS="@abs_srcdir@/no-hyphen.tsv"
+
+if test "$DIVVUNSPELL" = false ; then
+    echo "divvunspell not found"
+    exit 77
+fi
+
+failed=0
+for speller in en en-US en-001 ; do
+    while IFS=$'\t' read -r word allowed ; do
+        if "$DIVVUNSPELL" suggest --always-suggest --archive "@abs_builddir@/../$speller.zhfst" \
+                -- "$word" \
+            | grep -v '^Input: ' | cut -f 1 | grep -e - | grep -v -x -F -e "$allowed" ; then
+            echo "$speller suggests these words for $word"
+            failed=1
+        fi
+    done < <(grep -v '^#' "$WORDS")
+done
+exit $failed

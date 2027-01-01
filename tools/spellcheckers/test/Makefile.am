@@ -13,7 +13,7 @@ OTHER_TEST_RUNNERS=
 
 # Only test spellers if we build spellers:
 if WANT_SPELLERS
-OTHER_TEST_RUNNERS+=accept-reject.sh suggestions.sh never-suggested.sh \
+OTHER_TEST_RUNNERS+=accept-reject.sh suggestions.sh never-suggested.sh no-hyphen.sh \
                     suggestion-scores.sh
 endif # WANT_SPELLERS
 
@@ -25,7 +25,7 @@ endif # WANT_SPELLERS
 # are other English words, such as were for where. suggestion-scores.sh does this test.
 XFAIL_TESTS=test-speller-variants.sh
 
-EXTRA_DIST=accept-reject.tsv suggestions.tsv never-suggested.tsv scores.json \
+EXTRA_DIST=accept-reject.tsv suggestions.tsv never-suggested.tsv no-hyphen.tsv scores.json \
            typos.tsv typos-US.tsv typos-001.tsv \
            desktopspeller-gt-norm-yamls
 

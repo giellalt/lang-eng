@@ -1,3 +1,4 @@
+'em	52	0
 A'man	86	1
 A'men	368	1
 A's	1496	201
@@ -7881,7 +7882,7 @@ DoTs	208	32
 Doan	74122	12804
 Dobbs	216410	49304
 Doberman	55511	8675
-Dobermen	121	0
+Dobermans	13808	2768
 Dobrich	2856	741
 Dobson	305546	137780
 Doc	1995134	569869
@@ -13145,6 +13146,7 @@ Hélène	82183	64353
 Hölderlin	67538	37483
 I	1338788815	413138879
 I'd	95904	22352
+I'd've	15123	9594
 I'll	139225	40321
 I'm	387281	100483
 I's	334	68
@@ -29558,6 +29560,7 @@ Uniat	684	569
 Uniate	16504	6804
 Uniates	5627	2213
 Uniats	187	394
+Unicode	176022	12152
 Unidas	18893	5280
 Unification	169157	62900
 Unilever	116686	111730
@@ -32059,6 +32062,7 @@ abiotic	161844	48877
 abiotrophies	233	102
 abiotrophy	1750	565
 abject	318720	149937
+abjectest	47	30
 abjection	78041	42917
 abjections	905	338
 abjectly	19752	9141
@@ -32166,10 +32170,12 @@ abounded	170319	53057
 abounding	87926	22600
 abounds	167690	52433
 about	327985791	106669140
+abouter	81	55
 above	48407057	18250889
 aboveboard	18787	2869
 aboveground	170029	15562
 abovementioned	79674	37599
+abover	110	36
 aboves	372	84
 abracadabra	9179	3086
 abracadabras	264	110
@@ -32211,6 +32217,7 @@ abridgment	44808	6364
 abridgments	8605	1839
 abroach	724	466
 abroad	4453177	1802299
+abroader	6477	2106
 abroads	169	86
 abrogate	154174	21112
 abrogated	173794	36018
@@ -32222,6 +32229,8 @@ abrogator	266	80
 abrogators	118	18
 abrotanum	692	500
 abrupt	1104069	355940
+abrupter	73	40
+abruptest	84	27
 abruptio	23300	2453
 abruption	52586	14833
 abruptions	1730	301
@@ -32264,6 +32273,7 @@ absentee	309367	51857
 absenteeism	231232	70038
 absenteeisms	28	12
 absentees	32833	13807
+absenter	45	24
 absentia	73107	28241
 absenting	13391	8146
 absently	275604	105121
@@ -32343,6 +32353,7 @@ abstractedly	17702	10698
 abstractedness	1171	670
 abstracter	3794	216
 abstracters	1611	106
+abstractest	119	59
 abstracting	123235	44606
 abstraction	1147547	505943
 abstractionism	3757	2263
@@ -32358,9 +32369,13 @@ abstracts	430013	122501
 abstruse	75026	36219
 abstrusely	905	436
 abstruseness	2543	1156
+abstruser	575	298
+abstrusest	318	146
 abstrusities	286	97
 abstrusity	91	23
 absurd	1403175	628001
+absurder	267	167
+absurdest	972	387
 absurdist	27696	12836
 absurdities	94291	41797
 absurdity	415801	183112
@@ -32817,6 +32832,7 @@ achene	13203	1389
 achenes	19396	2425
 achenial	30	13
 aches	353822	95805
+achier	201	55
 achievability	8450	3218
 achievable	590427	202184
 achieve	12941782	4657166
@@ -33107,6 +33123,7 @@ activators	116978	25287
 active	20720233	5724074
 actively	4149282	1410581
 activeness	7162	3321
+activer	209	103
 actives	25095	7278
 activewear	3555	742
 activism	1473921	467092
@@ -33183,7 +33200,9 @@ acutas	66	29
 acute	8262382	2255281
 acutely	692870	291639
 acuteness	41132	17634
+acuter	1362	675
 acutes	311	247
+acutest	4663	2285
 acutiflora	871	228
 acutifolia	1509	331
 acutifolius	1514	291
@@ -33583,6 +33602,8 @@ adrenocorticotropins	50	0
 adrenosterone	206	18
 adrift	215542	91399
 adroit	73957	26717
+adroiter	78	17
+adroitest	115	45
 adroitly	63297	21163
 adroitness	19141	7331
 ads	2028265	277277
@@ -33616,6 +33637,7 @@ adulators	1024	370
 adulatory	10250	5662
 adult	11968361	3382853
 adult's	142	26
+adulter	2116	816
 adulterant	8802	1488
 adulterants	14350	2873
 adulterate	14973	5191
@@ -33657,6 +33679,7 @@ advancements	300225	50247
 advancer	2296	430
 advancers	1284	338
 advances	3788831	1039626
+advancest	75	30
 advancing	1757484	537878
 advantage	12746890	4248183
 advantaged	183615	69787
@@ -33705,6 +33728,7 @@ adversary	1037425	207194
 adversative	14087	6967
 adverse	6797166	1217673
 adversely	1524471	257829
+adverser	126	17
 adversities	75047	19508
 adversity	571878	162121
 advert	51824	122426
@@ -33965,6 +33989,7 @@ affiliative	41372	16365
 affinal	16659	6422
 affine	259052	41059
 affined	1524	579
+affiner	120	60
 affines	12489	5920
 affinis	22665	6868
 affinities	346401	155572
@@ -34313,6 +34338,7 @@ agon	27357	13931
 agonadal	743	248
 agonal	10876	4013
 agone	6686	2520
+agoner	92	0
 agones	1327	1269
 agonic	3539	1818
 agonies	102337	48180
@@ -34401,6 +34427,7 @@ aguti	536	102
 ah	992542	316478
 aha	71012	14858
 ahead	11762464	3685165
+aheader	315	34
 ahem	31075	10858
 ahems	382	90
 ahimsa	25403	8910
@@ -34756,6 +34783,8 @@ alephs	1042	408
 alepidotus	109	10
 alert	3146677	835880
 alerted	533242	181399
+alerter	2267	387
+alertest	91	25
 alerting	268164	78045
 alertly	22490	6912
 alertness	327904	84084
@@ -34823,6 +34852,7 @@ alhamdulillah	539	314
 alia	613078	313821
 aliae	2142	1401
 alias	435936	132869
+aliased	33705	3475
 aliases	145498	22508
 aliasing	133788	21321
 alibi	317259	114990
@@ -34900,6 +34930,8 @@ aliterate	709	91
 aliterates	120	0
 alive	8486817	2840629
 aliveness	42539	13201
+aliver	608	116
+alivest	41	13
 aliyah	28350	5257
 aliyahs	308	38
 alizarin	13146	5255
@@ -35212,6 +35244,7 @@ aloifolia	473	76
 alone	27902935	9078785
 aloneness	72415	19731
 alonenesses	52	0
+aloner	1096	252
 along	51050406	14648445
 alongside	3153812	2075312
 aloof	356100	143928
@@ -35255,6 +35288,7 @@ alphaviruses	7002	1815
 alpina	11369	5044
 alpinas	27	24
 alpine	296606	96179
+alpiner	133	93
 alpinist	3508	1550
 alpinists	3068	1281
 alpinum	4197	1606
@@ -35688,6 +35722,7 @@ ammons	144	15
 ammos	444	99
 ammunition	1359469	415653
 ammunitions	14565	3606
+amn't	1121	1556
 amnesia	449363	156664
 amnesiac	21905	9430
 amnesiacs	3739	1310
@@ -35721,6 +35756,7 @@ amoebiosis	18	26
 amoeboid	15578	4656
 amoenus	7930	4017
 amok	90203	30087
+amoker	16	27
 amomum	1725	398
 among	59333067	16651338
 amongst	1937064	2006981
@@ -35996,6 +36032,7 @@ analecta	1036	387
 analects	1745	590
 analeptic	3607	1847
 analeptics	1209	265
+analer	42	0
 analgesia	533723	199267
 analgesias	161	43
 analgesic	439398	117576
@@ -36189,6 +36226,8 @@ anchusas	55	71
 anchylosis	378	100
 ancien	86302	61829
 ancient	10750855	4322029
+ancienter	518	209
+ancientest	894	457
 anciently	31036	10329
 ancientness	4308	1721
 ancients	354698	121226
@@ -36456,6 +36495,7 @@ anhydrosis	2339	718
 anhydrous	199327	34161
 ani	112525	25573
 anicteric	8825	745
+anier	208	38
 anil	138405	10203
 anile	870	235
 aniline	86868	22156
@@ -37298,6 +37338,7 @@ antrum	61981	15987
 antrums	208	77
 ants	814564	234998
 ants'	50	34
+antsier	533	98
 antsy	61273	11531
 anuran	16758	3093
 anurans	19733	3132
@@ -37320,10 +37361,14 @@ anxiously	702194	294260
 anxiousness	30676	6203
 any	242997435	63701962
 anybody	3530901	1042495
+anybody'd	3507	1264
+anybody'll	764	288
 anybody's	364	99
 anyhow	418693	144519
 anymore	5115693	849685
 anyone	20400354	6848371
+anyone'd	957	862
+anyone'll	675	558
 anyone's	1046	241
 anyplace	115371	14651
 anything	38723675	13713722
@@ -37679,6 +37724,7 @@ appellatives	2227	1103
 appellee	269805	2608
 appellees	110286	1424
 append	162064	27422
+appendable	247	29
 appendage	190498	56969
 appendaged	1549	308
 appendages	205230	53521
@@ -38270,6 +38316,7 @@ ard	107836	25091
 ardeb	229	149
 ardebs	196	129
 ardent	579590	188765
+ardenter	194	99
 ardently	127259	38949
 ardor	171639	20924
 ardors	4098	604
@@ -38384,6 +38431,7 @@ arias	99459	45700
 arid	731505	248397
 arida	1583	552
 aridas	152	63
+arider	106	51
 aridities	886	413
 aridity	50756	23739
 aridness	1060	355
@@ -38576,6 +38624,8 @@ arranges	234954	75385
 arranging	943084	347274
 arrangings	67	45
 arrant	19358	9898
+arranter	21	36
+arrantest	227	154
 arras	17042	9610
 arrases	228	155
 array	6478119	1270381
@@ -38960,6 +39010,7 @@ askings	993	295
 asks	6329996	1929829
 aslant	13505	6031
 asleep	4324996	1463502
+asleeper	40	7
 aslope	627	248
 asocial	40371	20424
 asp	145647	36495
@@ -39374,6 +39425,8 @@ astrophysics	100844	21004
 astute	431189	156181
 astutely	78089	30370
 astuteness	27517	12192
+astuter	217	145
+astutest	284	105
 astutus	1430	155
 astyanax	469	99
 astylar	342	494
@@ -39831,6 +39884,7 @@ augury	30449	15778
 august	191047	68420
 augusta	4880	2081
 augustas	60	42
+auguster	59	18
 augusti	1999	993
 augustifolia	921	242
 augustifolium	162	47
@@ -39930,6 +39984,8 @@ austera	279	140
 austere	344076	178388
 austerely	15539	10536
 austereness	282	187
+austerer	483	297
+austerest	420	169
 austerities	34138	11689
 austerity	289071	223797
 austinae	177	0
@@ -40350,7 +40406,9 @@ awakened	1107335	230223
 awakening	929627	239172
 awakenings	73594	15389
 awakens	193390	43649
+awaker	81	18
 awakes	50698	17415
+awakest	822	143
 awaking	38666	10437
 award	7722950	1156915
 awarded	4487629	956032
@@ -40360,8 +40418,11 @@ awards	3342030	595139
 aware	14299118	5659500
 awareness	8258358	3152238
 awarenesses	12722	3643
+awarer	60	10
 awash	185761	75098
+awasher	46	8
 away	71712455	25940329
+awayer	94	22
 awayness	536	206
 aways	23822	9000
 awe	1369839	431208
@@ -40371,9 +40432,14 @@ aweigh	2332	541
 aweless	408	152
 awes	6135	1637
 awesome	1050561	221523
+awesomer	367	0
+awesomest	686	99
 awestricken	2176	590
 awestruck	98060	28177
 awful	2563864	1069564
+awfulest	1660	156
+awfuller	193	76
+awfullest	1528	213
 awfully	464701	158061
 awfulness	26480	17763
 awfulnesses	85	61
@@ -40381,6 +40447,8 @@ awheel	572	182
 awhile	947356	113403
 awing	4972	984
 awkward	1938947	808404
+awkwarder	76	28
+awkwardest	312	127
 awkwardly	512426	247114
 awkwardness	229889	102860
 awkwardnesses	2021	1734
@@ -40691,6 +40759,8 @@ backlit	65406	17512
 backlog	398325	57567
 backlogs	64466	7827
 backmost	1608	280
+backoff	34169	4153
+backoffs	624	73
 backpack	842308	171172
 backpacked	5857	1106
 backpacker	31358	24390
@@ -40744,6 +40814,7 @@ backspacing	1289	192
 backspin	10330	2197
 backspins	271	74
 backstage	329672	112527
+backstager	801	0
 backstages	766	317
 backstair	236	124
 backstairs	9933	5912
@@ -40783,6 +40854,8 @@ backups	336891	24745
 backward	3086498	720603
 backwardation	6223	2363
 backwardations	42	24
+backwarder	116	53
+backwardest	64	27
 backwardness	142352	77562
 backwardnesses	39	34
 backwards	1068591	765008
@@ -41282,6 +41355,7 @@ bankrupt	661824	233876
 bankruptcies	137385	34966
 bankruptcy	3552207	436389
 bankrupted	40801	18114
+bankrupter	27	20
 bankrupting	18534	5300
 bankrupts	17819	8366
 banks	9080933	3268729
@@ -41601,6 +41675,8 @@ barrelled	20235	33663
 barrelling	4030	8627
 barrels	1247468	306195
 barren	780606	248751
+barrener	25	43
+barrenest	343	145
 barrenness	62469	20038
 barrens	41255	3115
 barrenwort	635	80
@@ -42076,6 +42152,8 @@ beam	6007660	1186731
 beam's	371	28
 beamed	565135	242884
 beamforming	55363	14068
+beamier	439	306
+beamiest	58	15
 beaming	406881	153952
 beamish	1271	657
 beams	1942637	513444
@@ -42168,6 +42246,9 @@ beautifications	318	122
 beautified	28666	10566
 beautifies	6701	1751
 beautiful	14860796	4651960
+beautifulest	979	238
+beautifuller	352	150
+beautifullest	1253	666
 beautifully	1200441	514201
 beautify	57838	13773
 beautifying	30108	9001
@@ -42377,6 +42458,7 @@ beeswaxing	37	20
 beet	336917	84786
 beetle	523734	146856
 beetled	4370	2662
+beetler	27	34
 beetles	474302	141634
 beetleweed	56	0
 beetling	10240	6364
@@ -42514,6 +42596,7 @@ behemoths	38273	9350
 behest	225330	88355
 behests	6583	2089
 behind	37419484	13387351
+behinder	741	78
 behindhand	6075	3122
 behinds	23207	5727
 behold	1051957	224101
@@ -42741,6 +42824,8 @@ benday	722	53
 bended	43328	14092
 bender	62686	17071
 benders	20355	5433
+bendier	92	117
+bendiest	25	62
 bending	1954224	554308
 bendings	2603	928
 bends	535751	173857
@@ -42807,6 +42892,8 @@ benign	1801489	537296
 benignancy	1144	230
 benignant	14550	4611
 benignantly	2201	700
+benigner	158	71
+benignest	96	36
 benignities	203	45
 benignity	19693	6736
 benignly	49102	24889
@@ -43090,6 +43177,7 @@ bets	465728	142359
 betted	3827	2234
 better	59164303	18689051
 bettered	35851	22644
+betterer	286	278
 bettering	51846	14100
 betterment	221163	52270
 betterments	14113	388
@@ -43166,6 +43254,7 @@ biannual	64627	16543
 biannually	22075	4665
 bias	4884452	1386533
 biased	1277112	408465
+biaser	82	0
 biases	1109669	318723
 biasing	135215	25864
 biassed	5237	2735
@@ -43331,6 +43420,7 @@ bigeneric	324	170
 bigeye	17534	1319
 bigeyes	400	53
 bigger	4243087	1517975
+biggerer	66	95
 biggest	4229421	1520009
 biggin	892	791
 biggins	217	130
@@ -43913,6 +44003,8 @@ bites	873806	234178
 bitewing	7206	2787
 bitewings	1782	623
 bitey	1017	564
+bitfield	1113	130
+bitfields	644	31
 biting	914471	335615
 bitingly	15543	8655
 bitmap	209926	16568
@@ -43981,6 +44073,8 @@ biz	84162	15674
 bizarre	1196115	485765
 bizarrely	49112	41560
 bizarreness	9737	4577
+bizarrer	41	17
+bizarrest	181	121
 bize	441	221
 bizonal	2868	1043
 blab	25006	8818
@@ -44350,6 +44444,7 @@ blepharospasm	24136	5568
 blepharospasms	217	48
 bless	1396807	307493
 blessed	2845177	630535
+blessedest	452	157
 blessedly	48575	16733
 blessedness	92690	25615
 blessednesses	196	12
@@ -44479,6 +44574,8 @@ blockheaded	1820	628
 blockheads	8757	3669
 blockhouse	37546	9993
 blockhouses	17096	6007
+blockier	1038	266
+blockiest	46	0
 blocking	2166585	539322
 blockings	1859	735
 blockish	2812	1478
@@ -44581,6 +44678,7 @@ blot	483489	105731
 blotch	47511	12537
 blotched	38746	20247
 blotches	89028	30464
+blotchier	258	129
 blotching	4023	1692
 blotchy	50923	24413
 blots	101799	24764
@@ -44751,6 +44849,8 @@ blur	869740	299238
 blurb	57961	29761
 blurbs	22290	5897
 blurred	1067665	433416
+blurrier	6060	1185
+blurriest	292	80
 blurriness	11572	3022
 blurring	421214	189589
 blurry	267298	67032
@@ -44939,6 +45039,8 @@ bogeyman	33446	14560
 bogeymen	10358	4603
 bogeys	12643	4486
 bogged	183467	62222
+boggier	442	301
+boggiest	189	132
 bogginess	1341	286
 bogging	11715	2442
 boggle	13372	5167
@@ -45035,7 +45137,9 @@ bolshevize	182	99
 bolshevized	336	152
 bolshevizing	84	59
 bolshie	1447	3911
+bolshier	0	59
 bolshies	111	114
+bolshiest	0	46
 bolshy	1038	2891
 bolster	562371	168581
 bolstered	288817	91414
@@ -45434,6 +45538,7 @@ borescope	3924	424
 borescopes	1066	70
 boric	56094	8678
 boring	1572194	590384
+boringest	328	77
 boringly	11099	7629
 boringness	1331	803
 borings	54781	4969
@@ -45567,6 +45672,8 @@ bottletrees	69	0
 bottling	152394	50497
 bottom	14719565	3759888
 bottomed	177623	63716
+bottomer	295	88
+bottomest	107	16
 bottoming	28418	5429
 bottomland	58720	1953
 bottomlands	26639	1232
@@ -45768,6 +45875,7 @@ boxfish	1474	540
 boxfishes	543	174
 boxful	5515	2370
 boxfuls	470	310
+boxier	1053	230
 boxing	678349	229108
 boxings	448	198
 boxlike	19023	3146
@@ -45989,6 +46097,7 @@ branchia	641	115
 branchiae	1342	1119
 branchial	73202	17994
 branchiate	98	80
+branchier	58	19
 branching	696449	178771
 branchings	8739	2897
 branchiopod	1001	458
@@ -46046,6 +46155,8 @@ brattice	2774	479
 bratticed	33	16
 brattices	674	149
 bratticing	21	67
+brattier	157	44
+brattiest	281	60
 brattiness	931	128
 brattish	687	777
 brattle	453	340
@@ -46098,6 +46209,7 @@ braze	25697	1683
 brazed	38819	4606
 brazen	232295	84068
 brazened	2315	1572
+brazenest	60	20
 brazening	1052	790
 brazenly	82841	27998
 brazenness	14174	4664
@@ -46408,6 +46520,8 @@ brilliances	812	346
 brilliancies	859	344
 brilliancy	51770	14659
 brilliant	3165742	1280202
+brillianter	23	19
+brilliantest	64	23
 brilliantine	3741	2688
 brilliantines	163	57
 brilliantly	461715	230391
@@ -46474,6 +46588,7 @@ bristlelike	2006	111
 bristles	186196	58325
 bristletail	303	128
 bristletails	1051	413
+bristlier	87	49
 bristliness	119	64
 bristling	152386	71963
 bristly	59934	23159
@@ -46485,7 +46600,9 @@ brittle	696179	231589
 brittlebush	2778	95
 brittlebushes	209	0
 brittleness	49539	15675
+brittler	208	97
 brittles	1101	170
+brittlest	116	29
 broach	119644	44336
 broached	153140	58953
 broaches	19481	6784
@@ -46524,6 +46641,7 @@ broadsheet	31588	40250
 broadsheets	21259	25844
 broadside	175766	57983
 broadsided	8251	1384
+broadsider	43	13
 broadsides	66560	22211
 broadsiding	732	220
 broadsword	32889	11927
@@ -46647,6 +46765,7 @@ bronzed	80701	37639
 bronzer	7865	2521
 bronzers	1278	227
 bronzes	88663	42917
+bronzier	142	148
 bronzing	9313	2543
 bronzy	6355	2747
 brooch	143591	104762
@@ -46769,6 +46888,8 @@ brunus	195	17
 brush	3244392	856581
 brushed	1735605	641948
 brushes	571655	174886
+brushier	397	43
+brushiest	80	0
 brushing	838186	298303
 brushings	10133	2842
 brushlike	3307	412
@@ -46785,9 +46906,13 @@ brusk	1116	175
 brusque	104372	53114
 brusquely	95217	51550
 brusqueness	11736	6408
+brusquer	516	329
+brusquest	63	23
 brussels	32923	5420
 brut	15362	5361
 brutal	1587908	593705
+brutaler	54	27
+brutalest	63	20
 brutalisation	1188	2557
 brutalise	791	1614
 brutalised	4440	10110
@@ -47028,6 +47153,7 @@ bulge	389551	118176
 bulged	156284	55230
 bulges	94595	28926
 bulghur	1688	1009
+bulgier	176	61
 bulginess	142	76
 bulging	461796	165301
 bulgur	44768	8456
@@ -47099,7 +47225,9 @@ bullheads	9767	648
 bullhorn	49848	7332
 bullhorns	8586	1108
 bullied	263828	144436
+bullier	494	111
 bullies	265511	83398
+bulliest	471	68
 bulling	5848	1820
 bullion	142760	66404
 bullions	1592	309
@@ -48241,6 +48369,8 @@ callousing	425	112
 callously	41592	16094
 callousness	64197	24993
 callow	39552	18135
+callower	69	35
+callowest	57	45
 callowness	2177	1007
 calls	13332062	3928754
 callus	143326	28933
@@ -48439,6 +48569,8 @@ camphoratum	64	27
 camphoric	531	172
 camphors	341	89
 camphorweed	323	0
+campier	557	76
+campiest	516	52
 camping	983131	224594
 campings	334	208
 campion	6998	5315
@@ -48464,6 +48596,7 @@ camtschatica	1517	252
 camwood	2010	679
 can	470887855	148081664
 can't	119838	35093
+can't've	131	265
 cana	10059	2618
 canadense	7882	623
 canadensis	88481	11731
@@ -48666,8 +48799,6 @@ cannikin	464	297
 cannikins	35	49
 cannily	15777	8543
 canning	222409	28427
-cannister	5764	1015
-cannisters	2338	544
 cannon	919836	312588
 cannonade	31544	9483
 cannonaded	1915	552
@@ -49007,6 +49138,7 @@ captivatingly	2459	1158
 captivation	9959	4467
 captivations	279	130
 captive	1239920	335832
+captiver	72	64
 captives	580099	146817
 captivities	5450	965
 captivity	725620	214527
@@ -49296,6 +49428,7 @@ careers	2261970	689878
 carefree	297042	108346
 carefreeness	1353	587
 careful	8585496	2754342
+carefullest	324	198
 carefully	11241388	3778350
 carefulness	22197	8408
 caregiver	1048746	139916
@@ -50491,6 +50624,7 @@ centerboard	8687	950
 centerboards	1140	65
 centered	4218663	496360
 centeredness	105137	12249
+centerer	78	4
 centerfield	12736	669
 centerfielder	6612	234
 centerfielders	462	0
@@ -50743,6 +50877,8 @@ cerous	1270	139
 cerris	1110	691
 cert	1123198	51850
 certain	46044234	14852574
+certainer	280	149
+certainest	124	46
 certainly	15302180	6765577
 certainties	130265	103718
 certainty	2570154	1118709
@@ -50912,6 +51048,8 @@ chalk	570097	310170
 chalkboard	141523	16044
 chalkboards	14886	2117
 chalked	89586	33080
+chalkier	322	205
+chalkiest	36	40
 chalking	20379	7192
 chalkpit	83	183
 chalkpits	23	57
@@ -51176,6 +51314,7 @@ charades	37913	15755
 charantia	5803	854
 charcoal	892296	304427
 charcoaled	3833	1467
+charcoaler	46	0
 charcoaling	604	171
 charcoals	9150	3601
 charcuterie	18234	9570
@@ -51228,6 +51367,7 @@ charmed	318243	120499
 charmer	81786	34740
 charmers	18207	8148
 charming	1611274	679469
+charmingest	246	107
 charmingly	85490	42804
 charmings	203	72
 charms	527785	210861
@@ -51430,6 +51570,9 @@ cheered	643813	218028
 cheerer	742	376
 cheerers	430	151
 cheerful	1114418	492394
+cheerfulest	321	87
+cheerfuller	632	175
+cheerfullest	548	271
 cheerfully	575891	255642
 cheerfulness	139026	57923
 cheerfulnesses	35	8
@@ -51696,6 +51839,7 @@ chief	11135906	3069534
 chief's	81	16
 chiefdom	42336	12611
 chiefdoms	61129	18721
+chiefest	22680	10227
 chiefly	1204153	533672
 chiefs	1114849	339265
 chieftain	177383	65348
@@ -51889,6 +52033,8 @@ chiropteran	1882	352
 chiropterans	679	170
 chirp	141566	24625
 chirped	165666	32287
+chirpier	428	594
+chirpiest	182	144
 chirpily	2362	3226
 chirpiness	739	906
 chirping	151041	31006
@@ -52843,7 +52989,9 @@ civics	111490	16974
 civies	1237	170
 civil	16232129	5335726
 civile	30625	23876
+civiler	105	87
 civiles	6836	3973
+civilest	530	307
 civilian	3760435	1004435
 civilians	1747825	636479
 civilisation	227418	342991
@@ -52862,6 +53010,8 @@ civilize	60890	16452
 civilized	1178915	341887
 civilizes	2327	769
 civilizing	179284	79860
+civiller	242	199
+civillest	169	88
 civilly	86347	20543
 civvies	15252	8616
 cl	497366	113735
@@ -53210,6 +53360,7 @@ clematitis	372	146
 clemencies	966	121
 clemency	192307	59115
 clement	33350	12451
+clementer	256	200
 clementine	6387	4382
 clementines	7822	4050
 clench	134951	58851
@@ -53335,6 +53486,8 @@ cling	608501	247126
 clingfilm	2247	29132
 clingfish	804	257
 clingfishes	424	110
+clingier	476	207
+clingiest	101	50
 clinging	808905	338267
 clings	173110	60432
 clingstone	4046	336
@@ -53552,6 +53705,7 @@ clove	287719	107360
 cloven	47872	18689
 clover	302587	65579
 cloverleaf	22759	3495
+cloverleafs	1450	155
 cloverleaves	549	91
 clovers	23296	4810
 cloves	704808	222946
@@ -53624,6 +53778,8 @@ clunches	33	18
 clung	972579	412944
 clunk	50731	24025
 clunked	18537	8424
+clunkier	1343	333
+clunkiest	233	96
 clunking	15557	8305
 clunks	6137	2557
 clunky	64240	18929
@@ -54344,7 +54500,6 @@ collagenic	825	232
 collagenous	56565	15115
 collagens	39640	9317
 collages	93099	30189
-collapsable	467	144
 collapse	3749106	1598861
 collapsed	2096258	816193
 collapses	380202	159556
@@ -54567,6 +54722,7 @@ colorcasts	740	0
 colorectal	627761	135947
 colored	4772566	472975
 coloreds	31778	3065
+colorer	515	70
 colorfast	5164	297
 colorful	1642533	145501
 colorfully	61629	6218
@@ -54602,6 +54758,7 @@ colourations	507	729
 colourblind	554	1685
 coloured	651229	1325683
 coloureds	9589	11639
+colourer	128	112
 colourfast	147	883
 colourful	129665	391968
 colourfully	5184	16181
@@ -54771,7 +54928,6 @@ comet	363485	102421
 cometary	32092	7903
 cometic	217	83
 comets	207404	58182
-comeupance	45	0
 comeuppance	32290	12858
 comeuppances	532	152
 comfier	1099	1004
@@ -54783,6 +54939,7 @@ comfits	4360	3990
 comfort	5838569	1804680
 comfortable	7076762	2053879
 comfortableness	3495	1086
+comfortablest	227	115
 comfortably	1070821	387340
 comforted	520119	158545
 comforter	184219	39578
@@ -55094,6 +55251,8 @@ comosus	4681	1045
 comp	392658	57754
 compact	2685730	575889
 compacted	285405	67648
+compacter	1234	295
+compactest	213	39
 compacting	89453	13971
 compaction	426959	77783
 compactions	1542	303
@@ -55273,12 +55432,15 @@ completed	13050862	2854279
 completely	16882191	5456749
 completeness	774509	197322
 completenesses	138	28
+completer	12460	3834
 completes	834607	162594
+completest	7058	2998
 completing	2507495	504000
 completion	5474775	1101672
 completions	86820	20412
 complex	25095589	8971538
 complexed	90481	17713
+complexer	400	64
 complexes	2081163	583809
 complexified	5399	1868
 complexifier	63	0
@@ -55362,6 +55524,7 @@ compote	34800	16356
 compotes	5282	2263
 compound	4650013	1129815
 compounded	946057	327257
+compounder	6390	1401
 compounding	375468	81302
 compoundings	2669	243
 compounds	5532391	1250003
@@ -55603,6 +55766,8 @@ concinna	4484	1004
 concise	872463	227442
 concisely	153627	46691
 conciseness	37812	10945
+conciser	87	61
+concisest	148	45
 concision	20290	10362
 concisions	151	30
 conclave	74326	26479
@@ -55646,6 +55811,7 @@ concreted	8056	7625
 concretely	185685	80337
 concreteness	83666	35980
 concretenesses	50	0
+concreter	230	106
 concretes	48185	17353
 concreting	10746	6382
 concretion	21649	8536
@@ -56390,6 +56556,8 @@ constancy	326775	141606
 constant	14989563	4253384
 constantan	7227	1585
 constantans	59	0
+constanter	654	402
+constantest	58	30
 constantly	5924187	2069108
 constants	1554632	328556
 constatation	902	612
@@ -56625,6 +56793,7 @@ content	30052955	6868263
 contented	433959	191100
 contentedly	140883	61433
 contentedness	9831	3230
+contenter	758	450
 contenting	15404	7571
 contention	1950509	461104
 contentions	337623	41522
@@ -56796,6 +56965,7 @@ contrapuntist	1114	385
 contrapuntists	457	122
 contrarian	52302	13109
 contrarians	7116	1901
+contrarier	168	86
 contraries	53500	39445
 contrarieties	4795	3150
 contrariety	21462	13118
@@ -56965,7 +57135,9 @@ conversations	3709712	1026349
 converse	614112	211271
 conversed	161308	41910
 conversely	450292	214804
+converser	804	412
 converses	27339	9702
+conversest	56	18
 conversing	252722	70671
 conversion	6252651	1441053
 conversions	551505	118747
@@ -57572,6 +57744,8 @@ corrasion	711	887
 correct	14869466	3936721
 correctable	60691	9588
 corrected	2918545	651543
+correcter	377	130
+correctest	301	152
 correcting	904299	221167
 correction	3293504	647441
 correctional	860395	54885
@@ -57639,6 +57813,8 @@ corrugatus	562	153
 corrupt	1656856	581808
 corrupted	605397	194637
 corruptedly	30	19
+corrupter	8785	3715
+corruptest	224	80
 corruptibility	8122	3921
 corruptible	58136	17589
 corrupting	208539	78434
@@ -57907,7 +58083,9 @@ coughings	311	187
 coughs	172209	67538
 could	253240853	88966243
 could've	1429	403
+coulda	49356	9494
 couldn't	50935	17582
+couldn't've	3497	1544
 coulisse	1109	573
 coulisses	1418	743
 coulomb	37783	8059
@@ -58016,6 +58194,7 @@ counterdemonstrations	2306	421
 counterdemonstrator	147	0
 counterdemonstrators	2291	296
 countered	775151	269200
+counterer	34	21
 counterespionage	20154	3366
 counterevidence	11618	4157
 counterexample	82032	32105
@@ -58314,6 +58493,7 @@ covers	5163036	1574967
 coverslip	47617	7527
 coverslips	37100	4496
 covert	850904	324242
+coverter	140	10
 covertly	177767	77206
 covertness	3509	1109
 coverts	64714	215566
@@ -58483,6 +58663,7 @@ cracking	1235807	345437
 crackings	1052	398
 crackle	161990	76171
 crackled	232288	92314
+crackler	94	54
 crackles	100675	27551
 crackleware	145	40
 crackling	309138	118056
@@ -58603,7 +58784,9 @@ crapped	14050	4079
 crapper	11081	2221
 crappers	975	223
 crappie	45422	925
+crappier	1529	546
 crappies	12504	214
+crappiest	2167	741
 crapping	8423	3802
 crappy	113899	34136
 craps	66493	9661
@@ -58693,6 +58876,8 @@ crazy	4901664	1232443
 crazyweed	301	0
 creak	204838	96351
 creaked	267178	111962
+creakier	664	248
+creakiest	269	128
 creakily	3715	2210
 creaking	262143	123989
 creakingly	962	776
@@ -59001,6 +59186,8 @@ crinkle	36486	12334
 crinkled	132351	47923
 crinkleroot	68	0
 crinkles	19299	6838
+crinklier	88	39
+crinkliest	41	42
 crinkling	42625	16223
 crinkly	30689	13685
 crinoid	8056	3062
@@ -59085,6 +59272,7 @@ croak	93397	42471
 croaked	167019	79804
 croaker	20299	2923
 croakers	6090	1240
+croakier	69	96
 croaking	59994	25604
 croakings	1101	459
 croaks	21379	9217
@@ -59139,6 +59327,8 @@ crook	325921	126064
 crookback	986	846
 crookbacked	519	311
 crooked	741828	230557
+crookeder	573	138
+crookedest	2164	402
 crookedly	43851	15837
 crookedness	13811	4158
 crookednesses	103	30
@@ -59337,6 +59527,8 @@ cruciform	53663	28848
 crucify	71124	16555
 crucifying	21393	6689
 crud	31067	6364
+cruddier	94	0
+cruddiest	184	54
 cruddy	9326	2256
 crude	2370876	729365
 crudely	184476	109154
@@ -59352,6 +59544,8 @@ cruds	664	197
 cruel	2309946	837519
 crueler	17168	2884
 cruelest	42519	6299
+crueller	4133	7666
+cruellest	10444	18049
 cruelly	258310	122568
 cruelness	1656	416
 cruelties	104519	35972
@@ -59638,6 +59832,8 @@ cuddle	120085	71214
 cuddled	129392	47665
 cuddles	18835	16618
 cuddlesome	718	528
+cuddlier	688	440
+cuddliest	576	265
 cuddling	94575	37685
 cuddlings	116	46
 cuddly	68007	36413
@@ -59790,6 +59986,8 @@ cunners	396	48
 cunnilinctus	364	207
 cunnilingus	24043	6172
 cunning	668695	313135
+cunninger	306	143
+cunningest	1436	493
 cunninghamii	1628	549
 cunningly	79341	42280
 cunnings	389	195
@@ -59909,6 +60107,8 @@ curiosas	682	207
 curiosities	126745	56739
 curiosity	2455279	889160
 curious	3711403	1385474
+curiouser	10278	4156
+curiousest	281	85
 curiously	743406	357675
 curiousness	1831	677
 curium	8271	1690
@@ -60016,7 +60216,8 @@ curvet	1439	574
 curvets	533	317
 curvetted	686	371
 curvetting	1055	659
-curvey	1450	487
+curvier	4321	1698
+curviest	405	88
 curvilineal	208	83
 curvilinear	168130	48661
 curving	382407	163148
@@ -60029,6 +60230,8 @@ cushat	481	297
 cushats	90	67
 cushaw	745	69
 cushaws	205	0
+cushier	1636	454
+cushiest	967	412
 cushion	707001	257407
 cushioned	166577	62948
 cushioning	73822	20033
@@ -60052,6 +60255,7 @@ cuspids	5031	523
 cusps	103446	27126
 cuss	93756	13587
 cussed	78216	11832
+cussedest	349	46
 cussedly	332	288
 cussedness	5505	2753
 cusses	9750	1430
@@ -60684,6 +60888,7 @@ damnation	230488	81746
 damnations	1752	616
 damnatory	1346	671
 damned	1749508	632117
+damnedest	44585	16446
 damneds	49	12
 damner	169	69
 damnest	1262	162
@@ -60825,10 +61030,12 @@ darkrooms	6068	1974
 darks	21471	5207
 darky	15522	1955
 darling	1250929	734219
+darlingest	1170	495
 darlings	62097	26985
 darmstadtium	302	192
 darn	253948	48136
 darned	96490	31110
+darnedest	6764	1425
 darnel	4813	1650
 darnels	159	85
 darner	2550	403
@@ -61128,6 +61335,8 @@ deathblow	13316	2715
 deathblows	485	93
 deathcap	260	136
 deathless	47323	14851
+deathlier	63	57
+deathliest	32	34
 deathlike	16061	4379
 deathly	169787	69562
 deathrate	1107	464
@@ -61383,9 +61592,11 @@ decennial	126711	10866
 decennium	1106	620
 decenniums	71	19
 decent	2194469	998918
+decenter	17691	3264
 decentered	47501	10254
 decentering	41121	10209
 decenterings	375	111
+decentest	336	151
 decently	111406	52397
 decentralisation	33052	104066
 decentralisations	37	140
@@ -61511,6 +61722,7 @@ declarants	14776	521
 declaration	3654013	1018405
 declarations	887113	269721
 declarative	271641	106655
+declaratively	13570	1852
 declaratives	8867	8100
 declaratory	543378	35821
 declare	2449194	688616
@@ -61631,6 +61843,8 @@ decompresses	8002	1243
 decompressing	17006	2822
 decompression	406763	74428
 decompressions	3764	709
+decompressor	6657	676
+decompressors	626	97
 deconcentrate	2147	505
 deconcentrated	5209	2588
 deconcentrates	89	7
@@ -62118,6 +62332,7 @@ defusings	392	62
 defy	503954	180161
 defying	247700	91276
 degage	880	250
+degager	230	89
 degas	6783	780
 degassed	30867	4130
 degasses	432	111
@@ -62330,6 +62545,7 @@ delicate	2612246	1024306
 delicately	413003	176197
 delicatessen	46462	17916
 delicatessens	11589	6536
+delicatest	588	314
 deliciosa	4669	1710
 deliciosas	321	78
 deliciosus	1097	398
@@ -62704,6 +62920,8 @@ demur	46261	24508
 demure	105819	44342
 demurely	65551	25997
 demureness	2923	1427
+demurer	437	121
+demurest	278	148
 demurrage	20475	17587
 demurrages	84	49
 demurral	6356	2256
@@ -62974,8 +63192,6 @@ dependability	125368	30552
 dependable	427816	95485
 dependableness	216	61
 dependably	23738	4895
-dependance	12490	3835
-dependances	392	155
 dependant	120302	65653
 dependants	40472	96883
 depended	1858730	727581
@@ -63420,6 +63636,8 @@ desensitize	26440	4497
 desensitized	50901	8447
 desensitizes	7504	1286
 desensitizing	19496	3469
+deserialisation	36	38
+deserialization	9865	870
 deserialize	7719	723
 deserialized	6229	464
 deserializer	2082	219
@@ -63991,6 +64209,8 @@ devourers	3932	1789
 devouring	251121	88858
 devours	63669	19306
 devout	562315	185362
+devouter	207	80
+devoutest	1137	404
 devoutly	92875	31803
 devoutness	8429	3339
 dew	523249	149391
@@ -64477,6 +64697,8 @@ differently	4526338	1584526
 differing	1692584	712804
 differs	2274404	783421
 difficult	29576175	11095894
+difficulter	234	142
+difficultest	245	130
 difficulties	6212139	3427545
 difficulties'	19	37
 difficultness	1553	463
@@ -64656,6 +64878,7 @@ dilutant	1066	315
 dilutants	966	108
 dilute	748735	203944
 diluted	944895	207851
+diluter	3474	317
 dilutes	50773	13934
 diluting	138851	38365
 dilution	1003889	176694
@@ -64890,6 +65113,8 @@ diptychs	6992	4836
 dire	1091699	308778
 direct	26655596	7990068
 directed	11187992	2864689
+directer	873	227
+directest	974	419
 directing	1830245	453537
 direction	21402204	6308119
 directional	908299	217709
@@ -65063,6 +65288,8 @@ disarticulating	4489	1352
 disas	7740	975
 disassemble	77387	9664
 disassembled	115298	20354
+disassembler	6209	569
+disassemblers	2131	200
 disassembles	7679	1579
 disassemblies	493	80
 disassembling	38181	6546
@@ -65317,6 +65544,8 @@ discredited	333069	147691
 discrediting	91381	34999
 discredits	22723	7714
 discreet	525250	276219
+discreeter	364	228
+discreetest	682	457
 discreetly	317771	155920
 discreetness	1998	617
 discrepancies	701841	189001
@@ -65325,6 +65554,7 @@ discrepant	80649	24809
 discrete	2952855	843740
 discretely	80379	19699
 discreteness	24078	9815
+discreter	32	21
 discretion	5224855	957546
 discretional	3921	2131
 discretionary	1805617	292457
@@ -65482,8 +65712,6 @@ disfranchisement	44780	5303
 disfranchisements	246	42
 disfranchises	666	146
 disfranchising	6623	1256
-disfunction	3475	887
-disfunctions	436	206
 disgorge	45272	11871
 disgorged	33564	13529
 disgorgement	100816	11570
@@ -65707,6 +65935,9 @@ disloyally	2727	1724
 disloyalties	1451	592
 disloyalty	154573	52910
 dismal	507679	184772
+dismalest	285	90
+dismaller	34	17
+dismallest	265	175
 dismally	47212	25133
 dismantle	282811	92660
 dismantled	349930	145459
@@ -66093,6 +66324,7 @@ dissyllables	472	152
 dissymmetries	521	223
 dissymmetry	8981	3590
 distaff	26967	11263
+distaffer	42	0
 distaffs	2127	1596
 distal	2459620	532899
 distally	220121	46961
@@ -66102,6 +66334,7 @@ distances	2582834	770245
 distancing	285703	145467
 distancings	287	95
 distant	5333617	1973854
+distanter	35	10
 distantly	145913	75281
 distaste	332518	170259
 distasteful	225680	86508
@@ -66142,6 +66375,8 @@ distillment	306	64
 distills	31309	4026
 distils	5072	8903
 distinct	8731362	3391204
+distincter	642	261
+distinctest	195	63
 distinction	6806487	3735299
 distinctions	1816731	792234
 distinctive	3376529	1778632
@@ -66320,6 +66555,7 @@ divers	551031	171001
 diverse	6685620	2138459
 diversely	24783	11227
 diverseness	667	214
+diverser	62	58
 diversification	790490	366900
 diversifications	3576	2509
 diversified	681236	230293
@@ -66378,6 +66614,7 @@ divinely	340303	117907
 diviner	71411	22135
 diviners	53490	17261
 divines	68977	31143
+divinest	7357	2476
 diving	1064567	336470
 divings	332	99
 divining	64731	20654
@@ -66647,6 +66884,7 @@ doldrums	62274	22608
 dole	97631	56840
 doled	69603	19328
 doleful	61129	27912
+dolefullest	228	52
 dolefully	21609	11869
 dolefulness	699	383
 dolens	4368	1534
@@ -66691,7 +66929,6 @@ dolor	41510	9856
 dolorous	17275	6613
 dolors	1548	371
 dolour	2299	2423
-dolourous	67	44
 dolours	739	571
 dolphin	356252	116977
 dolphinfish	3429	427
@@ -66983,6 +67220,7 @@ doubler	21011	2546
 doublers	5105	785
 doubles	580148	205212
 doublespeak	15995	3736
+doublest	54	12
 doublet	174127	69262
 doublethink	6966	4038
 doubleton	4900	2469
@@ -67101,6 +67339,7 @@ downgrading	57472	32216
 downhearted	19720	10291
 downheartedness	580	298
 downhill	548715	165194
+downhiller	642	102
 downhills	3740	549
 downier	116	87
 downiest	331	113
@@ -67132,6 +67371,7 @@ downrightness	461	253
 downriver	134444	34149
 downs	538448	158932
 downscale	13503	2365
+downscaler	162	0
 downshift	16927	2976
 downshifted	14081	2720
 downshifting	10816	3823
@@ -67160,6 +67400,7 @@ downticks	593	38
 downtime	263645	39803
 downtimes	9030	1612
 downtown	2847659	351159
+downtowner	208	46
 downtowns	36183	3690
 downtrodden	121978	35803
 downturn	486153	170628
@@ -67170,6 +67411,7 @@ downwards	246268	317457
 downwelling	18539	4134
 downwellings	856	305
 downwind	168138	41569
+downwinder	977	78
 downy	113556	41847
 dowries	49791	20158
 dowry	325004	135902
@@ -67574,6 +67816,8 @@ drooling	157688	43482
 drools	8533	2381
 droop	120125	42800
 drooped	147096	55671
+droopier	643	233
+droopiest	122	45
 drooping	255689	99137
 droopingly	395	199
 droops	21510	7579
@@ -67685,9 +67929,12 @@ drunk	3235099	1212627
 drunkard	128272	44012
 drunkards	68328	21429
 drunken	787915	309059
+drunkenest	122	90
 drunkenly	66604	34169
 drunkenness	308868	123015
 drunkennesses	86	42
+drunker	25017	8919
+drunkest	3033	934
 drunks	166398	54961
 drupaceous	957	196
 drupe	13664	2108
@@ -67953,6 +68200,7 @@ dunned	4053	1348
 dunner	524	295
 dunnest	553	455
 dunning	11254	1959
+dunno	159432	81081
 dunnock	1155	1855
 dunnocks	872	1299
 duns	12310	4002
@@ -67977,8 +68225,10 @@ dupery	1697	552
 dupes	48404	18815
 duping	15118	5694
 duple	30981	7122
+dupler	106	9
 duplex	444564	87742
 duplexed	2757	262
+duplexer	6096	852
 duplexes	47158	7308
 duplexing	12694	1585
 duplicability	626	195
@@ -68265,6 +68515,8 @@ eV	637304	118366
 eVs	579	144
 each	150623495	36293608
 eager	3287425	998547
+eagerer	80	35
+eagerest	330	112
 eagerly	1159870	392390
 eagerness	473015	178308
 eagernesses	78	9
@@ -68318,6 +68570,8 @@ earned	5635847	1013661
 earner	191199	78132
 earners	275207	119420
 earnest	1231789	394277
+earnester	45	18
+earnestest	45	46
 earnestly	540272	169920
 earnestness	178935	54981
 earnests	554	216
@@ -68408,6 +68662,7 @@ easters	612	168
 eastmost	276	148
 easts	1544	375
 eastside	20072	1235
+eastsider	85	0
 eastward	528488	115811
 eastwards	48586	110655
 easy	20793324	6673589
@@ -69332,6 +69587,7 @@ eliminators	6392	904
 elision	47144	31871
 elisions	11750	6979
 elite	3824451	1688691
+eliter	53	23
 elites	1656781	780378
 elitism	127155	59921
 elitisms	215	102
@@ -70709,7 +70965,9 @@ enticingly	25680	12973
 entire	24812421	5065391
 entirely	10706455	4599134
 entireness	1579	477
+entirer	127	102
 entires	1101	231
+entirest	66	30
 entireties	32804	956
 entirety	1037272	265803
 entities	6610688	1401443
@@ -71203,6 +71461,7 @@ equable	25276	14731
 equably	12108	9377
 equal	20501795	4994617
 equaled	244314	21436
+equaler	60	9
 equaling	81476	6311
 equalisation	12821	27765
 equalisations	67	100
@@ -71226,6 +71485,7 @@ equalizers	33165	5563
 equalizes	21778	4548
 equalizing	102240	24554
 equalled	64699	60723
+equallest	62	41
 equalling	14688	16417
 equally	8187697	3449491
 equals	2549056	534349
@@ -71337,6 +71597,8 @@ erect	1112919	313222
 erecta	10601	2954
 erectas	392	40
 erected	1346537	498492
+erecter	110	45
+erectest	30	12
 erectile	250375	54967
 erecting	207509	66162
 erection	818619	267256
@@ -71407,6 +71669,7 @@ eroding	246316	78027
 erogenous	32622	15073
 eros	141672	43470
 erose	4873	524
+eroser	47	0
 eroses	68	11
 erosion	2482917	677198
 erosional	60067	23448
@@ -71437,6 +71700,7 @@ errancy	7930	3657
 errand	339941	106011
 errands	338354	75662
 errant	265925	87752
+errantest	29	43
 errantries	62	14
 errantry	8452	3650
 errata	47872	24294
@@ -71455,6 +71719,7 @@ errors	7682644	1709083
 errors'	23	59
 errs	52218	14284
 ersatz	69304	32981
+ersatzer	0	647
 ersatzes	37	33
 erst	19883	9950
 erstwhile	195677	114057
@@ -72141,6 +72406,8 @@ eve	801453	275361
 evecta	216	50
 even	148381856	50538953
 evened	35893	10450
+evener	1350	146
+evenest	164	47
 evenfall	779	478
 evenhanded	50606	6004
 evenhandedly	12358	1398
@@ -72186,15 +72453,21 @@ everting	5388	1697
 everts	4196	897
 every	72884205	20668790
 everybody	4739086	1359288
+everybody'd	2467	689
+everybody'll	1714	602
 everybody's	424	82
 everyday	4658785	2308278
 everydayness	21890	10796
 everyman	35918	13186
 everymen	815	313
 everyone	21002830	6450676
+everyone'd	462	329
+everyone'll	1381	1048
 everyone's	938	181
 everyplace	11058	1328
 everything	29885242	9909503
+everything'd	288	170
+everything'll	2876	1488
 everything's	702	238
 everythings	2754	595
 everywhere	5365238	1768537
@@ -72220,6 +72493,10 @@ evildoer	22826	4734
 evildoers	83629	14945
 evildoing	9922	2193
 evildoings	1090	233
+eviler	461	70
+evilest	2312	404
+eviller	45	39
+evillest	172	105
 evilly	28768	9576
 evilness	17249	3465
 evils	808961	255945
@@ -72276,6 +72553,8 @@ exact	6131966	1704367
 exacta	4816	645
 exactas	947	151
 exacted	161352	54559
+exacter	955	384
+exactest	1675	725
 exacting	314812	110060
 exactingness	503	289
 exaction	40113	8323
@@ -72359,6 +72638,7 @@ excellences	30954	14314
 excellencies	18915	6483
 excellency	74727	19165
 excellent	8526490	2865817
+excellentest	212	120
 excellently	71205	38967
 excelling	60801	17295
 excels	103040	31639
@@ -72571,6 +72851,7 @@ exemplify	339188	146469
 exemplifying	76602	40260
 exempt	4302067	404419
 exempted	750912	129895
+exempter	61	18
 exempting	167484	26814
 exemption	3879764	467069
 exemptions	1343687	212837
@@ -72905,6 +73186,8 @@ experimenting	524529	170950
 experiments	7523941	2054346
 experiments'	50	40
 expert	7159705	2000002
+experter	53	28
+expertest	134	58
 expertise	5078965	1787639
 expertises	2890	2038
 expertly	252764	100259
@@ -73037,6 +73320,7 @@ expounds	54081	25004
 express	9143584	2976455
 expressage	529	32
 expressed	13705492	4699207
+expresser	2611	999
 expresses	1884086	759793
 expressible	52618	26115
 expressing	2902629	984477
@@ -73319,6 +73603,7 @@ extrema	56288	10080
 extreme	7560980	2839822
 extremely	9974426	3444621
 extremeness	3322	1300
+extremer	995	623
 extremes	1108126	412037
 extremis	38770	23852
 extremism	259591	122912
@@ -73531,6 +73816,7 @@ facials	31409	6248
 facias	21897	6777
 facie	1017354	221403
 facile	200326	73374
+facilest	12	35
 facilitate	5518187	1508553
 facilitated	1555665	618399
 facilitates	1236537	366730
@@ -73697,6 +73983,9 @@ fairytales	22142	15140
 fait	209954	118845
 faith	18075912	4347628
 faithful	3147133	837850
+faithfulest	308	80
+faithfuller	204	71
+faithfullest	668	401
 faithfully	798217	216685
 faithfulness	516893	111512
 faithfulnesses	110	40
@@ -73768,6 +74057,7 @@ fallopian	174259	32000
 fallout	346730	98302
 fallouts	4504	1885
 fallow	217878	81668
+fallower	78	9
 fallows	14660	6050
 falls	5483193	1882931
 false	10421194	3024364
@@ -73776,6 +74066,8 @@ falsehoods	112435	35034
 falsely	741851	175058
 falseness	39398	15373
 falsenesses	104	65
+falser	2624	1213
+falsest	2731	1279
 falsetto	73156	24191
 falsettos	1377	450
 falsework	9866	2230
@@ -73836,6 +74128,7 @@ famishing	6273	1558
 famishment	471	180
 famotidine	25580	2652
 famous	9134795	3620929
+famousest	441	230
 famously	714136	443891
 famuli	1592	1235
 famulus	2538	1477
@@ -74097,6 +74390,7 @@ fat	9848823	2478858
 fata	10601	6915
 fatal	2647587	800006
 fatale	63604	32154
+fataler	58	25
 fatales	10896	6861
 fatalism	117760	55507
 fatalisms	184	78
@@ -74233,6 +74527,7 @@ favoring	693118	83222
 favorite	7207040	612890
 favorited	976	151
 favorites	747101	60010
+favoritest	528	54
 favoriting	485	64
 favoritism	211394	20407
 favoritisms	622	65
@@ -74275,6 +74570,7 @@ fealty	94644	39469
 fear	19214794	6352404
 feared	3395222	1177479
 fearful	1481915	488700
+fearfullest	304	206
 fearfully	176607	68397
 fearfulness	41526	12573
 fearing	794559	264169
@@ -74286,6 +74582,8 @@ fearmongering	6014	984
 fears	3894273	1402181
 fearsome	254778	117690
 fearsomely	6871	5378
+fearsomer	24	17
+fearsomest	46	28
 feasibilities	2532	754
 feasibility	1476003	307412
 feasible	2739544	636450
@@ -74470,6 +74768,7 @@ fellatios	48	0
 felled	200563	86716
 feller	110756	40482
 fellers	42167	12608
+fellest	558	218
 fellies	865	342
 felling	96290	53516
 felloe	1204	599
@@ -74500,6 +74799,7 @@ felwort	133	102
 female	16523033	5684850
 female's	54	0
 femaleness	48162	18369
+femaler	53	304
 females	4220534	1162892
 feminine	2157001	916463
 feminineness	247	142
@@ -74653,6 +74953,7 @@ ferrymen	5577	2689
 ferrywoman	181	89
 fers	38838	3250
 fertile	1237303	463874
+fertilest	81	45
 fertilisation	26784	56284
 fertilisations	435	572
 fertilise	4613	9005
@@ -74676,6 +74977,7 @@ ferule	3805	1026
 ferules	528	137
 fervency	16232	4142
 fervent	391898	130410
+ferventer	78	42
 fervently	280867	97430
 fervid	35999	11471
 fervidly	3376	1107
@@ -74907,6 +75209,8 @@ fichu	6523	2752
 fichus	1398	520
 fickle	193748	78683
 fickleness	30518	13730
+fickler	45	18
+ficklest	120	54
 fictile	1040	334
 fiction	5369512	2119517
 fictional	1313295	664663
@@ -74988,6 +75292,8 @@ fiercenesses	55	11
 fiercer	57627	28364
 fiercest	95372	39037
 fieri	22740	12204
+fierier	640	458
+fieriest	1265	679
 fierily	811	952
 fieriness	1666	1257
 fiery	936635	291647
@@ -75015,6 +75321,7 @@ fighter	1446822	488006
 fighters	1435822	498844
 fighters'	27	29
 fighting	8160899	2827028
+fightingest	673	73
 fightings	3653	834
 fights	1184024	337449
 figment	90555	36720
@@ -75179,6 +75486,7 @@ finagles	830	104
 finagling	8470	1477
 final	28115691	7974478
 finale	336984	137839
+finaler	16	51
 finales	18671	6769
 finalisation	2721	5479
 finalisations	0	51
@@ -75300,6 +75608,7 @@ finishings	2762	2042
 finite	4041736	1116345
 finitely	189104	35607
 finiteness	47264	17830
+finiter	42	8
 finitude	137137	75400
 finitudes	823	446
 fink	17454	17259
@@ -75582,6 +75891,8 @@ fizgigs	70	52
 fizz	44106	37317
 fizzed	14323	15675
 fizzes	6585	5019
+fizzier	329	228
+fizziest	110	135
 fizzing	24639	29009
 fizzle	31674	11816
 fizzled	63700	24562
@@ -75724,6 +76035,7 @@ flapjacks	15810	7809
 flapped	199688	91409
 flapper	55249	14163
 flappers	19682	5628
+flappier	33	37
 flapping	393528	173346
 flappings	699	331
 flappy	2956	2513
@@ -76244,6 +76556,7 @@ flowerbeds	33703	23583
 flowered	292259	98851
 floweret	1531	441
 flowerets	5789	1146
+floweriest	194	127
 flowering	849758	311186
 flowerings	3047	1607
 flowerless	3585	1794
@@ -76295,6 +76608,7 @@ fluffy	378812	140815
 flugelhorn	6608	2575
 flugelhorns	857	118
 fluid	9452433	2127960
+fluider	28	16
 fluidic	38757	5777
 fluidisation	1807	1642
 fluidise	195	237
@@ -76719,6 +77033,8 @@ foolhardiness	14649	6408
 foolhardy	123132	51053
 fooling	263699	74024
 foolish	1931289	671148
+foolisher	344	136
+foolishest	911	373
 foolishly	234546	82538
 foolishness	353905	92032
 foolishnesses	622	270
@@ -77093,6 +77409,7 @@ foreyard	1592	732
 foreyards	202	109
 forfeit	333293	89133
 forfeited	447485	87603
+forfeiter	71	40
 forfeiting	63884	17502
 forfeits	57674	12830
 forfeiture	1403851	100465
@@ -77156,6 +77473,8 @@ forklift	120515	18430
 forklifts	38951	5453
 forks	342852	97221
 forlorn	280961	116028
+forlorner	124	43
+forlornest	368	97
 forlornly	50545	26364
 forlornness	5397	1790
 form	68034928	24009349
@@ -77164,6 +77483,7 @@ forma	441636	70031
 formal	11492279	4866194
 formaldehyde	378876	63882
 formaldehydes	1125	295
+formaler	243	183
 formalin	129428	25522
 formalisation	10401	24483
 formalisations	504	763
@@ -77336,6 +77656,7 @@ forward	23176787	7773107
 forwarded	898805	145385
 forwarder	78024	13564
 forwarders	53942	10953
+forwardest	414	218
 forwarding	508288	80290
 forwardings	406	56
 forwardness	20232	7365
@@ -77366,6 +77687,7 @@ fossorial	9788	2091
 foster	3451631	848767
 fosterage	7680	4246
 fostered	770036	292074
+fosterer	1088	755
 fostering	805119	305531
 fosterings	74	90
 fosterling	1916	864
@@ -77852,6 +78174,7 @@ frightening	1191550	426285
 frighteningly	77869	37480
 frightens	101151	37046
 frightful	267358	107080
+frightfullest	213	102
 frightfully	69251	38085
 frightfulness	4602	3160
 frighting	694	304
@@ -77873,6 +78196,8 @@ frijolito	107	0
 frijolitos	145	0
 frill	36448	16976
 frilled	22339	14955
+frillier	498	169
+frilliest	397	150
 frills	128411	62027
 frilly	92711	37781
 fringe	1169687	326806
@@ -77880,6 +78205,8 @@ fringed	199824	102345
 fringeless	639	75
 fringepod	77	0
 fringes	444756	206147
+fringier	120	0
+fringiest	65	0
 fringing	54566	23388
 fringy	2299	506
 fripperies	7385	6321
@@ -78019,6 +78346,8 @@ frostweed	340	0
 frosty	191508	89934
 froth	146519	67327
 frothed	19126	9339
+frothier	703	327
+frothiest	447	347
 frothily	521	358
 frothiness	1003	486
 frothing	56910	24402
@@ -78067,6 +78396,7 @@ fruited	26098	8711
 fruiterer	2757	2429
 fruiterers	1090	940
 fruitful	848644	354783
+fruitfullest	302	128
 fruitfully	71042	42422
 fruitfulness	68200	26566
 fruitier	4872	2479
@@ -78089,6 +78419,8 @@ fruity	156694	69382
 frumentacea	235	144
 frumenty	1657	1041
 frump	5566	3301
+frumpier	356	150
+frumpiest	200	113
 frumpily	309	124
 frumpish	1320	1076
 frumpishly	53	41
@@ -78178,6 +78510,7 @@ fugitive	655619	130721
 fugitives	277307	68969
 fugleman	625	375
 fuglemen	206	122
+fugliest	49	0
 fugly	1735	451
 fugs	212	121
 fugu	10440	3578
@@ -78518,6 +78851,7 @@ fustigating	63	24
 fusty	14339	11821
 futile	876715	294409
 futilely	48733	12049
+futiler	52	16
 futilities	3479	1338
 futility	409355	126280
 futon	69796	16606
@@ -78525,6 +78859,7 @@ futons	7771	1933
 futtock	2007	1286
 future	39439398	13080197
 futureless	2954	1291
+futurer	46	9
 futures	1633614	474357
 futurism	31292	12468
 futurisms	393	148
@@ -78542,10 +78877,13 @@ fuzees	199	80
 fuzes	9029	2378
 fuzz	101017	30902
 fuzzed	11523	4097
+fuzzer	2788	154
+fuzzers	1451	0
 fuzzes	1203	403
 fuzzier	15677	4866
 fuzziest	1455	458
 fuzziness	52092	20431
+fuzzing	11162	1709
 fuzzy	1456138	340214
 fête	24962	24991
 fêtes	9624	8203
@@ -78696,6 +79034,8 @@ galingale	1494	960
 gall	289086	104692
 gallamine	2838	753
 gallant	364694	137279
+gallanter	162	79
+gallantest	340	176
 gallantly	96430	33220
 gallantries	4927	2112
 gallantry	135400	54474
@@ -78824,6 +79164,7 @@ gamers	105865	25805
 games	8356612	2282663
 games'	51	99
 gamesmanship	31161	7881
+gamest	1583	303
 gametangia	4887	806
 gametangium	1438	312
 gamete	89993	30720
@@ -78881,6 +79222,8 @@ ganging	21977	9343
 gangland	27834	14587
 ganglands	279	243
 ganglia	522201	145516
+ganglier	236	65
+gangliest	96	0
 gangling	16066	9631
 gangliocyte	43	0
 gangliocytes	80	0
@@ -79553,6 +79896,8 @@ gent	116308	63483
 gentamicin	150151	29374
 gentamicins	227	46
 genteel	239495	102451
+genteeler	490	335
+genteelest	907	525
 genteelly	6488	3069
 genteelness	572	211
 gentes	22467	11609
@@ -79607,6 +79952,7 @@ genuflexions	973	548
 genuine	4061261	1850325
 genuinely	1417554	853151
 genuineness	141136	36899
+genuiner	22	35
 genus	1448876	421208
 geocaching	9393	1225
 geocentric	56239	22594
@@ -79729,6 +80075,8 @@ germfree	9987	1008
 germicidal	17339	2372
 germicide	9259	925
 germicides	6958	877
+germier	79	0
+germiest	238	0
 germinal	147539	36035
 germinate	154318	40165
 germinated	67366	20125
@@ -79860,8 +80208,10 @@ ghrelin	74135	17052
 ghrelins	114	0
 giant	4372602	1381219
 giant's	59	15
+gianter	36	7
 giantess	16799	7492
 giantesses	2402	1100
+giantest	53	29
 giantism	3757	1126
 giants	692998	241030
 giants'	29	31
@@ -79984,6 +80334,7 @@ gimel	2686	903
 gimels	56	11
 gimlet	23779	10389
 gimlets	4665	1791
+gimme	50513	11191
 gimmick	93897	24523
 gimmickry	9074	3290
 gimmicks	65215	15594
@@ -80189,7 +80540,6 @@ glamourize	289	243
 glamourized	560	534
 glamourizes	63	76
 glamourizing	238	232
-glamourous	4460	2045
 glamours	4190	1624
 glamping	1501	1360
 glams	299	89
@@ -80362,6 +80712,7 @@ gloatings	121	41
 gloats	9527	3239
 glob	58126	10192
 global	17595120	8267987
+globaler	620	722
 globalisation	155187	481103
 globalisations	369	583
 globalise	1078	2515
@@ -80492,6 +80843,7 @@ glowered	131539	60369
 glowering	83118	41924
 gloweringly	368	224
 glowers	10475	4935
+glowier	51	0
 glowing	1349601	463279
 glowingly	23648	6720
 glowings	264	133
@@ -80647,6 +80999,8 @@ gms	18466	2161
 gnaphalodes	315	48
 gnarl	3222	831
 gnarled	189271	71613
+gnarlier	421	86
+gnarliest	1176	200
 gnarling	1454	408
 gnarls	1607	549
 gnarly	33576	7473
@@ -80753,6 +81107,8 @@ goddam	86528	28311
 goddammit	30544	6373
 goddamn	574246	119739
 goddamned	207971	42691
+goddamnedest	1340	267
+goddamnest	241	34
 goddaughter	20438	8315
 goddaughters	1394	499
 goddess	1439794	577464
@@ -80765,6 +81121,7 @@ godlessness	18797	6742
 godlier	841	215
 godliest	1490	287
 godlike	118228	42467
+godliker	16	51
 godliness	146828	26273
 godlinesses	19	23
 godly	458144	120566
@@ -80819,6 +81176,8 @@ goldcup	146	62
 golded	164	47
 golden	4585589	1748735
 goldenbush	1245	0
+goldener	348	223
+goldenest	145	53
 goldeneye	4505	950
 goldeneyes	2441	418
 goldenrod	44454	3646
@@ -80910,6 +81269,7 @@ goniometers	3370	620
 gonion	1594	309
 gonions	55	0
 gonioscopy	9244	2092
+gonna	3691382	686346
 gonococcal	63648	11366
 gonococci	13950	2471
 gonococcus	8804	2235
@@ -81066,6 +81426,7 @@ gossypiella	2691	701
 gossypinus	861	92
 got	61441377	20698894
 gothic	204338	108281
+gotta	1295049	229119
 gotten	5358480	811786
 gouache	50059	18531
 gouaches	5244	2161
@@ -81134,12 +81495,15 @@ grab	2574261	678978
 grabbed	5787589	1465143
 grabber	34140	6698
 grabbers	16980	4386
+grabbier	115	0
+grabbiest	93	0
 grabbing	984212	304373
 grabby	7635	2014
 grabs	667320	189359
 grace	5608888	1445503
 graced	261978	76089
 graceful	871960	281319
+gracefullest	175	80
 gracefully	486839	130855
 gracefulness	23687	7896
 graceless	34156	16170
@@ -81405,6 +81769,7 @@ graphologists	2522	1219
 graphology	10155	5642
 graphospasm	111	13
 graphs	1692284	361047
+grapier	42	20
 grapnel	7734	3684
 grapnels	3300	1614
 grappa	20430	9416
@@ -81779,6 +82144,8 @@ grimacing	116017	45258
 grime	169103	68772
 grimed	10186	5950
 grimes	1105	227
+grimier	2043	980
+grimiest	1322	442
 griminess	939	402
 griming	321	145
 grimly	416126	237508
@@ -81969,6 +82336,8 @@ grotty	6708	12219
 grouch	18609	4760
 grouched	3489	1176
 grouches	1731	416
+grouchier	1034	263
+grouchiest	615	101
 grouchily	2251	901
 grouching	1077	542
 grouchy	50278	12371
@@ -82100,6 +82469,8 @@ gruels	3007	844
 gruesome	372662	128929
 gruesomely	14906	6865
 gruesomeness	5931	1681
+gruesomer	47	31
+gruesomest	59	17
 gruff	224624	83438
 gruffer	3351	1754
 gruffest	1096	351
@@ -82128,6 +82499,8 @@ grumps	2536	885
 grumpy	155651	79785
 grunge	47336	17746
 grunges	51	0
+grungier	1015	484
+grungiest	674	183
 grungily	86	0
 grungy	33851	9892
 grunniens	2247	317
@@ -82824,6 +83197,7 @@ haemothorax	1562	6728
 haems	697	675
 hafnium	28988	4931
 haft	32002	15223
+hafta	25786	4491
 hafts	3448	2179
 hag	113731	44565
 hagberry	67	30
@@ -83866,6 +84240,7 @@ hazmats	2160	71
 hazy	357016	141150
 he	708862832	257759433
 he'd	105046	34723
+he'd've	3390	2037
 he'll	18546	4752
 he's	12484	4767
 head	65358799	22976743
@@ -84125,6 +84500,8 @@ heave	264156	109509
 heaved	479463	210378
 heaven	6506971	1627817
 heaven's	155	84
+heavenlier	305	127
+heavenliest	300	96
 heavenly	1605445	446456
 heavens	1629028	465809
 heavens'	25	43
@@ -85052,6 +85429,7 @@ highjacking	2323	485
 highjackings	378	57
 highjacks	199	96
 highland	185224	70580
+highlander	9873	3873
 highlands	355318	123523
 highlife	9269	3508
 highlifes	82	39
@@ -85113,6 +85491,8 @@ hill	4571492	1566905
 hillbillies	22091	3086
 hillbilly	88782	13154
 hilled	4679	762
+hillier	4119	2042
+hilliest	680	284
 hilliness	570	190
 hilling	6506	555
 hillock	65471	30808
@@ -85139,8 +85519,6 @@ hind	563136	153295
 hindbrain	49529	11888
 hindbrains	287	95
 hinder	798665	248808
-hinderance	5927	1672
-hinderances	1272	299
 hindered	507323	173188
 hindering	179153	65077
 hinderingly	35	5
@@ -85478,6 +85856,8 @@ hoisters	504	189
 hoisting	142983	35728
 hoists	70377	18957
 hokey	32525	7099
+hokier	171	40
+hokiest	266	54
 hokum	14274	4991
 holandric	484	136
 hold	24832890	7502615
@@ -85832,6 +86212,8 @@ hone	244149	47532
 honed	299090	103431
 hones	25818	7114
 honest	4673899	1614249
+honester	2706	1441
+honestest	1821	1057
 honesties	640	448
 honestly	1506801	486961
 honestness	108	32
@@ -85901,6 +86283,7 @@ honors	1429869	82497
 honour	1336382	1765067
 honourable	229106	328321
 honourableness	609	648
+honourablest	212	190
 honourably	26642	32271
 honoured	230884	364300
 honouring	35713	84759
@@ -86100,8 +86483,11 @@ horoscopy	765	365
 horrendous	262866	96153
 horribilis	6051	3623
 horrible	2205770	780055
+horriblest	379	212
 horribly	379667	197847
 horrid	315515	147418
+horrider	170	136
+horridest	438	287
 horridly	6931	2854
 horridness	936	493
 horridum	2646	361
@@ -86252,6 +86638,7 @@ hostess	516936	179522
 hostesses	69840	25232
 hostile	3011387	1064725
 hostilely	6200	1909
+hostiler	100	48
 hostiles	41073	7052
 hostilities	638339	267082
 hostility	1714630	724273
@@ -86328,6 +86715,7 @@ hourglasses	5024	1787
 houri	4973	2634
 houris	8312	3747
 hourlong	12933	1974
+hourlonger	72	15
 hourly	1273094	281944
 hours	35259216	8742247
 hours'	148	117
@@ -86422,13 +86810,16 @@ hover	358001	105847
 hoverboard	3109	901
 hoverboards	1128	399
 hovercraft	35162	18182
+hovercrafts	2813	801
 hovered	586075	210215
 hovering	709930	264375
 hovers	168105	59397
 how	162534003	54566616
 how'd	58399	11638
 how'll	1362	467
+how're	12607	3956
 how's	578	529
+how've	3619	1109
 howdah	6909	4135
 howdahs	1799	1190
 howdies	352	70
@@ -86495,6 +86886,8 @@ hueless	1087	388
 hues	312378	86357
 huff	137789	46072
 huffed	206061	62873
+huffier	261	41
+huffiest	58	35
 huffily	12327	9180
 huffiness	834	450
 huffing	81706	23922
@@ -86523,6 +86916,7 @@ hula	87595	14501
 hulas	915	120
 hulk	95934	38125
 hulked	4683	1751
+hulkier	41	0
 hulking	125333	40220
 hulks	40882	21240
 hulky	1599	295
@@ -86543,6 +86937,8 @@ humanas	3512	965
 humane	697877	228396
 humanely	76749	23278
 humaneness	28643	8009
+humaner	946	363
+humanest	507	82
 humanisation	2215	4882
 humanise	2824	7048
 humanised	4496	8991
@@ -86661,7 +87057,6 @@ humourist	3004	2847
 humourists	955	802
 humourless	8245	26081
 humourlessly	1041	2886
-humourous	5038	3745
 humours	43064	58325
 humous	1058	868
 hump	239602	75479
@@ -86830,6 +87225,7 @@ hyaluronidase	30368	6612
 hyaluronidases	1689	304
 hybrid	2798706	861480
 hybrida	18542	2802
+hybrider	76	72
 hybridisation	24431	33339
 hybridisations	734	875
 hybridise	1588	3420
@@ -86880,7 +87276,6 @@ hydration	591356	126899
 hydrations	829	171
 hydraulic	1440418	301913
 hydraulically	61712	14274
-hydraulicly	41	1
 hydraulics	106368	28189
 hydrazide	16104	2439
 hydrazides	3800	646
@@ -87670,6 +88065,8 @@ icily	48100	28859
 iciness	10318	4350
 icing	380011	204362
 icings	9354	1774
+ickier	270	59
+ickiest	270	44
 icky	31849	6583
 icon	2413398	421093
 iconic	541922	280189
@@ -87704,6 +88101,7 @@ idaeus	3982	1531
 idahoensis	5157	216
 idea	34881416	14726098
 ideal	8532763	3350002
+idealer	211	144
 idealisation	10145	26308
 idealisations	1533	3872
 idealise	3620	7923
@@ -87841,6 +88239,8 @@ idylls	9774	5845
 idyls	1215	238
 ie	579367	515298
 if	291242936	91168777
+iffier	512	81
+iffiest	66	38
 iffy	36708	10472
 igloo	41495	11741
 igloos	15465	3967
@@ -87866,6 +88266,7 @@ ignobilities	33	24
 ignobility	2047	812
 ignoble	100385	38713
 ignobleness	185	84
+ignobler	343	144
 ignobly	6608	2606
 ignominies	1628	764
 ignominious	83563	37271
@@ -87946,6 +88347,8 @@ illegitimacy	105683	48832
 illegitimate	629472	307857
 illegitimately	23717	12723
 illegitimates	3203	830
+iller	6319	1682
+illest	1108	397
 illiberal	75541	51636
 illiberalities	39	47
 illiberality	3287	1774
@@ -88145,6 +88548,8 @@ immemorial	149442	62239
 immense	1964322	816706
 immensely	690313	318353
 immenseness	1277	335
+immenser	168	27
+immensest	132	17
 immensities	6154	2405
 immensity	125559	45748
 immensurable	298	107
@@ -88736,10 +89141,6 @@ improvise	197789	71622
 improvised	434928	175978
 improvises	17144	5984
 improvising	110234	45177
-improvize	356	505
-improvized	782	1431
-improvizes	31	64
-improvizing	111	261
 imprudence	39850	15390
 imprudences	1230	474
 imprudent	127289	40661
@@ -88771,6 +89172,8 @@ impunities	358	143
 impunity	353982	134703
 impure	303576	103755
 impureness	131	40
+impurer	193	94
+impurest	184	116
 impurities	582852	120106
 impurity	486174	123329
 imputable	14297	6748
@@ -88832,6 +89235,8 @@ inamorato	1391	702
 inamoratos	125	92
 inane	95836	33383
 inanely	12515	8453
+inaner	39	17
+inanest	52	20
 inanimacy	752	418
 inanimate	349795	146556
 inanimateness	474	116
@@ -88883,6 +89288,7 @@ inauthentic	103914	51812
 inboard	71376	19064
 inborn	207137	58196
 inbound	252948	45995
+inbounder	1085	0
 inbox	104861	33161
 inboxes	11218	2860
 inbred	157457	39557
@@ -89163,7 +89569,6 @@ inconstancies	1101	502
 inconstancy	33255	16311
 inconstant	48084	21517
 incontestable	69037	24623
-incontestible	2122	480
 incontinence	630601	205477
 incontinences	216	79
 incontinencies	45	13
@@ -89427,6 +89832,7 @@ indicts	25889	6850
 indicum	8024	2246
 indicus	17006	6390
 indie	139067	59441
+indier	41	22
 indies	17968	6696
 indifference	1353294	528661
 indifferences	4196	1278
@@ -89714,6 +90120,8 @@ inerrable	336	90
 inerrancy	50418	7629
 inerrant	25766	4212
 inert	701171	220790
+inerter	397	110
+inertest	44	9
 inertia	876995	282784
 inertial	371385	93969
 inertias	8011	2530
@@ -89907,6 +90315,7 @@ infinity	842549	292920
 infirm	155116	55071
 infirmaries	12394	6089
 infirmary	183932	60404
+infirmer	169	57
 infirmities	121482	24364
 infirmity	166142	49072
 infix	17642	6775
@@ -89998,8 +90407,6 @@ informatively	7278	4137
 informatory	1280	593
 informed	8839686	2950657
 informer	153431	58273
-informercial	285	41
-informercials	301	44
 informers	110838	59675
 informing	1053216	357723
 informings	143	111
@@ -90226,6 +90633,7 @@ initialisation	8901	7420
 initialisations	289	294
 initialise	3184	3260
 initialised	5881	5281
+initialiser	90	127
 initialises	886	783
 initialising	1268	1279
 initialism	5103	1056
@@ -90234,6 +90642,8 @@ initialization	327163	33914
 initializations	9533	1376
 initialize	219276	27020
 initialized	245177	28271
+initializer	33160	3699
+initializers	14070	1259
 initializes	66993	6406
 initializing	66631	7304
 initialled	6189	12695
@@ -90309,6 +90719,7 @@ inkwells	8788	3934
 inky	116953	51135
 inlaid	178413	75129
 inland	1189415	515120
+inlander	765	268
 inlay	95419	25450
 inlaying	4873	1761
 inlays	48445	12690
@@ -90350,6 +90761,7 @@ innocencies	119	37
 innocency	9774	3586
 innocense	766	39
 innocent	4130469	1397992
+innocentest	287	89
 innocently	314175	113734
 innocents	159642	54894
 innocuous	332910	120882
@@ -90462,6 +90874,8 @@ insalubrity	1158	531
 insane	1288976	401762
 insanely	94561	31155
 insaneness	277	37
+insaner	116	27
+insanest	244	80
 insanitary	16284	12671
 insanities	6458	1874
 insanity	841649	233557
@@ -90538,6 +90952,7 @@ insider	837304	249601
 insiders	463455	141290
 insiders'	26	41
 insides	409865	157480
+insidest	48	32
 insidious	412549	131803
 insidiously	60361	23982
 insidiousness	5580	1707
@@ -90677,6 +91092,7 @@ instant	4791845	1409252
 instantaneous	873515	237743
 instantaneously	287271	82830
 instantaneousness	2897	1513
+instanter	5472	1427
 instantiate	120087	38060
 instantiated	174650	73425
 instantiates	47816	21363
@@ -90919,6 +91335,8 @@ intending	646034	307720
 intends	1470443	409895
 intense	5821310	1927517
 intensely	1141893	419746
+intenser	5604	2257
+intensest	6564	2170
 intensification	339682	193502
 intensifications	4335	1937
 intensified	1090051	433202
@@ -90937,6 +91355,7 @@ intensively	309467	131998
 intensiveness	7605	3047
 intensives	4409	792
 intent	8101654	1338461
+intenter	103	28
 intention	5669687	2783100
 intentional	2116958	572435
 intentionalities	4771	2972
@@ -91630,6 +92049,7 @@ intriguingly	39869	28913
 intrinsic	2616211	1019422
 intrinsical	852	346
 intrinsically	608825	327562
+intrinsics	8167	2739
 intro	204958	80048
 introduce	4876219	1799418
 introduced	13100634	5003192
@@ -91811,6 +92231,7 @@ inventorying	32596	3602
 invents	114477	42826
 inverse	1892918	427045
 inversely	524939	126604
+inverser	94	60
 inverses	62160	9280
 inversion	1079119	317008
 inversions	144634	35756
@@ -91925,6 +92346,7 @@ invulnerabilities	116	32
 invulnerability	50121	17846
 invulnerable	102395	37719
 inward	1479942	491017
+inwardest	84	50
 inwardly	415295	164855
 inwardness	65491	32814
 inwardnesses	69	51
@@ -92011,6 +92433,7 @@ irascibility	10917	5820
 irascible	76192	33895
 irate	170479	48223
 irately	5487	1588
+irater	64	11
 ire	293827	78915
 ireful	1732	954
 irenic	14178	6517
@@ -92173,8 +92596,6 @@ irrevocable	451316	78475
 irrevocably	249109	94203
 irrevokable	184	87
 irridenta	105	57
-irridentism	117	214
-irridentist	169	115
 irrigate	111174	24068
 irrigated	405606	107215
 irrigates	8165	2398
@@ -92405,6 +92826,7 @@ isthmus	147445	49397
 isthmuses	2792	996
 it	1024495845	379111227
 it'd	3662	1072
+it'd've	167	188
 it'll	14093	3163
 it's	39039	12256
 itaconic	4690	998
@@ -92425,6 +92847,8 @@ italiennes	2032	1449
 itch	337941	111049
 itched	96465	37826
 itches	34795	11027
+itchier	1028	381
+itchiest	432	168
 itchiness	13278	4478
 itching	512927	120727
 itchings	419	171
@@ -92662,6 +93086,7 @@ jams	233783	74721
 jangle	39636	19121
 jangled	61451	27138
 jangles	5164	2436
+janglier	38	39
 jangling	68675	37602
 jangly	7101	3321
 janissaries	17125	12987
@@ -93183,11 +93608,13 @@ jovialities	111	70
 joviality	19066	8298
 jovially	34378	15282
 jowl	39726	21281
+jowlier	172	84
 jowls	65622	23519
 jowly	16337	6921
 joy	6402685	1670325
 joyed	11277	2547
 joyful	671273	180461
+joyfullest	246	122
 joyfully	223270	62753
 joyfulness	17582	5494
 joying	3251	640
@@ -93413,7 +93840,9 @@ jus	274746	155159
 jussive	7310	3602
 just	159969954	51107976
 juste	21848	13577
+juster	9052	3804
 justes	2114	1201
+justest	3134	1533
 justice	13923231	5084821
 justices	943498	188095
 justiciable	56657	27296
@@ -94081,6 +94510,8 @@ kingi	892	503
 kingis	834	1383
 kinglet	6451	722
 kinglets	6105	1182
+kinglier	240	111
+kingliest	288	95
 kinglike	1281	346
 kingly	102989	43767
 kingmaker	11818	4271
@@ -94164,6 +94595,8 @@ kiths	369	159
 kiting	15194	1822
 kits	622027	116172
 kitsch	97804	65223
+kitschier	207	60
+kitschiest	319	96
 kitschy	33554	8012
 kitt	1186	440
 kitted	13690	24685
@@ -94271,6 +94704,8 @@ knighted	79767	66060
 knighthood	87655	62456
 knighthoods	3683	5302
 knighting	7175	4035
+knightlier	82	8
+knightliest	220	15
 knightliness	640	423
 knightly	63122	36404
 knights	758876	393709
@@ -94290,9 +94725,13 @@ knitwork	150	53
 knives	960447	316975
 knob	588129	153054
 knobbed	14745	6025
+knobbier	219	44
+knobbiest	98	29
 knobble	337	496
 knobbled	1081	1314
 knobbles	298	620
+knobblier	27	49
+knobbliest	0	49
 knobbly	10580	19079
 knobby	59754	9977
 knobcone	1725	32
@@ -94338,6 +94777,7 @@ knowable	147373	80494
 knower	100478	48338
 knowers	33305	17019
 knowing	10931320	3516591
+knowingest	173	80
 knowingly	1206267	184829
 knowingness	24112	11354
 knowings	5318	1987
@@ -95321,6 +95761,7 @@ latency	820169	144125
 lateness	100868	42701
 latenesses	1345	139
 latent	1483818	479284
+latenter	366	238
 latently	27077	9416
 later	62784660	21263902
 lateral	5159618	1146663
@@ -95503,7 +95944,9 @@ laves	4389	1235
 laving	16571	4208
 lavish	590809	239996
 lavished	131754	49731
+lavisher	80	33
 lavishes	13920	4511
+lavishest	52	8
 lavishing	24851	8870
 lavishly	175952	74314
 lavishness	15513	7451
@@ -95702,6 +96145,7 @@ leaps	472774	165716
 leapt	693715	379250
 learn	22273836	5512848
 learned	18559812	4186689
+learnedest	388	247
 learnedly	9409	4028
 learnedness	4673	1707
 learner	1323573	606669
@@ -95855,6 +96299,7 @@ leg	7195905	2199882
 legacies	356395	163362
 legacy	3027286	1042367
 legal	27018883	10418088
+legaler	38	15
 legalese	34074	6808
 legalisation	7670	21110
 legalisations	84	52
@@ -95989,6 +96434,7 @@ lekvar	392	0
 lemma	256204	63910
 lemmas	52438	12752
 lemmata	4483	4988
+lemme	27639	4675
 lemming	19952	7932
 lemmings	30350	10135
 lemmus	466	260
@@ -96042,7 +96488,6 @@ lenitive	981	546
 lenitives	287	768
 lenity	25727	4215
 lens	3745780	971649
-lense	5792	1506
 lenses	1412684	378887
 lensman	1057	387
 lensmen	396	171
@@ -96290,6 +96735,7 @@ level	64579582	20113367
 leveled	621754	78418
 leveler	21125	1981
 levelers	7868	621
+levelest	241	28
 levelheaded	31560	5972
 levelheadedness	2854	635
 leveling	381392	38651
@@ -96483,9 +96929,7 @@ libtard	103	43
 libtards	109	0
 lice	336771	105837
 licence	365099	1181391
-licenced	6490	7191
 licences	98789	375206
-licencing	3368	4203
 license	9314436	451964
 licensed	3564738	469289
 licensee	2134401	122273
@@ -96698,6 +97142,8 @@ likable	127073	15600
 like	215871845	71755781
 likeable	86344	58856
 liked	8119506	2970542
+likelier	33613	13622
+likeliest	36864	20755
 likelihood	4810743	1261995
 likelihoods	52365	17628
 likeliness	6218	2447
@@ -96743,6 +97189,8 @@ limbatus	2461	544
 limbed	66837	31210
 limber	69729	16434
 limbered	6589	2249
+limberer	44	6
+limberest	124	40
 limbering	7832	4728
 limbers	7434	4206
 limbi	365	122
@@ -96864,6 +97312,7 @@ lineally	4754	1842
 lineament	13048	4909
 lineaments	46781	22294
 linear	9245983	2262250
+linearer	697	170
 linearis	9987	2095
 linearisation	5073	5088
 linearise	855	927
@@ -97098,6 +97547,7 @@ liquidation	1110669	191924
 liquidations	54164	9358
 liquidator	78196	93581
 liquidators	20592	16710
+liquider	97	56
 liquidise	165	1474
 liquidised	331	1371
 liquidiser	154	2723
@@ -97327,6 +97777,7 @@ liveryman	7127	1706
 liverymen	1762	1518
 lives	24944405	7214280
 lives'	238	140
+livest	7731	1799
 livestock	2328024	508676
 livestocks	487	107
 livestream	1503	689
@@ -97376,6 +97827,7 @@ loafers	128677	31625
 loafing	70459	19376
 loafs	4236	875
 loam	365397	51547
+loamier	191	65
 loamless	74	162
 loams	33788	4428
 loamy	91242	11354
@@ -97402,9 +97854,13 @@ loathes	25953	12632
 loathest	71	36
 loathing	278991	130027
 loathings	925	568
+loathlier	56	20
+loathliest	106	63
 loathly	4425	2220
 loathsome	148633	57734
 loathsomeness	4293	1691
+loathsomer	14	33
+loathsomest	112	94
 loaves	332381	84984
 lob	77098	22445
 lobar	83326	22380
@@ -97453,6 +97909,7 @@ lobworms	47	157
 local	54180506	19105069
 locale	441444	94767
 locales	473703	91920
+localest	49	0
 localhost	84971	15523
 localisation	48175	56607
 localisations	1329	982
@@ -97720,6 +98177,8 @@ loner	144878	46454
 loners	39431	11298
 lonesome	176893	31768
 lonesomeness	7450	1828
+lonesomer	448	58
+lonesomest	994	137
 long	110479105	36077964
 long-term	118	26
 longa	23987	8701
@@ -97792,6 +98251,7 @@ longsightedness	214	419
 longstanding	554264	180789
 longtail	3404	3082
 longtime	843087	69420
+longtimer	307	0
 longue	63872	46108
 longues	7722	3878
 longueur	2527	1345
@@ -97942,7 +98402,9 @@ losings	835	268
 loss	31621657	7941349
 losses	7582071	1835567
 losses'	18	24
+lossier	244	38
 lossless	109633	16754
+losslessly	2545	305
 lossy	94539	14618
 lost	28142075	9423012
 losts	552	133
@@ -98057,6 +98519,7 @@ lovesick	49879	18173
 lovesickness	12741	4719
 lovesome	938	435
 loving	4363593	1158695
+lovingest	645	276
 lovingly	471507	141563
 lovingness	3770	1174
 low	47922298	13392350
@@ -98090,6 +98553,7 @@ lowest	4747101	1229911
 lowiana	177	29
 lowing	202858	23022
 lowland	284927	135776
+lowlander	2552	1284
 lowlands	262104	97781
 lowlier	3736	2636
 lowliest	37897	12551
@@ -98108,8 +98572,11 @@ loxes	148	22
 loxodrome	1051	313
 loxodromes	474	207
 loyal	2159586	777716
+loyaler	71	30
+loyalest	556	409
 loyalist	121242	76525
 loyalists	178696	61451
+loyallest	81	75
 loyally	85386	43340
 loyalties	443355	202790
 loyalty	3148564	1232926
@@ -99083,6 +99550,7 @@ maidenhead	16378	7381
 maidenheads	1737	1185
 maidenhood	12304	5001
 maidenhoods	239	218
+maidenliest	211	197
 maidenlike	227	100
 maidenliness	308	152
 maidenly	16599	7148
@@ -99368,7 +99836,6 @@ malodorous	44032	14870
 malodorousness	271	80
 malodors	1534	134
 malodour	1060	2288
-malodourous	174	187
 malodours	314	351
 malonylurea	80	32
 malope	22	32
@@ -99683,10 +100150,6 @@ mannitol	129099	25907
 mannitols	29	14
 mannose	98134	20198
 mannoses	765	131
-manoeuver	2676	1784
-manoeuvered	917	974
-manoeuvering	2052	2220
-manoeuvers	1781	969
 manoeuvrability	6453	19537
 manoeuvrable	3530	11794
 manoeuvre	114016	275267
@@ -99705,6 +100168,7 @@ manors	53796	71207
 manpower	624729	212600
 manpowers	53	13
 manque	12723	6472
+manquer	1737	909
 manroot	683	220
 mans	121488	34018
 mansa	4660	1228
@@ -100036,6 +100500,7 @@ marocain	3162	1455
 marocains	1242	635
 maroon	220264	66441
 marooned	65098	38032
+marooner	90	32
 marooning	3401	1426
 maroons	25472	7456
 marque	38683	16215
@@ -100256,6 +100721,7 @@ massing	91727	32144
 massive	5878558	2135534
 massively	246105	151494
 massiveness	15142	5069
+massiver	45	43
 massless	61793	19756
 mast	842405	299266
 mastaba	8568	5749
@@ -100269,6 +100735,8 @@ masted	43822	17563
 master	11553848	3117782
 master's	14480	1369
 mastered	772601	217029
+masterer	70	23
+masterest	79	31
 masterful	259229	69821
 masterfully	82858	18939
 masteries	2223	432
@@ -100419,6 +100887,7 @@ mathematicians	420688	136537
 mathematics	4084860	1242700
 mathematics'	26	27
 maths	59724	257493
+matier	1259	843
 matilija	223	0
 matinee	85500	25385
 matinees	22531	6425
@@ -100498,7 +100967,9 @@ mature	3618803	1047957
 matured	470258	123237
 maturely	20205	5358
 matureness	214	81
+maturer	11211	4616
 matures	247916	52771
+maturest	1674	606
 maturing	398500	101308
 maturities	249506	39846
 maturity	2981231	685217
@@ -100589,6 +101060,7 @@ maxis	819	611
 maxwell	4046	1365
 maxwells	748	48
 may	281469714	74757447
+may've	7890	2127
 mayapple	3696	149
 mayapples	815	32
 maybe	14049788	4073902
@@ -100651,6 +101123,7 @@ meadowlarks	8978	702
 meadows	542057	175627
 meads	10324	4734
 meager	582497	61705
+meagerest	893	114
 meagerly	8777	932
 meagerness	6459	822
 meagre	107621	168011
@@ -101329,10 +101802,12 @@ mensuration	11519	4336
 mensurations	1101	244
 menswear	24604	14880
 mental	16532435	5553234
+mentaler	203	87
 mentalism	11139	8078
 mentalisms	210	53
 mentalities	54719	33882
 mentality	855553	299367
+mentaller	62	99
 mentally	2522661	678556
 mentation	87930	15685
 mentations	1673	349
@@ -101423,6 +101898,7 @@ mercy	2998042	850127
 mere	6456051	2497871
 merely	12056792	4932617
 meres	5708	3697
+merest	94545	57887
 merestone	53	107
 merestones	26	62
 meretricious	22013	9747
@@ -101669,6 +102145,7 @@ metalize	215	28
 metalized	7560	825
 metalizing	1124	136
 metalled	4628	13332
+metaller	135	388
 metallic	1503119	432169
 metallicities	6478	837
 metallicity	32450	4638
@@ -102224,7 +102701,9 @@ middled	1079	408
 middleman	119791	28675
 middlemen	125051	47496
 middlemost	2706	768
+middler	1478	171
 middles	30020	11652
+middlest	195	33
 middleware	188433	29575
 middleweight	31649	8522
 middleweights	2172	487
@@ -102252,6 +102731,7 @@ midinettes	464	972
 midiron	338	42
 midirons	71	0
 midland	10450	9207
+midlander	113	86
 midlands	14159	29265
 midlevel	65763	5200
 midlife	226385	33227
@@ -102302,6 +102782,7 @@ midveins	2290	43
 midwatch	1948	489
 midwatches	121	12
 midway	468182	126777
+midwayer	245	0
 midways	2061	279
 midweek	44071	23533
 midweeks	90	61
@@ -102321,12 +102802,14 @@ miffing	307	98
 miffs	319	77
 might	94238500	37580974
 might've	431	106
+mighta	13315	2357
 mightier	62737	17801
 mightiest	70336	22158
 mightily	235328	62853
 mightiness	5333	1943
 mightinesses	585	73
 mightn't	245	117
+mightn't've	47	51
 mights	3878	1082
 mighty	2251363	625829
 mignon	47145	6735
@@ -102401,6 +102884,7 @@ miliarias	31	27
 miliaris	2349	713
 miliary	32158	8280
 milieu	706874	324110
+milieus	49647	26098
 milieux	24988	24729
 milii	1662	251
 militainment	631	251
@@ -102836,6 +103320,8 @@ minted	165668	66679
 minter	1131	439
 minters	1351	522
 mintest	40	0
+mintier	129	44
+mintiest	46	0
 mintiness	345	231
 minting	37616	19792
 mintmark	4807	469
@@ -102855,8 +103341,10 @@ minute	12708639	3684066
 minutely	127705	56385
 minuteness	19571	6891
 minutenesses	126	38
+minuter	3487	1605
 minutes	30170116	8253903
 minutes'	59	59
+minutest	38421	13967
 minutia	24232	3423
 minutiae	125743	62344
 minutias	109	48
@@ -102884,6 +103372,8 @@ mired	227782	58820
 mires	12945	10215
 mirid	2707	532
 mirids	2339	293
+mirier	74	22
+miriest	37	10
 miriness	55	3
 miring	4938	987
 mirky	303	116
@@ -103098,6 +103588,7 @@ miser	68841	29692
 miserabilism	605	670
 miserable	1751269	659696
 miserableness	1029	366
+miserablest	635	538
 miserably	334347	143152
 miseries	160616	61849
 miserliness	12660	5290
@@ -103502,6 +103993,7 @@ mobbish	829	175
 mobcap	3763	1177
 mobcaps	474	182
 mobile	6782071	2373465
+mobiler	163	87
 mobiles	89122	49410
 mobilisation	71452	162955
 mobilisations	4384	10852
@@ -103523,8 +104015,6 @@ mobocracy	3686	555
 mobs	227408	56247
 mobster	64069	14025
 mobsters	62104	12295
-mocassin	469	95
-mocassins	1280	311
 moccasin	38291	4647
 moccasins	131074	16762
 mocha	67354	13711
@@ -103583,6 +104073,8 @@ moderators	111658	35162
 moderatorship	202	183
 modern	20619398	9990384
 moderne	62413	36305
+moderner	2736	1952
+modernest	74	27
 modernisation	72007	236742
 modernisations	533	1567
 modernise	13045	52661
@@ -103607,6 +104099,8 @@ moderns	116991	51135
 modes	4457226	1645591
 modes'	10	41
 modest	3382619	1239351
+modester	344	133
+modestest	344	205
 modesties	941	541
 modestly	438382	148223
 modestness	74	32
@@ -104342,6 +104836,7 @@ moraine	61501	24822
 moraines	42754	20522
 moral	15561522	7381263
 morale	1012076	402640
+moraler	133	52
 morales	13811	7090
 moralisation	1279	2535
 moralisations	97	113
@@ -104431,6 +104926,7 @@ morons	55390	16241
 morose	110540	47774
 morosely	42175	22608
 moroseness	6460	2988
+moroser	39	8
 morph	138975	54773
 morphallaxis	301	102
 morphea	13489	3364
@@ -104468,6 +104964,7 @@ morrows	2398	737
 morsel	167091	56216
 morsels	82544	26254
 mortal	1517232	513983
+mortalest	42	4
 mortalities	56955	10993
 mortality	5719399	1563414
 mortally	169247	52278
@@ -104545,12 +105042,15 @@ moss	610114	191824
 mossback	1306	110
 mossbacks	933	57
 mosses	114176	38405
+mossier	168	74
+mossiest	99	57
 mosso	4945	1445
 mossos	62	211
 mossy	142254	51522
 mossycup	57	0
 most	172249249	55296574
 mostaccioli	1509	286
+mostest	4344	1168
 mostly	9678565	3145055
 mot	105888	40806
 mote	130735	36546
@@ -104617,6 +105117,7 @@ motivator	163854	45613
 motivators	102249	30581
 motive	2193751	737852
 motiveless	7831	5985
+motiver	157	114
 motives	2203293	892601
 motives'	15	37
 motivic	50084	12434
@@ -104624,6 +105125,8 @@ motivity	753	368
 motley	155019	67532
 motleyed	85	32
 motleys	153	73
+motlier	346	49
+motliest	271	52
 motmot	1404	399
 motmots	1669	473
 motoneuron	27628	5326
@@ -105128,6 +105631,7 @@ multinomials	1242	205
 multinucleate	15858	5894
 multinucleated	62397	11701
 multiparous	19639	5540
+multipart	38842	5108
 multipartite	8038	3195
 multiparty	162140	49270
 multipath	154488	23945
@@ -105463,6 +105967,7 @@ mussitation	68	12
 mussy	2177	525
 must	145130991	38557927
 must've	331382	103745
+musta	32736	7137
 mustache	582179	71967
 mustached	29741	3848
 mustaches	56570	7113
@@ -105899,6 +106404,8 @@ naivety	38151	56708
 naja	3766	650
 najas	335	260
 naked	3666846	1438005
+nakeder	277	106
+nakedest	401	106
 nakedly	27509	11979
 nakedness	268216	95161
 nakednesses	144	90
@@ -106201,6 +106708,7 @@ nationwide	1865188	231384
 native	8546522	2286214
 natively	47046	7998
 nativeness	4747	2304
+nativer	53	9
 natives	1344392	427302
 natives'	58	70
 nativism	76769	17177
@@ -106508,6 +107016,7 @@ needleworkers	2513	555
 needleworks	305	106
 needling	60832	27196
 needn't	666	250
+needn't've	51	75
 needs	37463543	11892890
 needs'	68	159
 needy	854463	185779
@@ -106559,10 +107068,6 @@ negligently	212312	53824
 negliges	142	48
 negligible	1271099	342290
 negligibly	44425	9862
-negociate	1479	381
-negociated	609	242
-negociates	46	13
-negociating	582	205
 negotiable	503020	120789
 negotiant	969	649
 negotiants	799	760
@@ -106654,7 +107159,6 @@ neocortical	57637	18234
 neocortices	1035	366
 neocriticism	64	11
 neodymium	39833	9332
-neoer	203	23
 neoevolutionism	534	111
 neoexpressionism	427	82
 neoliberal	590778	376522
@@ -106999,6 +107503,7 @@ neutered	51978	16698
 neutering	25181	6625
 neuters	5495	3344
 neutral	4605769	1526524
+neutraler	124	80
 neutralisation	9355	18700
 neutralisations	103	325
 neutralise	15729	37504
@@ -107483,9 +107988,12 @@ noblewomen	23111	10264
 nobly	126054	46385
 nobodies	25010	8449
 nobody	4212964	1606256
+nobody'd	7856	2810
+nobody'll	6184	2436
 nobody's	333	87
 nobs	6502	5201
 nocent	3450	1041
+nocenter	169	0
 nociceptive	128275	37663
 nociceptor	14450	4579
 nociceptors	55672	16425
@@ -108195,6 +108703,8 @@ norm	2448022	1137046
 normal	25483133	6987538
 normalcies	387	90
 normalcy	232788	46750
+normaler	448	146
+normalest	69	0
 normalisation	28081	55418
 normalisations	393	456
 normalise	8316	20479
@@ -108213,6 +108723,7 @@ normalizer	7217	1105
 normalizers	1900	401
 normalizes	53723	11254
 normalizing	191129	46076
+normaller	46	0
 normally	7465087	2972341
 normals	115626	22857
 normative	2137807	1582326
@@ -108311,6 +108822,7 @@ notabilities	3266	1762
 notability	4624	2273
 notable	2460228	1074813
 notables	179945	83404
+notablest	355	161
 notably	2554678	1599432
 notaries	65970	21706
 notarise	916	630
@@ -108349,6 +108861,8 @@ notes	15452232	5003364
 notes'	38	51
 noteworthy	1046337	358842
 nothing	42575263	16247581
+nothing'd	179	118
+nothing'll	743	524
 nothing's	179	61
 nothingness	396168	149044
 nothingnesses	440	224
@@ -108479,6 +108993,7 @@ nuance	270433	102600
 nuanced	518076	258317
 nuances	514509	180870
 nub	80519	40955
+nubbier	75	0
 nubbin	8408	3312
 nubbiness	82	0
 nubbins	4998	1145
@@ -108989,6 +109504,8 @@ obovate	38968	6393
 obovatus	1118	120
 obscene	578483	178995
 obscenely	43575	18879
+obscener	123	102
+obscenest	195	98
 obscenities	111130	35610
 obscenity	310953	77170
 obscura	37753	18824
@@ -109001,7 +109518,9 @@ obscure	1812288	763937
 obscured	782574	316432
 obscurely	57635	32124
 obscureness	343	156
+obscurer	3213	1790
 obscures	232204	96580
+obscurest	2813	1228
 obscuring	226736	89512
 obscurities	24188	13805
 obscurity	404870	169748
@@ -109130,6 +109649,8 @@ obtuse	194653	57299
 obtusely	8167	2586
 obtuseness	21469	8841
 obtusenesses	38	16
+obtuser	118	39
+obtusest	21	20
 obtusifolia	4280	604
 obtusifolium	944	191
 obtusifolius	1360	704
@@ -109187,6 +109708,7 @@ occult	627482	187296
 occultation	31016	10921
 occultations	9030	2396
 occulted	9403	3953
+occulter	2384	313
 occulting	6163	1506
 occultism	42820	15482
 occultisms	229	118
@@ -109486,6 +110008,7 @@ officiousness	6218	3239
 offing	78658	32676
 offings	166	46
 offish	55002	17401
+offisher	90	42
 offline	473711	139129
 offload	56396	23407
 offloaded	33419	11660
@@ -109517,6 +110040,7 @@ ofs	6796	7684
 oft	574002	178489
 often	77093208	27129398
 oftener	57241	16949
+oftenest	8726	2822
 oftenness	82	20
 oftentimes	258692	37572
 ofttimes	15192	2149
@@ -109691,6 +110215,7 @@ olivaris	1240	68
 olive	2676645	926283
 olivelike	277	22
 olivenite	130	52
+oliver	13827	5889
 olives	531928	166704
 oliviforme	121	10
 olivine	103305	27552
@@ -109823,7 +110348,9 @@ onionskin	9762	1408
 onionskins	540	56
 onitis	726	91
 onkos	987	486
+onliest	4453	520
 online	12651978	3281988
+onliner	82	0
 onlooker	70795	37392
 onlookers	303873	109741
 only	237167228	79449902
@@ -109941,6 +110468,7 @@ opencut	1804	189
 opened	19228913	6435717
 opener	340956	84781
 openers	73932	18420
+openest	2253	499
 openhanded	7731	1537
 openhandedness	1521	433
 openhearted	12171	2130
@@ -110186,6 +110714,7 @@ oracles	203542	78061
 oracular	67410	34253
 orad	2195	357
 oral	8793737	1967057
+oraler	158	53
 oralities	324	175
 orality	85550	41078
 orally	1103291	216537
@@ -110195,9 +110724,11 @@ orange	4218667	1325076
 orangeade	4433	2900
 orangeades	175	60
 orangeness	719	320
+oranger	2385	825
 orangeries	1231	1039
 orangery	8121	9796
 oranges	574881	174200
+orangest	153	37
 orangewood	1693	212
 orangish	13135	1153
 orangs	2458	769
@@ -110459,7 +110990,10 @@ ornatas	33	39
 ornate	488480	207506
 ornately	56616	20516
 ornateness	3161	1485
+ornater	37	38
 ornatus	9392	3768
+ornerier	464	57
+orneriest	1408	178
 orneriness	4270	641
 ornery	65160	9717
 ornithine	58580	10905
@@ -110798,7 +111332,9 @@ oubliette	6512	3797
 oubliettes	1501	928
 ouch	40839	11387
 ought	6488758	2829274
+oughta	83338	14141
 oughtn't	32432	18040
+oughtn't've	67	0
 ouguiya	1313	527
 ouguiyas	1005	83
 ounce	1516542	173680
@@ -110819,6 +111355,7 @@ out	305981024	103523045
 outage	264493	24361
 outages	192583	16776
 outback	50336	27540
+outbacker	80	44
 outbacks	444	123
 outbalance	1362	637
 outbalanced	1130	523
@@ -110850,6 +111387,7 @@ outcalling	94	0
 outcalls	627	168
 outcast	213165	69004
 outcaste	9265	3928
+outcaster	19	31
 outcastes	7998	3300
 outcasts	139803	41408
 outclass	4219	2376
@@ -111157,6 +111695,7 @@ outstripped	85049	43100
 outstripping	28873	16838
 outstrips	34662	18237
 outstroke	540	152
+outta	327467	48108
 outtake	8335	2519
 outtakes	23778	4942
 outthrust	5537	1638
@@ -111812,6 +112351,7 @@ overtax	12274	3382
 overtaxed	36396	7948
 overtaxes	1641	400
 overtaxing	9182	2214
+overtest	531	25
 overthink	15626	4231
 overthinking	16900	5924
 overthinks	333	108
@@ -112246,6 +112786,7 @@ paellas	1941	1250
 paeonies	150	338
 paeony	250	702
 pagan	954398	417303
+paganer	45	0
 paganise	26	28
 paganised	143	147
 paganising	98	95
@@ -112292,6 +112833,7 @@ pails	91639	20951
 pain	26903525	7379137
 pained	374358	136798
 painful	4247418	1383665
+painfullest	177	90
 painfully	872153	356043
 painfulness	8981	5136
 paining	9835	3459
@@ -112484,8 +113026,6 @@ pallbearers	46592	7821
 palled	12155	5857
 pallet	275290	65839
 pallets	168685	40283
-pallette	1090	395
-pallettes	155	60
 pallia	1655	841
 palliasse	1973	3081
 palliasses	854	1346
@@ -113620,6 +114160,7 @@ passivating	14092	3077
 passive	4079470	1369082
 passively	449277	151723
 passiveness	11600	4613
+passiver	87	64
 passives	38045	24986
 passivism	2014	862
 passivities	1150	506
@@ -113751,6 +114292,7 @@ patentable	122443	28029
 patented	668919	134799
 patentee	266307	31970
 patentees	33104	8134
+patenter	234	150
 patenting	142388	62318
 patently	265891	95275
 patents	1623841	429023
@@ -113811,6 +114353,8 @@ patience	2664751	770968
 patiences	357	127
 patient	34792550	8369321
 patient's	553	132
+patienter	827	400
+patientest	134	79
 patiently	1049134	318079
 patients	45717297	11238030
 patients'	282	71
@@ -113938,6 +114482,7 @@ paucity	302940	121935
 paucus	585	132
 paunch	54985	22882
 paunches	3874	1804
+paunchier	547	179
 paunchiness	266	146
 paunchy	24210	8256
 pauper	111258	57214
@@ -114066,6 +114611,7 @@ peaceableness	3294	1322
 peaceably	107133	25004
 peacebuilding	114297	79261
 peaceful	3010420	1013374
+peacefullest	192	98
 peacefully	636231	192518
 peacefulness	78588	19140
 peacekeeper	17051	5886
@@ -114102,6 +114648,8 @@ peahen	4919	2059
 peahens	3510	1349
 peak	6717807	1670995
 peaked	543523	173438
+peakier	241	114
+peakiest	22	20
 peaking	209367	59478
 peaks	2082673	568183
 peaky	6478	9126
@@ -114862,6 +115410,7 @@ perfectas	544	114
 perfected	838880	161922
 perfecter	9284	1747
 perfecters	253	64
+perfectest	1371	663
 perfectibilities	36	4
 perfectibility	39060	16887
 perfectible	10748	4517
@@ -114900,6 +115449,7 @@ perforce	86005	43458
 perform	13801112	2737900
 performance	38344468	10790067
 performances	2830868	1173266
+performant	5044	1464
 performative	381635	248972
 performativities	1266	1353
 performativity	85525	77480
@@ -115394,6 +115944,8 @@ perved	217	155
 perverse	569949	277945
 perversely	92337	49666
 perverseness	15163	4597
+perverser	220	150
+perversest	88	54
 perversion	253136	102966
 perversions	67891	30320
 perversities	9221	3498
@@ -116987,6 +117539,8 @@ pitiably	8178	3343
 pitied	148427	57697
 pities	23574	9855
 pitiful	409166	135503
+pitifulest	256	48
+pitifullest	303	132
 pitifully	90967	37080
 pitiless	95700	45429
 pitilessly	16895	7883
@@ -117079,6 +117633,8 @@ places	17328292	6149794
 places'	74	124
 placeseekers	62	35
 placid	240327	90554
+placider	26	24
+placidest	166	73
 placidities	65	23
 placidity	17274	7252
 placidly	61303	26508
@@ -117155,6 +117711,7 @@ plaintiffs'	114	2
 plaintive	160609	63548
 plaintively	67162	29485
 plaintiveness	2591	999
+plaintiver	24	33
 plaints	19347	5565
 plait	50022	41866
 plaited	66196	41573
@@ -117485,6 +118042,8 @@ pleas	576367	154950
 pleasance	3285	1654
 pleasances	462	253
 pleasant	3535082	1288752
+pleasanter	30940	14829
+pleasantest	20850	9024
 pleasantly	525345	192687
 pleasantness	56684	23347
 pleasantnesses	291	48
@@ -117819,6 +118378,8 @@ plush	315385	102535
 plusher	2750	1967
 plushes	490	108
 plushest	2405	1818
+plushier	121	49
+plushiest	127	29
 plushy	4127	1310
 plutocracies	1206	662
 plutocracy	26710	8405
@@ -118057,6 +118618,7 @@ pol	139025	24978
 polack	464	107
 polacks	264	28
 polar	1813909	509677
+polarer	38	10
 polarimeter	20054	2021
 polarimeters	3925	317
 polarisation	70603	91746
@@ -118208,10 +118770,6 @@ pollarding	2314	2765
 pollards	1415	2660
 polled	180063	45701
 pollen	819149	272608
-pollenate	124	51
-pollenated	152	45
-pollenating	106	34
-pollenation	172	32
 pollens	28730	6864
 pollex	3375	637
 pollices	301	64
@@ -118782,6 +119340,7 @@ pornos	3413	786
 porns	243	57
 poroporo	103	127
 porose	1952	321
+poroser	98	5
 porosities	25597	5728
 porosity	622437	140027
 porosus	4398	1033
@@ -119159,6 +119718,8 @@ potency	808265	235180
 potent	1829086	558989
 potentate	39888	14019
 potentates	35483	15653
+potenter	269	159
+potentest	82	29
 potential	35255455	10199234
 potentialities	159955	79529
 potentiality	216681	118881
@@ -119317,6 +119878,8 @@ powerbroker	2909	1322
 powerbrokers	8408	3460
 powered	1794679	437741
 powerful	14654561	5154197
+powerfulest	237	45
+powerfullest	317	150
 powerfully	673956	289849
 powerfulness	5386	2682
 powerhouse	201666	45797
@@ -119501,6 +120064,7 @@ prebendaries	2944	3552
 prebendary	6817	8848
 prebends	6610	5454
 prebiotic	44981	12974
+prebuilt	22248	1870
 precalc	800	181
 precalculus	12757	374
 precancerous	52502	7074
@@ -119510,6 +120074,7 @@ precariousness	61382	40963
 precarities	363	132
 precarity	17046	16068
 precast	127788	31479
+precaster	1316	195
 precative	1414	522
 precatory	9560	1479
 precaution	434398	160678
@@ -119580,7 +120145,9 @@ precise	4677611	1902599
 precised	741	430
 precisely	6529427	2966048
 preciseness	12347	4706
+preciser	396	231
 precises	360	177
+precisest	174	107
 precising	982	369
 precision	2936418	796756
 precisions	16212	4279
@@ -119606,6 +120173,7 @@ precompile	2158	137
 precompiled	13860	1273
 precompiles	253	0
 precompiling	1173	58
+precomputed	25048	1893
 preconceive	1233	494
 preconceived	237901	78852
 preconceives	292	156
@@ -119740,6 +120308,7 @@ preemption	513285	21665
 preemptions	7846	476
 preemptive	329696	40264
 preemptively	49686	7278
+preemptiver	47	0
 preemptor	757	189
 preemptors	368	25
 preempts	99725	3741
@@ -120228,6 +120797,7 @@ pretend	1968360	804651
 pretended	1143361	421307
 pretender	60255	29180
 pretenders	44906	17373
+pretendest	295	127
 pretending	1177302	501755
 pretendings	205	125
 pretends	244894	97985
@@ -120421,6 +120991,7 @@ primed	338326	112401
 primer	669059	124517
 primers	373873	67458
 primes	238146	50162
+primest	746	314
 primeval	192601	76904
 primi	16477	8698
 primidone	28889	6046
@@ -120579,7 +121150,9 @@ privateersman	1333	249
 privateersmen	2798	449
 privately	1855736	590640
 privateness	2812	1330
+privater	453	521
 privates	120765	27252
+privatest	318	86
 privation	127823	61791
 privations	73790	33801
 privatisation	86282	301186
@@ -120832,8 +121405,6 @@ products	31132134	7650847
 products'	50	51
 proenzyme	7164	1453
 proenzymes	5248	1072
-proer	261	13
-proest	107	58
 prof	405529	22755
 profanation	30543	11806
 profanations	1965	724
@@ -120842,7 +121413,9 @@ profane	408284	130593
 profaned	48941	12173
 profanely	9220	2669
 profaneness	5640	2374
+profaner	1087	448
 profanes	6342	1831
+profanest	354	83
 profaning	15818	4114
 profanities	28820	7623
 profanity	195601	30260
@@ -120916,6 +121489,8 @@ profligate	86530	40926
 profligately	2157	908
 profligates	3749	1295
 profound	3944857	1422069
+profounder	16187	7278
+profoundest	40037	15181
 profoundly	1407219	570566
 profoundness	5118	1502
 profs	13814	1951
@@ -120930,6 +121505,7 @@ profundus	36730	8008
 profuse	142269	43297
 profusely	273644	72251
 profuseness	1616	567
+profusest	49	25
 profusion	231092	103022
 profusions	1940	714
 progenies	22430	3848
@@ -121260,6 +121836,8 @@ propensities	146718	58875
 propensity	898162	375165
 propenyl	6257	1168
 proper	14973005	3927523
+properer	1006	660
+properest	2857	1581
 properly	10139130	2694859
 properness	5608	1701
 propertied	57493	33045
@@ -121779,6 +122357,8 @@ prude	40685	15857
 prudence	530853	188367
 prudences	368	147
 prudent	1286118	309223
+prudenter	732	454
+prudentest	55	23
 prudential	232273	116332
 prudently	144679	44235
 pruderies	490	140
@@ -122085,7 +122665,6 @@ pubises	95	36
 public	85458099	24540682
 public's	405	59
 publica	50791	32788
-publically	68716	25168
 publican	46830	26994
 publicans	31257	16118
 publicas	3144	1091
@@ -122537,7 +123116,9 @@ purls	2487	784
 purple	2644682	853903
 purpled	10134	3713
 purpleness	901	258
+purpler	561	251
 purples	49701	18098
+purplest	502	220
 purpling	10347	3888
 purplish	144035	46282
 purport	297560	100964
@@ -123416,6 +123997,8 @@ quire	58729	22269
 quires	33424	10619
 quirk	92804	36339
 quirked	77836	34999
+quirkier	3377	2078
+quirkiest	2755	1322
 quirkiness	13375	5843
 quirking	7894	3815
 quirks	130048	37647
@@ -123548,10 +124131,6 @@ racetrack	157273	25391
 racetracks	39923	4092
 raceway	74426	3464
 raceways	46561	1792
-rachet	1996	311
-racheted	656	163
-racheting	695	226
-rachets	196	81
 rachis	30391	8754
 rachischisis	1305	247
 rachises	4640	306
@@ -123791,6 +124370,7 @@ raged	459423	163335
 ragee	24	16
 rages	156398	58035
 ragged	848826	348864
+raggedest	543	161
 raggedly	28746	14661
 raggedness	5169	2597
 raggedy	52405	12702
@@ -124003,6 +124583,8 @@ rand	87632	34777
 randier	554	285
 randiest	421	207
 random	7977802	2021955
+randomer	83	124
+randomest	47	0
 randomisation	10368	19967
 randomisations	121	136
 randomise	1045	2135
@@ -124104,6 +124686,8 @@ raphe	81066	20224
 raphes	1086	163
 raphia	1479	479
 rapid	8247630	2625696
+rapider	247	64
+rapidest	314	91
 rapidities	1204	533
 rapidity	277345	100532
 rapidly	8421478	2740738
@@ -124197,6 +124781,8 @@ rasp	110768	47113
 raspberries	208054	71649
 raspberry	265857	86056
 rasped	150845	70981
+raspier	2044	461
+raspiest	111	0
 raspiness	1479	268
 rasping	105460	59695
 raspingly	1197	624
@@ -124475,6 +125061,7 @@ reactivated	115849	39726
 reactivates	14385	4712
 reactivating	21303	7539
 reactive	2181148	591209
+reactiver	51	17
 reactivities	28942	6541
 reactivity	860231	190960
 reactor	1636589	340386
@@ -124763,6 +125350,8 @@ rebato	286	277
 rebatos	55	24
 rebel	1333038	462236
 rebelled	299887	94247
+rebeller	108	51
+rebellest	238	48
 rebelling	106924	34735
 rebellion	1989216	756771
 rebellions	213089	93651
@@ -124916,6 +125505,8 @@ receiving	10123494	1900528
 recencies	72	15
 recency	60994	20150
 recent	23111128	8387515
+recenter	7104	902
+recentest	153	50
 recently	13840508	4880103
 recentness	3252	1018
 receptacle	345095	66043
@@ -124958,6 +125549,7 @@ rechecked	42352	8881
 rechecking	19331	5162
 rechecks	4838	630
 recherche	61696	37217
+rechercher	968	656
 rechewed	489	105
 rechristened	25869	8511
 recidivate	12168	1243
@@ -125989,6 +126581,7 @@ regains	84434	25701
 regal	275360	99832
 regale	38702	15354
 regaled	69707	24422
+regaler	59	23
 regales	8215	3010
 regalia	123969	44946
 regalias	338	71
@@ -126601,6 +127194,7 @@ remands	37424	3857
 remanufactured	31883	2613
 remark	1950713	826137
 remarkable	4636937	1856724
+remarkablest	199	69
 remarkably	1626402	702690
 remarked	2348723	957729
 remarking	180281	85448
@@ -128077,6 +128671,7 @@ retrospectively	224923	125940
 retrospectives	19268	7167
 retrospects	1094	776
 retrousse	862	409
+retrousser	38	22
 retroversion	13731	3130
 retroversions	186	154
 retrovert	321	137
@@ -128791,6 +129386,8 @@ rightwing	52314	26181
 rigid	3054257	1020743
 rigida	9903	1579
 rigidas	126	108
+rigider	34	9
+rigidest	74	36
 rigidification	4069	1968
 rigidifications	87	0
 rigidified	7604	3797
@@ -128959,6 +129556,7 @@ risotto	93984	62229
 risottos	5290	4172
 risperidone	112288	26270
 risque	34742	12564
+risquer	446	210
 risqué	39599	20100
 rissole	715	1036
 rissoles	2299	4353
@@ -129131,6 +129729,8 @@ robur	8561	5452
 robust	2806620	994192
 robusta	21793	7320
 robustas	750	264
+robuster	820	414
+robustest	71	38
 robustious	1292	748
 robustly	96380	56594
 robustness	508246	165452
@@ -129512,6 +130112,8 @@ rotors	160404	41773
 rots	57282	18465
 rotted	196095	68529
 rotten	745733	303731
+rottener	521	208
+rottenest	2481	764
 rottenly	787	513
 rottenness	24082	9468
 rottennesses	27	15
@@ -129629,6 +130231,7 @@ routes	3084651	1087034
 routine	5862282	1658514
 routinely	2284961	539482
 routineness	2355	815
+routiner	130	34
 routines	1238422	473837
 routing	1866138	178702
 routings	21506	4463
@@ -129679,9 +130282,12 @@ roxburghii	1399	576
 royal	4029297	2308464
 royale	26275	13591
 royales	3696	1838
+royalest	153	56
 royalism	8471	9143
 royalist	112918	114358
 royalists	64929	50347
+royaller	26	24
+royallest	93	49
 royally	68001	21490
 royals	68694	35942
 royalties	824126	151173
@@ -129744,7 +130350,9 @@ rubiaceous	239	75
 rubicelle	30	22
 rubicund	6020	3933
 rubidium	34279	8790
+rubier	39	11
 rubies	131968	47819
+rubiest	38	18
 rubified	166	177
 rubify	50	14
 rubifying	48	30
@@ -129845,6 +130453,7 @@ rugby	197350	313866
 rugelach	4362	547
 rugelii	579	26
 rugged	826391	208270
+ruggedest	508	116
 ruggedisation	26	30
 ruggedised	261	673
 ruggedization	698	92
@@ -129922,7 +130531,9 @@ rummaging	140274	53723
 rummer	1109	642
 rummers	398	283
 rummest	204	214
+rummier	29	23
 rummies	1764	251
+rummiest	185	134
 rummy	32251	8116
 rumor	793323	89783
 rumored	299197	29010
@@ -129983,6 +130594,8 @@ runproof	40	0
 runs	6655351	2072071
 runs'	19	37
 runt	56403	18893
+runtier	47	0
+runtiest	77	0
 runtime	482159	42395
 runtimes	11871	1177
 runtiness	45	0
@@ -130140,7 +130753,9 @@ sabine	1854	369
 sabins	1491	110
 sable	111145	41355
 sablefish	39159	555
+sabler	108	44
 sables	11666	5403
+sablest	52	30
 sabot	10979	2147
 sabotage	545096	174947
 sabotaged	92521	32730
@@ -130219,6 +130834,7 @@ sacrament	471976	157075
 sacramental	297875	107173
 sacraments	386207	132641
 sacred	4842325	1547202
+sacredest	401	49
 sacredly	12084	1941
 sacredness	132245	39154
 sacrednesses	40	25
@@ -130386,6 +131002,8 @@ sainted	39266	12150
 sainthood	63850	19162
 sainthoods	177	52
 sainting	340	112
+saintlier	312	110
+saintliest	1058	307
 saintlike	3260	875
 saintliness	24568	10763
 saintly	185857	75157
@@ -130504,6 +131122,8 @@ sallied	32912	12530
 sallies	27622	14163
 sallow	104036	52069
 sallowed	483	172
+sallower	501	299
+sallowest	55	28
 sallowing	176	33
 sallowness	2108	986
 sallows	1121	1914
@@ -130679,8 +131299,6 @@ samsara	66240	12055
 samsaras	145	0
 samurai	266041	99558
 samurais	3095	780
-sanatarium	463	104
-sanatariums	41	9
 sanative	1764	528
 sanatoria	8439	6539
 sanatorium	68572	35759
@@ -130843,12 +131461,16 @@ sanities	982	346
 sanitisation	688	2024
 sanitise	1074	3254
 sanitised	5332	17238
+sanitiser	348	1382
+sanitisers	398	672
 sanitises	127	393
 sanitising	891	2576
 sanitization	23364	3593
 sanitizations	144	0
 sanitize	46880	6154
 sanitized	133202	28409
+sanitizer	35359	3925
+sanitizers	21485	2312
 sanitizes	3898	822
 sanitizing	57435	5573
 sanity	546290	164829
@@ -130888,6 +131510,7 @@ sapience	5440	2771
 sapiences	55	52
 sapiens	303146	110247
 sapient	14187	5628
+sapienter	722	587
 sapiential	14700	7118
 sapiently	533	315
 sapientum	1626	683
@@ -131190,10 +131813,12 @@ savage	1143886	479223
 savaged	41154	21505
 savagely	186300	94750
 savageness	8027	2874
+savager	306	80
 savageries	1920	956
 savagery	215332	95826
 savages	411270	123484
 savages'	35	37
+savagest	388	156
 savaging	11360	6279
 savanna	179425	48553
 savannah	78855	45842
@@ -131477,6 +132102,8 @@ scarecrow	82417	32431
 scarecrowish	112	35
 scarecrows	21282	9216
 scared	3589088	1139670
+scareder	771	218
+scaredest	350	80
 scaremonger	651	837
 scaremongering	4206	8022
 scaremongers	1167	1027
@@ -131500,6 +132127,7 @@ scaring	204840	56519
 scariola	250	76
 scarlatina	4112	1645
 scarlet	663579	309171
+scarletest	27	13
 scarlets	2862	1513
 scarp	38773	20137
 scarper	2480	5586
@@ -131536,6 +132164,8 @@ scatterplot	104011	20924
 scatterplots	29350	6455
 scatters	97262	33571
 scattershot	16938	3419
+scattier	42	77
+scattiest	26	40
 scatting	5346	1025
 scatty	2431	4818
 scaup	10443	776
@@ -131663,6 +132293,8 @@ schlock	11586	3759
 schlockmeister	509	96
 schlockmeisters	172	53
 schmaltz	11747	3821
+schmaltzier	87	21
+schmaltziest	97	31
 schmaltzy	8229	3473
 schmalz	460	182
 schmalzy	87	53
@@ -132101,6 +132733,8 @@ scratched	899710	306447
 scratcher	8771	2164
 scratchers	4416	916
 scratches	387333	113054
+scratchier	956	419
+scratchiest	244	113
 scratchiness	3094	1196
 scratching	644733	222539
 scratchings	9320	7074
@@ -132137,6 +132771,8 @@ screeched	232401	82617
 screecher	1083	349
 screechers	726	325
 screeches	43345	15952
+screechier	117	47
+screechiest	60	0
 screeching	268738	86635
 screechings	884	457
 screechy	9457	2789
@@ -132364,6 +133000,8 @@ scumbags	16817	6155
 scumble	1563	1624
 scumbles	680	411
 scummed	2338	1058
+scummier	166	64
+scummiest	444	158
 scumming	1159	325
 scummy	16178	7344
 scums	2677	563
@@ -132646,6 +133284,7 @@ secreted	666901	167204
 secreter	284	102
 secreters	153	38
 secretes	126311	28694
+secretest	987	436
 secretin	41981	9660
 secreting	225972	55161
 secretins	303	91
@@ -132724,6 +133363,7 @@ secureness	529	175
 securer	4015	1643
 securers	155	49
 secures	248536	75022
+securest	2277	1055
 securing	1821233	658415
 securities	8314852	897448
 securitisation	10588	44958
@@ -132744,7 +133384,9 @@ sedate	133751	58225
 sedated	128103	36466
 sedately	28469	16257
 sedateness	2534	1126
+sedater	215	106
 sedates	2421	770
+sedatest	68	30
 sedating	61333	15279
 sedation	724315	167600
 sedations	1459	205
@@ -132940,9 +133582,12 @@ selaginellas	182	43
 selaginoides	375	255
 selago	697	310
 seldom	2529636	816875
+seldomer	1086	499
+seldomest	165	79
 select	9777738	1558960
 selectable	86506	11993
 selected	15056151	2855564
+selectest	621	174
 selectin	93810	19703
 selecting	3205538	632087
 selectins	15594	3612
@@ -132973,6 +133618,7 @@ selfhoods	1347	700
 selfie	28147	15553
 selfies	21856	12391
 selfish	1403407	476949
+selfishest	52	6
 selfishly	89004	28489
 selfishness	453089	134884
 selfishnesses	492	202
@@ -133194,6 +133840,7 @@ seneschals	2305	1292
 senescing	6708	1981
 senga	213	145
 senile	174819	60902
+seniler	93	18
 senilis	6652	2103
 senilities	95	28
 senility	55041	17839
@@ -133479,7 +134126,9 @@ serendipitously	25897	7046
 serendipity	84682	31579
 serene	519125	173588
 serenely	107971	43109
+serener	1637	564
 sereness	65	13
+serenest	1411	461
 serenities	576	179
 serenity	393126	109723
 serer	316	30
@@ -133653,6 +134302,7 @@ serviette	9044	8668
 serviettes	3657	4481
 servile	158168	67361
 servilely	3522	1337
+servilest	38	16
 servilities	632	296
 servility	51422	24118
 serving	8651904	1949063
@@ -133894,6 +134544,8 @@ shadower	1208	990
 shadowers	1041	740
 shadowgraph	5981	686
 shadowgraphs	1739	297
+shadowier	153	127
+shadowiest	229	103
 shadowiness	791	496
 shadowing	216102	75187
 shadowings	895	325
@@ -134141,6 +134793,7 @@ shaytan	840	497
 shaytans	66	52
 she	373938249	147287408
 she'd	71537	29481
+she'd've	1504	1004
 she'll	10098	2658
 she's	8471	3361
 sheaf	192649	70433
@@ -134174,6 +134827,7 @@ sheddings	1003	376
 sheds	498112	212311
 sheen	273702	115634
 sheenies	596	129
+sheeniest	43	13
 sheens	3749	828
 sheeny	4059	2231
 sheep	3486944	1244117
@@ -134494,6 +135148,8 @@ shitstorms	312	176
 shittah	837	116
 shitter	9832	2674
 shitters	2484	754
+shittier	2522	884
+shittiest	3743	1466
 shittim	4965	507
 shittimwood	62	8
 shittiness	927	463
@@ -134721,12 +135377,14 @@ shotguns	154018	29878
 shots	2781880	778320
 should	171510369	56266847
 should've	1174	390
+shoulda	56543	10507
 shoulder	11453305	3723614
 shouldered	343723	131871
 shouldering	71697	28433
 shoulders	7342196	2729530
 shoulders'	23	28
 shouldn't	15138	4434
+shouldn't've	3952	1800
 shout	1489666	655252
 shouted	4423825	1615051
 shouter	7052	2282
@@ -134850,6 +135508,7 @@ shrimper	5131	659
 shrimpers	10508	1131
 shrimpfish	147	68
 shrimpfishes	73	0
+shrimpiest	41	0
 shrimping	14186	2685
 shrimps	59143	41824
 shrimpy	2042	426
@@ -135301,6 +135960,8 @@ silencing	371006	117986
 silene	1049	321
 silenes	314	215
 silent	7269111	2618678
+silenter	251	105
+silentest	121	53
 silently	2275976	744308
 silents	7611	1893
 silenus	2090	782
@@ -135370,6 +136031,8 @@ siloxane	37033	5348
 siloxanes	9599	1419
 silt	462641	122383
 silted	20643	15026
+siltier	527	175
+siltiest	79	0
 silting	23054	15668
 silts	42845	19284
 siltstone	47232	12762
@@ -135381,6 +136044,7 @@ siluriform	552	53
 silva	7279	4007
 silvae	1044	755
 silvan	1313	491
+silvaner	100	0
 silvans	80	32
 silvas	1073	829
 silver	7160133	2483918
@@ -135391,6 +136055,8 @@ silverberries	81	0
 silverberry	585	64
 silverbush	102	0
 silvered	61671	30435
+silverer	62	76
+silverest	27	13
 silverfish	10756	3302
 silverfishes	50	29
 silvering	12966	6296
@@ -135516,6 +136182,8 @@ sinapisms	310	58
 since	63993056	22899950
 sincere	1547959	406408
 sincerely	794101	262168
+sincerer	1314	468
+sincerest	45770	11546
 sincerities	789	302
 sincerity	778526	252842
 sinciput	868	541
@@ -135549,7 +136217,9 @@ singlehandedly	41518	11775
 singlehood	11065	2018
 singleness	57937	17733
 singlenesses	59	0
+singler	208	141
 singles	533348	186946
+singlest	79	31
 singlestick	699	431
 singlesticks	119	77
 singlet	190075	56215
@@ -135687,6 +136357,7 @@ siss	2786	964
 sissed	224	55
 sisses	111	25
 sissies	25301	4927
+sissiest	54	0
 sissification	225	142
 sissified	4014	609
 sissiness	457	133
@@ -135775,6 +136446,8 @@ skag	2970	1467
 skags	467	42
 skank	14801	3890
 skanked	281	145
+skankier	133	0
+skankiest	305	67
 skanking	587	645
 skanks	3299	662
 skanky	10010	3270
@@ -135862,6 +136535,7 @@ skiffles	60	23
 skiffs	29536	9082
 skiing	617260	172629
 skilful	142486	195970
+skilfullest	206	113
 skilfully	63550	121528
 skilfulness	1768	3111
 skill	6325619	2104058
@@ -136099,6 +136773,8 @@ slanderously	3114	883
 slanders	40399	14838
 slang	425608	217233
 slanged	409	264
+slangier	207	69
+slangiest	50	33
 slangily	3092	135
 slanginess	244	115
 slanging	4141	6424
@@ -136350,6 +137026,7 @@ slings	121800	36345
 slingshot	63529	14412
 slingshots	15339	3435
 slink	55853	20157
+slinked	20188	3496
 slinking	49714	18704
 slinks	15478	5400
 slip	3814872	1228335
@@ -136364,6 +137041,8 @@ slippages	25812	9007
 slipped	4180552	1527913
 slipper	118383	41559
 slippered	18124	8242
+slipperier	2038	474
+slipperiest	1739	591
 slipperiness	21333	10587
 slippers	482183	183384
 slipperwort	76	29
@@ -136454,6 +137133,7 @@ slouched	132671	40648
 sloucher	408	117
 slouchers	315	79
 slouches	13158	3983
+slouchier	79	0
 slouchily	143	42
 slouching	56067	19607
 slouchingly	115	54
@@ -136531,6 +137211,8 @@ slumbery	185	115
 slumbrous	2141	1314
 slumgullion	1050	168
 slummed	1079	426
+slummier	124	61
+slummiest	133	101
 slumming	34992	12245
 slummy	3037	2070
 slump	322675	136237
@@ -136554,6 +137236,8 @@ slurs	118688	24539
 slush	128290	42003
 slushed	2096	544
 slushes	1125	166
+slushier	278	72
+slushiest	40	42
 slushing	2708	824
 slushy	35178	12431
 slut	198106	73403
@@ -136705,6 +137389,8 @@ smocked	6948	3117
 smocking	4106	1929
 smocks	30474	14388
 smog	223520	54952
+smoggier	194	28
+smoggiest	667	109
 smoggy	13922	3438
 smogs	1925	2690
 smoke	6718477	2065229
@@ -136776,6 +137462,7 @@ smoulders	1991	2690
 smudge	144840	56703
 smudged	136551	56970
 smudges	76441	30113
+smudgier	119	109
 smudging	28768	10188
 smudgy	14855	7299
 smug	356479	148975
@@ -136797,6 +137484,8 @@ smutches	111	35
 smutching	53	22
 smuts	6907	5168
 smutted	1303	559
+smuttier	178	133
+smuttiest	161	88
 smuttily	116	99
 smuttiness	524	423
 smutting	503	104
@@ -136879,9 +137568,13 @@ snarfed	1590	259
 snarfing	1394	228
 snarfs	243	0
 snaring	22902	7800
+snarkier	427	89
+snarkiest	259	50
 snarky	33263	7286
 snarl	207239	77187
 snarled	475143	180973
+snarlier	62	0
+snarliest	76	0
 snarling	190045	77386
 snarls	66100	22725
 snarly	6741	1949
@@ -136898,6 +137591,8 @@ sneak	824723	196956
 sneaked	233611	83304
 sneaker	73137	12672
 sneakers	412419	68330
+sneakier	4223	925
+sneakiest	2029	457
 sneakily	11664	5940
 sneakiness	4392	1066
 sneaking	417660	125046
@@ -136995,6 +137690,8 @@ snivels	1299	830
 snob	99974	45424
 snobberies	2120	2295
 snobbery	72469	50017
+snobbier	347	140
+snobbiest	678	181
 snobbish	58423	32483
 snobbishly	3487	1874
 snobbishness	12962	6976
@@ -137019,6 +137716,8 @@ snoop	66354	17182
 snooped	14197	3691
 snooper	6335	2759
 snoopers	6147	2744
+snoopier	53	0
+snoopiest	69	0
 snoopiness	280	37
 snooping	143232	38767
 snoops	11103	2188
@@ -137201,6 +137900,8 @@ sobbingly	1806	454
 sobbings	1576	539
 sober	1056476	375256
 sobered	135912	48995
+soberer	5096	1832
+soberest	3050	1154
 sobering	234321	70747
 soberly	136693	53304
 soberness	10286	2850
@@ -137223,6 +137924,7 @@ sociableness	664	408
 sociables	1367	226
 sociably	7324	3140
 social	71154449	34583220
+socialer	94	62
 socialisation	34873	104906
 socialisations	85	220
 socialise	10995	35057
@@ -137455,7 +138157,9 @@ soleirolii	351	351
 soleless	395	93
 solely	5251079	1254107
 solemn	1101401	380184
+solemner	174	82
 solemness	428	103
+solemnest	1102	335
 solemnisation	818	1968
 solemnise	783	1361
 solemnised	2913	5055
@@ -137502,6 +138206,8 @@ solicitudes	2824	921
 solid	10838762	2611169
 solidarities	39655	27851
 solidarity	1613618	842026
+solider	24290	6334
+solidest	1609	501
 solidi	16701	9381
 solidification	203384	35826
 solidifications	401	165
@@ -137622,6 +138328,8 @@ somatotropins	243	28
 somatotype	4407	2647
 somatotypes	2082	1068
 somber	470216	58894
+somberer	66	19
+somberest	95	12
 somberly	67459	9485
 somberness	8386	1179
 sombra	13845	3489
@@ -137636,10 +138344,14 @@ sombrest	58	54
 some	228668152	79846147
 somebodies	7678	1966
 somebody	4516553	1395993
+somebody'd	6451	1850
+somebody'll	3252	1078
 somebody's	336	64
 someday	1216523	151626
 somehow	6271501	2385427
 someone	31951843	10885039
+someone'd	1265	784
+someone'll	2397	1671
 someone's	704	256
 someones	15518	3718
 someplace	534537	84533
@@ -137652,6 +138364,8 @@ somersets	562	106
 somesthesia	283	54
 somesthesis	620	224
 something	73425433	27642349
+something'd	212	129
+something'll	1003	649
 something's	358	101
 sometime	1623938	382275
 sometimes	26570828	9790838
@@ -137818,6 +138532,7 @@ sorcerizing	36	9
 sorcerous	16016	6179
 sorcery	256644	91400
 sordid	258166	105578
+sordidest	39	16
 sordidly	2209	1180
 sordidness	10197	3776
 sordidulus	543	39
@@ -138115,6 +138830,8 @@ spacewoman	283	219
 spacewomen	91	69
 spacey	19822	4177
 spacial	15975	4393
+spacier	332	135
+spaciest	98	0
 spacing	1486167	256488
 spacings	105028	21058
 spaciotemporal	390	84
@@ -138191,6 +138908,7 @@ sparerib	1163	206
 spareribs	16940	1465
 sparers	209	38
 spares	158312	63525
+sparest	2416	830
 sparge	8531	1013
 sparged	6537	835
 sparges	144	20
@@ -138211,6 +138929,8 @@ sparkled	344615	117658
 sparkler	15289	5360
 sparklers	23891	7992
 sparkles	98877	29675
+sparklier	279	159
+sparkliest	329	198
 sparkling	859173	335436
 sparklings	665	286
 sparkly	83789	35632
@@ -138334,6 +139054,7 @@ spears	473239	191447
 spearwort	307	603
 spec	245814	52983
 special	34393177	8680397
+specialer	75	14
 specialisation	42191	128831
 specialisations	4392	9188
 specialise	17099	73766
@@ -138939,6 +139660,8 @@ spleenwort	2279	705
 spleenworts	210	92
 splendens	12464	3835
 splendid	1182425	573861
+splendider	80	46
+splendidest	317	67
 splendidly	127580	73319
 splendiferous	4361	1318
 splendor	536040	56958
@@ -139009,8 +139732,6 @@ spoil	667890	276597
 spoilable	254	55
 spoilage	191385	38177
 spoilages	185	50
-spoilation	1173	436
-spoilations	87	33
 spoiled	747181	224992
 spoiler	54483	16064
 spoilers	40515	14384
@@ -139344,6 +140065,8 @@ spuming	1852	791
 spumy	463	336
 spun	1789111	579741
 spunk	59254	22443
+spunkier	621	124
+spunkiest	377	68
 spunks	208	239
 spunky	40016	6666
 spur	815640	246213
@@ -139408,6 +140131,7 @@ squadron	711647	301245
 squadrons	257472	143666
 squads	284109	86958
 squalid	119836	67268
+squalidest	57	29
 squalidly	638	540
 squalidness	919	500
 squall	94609	30494
@@ -139438,7 +140162,9 @@ square	11382548	3162205
 squared	1015582	291587
 squarely	661026	185714
 squareness	15654	5774
+squarer	7345	4260
 squares	2324035	654392
+squarest	1669	418
 squaretail	326	29
 squaretails	159	0
 squaring	118043	39875
@@ -139479,6 +140205,8 @@ squeak	220920	94241
 squeaked	208332	78611
 squeaker	5953	1011
 squeakers	1760	611
+squeakier	1010	545
+squeakiest	858	226
 squeakiness	416	212
 squeaking	119381	46321
 squeaks	61729	23081
@@ -139519,6 +140247,7 @@ squids	25651	6291
 squiffy	1473	2759
 squiggle	18859	9244
 squiggles	29508	12549
+squigglier	49	0
 squiggly	28868	6306
 squill	5620	2432
 squilla	434	176
@@ -139534,6 +140263,7 @@ squint	173142	66743
 squinted	601086	176920
 squinter	411	201
 squinters	225	71
+squintier	134	0
 squinting	279323	94681
 squints	56302	19197
 squinty	23117	4939
@@ -139566,6 +140296,8 @@ squirts	34498	11301
 squish	34942	7920
 squished	52870	12158
 squishes	4134	841
+squishier	854	168
+squishiest	218	62
 squishing	25954	5558
 squishy	52729	13986
 sr	153352	15576
@@ -139578,6 +140310,7 @@ stabber	3676	1321
 stabbers	2095	728
 stabbing	353195	138728
 stabile	7341	1880
+stabiler	70	45
 stabiles	1444	261
 stabilisation	46492	107203
 stabilisations	171	419
@@ -139607,7 +140340,9 @@ stablemate	3041	1998
 stablemates	1565	1001
 stablemen	3275	1114
 stableness	768	225
+stabler	4047	1471
 stables	487880	254085
+stablest	1321	455
 stabling	14775	14403
 stablings	35	24
 stably	110310	19226
@@ -140143,6 +140878,8 @@ steeds	77104	28436
 steel	8327966	2225638
 steeled	107137	45419
 steelhead	184922	3628
+steelier	1140	836
+steeliest	698	431
 steeling	34587	16579
 steelmaker	8006	2522
 steelmakers	12644	3074
@@ -140336,6 +141073,7 @@ steric	155142	37739
 sterically	37027	8264
 sterile	1456418	317263
 sterileness	47	7
+steriler	38	2
 sterilis	2598	1179
 sterilisation	17190	45029
 sterilisations	497	1315
@@ -140427,6 +141165,8 @@ stickball	18290	1395
 stickballs	53	0
 sticker	327898	60579
 stickers	315879	67952
+stickier	14753	5070
+stickiest	4392	1386
 stickily	3180	2896
 stickiness	79791	32101
 stickinesses	37	24
@@ -140552,6 +141292,8 @@ stinker	16180	5751
 stinkers	5681	1953
 stinkhorn	1241	595
 stinkhorns	818	302
+stinkier	952	301
+stinkiest	1524	360
 stinkiness	428	102
 stinking	279278	133635
 stinkpot	1574	383
@@ -140710,6 +141452,7 @@ stole	1409663	429721
 stolen	2775372	837535
 stoles	9538	3858
 stolid	78420	33110
+stolidest	43	11
 stolidity	7194	2809
 stolidly	24780	13148
 stolidness	490	201
@@ -140935,6 +141678,8 @@ straggled	42689	14915
 straggler	19303	5866
 stragglers	120065	40555
 straggles	4770	3083
+stragglier	90	90
+straggliest	35	34
 straggling	92869	42243
 stragglingly	102	29
 straggly	31777	22261
@@ -141400,6 +142145,8 @@ strutting	105095	40356
 strychnine	55646	16092
 stub	284777	63594
 stubbed	72208	38943
+stubbier	1920	965
+stubbiest	87	56
 stubbiness	267	104
 stubbing	18969	10052
 stubble	276629	125103
@@ -141407,6 +142154,8 @@ stubbled	26827	12290
 stubbles	3459	2939
 stubbly	22440	11395
 stubborn	1061833	345266
+stubborner	385	105
+stubbornest	1737	544
 stubbornly	353042	141636
 stubbornness	195631	61735
 stubbornnesses	97	24
@@ -141761,6 +142510,7 @@ subjacent	23052	5765
 subject	43658968	13423103
 subject's	130	81
 subjected	3084731	923791
+subjectest	41	4
 subjecting	323941	93466
 subjection	269765	123586
 subjections	1316	558
@@ -141816,7 +142566,9 @@ sublimations	5123	3157
 sublime	837019	388176
 sublimed	9845	2611
 sublimely	33396	14069
+sublimer	4045	1436
 sublimes	9445	3443
+sublimest	9318	2687
 subliminal	162999	58032
 subliminally	38293	16207
 subliming	2929	1289
@@ -142308,6 +143060,8 @@ sudatories	66	26
 sudatorium	306	277
 sudatory	233	53
 sudden	6530021	2451289
+suddener	102	95
+suddenest	261	119
 suddenly	11850565	4890103
 suddenness	101269	42050
 suddennesses	30	13
@@ -142502,6 +143256,8 @@ sulks	16331	10413
 sulky	76371	53365
 sulla	36977	23811
 sullen	365855	148308
+sullener	39	20
+sullenest	38	17
 sullenly	94692	41224
 sullenness	17326	7107
 sullied	67003	27663
@@ -142746,6 +143502,8 @@ superannuations	110	77
 superb	861707	439548
 superba	10164	4759
 superbas	106	76
+superber	283	36
+superbest	299	57
 superbia	4885	2760
 superbly	140078	86334
 superbug	3877	2423
@@ -142782,9 +143540,11 @@ superdad	483	96
 superdads	422	0
 superego	152209	84549
 superegos	3111	1135
+superer	36	13
 supererogation	8244	4600
 supererogations	68	34
 supererogatory	18586	10853
+superest	1191	1009
 superfamilies	13138	3807
 superfamily	134938	32052
 superfatted	694	129
@@ -143116,6 +143876,8 @@ suprematist	1194	460
 suprematists	164	61
 supreme	2310882	711169
 supremely	234052	113875
+supremer	148	56
+supremest	3138	840
 supremo	8462	10282
 supremos	745	784
 sups	4140	2284
@@ -143144,6 +143906,7 @@ surety	779360	80383
 surf	743101	198829
 surface	32472690	7658411
 surfaced	695037	208451
+surfacer	3819	322
 surfaces	5039943	1209452
 surfacing	200126	59098
 surfacings	2154	1565
@@ -143242,6 +144005,7 @@ surprising	4162296	1899941
 surprisingly	2751231	1166414
 surprisingness	1137	620
 surreal	348981	144615
+surrealer	0	46
 surrealism	95009	47390
 surrealisms	207	61
 surrealist	106641	58444
@@ -143315,6 +144079,8 @@ suslik	444	132
 susliks	284	98
 suspect	4738549	1514800
 suspected	4802808	1506711
+suspecter	104	29
+suspectest	58	23
 suspecting	179903	83635
 suspects	1248430	435259
 suspects'	0	58
@@ -143449,6 +144215,8 @@ swamp	755173	190903
 swamped	184388	96915
 swamphen	390	154
 swamphens	273	73
+swampier	607	153
+swampiest	247	66
 swamping	30541	18609
 swampland	27872	6344
 swamplands	12126	2903
@@ -143661,7 +144429,10 @@ swingeing	2289	7514
 swinger	17788	5248
 swingers	20229	7282
 swinges	33	24
+swingier	87	18
+swingiest	112	37
 swinging	1282863	449072
+swingingest	491	101
 swingings	311	58
 swingletree	221	162
 swingletrees	52	65
@@ -143682,6 +144453,8 @@ swished	75612	27869
 swisher	820	369
 swishes	11147	4012
 swishest	81	491
+swishier	75	25
+swishiest	74	59
 swishing	89014	36194
 swishy	6647	2859
 switch	5425638	1237574
@@ -143817,6 +144590,7 @@ sylphs	8816	3575
 sylva	884	359
 sylvan	34785	13123
 sylvana	389	88
+sylvaner	286	41
 sylvanite	613	117
 sylvans	505	240
 sylvas	155	76
@@ -144846,7 +145620,9 @@ tarragons	39	16
 tarred	68090	31441
 tarriance	323	179
 tarried	44814	9460
+tarrier	337	86
 tarries	8241	1914
+tarriest	814	141
 tarring	12864	3985
 tarry	135773	33218
 tarrying	16552	5377
@@ -144995,6 +145771,8 @@ tawdriest	618	249
 tawdrily	353	226
 tawdriness	4575	2104
 tawdry	74263	33859
+tawnier	330	219
+tawniest	94	73
 tawniness	295	141
 tawny	135904	68730
 taws	4061	623
@@ -145121,6 +145899,8 @@ tearful	204798	93711
 tearfully	88437	28740
 tearfulness	11062	5215
 teargas	7505	3049
+tearier	60	0
+teariest	52	0
 tearing	1095657	358313
 tearings	621	339
 tearjerker	8441	1528
@@ -145235,6 +146015,8 @@ teenagers	1482924	416834
 teenier	205	69
 teeniest	3566	1827
 teens	1676982	272370
+teensier	55	0
+teensiest	2350	923
 teensy	21298	6808
 teentsy	101	50
 teeny	68440	22031
@@ -145872,7 +146654,9 @@ terrestrially	12252	2432
 terrestris	19666	8067
 terrible	5409835	2122482
 terribleness	4321	1306
+terribler	214	50
 terribles	4676	2286
+terriblest	500	133
 terribly	1393184	511019
 terrier	156879	65520
 terriers	49522	18806
@@ -146184,8 +146968,10 @@ thanksgivings	14718	3655
 thapsus	2682	528
 that	2087008943	657080816
 that'd	1710	336
+that'd've	44	46
 that'll	3638	842
 that's	19390	5708
+that've	5081	1901
 thatch	163733	75344
 thatched	184137	102460
 thatcher	3760	4076
@@ -146338,6 +147124,7 @@ therapsids	5789	1541
 therapy	17858148	4187608
 there	266688302	103775598
 there'd	2942	935
+there'd've	108	123
 there'll	1795	558
 there're	499	96
 there's	6378	1682
@@ -146468,6 +147255,7 @@ theurgies	242	107
 theurgy	11288	6443
 they	465541796	158595996
 they'd	34821	9242
+they'd've	1662	915
 they'll	24958	4801
 they're	124362	20265
 they've	17769	3533
@@ -146613,6 +147401,8 @@ thirty	12664701	3179147
 thirtysomething	19152	5224
 thirtysomethings	3592	1218
 this	715369611	224318606
+this'd	1969	956
+this'll	301	88
 thistle	162561	35426
 thistledown	7119	5198
 thistledowns	58	29
@@ -146656,6 +147446,7 @@ thorny	254992	94544
 thorough	2715819	753947
 thoroughbred	92413	24362
 thoroughbreds	24530	7191
+thoroughest	73	11
 thoroughfare	180209	69183
 thoroughfares	91257	33344
 thoroughgoing	110943	59954
@@ -147248,7 +148039,11 @@ timetable	400985	278445
 timetables	134148	80903
 timework	216	240
 timeworn	20913	4229
+timezone	8213	1258
+timezones	748	426
 timid	500050	169209
+timider	119	61
+timidest	237	95
 timidities	1266	459
 timidity	132804	46999
 timidly	146356	46571
@@ -147376,6 +148171,8 @@ tipper	21923	4689
 tippers	8640	2381
 tippet	28395	3541
 tippets	5874	1269
+tippier	142	0
+tippiest	101	18
 tipping	431743	170710
 tippings	375	119
 tipple	21736	15193
@@ -147412,6 +148209,8 @@ tiramisu	18662	7843
 tiramisus	126	127
 tire	1585250	196169
 tired	6341347	2005652
+tireder	2176	1098
+tiredest	600	262
 tiredly	57392	25253
 tiredness	189214	131608
 tirednesses	35	29
@@ -147423,6 +148222,7 @@ tiresome	200392	98508
 tiresomely	6078	4662
 tiresomeness	1305	852
 tiresomenesses	25	42
+tiresomest	38	29
 tiring	258610	115520
 tiro	6713	2165
 tiros	1384	375
@@ -147874,6 +148674,7 @@ toothpowder	917	396
 toothpowders	104	37
 toothsome	14380	4173
 toothsomeness	233	51
+toothsomest	36	22
 toothwort	1886	287
 toothworts	145	39
 toothy	77506	19987
@@ -147930,6 +148731,7 @@ topminnow	4991	182
 topminnows	1509	83
 topmost	128823	42634
 topnotch	19255	2512
+topnotcher	210	23
 topognosia	40	0
 topognosis	101	20
 topographic	408542	82961
@@ -148098,6 +148900,8 @@ tostadas	7895	1548
 tot	160198	78224
 total	38918284	9100850
 totaled	570116	27156
+totaler	1017	449
+totalest	60	39
 totaling	712100	25705
 totalisator	1029	870
 totalisators	117	76
@@ -148125,6 +148929,7 @@ totalizers	889	121
 totalizes	1965	1144
 totalizing	114606	51404
 totalled	39917	112334
+totaller	258	159
 totalling	66728	99898
 totally	6055139	2039483
 totals	983005	148077
@@ -149095,6 +149900,7 @@ treacle	28628	44455
 treacles	143	130
 treacly	7505	5223
 tread	612163	220799
+treaded	24789	4001
 treading	181172	88986
 treadle	24861	7508
 treadled	420	170
@@ -149599,12 +150405,14 @@ tripinnate	1343	288
 tripinnatifid	81	18
 triple	1515797	418156
 tripled	288652	60107
+tripler	3011	333
 triples	121115	23105
 triplet	292070	80861
 tripletail	916	0
 tripletails	112	0
 triplets	176943	53242
 triplex	28680	7503
+triplexer	635	74
 triplicate	142767	14228
 triplicated	3073	948
 triplicates	6718	761
@@ -149830,6 +150638,7 @@ troubleshoots	3040	188
 troubleshot	972	100
 troublesome	716353	248815
 troublesomeness	1122	571
+troublesomest	134	25
 troubling	973200	262086
 troublous	12159	3438
 trough	580040	163226
@@ -150515,6 +151324,7 @@ twinkled	148990	58801
 twinkler	198	107
 twinklers	339	206
 twinkles	11697	4090
+twinkliest	57	64
 twinkling	283055	107952
 twinklings	836	368
 twinkly	10084	6893
@@ -150537,6 +151347,8 @@ twist	1736951	589602
 twisted	2663423	967363
 twister	43844	10433
 twisters	22277	6324
+twistier	506	217
+twistiest	253	74
 twisting	1029838	373860
 twistings	4654	1654
 twists	516890	173164
@@ -151180,6 +151992,8 @@ unbutton	52957	19018
 unbuttoned	206423	70869
 unbuttoning	55404	20740
 unbuttons	10118	3707
+uncannier	207	120
+uncanniest	812	491
 uncannily	69755	37626
 uncanny	525834	220761
 uncap	4708	936
@@ -151269,6 +152083,8 @@ unclassified	239772	21838
 uncle	3439868	1223415
 uncle's	337	140
 unclean	551517	105730
+uncleaner	27	24
+uncleanest	149	51
 uncleanliness	13370	4168
 uncleanly	2505	1027
 uncleanness	92640	16101
@@ -151331,6 +152147,7 @@ uncommercialised	37	165
 uncommercialized	735	676
 uncommitted	96641	26315
 uncommon	1930269	580955
+uncommoner	45	32
 uncommonly	159586	54445
 uncommonness	1277	665
 uncommunicative	30893	15986
@@ -151425,6 +152242,7 @@ unconvincing	136999	90731
 unconvincingly	30868	19286
 uncooked	154851	31034
 uncool	32991	13308
+uncoolest	229	107
 uncooperative	163314	41457
 uncoordinated	123437	46907
 uncordial	568	218
@@ -151445,6 +152263,7 @@ uncouples	6968	1937
 uncoupling	72741	19302
 uncousinly	80	46
 uncouth	107802	46776
+uncouthest	35	9
 uncouthly	1457	651
 uncouthness	4011	2186
 uncover	840327	254843
@@ -151505,7 +152324,6 @@ undeceived	11020	4675
 undeceives	250	95
 undeceiving	2175	808
 undecidable	44212	26124
-undecideable	645	553
 undecided	216548	76128
 undecipherable	17215	4683
 undecipherably	28	16
@@ -152005,6 +152823,8 @@ unearthly	121914	49675
 unearths	15285	6456
 unease	334062	230715
 uneases	96	58
+uneasier	962	413
+uneasiest	232	127
 uneasily	298509	163428
 uneasiness	327238	106487
 uneasinesses	829	447
@@ -152124,6 +152944,8 @@ unfading	12771	3169
 unfailing	146775	46308
 unfailingly	84028	35071
 unfair	2703468	814941
+unfairer	65	83
+unfairest	263	126
 unfairly	480345	155490
 unfairness	242068	103926
 unfairnesses	921	860
@@ -152255,6 +153077,8 @@ unfueled	859	74
 unfulfilled	260339	91908
 unfunctional	590	322
 unfunded	270084	19589
+unfunnier	33	30
+unfunniest	214	185
 unfunny	17342	8177
 unfurl	42980	17319
 unfurled	119893	45267
@@ -152277,7 +153101,6 @@ ungentlemanlike	780	448
 ungentlemanly	16260	7849
 ungetatable	72	104
 unglamorous	25581	13230
-unglamourous	440	101
 unglazed	29244	13207
 unglued	31868	5250
 ungodliest	175	23
@@ -152633,6 +153456,7 @@ university's	86	0
 univocal	59904	37607
 unjointed	2264	1057
 unjust	1208096	485036
+unjustest	66	22
 unjustifiable	111374	49839
 unjustifiably	48207	20833
 unjustified	285236	131951
@@ -152643,6 +153467,8 @@ unkemptness	858	387
 unkept	10177	1963
 unkeyed	1394	174
 unkind	223362	101768
+unkinder	425	275
+unkindest	5055	2127
 unkindled	630	357
 unkindly	57492	31562
 unkindness	32313	15484
@@ -152697,19 +153523,21 @@ unleashing	126223	46587
 unleavened	85598	16669
 unless	20029855	4292482
 unlettered	39070	13134
-unlicenced	1717	728
 unlicensed	313020	64167
 unlifelike	513	238
 unlighted	25582	4848
 unlikable	15116	2221
 unlike	5105251	1980864
 unlikeable	5016	4764
+unlikelier	786	408
+unlikeliest	10951	4514
 unlikelihood	25741	10064
 unlikelihoods	359	124
 unlikeliness	4169	2058
 unlikely	4802446	2420221
 unlikeness	12698	5879
 unlikenesses	808	366
+unliker	36	34
 unlimited	1423370	400489
 unlined	58249	17300
 unlipped	146	70
@@ -152748,9 +153576,13 @@ unlooses	479	207
 unloosing	1996	732
 unlovable	44183	14439
 unloved	91165	37137
+unlovelier	75	46
+unloveliest	185	39
 unlovely	31993	15068
 unloving	38359	9776
 unlubricated	5088	1024
+unluckier	1249	746
+unluckiest	5350	2639
 unluckily	16506	8870
 unlucky	307803	154591
 unmade	82548	40111
@@ -152768,6 +153600,7 @@ unmanageably	5026	2498
 unmanaged	82517	12346
 unmanful	42	9
 unmanfully	99	59
+unmanliest	47	13
 unmanlike	129	84
 unmanliness	3822	1923
 unmanly	46367	18478
@@ -152996,6 +153829,8 @@ unplanted	8746	2696
 unplayable	10771	6338
 unplayful	531	153
 unpleasant	1582391	671439
+unpleasanter	96	74
+unpleasantest	179	80
 unpleasantly	77765	42235
 unpleasantness	115526	50609
 unpleasantnesses	2080	1145
@@ -153252,6 +154087,7 @@ unrighteousnesses	71	19
 unrimed	339	53
 unripe	63117	23351
 unripened	5961	1682
+unriper	14	26
 unrivaled	84181	8677
 unrivalled	44484	71504
 unroll	42153	12399
@@ -153273,6 +154109,8 @@ unsaddled	18873	4383
 unsaddles	251	56
 unsaddling	4230	1639
 unsafe	883647	190931
+unsafer	62	36
+unsafest	253	71
 unsaid	126233	53308
 unsalable	9597	906
 unsalaried	7688	2063
@@ -153348,6 +154186,8 @@ unsee	4383	1809
 unseeable	7023	2621
 unseeded	7168	1511
 unseeing	54154	24885
+unseemlier	53	11
+unseemliest	74	63
 unseemliness	4550	1558
 unseemly	166811	60860
 unseen	1001802	339211
@@ -153379,6 +154219,7 @@ unsettling	495461	206659
 unsex	2746	1486
 unsexed	8129	6100
 unsexes	405	172
+unsexiest	213	94
 unsexing	1338	783
 unsexy	8079	3614
 unshackled	17291	6286
@@ -153410,6 +154251,7 @@ unshrinkable	315	137
 unshrinking	2341	909
 unshuttered	4607	2699
 unsighted	2476	2177
+unsightliest	55	14
 unsightliness	3872	1020
 unsightly	124011	42147
 unsigned	316449	63795
@@ -153460,6 +154302,7 @@ unsought	23859	9060
 unsound	203666	68208
 unsoundable	271	163
 unsounded	2885	1067
+unsounder	25	18
 unsoundness	14561	4950
 unsoundnesses	367	14
 unsoured	380	139
@@ -153495,6 +154338,8 @@ unstapling	105	0
 unstarred	1431	912
 unstated	137827	40583
 unstatesmanlike	595	253
+unsteadier	219	144
+unsteadiest	63	37
 unsteadily	120881	67433
 unsteadiness	48201	14774
 unsteady	429878	145460
@@ -153689,6 +154534,7 @@ untrod	2420	683
 untrodden	16206	7627
 untroubled	94643	55113
 untrue	397635	149913
+untruest	76	41
 untruly	2607	1247
 untrusted	41313	3587
 untrusting	11936	3587
@@ -153800,6 +154646,7 @@ unwell	135636	153191
 unwellness	2320	774
 unwholesome	88911	29836
 unwholesomeness	2446	889
+unwieldier	22	21
 unwieldiness	3606	1731
 unwieldy	201595	77653
 unwilled	6222	2822
@@ -153817,6 +154664,8 @@ unwiring	342	110
 unwise	384715	159201
 unwisely	67704	30920
 unwiseness	85	28
+unwiser	228	167
+unwisest	134	46
 unwished	2358	1322
 unwitting	143896	58132
 unwittingly	394594	167845
@@ -153829,6 +154678,8 @@ unworked	22499	10300
 unworkmanlike	968	158
 unworldly	32964	20225
 unworried	11285	6310
+unworthier	199	113
+unworthiest	1106	611
 unworthily	13844	4443
 unworthiness	65703	18145
 unworthinesses	60	20
@@ -153923,6 +154774,7 @@ upholstery	193783	61444
 upkeep	188206	65030
 upkeeps	125	36
 upland	474733	111339
+uplander	357	140
 uplands	156168	60707
 uplift	392025	126965
 uplifted	161384	50130
@@ -153969,6 +154821,8 @@ upregulating	12886	2826
 upregulation	145897	31910
 upregulations	276	47
 upright	2034838	751909
+uprighter	71	150
+uprightest	61	84
 uprightly	20143	2754
 uprightness	59754	15220
 uprights	51070	22452
@@ -154041,6 +154895,7 @@ uptight	113445	36511
 uptime	49619	4951
 uptimes	1085	125
 uptown	193004	32740
+uptowner	97	0
 uptowns	142	0
 upturn	73325	34983
 upturned	193498	103499
@@ -154073,6 +154928,7 @@ uraturia	45	20
 urban	11468202	4907866
 urbane	100597	48163
 urbanely	4435	3258
+urbaner	172	142
 urbanisation	33804	93544
 urbanisations	110	190
 urbanise	219	644
@@ -154128,6 +154984,7 @@ urged	2993108	902390
 urgencies	19185	5740
 urgency	1456429	524087
 urgent	2128288	983881
+urgentest	29	22
 urgently	563409	332595
 urges	1011918	267713
 urging	1296560	373545
@@ -154209,6 +155066,7 @@ use	163898569	40826994
 useable	94300	26837
 used	151647738	40726449
 useful	17939790	6678509
+usefullest	220	147
 usefully	280160	254330
 usefulness	1300149	413223
 usefulnesses	84	40
@@ -154313,6 +155171,7 @@ utterances	522384	304961
 uttered	1037756	380707
 utterer	7930	8263
 utterers	1182	961
+utterest	768	251
 uttering	268480	113192
 utterly	2036602	932211
 uttermost	67195	18952
@@ -154440,6 +155299,8 @@ vague	2374141	952868
 vaguely	1010644	458611
 vagueness	260492	143553
 vaguenesses	854	605
+vaguer	21791	15010
+vaguest	43901	19812
 vagus	169879	45073
 vain	1788296	651931
 vainer	2294	1162
@@ -154488,6 +155349,7 @@ valiance	2426	810
 valiances	33	31
 valiancy	830	343
 valiant	298842	100010
+valiantest	279	113
 valiantly	131117	38566
 valid	7179864	1695947
 validate	1023883	200437
@@ -154499,6 +155361,7 @@ validations	42414	7768
 validator	39137	6047
 validators	19213	4771
 validatory	1279	784
+valider	167	49
 validities	18646	6914
 validity	4938202	1513062
 validly	186815	54810
@@ -154680,7 +155543,6 @@ vapors	392050	25581
 vapour	248468	298768
 vapourised	453	684
 vapourish	421	383
-vapourous	211	146
 vapours	49753	57593
 vaquero	19827	1664
 vaqueros	31244	2795
@@ -154874,7 +155736,14 @@ veau	6462	3295
 vector	5911215	1187396
 vectorial	39127	9865
 vectorisation	346	499
+vectorise	76	73
+vectorised	526	407
+vectorising	80	89
 vectorization	11805	1676
+vectorize	2663	447
+vectorized	12007	1829
+vectorizes	306	31
+vectorizing	2166	281
 vectors	2245152	474882
 vedalia	989	182
 vedalias	64	0
@@ -155125,6 +155994,7 @@ verapamil	123073	22315
 veras	3264	900
 verb	2784058	1609542
 verbal	3801405	1536124
+verbaler	50	61
 verbalisation	1680	4275
 verbalisations	649	1367
 verbalise	2774	8392
@@ -155183,6 +156053,8 @@ verges	43503	39043
 verging	63033	36140
 veridical	46866	41952
 veridis	48	8
+verier	604	238
+veriest	13185	4051
 verifiability	27608	12322
 verifiable	285794	80484
 verification	2308844	341617
@@ -155278,6 +156150,8 @@ versify	4611	1504
 versifying	5802	3883
 versing	2522	770
 version	14548551	5045167
+versioned	10774	1911
+versioning	51256	7668
 versions	4713389	1590999
 verso	122965	65574
 versos	7715	4100
@@ -155871,6 +156745,7 @@ virtuosity	132588	62099
 virtuoso	167080	74048
 virtuosos	21189	6001
 virtuous	961655	451847
+virtuousest	219	95
 virtuously	35446	19254
 virtuousness	9731	5024
 virtus	28762	17205
@@ -155988,6 +156863,7 @@ vitae	175467	64811
 vitaes	480	160
 vital	6006889	2326082
 vitalba	765	624
+vitaler	47	24
 vitalisation	225	442
 vitalise	744	1034
 vitalised	1103	1178
@@ -156079,6 +156955,8 @@ viverrine	86	14
 viverrinus	686	248
 vives	4659	2084
 vivid	1655428	682864
+vivider	264	91
+vividest	525	226
 vividly	725725	291333
 vividness	100036	43774
 vivification	4056	1669
@@ -156395,6 +157273,7 @@ vroom	7145	2417
 vroomed	514	198
 vrooming	569	202
 vrooms	235	70
+vs	1030344	432768
 vu	174793	63950
 vulcanisation	1165	3311
 vulcanise	80	114
@@ -156415,7 +157294,9 @@ vulcanizing	8687	766
 vulcanology	638	564
 vulgar	621733	283364
 vulgare	48009	17186
+vulgarer	84	87
 vulgares	1378	505
+vulgarest	1332	662
 vulgarian	4223	1985
 vulgarians	2441	930
 vulgaris	211435	66751
@@ -156736,6 +157617,7 @@ wankers	5827	8651
 wanking	4915	8835
 wanks	581	935
 wanly	37314	16784
+wanna	729075	157122
 wannabe	88620	25528
 wannabee	1270	466
 wannabees	3173	829
@@ -156753,6 +157635,8 @@ wanters	357	93
 wanting	4020283	1535450
 wanton	347604	110539
 wantoned	732	348
+wantoner	30	15
+wantonest	99	47
 wantoning	572	343
 wantonly	76651	23755
 wantonness	40792	14445
@@ -156894,6 +157778,8 @@ warships	368758	173800
 wart	98935	28827
 warthog	14368	5690
 warthogs	7617	2713
+wartier	77	37
+wartiest	110	51
 wartime	1355288	595087
 wartimes	1130	204
 wartlike	4222	368
@@ -157199,8 +158085,11 @@ ways'	77	96
 wayside	161764	51294
 waysides	4974	840
 wayward	276959	104768
+waywarder	62	48
+waywardest	50	10
 we	421164609	128555410
 we'd	19652	3978
+we'd've	1748	962
 we'll	45582	9981
 we're	82747	16074
 we've	33847	6689
@@ -157338,6 +158227,8 @@ webmasters	12064	2703
 webpage	136790	35298
 webpages	48953	14733
 webs	388361	154196
+webserver	7582	2137
+webservers	1481	310
 website	5860830	2293497
 websites	1535660	675408
 webworm	6281	411
@@ -157470,6 +158361,7 @@ welcomed	1932185	775287
 welcomer	1266	623
 welcomers	1422	613
 welcomes	371576	133614
+welcomest	255	126
 welcoming	943032	383228
 weld	578297	92513
 weldability	15060	2357
@@ -157566,6 +158458,7 @@ westland	447	170
 westmost	297	67
 wests	1000	364
 westside	10460	511
+westsider	64	0
 westward	727820	142879
 westwards	41956	96113
 wet	6510780	2049793
@@ -157640,6 +158533,7 @@ what'd	41047	10607
 what'll	516	113
 what're	31373	8979
 what's	33277	12193
+what've	6840	3330
 whatchamacallit	4080	846
 whatchamacallits	1096	196
 whatever	14316146	4933691
@@ -157693,6 +158587,8 @@ wheelwrights	5420	2570
 wheeze	88999	49402
 wheezed	88418	35834
 wheezes	37508	9685
+wheezier	132	95
+wheeziest	24	18
 wheezily	1206	1250
 wheeziness	410	491
 wheezing	336526	76979
@@ -157711,10 +158607,18 @@ whelped	5647	1520
 whelping	11343	2325
 whelps	13083	3752
 when	295415219	91181176
+when'd	813	179
+when'll	292	127
+when're	870	232
+when've	67	24
 whence	673333	243159
 whenever	6020006	1596209
 where	160677166	55458011
+where'd	28340	6385
+where'll	1418	657
+where're	4918	1324
 where's	643	177
+where've	3913	2076
 whereabouts	603884	199682
 whereas	10393470	3857282
 whereby	2595892	1289939
@@ -157785,6 +158689,8 @@ whiner	16951	2711
 whiners	12864	1736
 whines	53974	15189
 whiney	8904	2363
+whinier	521	127
+whiniest	399	121
 whining	347996	100778
 whinnied	46154	16648
 whinnies	8782	2871
@@ -157807,6 +158713,7 @@ whippersnapper	7450	3145
 whippersnappers	3214	874
 whippet	9767	7928
 whippets	4071	2300
+whippier	122	56
 whipping	540152	158097
 whippings	34303	6154
 whippleanus	100	0
@@ -157972,7 +158879,9 @@ whizzes	15341	5047
 whizzing	73204	30421
 who	330835069	102322280
 who'd	12945	3491
+who'd've	330	206
 who'll	692	209
+who're	230	56
 who's	4880	1494
 who've	1055	180
 whoa	62344	12881
@@ -157996,6 +158905,8 @@ wholesaling	40941	12503
 wholesome	432872	128560
 wholesomely	5444	1763
 wholesomeness	30580	6961
+wholesomer	881	610
+wholesomest	494	182
 wholly	2992809	1302521
 whom	24763117	8423282
 whomever	263942	47987
@@ -158043,11 +158954,16 @@ whortleberries	1701	650
 whortleberry	2962	782
 whose	33348941	11823449
 why	47790130	17263330
+why'd	38563	9072
+why're	3784	1299
 why's	47	0
+why've	488	481
 whydah	805	325
 whydahs	463	420
 wick	185908	46377
 wicked	2015957	634366
+wickeder	1977	1028
+wickedest	11257	4761
 wickedly	149201	54231
 wickedness	497727	141083
 wickednesses	2602	1057
@@ -158119,6 +159035,8 @@ wiggled	223619	52584
 wiggler	10042	1787
 wigglers	4605	863
 wiggles	40969	9784
+wigglier	138	0
+wiggliest	103	0
 wiggliness	549	115
 wiggling	130502	30510
 wiggly	27792	7793
@@ -158192,6 +159110,8 @@ williamsii	3388	948
 williamsonii	97	54
 willies	22780	8134
 willing	10695988	2873226
+willinger	323	236
+willingest	180	74
 willingly	1021396	344590
 willingness	2891205	971668
 willingnesses	603	253
@@ -158215,6 +159135,8 @@ wily	154850	59357
 wimble	581	486
 wimbles	92	74
 wimp	73586	23076
+wimpier	548	93
+wimpiest	546	98
 wimpish	2353	2592
 wimple	15546	8373
 wimples	3269	1500
@@ -158356,6 +159278,7 @@ winner's	70	0
 winners	983343	301846
 winners'	24	39
 winning	4517550	1278406
+winningest	11755	442
 winnings	165487	40687
 winnow	23301	5339
 winnowed	26456	7937
@@ -158369,6 +159292,7 @@ wins'	19	49
 winsome	53047	15499
 winsomely	4518	2129
 winsomeness	2366	676
+winsomest	86	19
 winter	9037140	2857311
 winter's	104	41
 winterana	137	26
@@ -158582,11 +159506,14 @@ wobbled	159453	71569
 wobbler	6755	1658
 wobblers	2376	624
 wobbles	33555	17063
+wobblier	760	481
+wobbliest	189	159
 wobbling	112203	52239
 wobbly	206449	91167
 woe	360364	117732
 woebegone	16780	8510
 woeful	72318	30844
+woefullest	184	137
 woefully	179268	53843
 woefulness	581	204
 woes	318980	92453
@@ -158655,12 +159582,15 @@ womenfolk	38810	24405
 womenswear	5095	5170
 won	9021391	2878155
 won't	33679	10012
+won't've	34	66
 wonder	8826085	3035194
 wonderberry	76	38
 wondered	7521368	2676252
 wonderer	1217	322
 wonderers	783	119
 wonderful	7198742	2109270
+wonderfulest	224	46
+wonderfullest	418	153
 wonderfully	629315	273119
 wonderfulness	6284	1829
 wonderfulnesses	55	0
@@ -158710,6 +159640,7 @@ woodcutter	32566	12918
 woodcutters	18987	6507
 wooded	556578	187165
 wooden	5094943	1999429
+woodenest	26	20
 woodenly	19885	9776
 woodenness	2205	1167
 woodenware	2403	146
@@ -158781,6 +159712,8 @@ woolgathered	83	0
 woolgatherer	122	36
 woolgatherers	106	48
 woolgathering	6131	1807
+woolier	240	57
+wooliest	202	26
 woollen	89889	169432
 woollens	5356	11541
 woollier	839	689
@@ -158968,6 +159901,7 @@ worsened	441115	143022
 worsening	591412	185214
 worsenings	403	108
 worsens	155846	36183
+worser	9410	3803
 worses	209	50
 worship	5033483	1315693
 worshiped	312307	24738
@@ -159004,7 +159938,9 @@ worthy	3500277	1122756
 worts	6082	2575
 would	392619732	125007165
 would've	1765	417
+woulda	52463	9123
 wouldn't	42023	13914
+wouldn't've	8171	3768
 wound	5520690	1630933
 wounded	3894499	1140534
 woundeds	82	28
@@ -159088,6 +160024,8 @@ wrestlings	3207	999
 wrests	8124	3119
 wretch	179363	79336
 wretched	766052	372741
+wretcheder	187	94
+wretchedest	1294	462
 wretchedly	41174	25459
 wretchedness	101531	43249
 wretchednesses	119	47
@@ -159116,6 +160054,8 @@ wrinkled	786231	247818
 wrinkleless	541	96
 wrinkleproof	131	0
 wrinkles	474959	124329
+wrinklier	231	185
+wrinkliest	104	76
 wrinkling	116019	39006
 wrinkly	29223	12525
 wrist	2524512	791003
@@ -159149,6 +160089,8 @@ wrongdoers	84982	35933
 wrongdoing	609541	186660
 wrongdoings	43419	14420
 wronged	268839	99120
+wronger	2438	1008
+wrongest	1128	370
 wrongful	1042556	186838
 wrongfully	288217	43803
 wrongfulness	36288	19484
@@ -159312,6 +160254,11 @@ xyloses	83	24
 xylosma	72	0
 xylosteum	216	109
 y	15320030	3500756
+y'all	385383	36577
+y'all'd	267	0
+y'all'll	148	0
+y'all're	329	41
+y'all've	162	0
 y's	164	20
 yacca	151	87
 yacht	531124	257101
@@ -159459,6 +160406,8 @@ yellowbirds	117	6
 yellowcake	11184	2010
 yellowcress	400	23
 yellowed	141907	41174
+yellower	8813	5955
+yellowest	1328	500
 yellowfin	39782	4127
 yellowfins	488	25
 yellowhammer	1539	2038
@@ -159577,6 +160526,7 @@ yottabyte	582	95
 yottabytes	312	84
 you	800435975	225126446
 you'd	24027	6577
+you'd've	3052	1670
 you'll	87306	13392
 you're	154107	35675
 you's	46	0
@@ -159616,6 +160566,8 @@ yucca	65051	9248
 yuccas	9974	1900
 yuccifolium	784	70
 yuck	22788	6848
+yuckier	246	66
+yuckiest	347	113
 yucky	26940	6189
 yuga	11372	2466
 yugas	4925	1322
@@ -159708,6 +160660,8 @@ zested	3694	928
 zestful	7917	3388
 zestfully	3484	1330
 zestfulness	286	126
+zestier	755	141
+zestiest	105	40
 zestily	243	38
 zesting	2155	401
 zests	3708	976
