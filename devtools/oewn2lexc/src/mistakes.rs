@@ -14,13 +14,15 @@ use crate::nouns::{Number, Plurals, regular_plural};
 use crate::verbs;
 
 /// What a correction costs, in the scale of `strings.default.txt`. The frequency of the word
-/// comes on top of it.
-const COST: u32 = 0;
+/// comes on top of it. `divvunspell` adds the costs in `config.json` for a change at the start
+/// or the end of a word, but not if the error model charges less than the `mid-penalty` there,
+/// which is 0.
+const COST: &str = "-0.01";
 /// `eated` is `ate` before it is `eaten`.
-const PARTICIPLE_COST: u32 = 1;
+const PARTICIPLE_COST: &str = "1";
 
 /// The corrections of each wrong word, with their costs.
-type Mistakes = BTreeMap<String, Vec<(String, u32)>>;
+type Mistakes = BTreeMap<String, Vec<(String, &'static str)>>;
 
 fn is_one_word(lemma: &str) -> bool {
     lemma.chars().all(char::is_alphabetic)
@@ -51,7 +53,7 @@ fn collect(wordnet: &Wordnet) -> Mistakes {
     let plurals = Plurals::new(&wordnet.nouns);
     let known = known_words(wordnet, &plurals);
     let mut mistakes = Mistakes::new();
-    let mut add = |wrong: String, right: &str, cost: u32| {
+    let mut add = |wrong: String, right: &str, cost: &'static str| {
         if wrong != right && !known.contains(&wrong) {
             push_new(mistakes.entry(wrong).or_default(), (right.to_owned(), cost));
         }
@@ -152,11 +154,11 @@ mod tests {
         };
         assert_eq!(
             corrections("drived"),
-            Some(vec![("drove", 0), ("driven", 1)])
+            Some(vec![("drove", COST), ("driven", PARTICIPLE_COST)])
         );
-        assert_eq!(corrections("teached"), Some(vec![("taught", 0)]));
-        assert_eq!(corrections("childs"), Some(vec![("children", 0)]));
-        assert_eq!(corrections("publically"), Some(vec![("publicly", 0)]));
+        assert_eq!(corrections("teached"), Some(vec![("taught", COST)]));
+        assert_eq!(corrections("childs"), Some(vec![("children", COST)]));
+        assert_eq!(corrections("publically"), Some(vec![("publicly", COST)]));
         for right in ["walked", "winded"] {
             assert_eq!(corrections(right), None, "{right}");
         }
