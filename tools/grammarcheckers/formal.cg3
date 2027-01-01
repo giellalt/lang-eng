@@ -172,6 +172,7 @@ SET HE-SUBJECT = HE-SHE OR ("<it>"i) OR ("<this>"i) OR ("<that>"i) OR ("<who>"i)
 LIST AINT-TAG = <am-not> <is-not> <are-not> ;
 SET AINT-SHORT = (&formal-informal-form) + AINT ;
 ADD:aint (<am-not>) TARGET AINT-SHORT IF (-1 ("<I>")) ;
+ADD:aint (<am-not>) TARGET AINT-SHORT IF (-1 BEFORE-VERB) (1 ("<I>")) ;
 # A box of pumps ain't, the pump and the fan ain't: the nearest noun need not be the subject.
 ADD:aint (<is-not> <are-not>) TARGET AINT-SHORT - AINT-TAG IF (-1 N) (*-1 PR OR CC BARRIER CLB OR V OR CS) ;
 ADD:aint (<are-not>) TARGET AINT-SHORT - AINT-TAG IF (*-1 THEY-SUBJECT BARRIER NOT-BETWEEN) ;
@@ -186,6 +187,12 @@ ADD:subject (<subject-end>) TARGET PRONOUN-AFTER IF (-1 (&formal-informal-form <
 ADD:aint-have (<have-not>) TARGET AINT-SHORT IF (*1 HAS-WORD BARRIER NOT-BETWEEN - ("<yet>"i)) ;
 ADD:aint-have (<have-not>) TARGET AINT-SHORT IF (1 MAY-V-DONE) (2 DET OR OBJECT OR ("<it>"i) OR ("<you>"i) OR ("<nothing>"i) OR ("<no>"i)) ;
 ADD:aint-have (<have-not>) TARGET AINT-SHORT IF (1 DONE) (1 NO-PASSIVE) ;
+# Ain't they got it, ain't she seen him: have they not. But: ain't you tired, ain't it called that.
+LIST PASSIVE-ONLY = "allow" "permit" "suppose" "mean" "make" "bear" "force" "oblige" "require" ;
+ADD:aint-have (<have-not>) TARGET AINT-SHORT + (<asks>) - (<have-not>) IF (*2 HAS-WORD BARRIER NOT-BETWEEN) ;
+ADD:aint-have (<have-not>) TARGET AINT-SHORT + (<asks>) - (<have-not>) IF (*2 MAY-V-DONE BARRIER NOT-BETWEEN LINK NOT 0 MAY-A OR NAMING OR PASSIVE-ONLY LINK NOT 1 ("by")) ;
+ADD:aint-have (<have-not>) TARGET AINT-SHORT + (<asks>) - (<have-not>) IF (*2 MAY-V-DONE BARRIER NOT-BETWEEN LINK 1 DET OR OBJECT OR ("<it>"i) OR ("<you>"i) OR ("<nothing>"i)) (NEGATE *2 NAMING BARRIER NOT-BETWEEN) ;
+ADD:aint-have (<have-not>) TARGET AINT-SHORT + (<asks>) - (<have-not>) IF (*2 MAY-V-DONE BARRIER NOT-BETWEEN LINK 0 NO-PASSIVE) ;
 
 # ---- Informal words ----
 
