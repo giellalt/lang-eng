@@ -88,8 +88,10 @@ LIST NUM = Num ;
 LIST CC = CC ;
 LIST CS = CS ;
 LIST IM = IM ;
+# These stand for two words, so no rule about one verb is for them: gonna is going to.
+LIST SPOKEN-FORM = "gonna" "gotta" "wanna" "hafta" "oughta" "coulda" "shoulda" "woulda" "mighta" "musta" ;
 # "Could've" is a modal with "have": the participle comes after it, as after "have".
-SET MOD = (Mod) - (Clt/have) ;
+SET MOD = (Mod) - (Clt/have) - SPOKEN-FORM ;
 LIST REL = Rel ;
 LIST PROP = Prop ;
 LIST DONE = PrfPrc ;
@@ -631,7 +633,7 @@ ADD:could-of (&word-could-of <not>) TARGET OF IF (-1 ("not")) (-2 COULD) (NOT -2
 # After these an infinitive or a subjunctive can come: did he go, let it go, I suggest he go.
 LIST NO-ENDING = "let" "make" "help" "see" "hear" "watch" "feel" "have" "suggest" "suggestion" "recommend" "recommendation" "insist" "insistence" "demand" "require" "requirement" "request" "ask" "propose" "proposal" "order"
     "important" "essential" "necessary" "vital" "imperative" "crucial" "lest" "wish" "suppose" "supposing" "command" "urge" "desire" "desirable" "prefer" "advise" "better" "rather" "until" "till" "ere" "bid" "beg" "notice" "observe" "though" "if" "unless" "whether" "condition" "stipulate" "mandate" ;
-SET BEFORE-BASE = MOD OR DO OR NO-ENDING ;
+SET BEFORE-BASE = MOD OR DO OR NO-ENDING OR (Clt/do) OR (Clt/will) OR (Clt/would) OR ("<what['’]s>"ri) ;
 # "If he were" and "I wish he were" are correct.
 LIST NOT-REAL = "<if>"i "<though>"i "<wish>"i "<wishes>"i "<wished>"i "<whether>"i "<unless>"i "<suppose>"i "<supposing>"i "<as>"i "<than>"i "<would>"i "<rather>"i "<lest>"i "<imagine>"i "<even>"i "<only>"i "<were>"i "<that>"i "<god>"i "<till>"i "<until>"i "<be>"i ;
 
@@ -650,7 +652,7 @@ ADD:that-he-were (&agreement-verb <sg3>) TARGET ("<were>"i) IF (-1 HE-SHE OR ("<
 ADD:those-who-was (&agreement-verb <pl>) TARGET FOR-ONE IF (-1 ("<who>"i)) (-2 ("<those>"i)) (NEGATE *-2 ("<one>"i)) ;
 ADD:those-who-was (&agreement-verb <pl>) TARGET FOR-ONE IF (-1 ("<who>"i)) (-2C MANY-THINGS) (NOT -2 CAPITAL OR MAY-V-S) (*-2 THE OR ("<these>"i) OR ("<many>"i) OR ("<some>"i) BARRIER (*) - A LINK NOT -1 PR) (NEGATE *-2 ("<one>"i) OR ("<only>"i)) ;
 # He go, she run: the form of the infinitive.
-SET BASE-VERB = (V Ind Prs) + MAY-V-BASE - (Sg3) - BE-HAVE-DO - MOD - TYPO OR (V Inf) - BE-HAVE-DO - TYPO OR (V Imprt) - BE-HAVE-DO - TYPO ;
+SET BASE-VERB = (V Ind Prs) + MAY-V-BASE - (Sg3) - BE-HAVE-DO - MOD - TYPO - SPOKEN-FORM OR (V Inf) - BE-HAVE-DO - TYPO - SPOKEN-FORM OR (V Imprt) - BE-HAVE-DO - TYPO - SPOKEN-FORM ;
 ADD:he-go (&agreement-verb <sg3>) TARGET BASE-VERB IF (-1 HE-SHE) (NOT 0 MAY-V-PAST OR MAY-NAME OR LEAD OR CANT) (NOT -2 CC OR V) (NEGATE *-1 BEFORE-BASE OR HAVE) ;
 ADD:he-go (&agreement-verb <sg3>) TARGET BASE-VERB IF (-1C ADV) (-2 HE-SHE) (NOT 0 MAY-V-PAST OR MAY-NAME OR LEAD OR MAY-ADV) (NOT -3 CC OR V) (NEGATE *-1 BEFORE-BASE OR HAVE) ;
 ADD:it-go (&agreement-verb <sg3>) TARGET BASE-VERB IF (-1 ("<it>"i)) (-2 START OR PURE-CS OR ("<since>"i)) (NOT 0 MAY-V-PAST OR MAY-NAME OR MAY-ADV OR LEAD OR CANT) (NEGATE *-1 BEFORE-BASE - ("if") - ("unless") - ("though")) (NEGATE 0 MAY-A LINK NOT 1 DET OR IM OR OBJECT) (NEGATE 0 ("need") LINK 1 NOT) ;
@@ -927,11 +929,11 @@ ADD:an-a (&article-a-an) TARGET ARTICLE-AN IF (1 A-WORD) (NOT 1 NOT-A-NOUN OR CL
 
 SET NOT-VERB-ONLY = MAY-N OR MAY-A OR MAY-ADV OR MAY-PR OR MAY-NAME OR UNKNOWN OR TYPO ;
 # Went, took, saw: the past, and no other form of the verb. Is, has, goes, contains.
-SET PAST-ONLY = (V Prt) - MAY-V-DONE - MAY-V-BASE - TYPO - MOD - ("lie low") ;
-SET ED-FORM = (V Prt) - MAY-V-BASE - TYPO - MOD OR (PrfPrc) - MAY-V-BASE - TYPO ;
-SET ONLY-DONE = (PrfPrc) - MAY-V-PAST - MAY-V-BASE - TYPO ;
-SET S-FORM = (V Prs Sg3) - MAY-V-BASE - TYPO ;
-SET BASE-ONLY = (V Inf) - MAY-V-DONE - MAY-V-PAST - TYPO OR (V Ind Prs) - (Sg3) - MAY-V-DONE - MAY-V-PAST - TYPO - MOD OR (V Imprt) - MAY-V-DONE - MAY-V-PAST - TYPO ;
+SET PAST-ONLY = (V Prt) - MAY-V-DONE - MAY-V-BASE - TYPO - MOD - ("lie low") - SPOKEN-FORM ;
+SET ED-FORM = (V Prt) - MAY-V-BASE - TYPO - MOD - SPOKEN-FORM OR (PrfPrc) - MAY-V-BASE - TYPO - SPOKEN-FORM ;
+SET ONLY-DONE = (PrfPrc) - MAY-V-PAST - MAY-V-BASE - TYPO - SPOKEN-FORM ;
+SET S-FORM = (V Prs Sg3) - MAY-V-BASE - TYPO - SPOKEN-FORM ;
+SET BASE-ONLY = (V Inf) - MAY-V-DONE - MAY-V-PAST - TYPO - SPOKEN-FORM OR (V Ind Prs) - (Sg3) - MAY-V-DONE - MAY-V-PAST - TYPO - MOD - SPOKEN-FORM OR (V Imprt) - MAY-V-DONE - MAY-V-PAST - TYPO - SPOKEN-FORM ;
 LIST NT = Neg ;
 
 # ---- After can, will, must ----
@@ -1034,7 +1036,7 @@ ADD:knowed (&verb-past) TARGET KNOWED IF (0 UNKNOWN OR TYPO) ;
 
 LIST DO-NT = "<don't>"i "<doesn't>"i "<didn't>"i "<don’t>"i "<doesn’t>"i "<didn’t>"i ;
 ADD:didnt-went (&verb-after-do <base>) TARGET ED-FORM OR S-FORM OR ONLY-DONE IF (-1 DO-NT) (NOT 0 ("<led>"i)) ;
-ADD:didnt-works (&verb-after-do <base> <cut-s>) TARGET (*) - TYPO IF (0 MAY-V-S) (-1 DO-NT) (NOT 0 MAY-V-BASE OR S-FORM) ;
+ADD:didnt-works (&verb-after-do <base> <cut-s>) TARGET (*) - TYPO IF (0 MAY-V-S) (-1 DO-NT) (NOT 0 MAY-V-BASE OR S-FORM) (NEGATE -1 DO-NT LINK -1 START OR ASKS LINK *1 ("?")) ;
 ADD:did-not-went (&verb-after-do <base>) TARGET ED-FORM - BE OR S-FORM - BE OR ONLY-DONE - BE IF (-1 NOT OR ("<really>"i) OR ("<even>"i) OR ("<always>"i)) (*-1 ("<do>"i) OR ("<does>"i) OR ("<did>"i) OR DO-NT BARRIER (*) - ADV - NOT) (NOT 0 ("<led>"i)) (NEGATE *-1 HEADLESS OR REL) (NOT -1 COMMA) ;
 ADD:did-he-went (&verb-after-do <base>) TARGET ED-FORM - BE OR S-FORM - BE OR ONLY-DONE - BE IF (-1C SUBJECT) (-2 ("<do>"i) OR ("<does>"i) OR ("<did>"i) OR DO-NT) (-3 START OR ASKS OR COMMA) (NOT 0 ("<led>"i)) ;
 # Didn't saw: "to saw" is a verb too, but with wood.
@@ -1181,9 +1183,10 @@ APPEND:s ("lead" V TV IV PrfPrc &word-lead-led SUGGEST) TARGET LEAD IF (0 (&word
 APPEND:s ("lead" V TV IV Inf &word-lead-led SUGGEST) TARGET ("<led>"i) IF (0 (&word-lead-led)) ;
 APPEND:s ("advice" N Sg Nom &word-advice-advise SUGGEST) TARGET ADVISE IF (0 (&word-advice-advise)) ;
 APPEND:s ("advise" V TV IV Inf &word-advice-advise SUGGEST) TARGET ADVICE IF (0 (&word-advice-advise)) ;
-# Both words change: could have, could've.
-COPY:s (SUGGESTWF VSTR:"$1\ have"S) EXCEPT (SUGGESTWF) TARGET ("<of>"i &word-could-of) - (<not>) - (SUGGESTWF) IF (-1 ("<(.+)>"r)) ;
-COPY:s (SUGGESTWF VSTR:"$1've"S) EXCEPT (SUGGESTWF) TARGET ("<of>"i &word-could-of) - (<not>) - (SUGGESTWF) IF (-1 ("<(.+)>"r)) ;
+# Both words change: could have, could've. The suggestion with the smaller weight comes first;
+# only readings with <spelled> have a weight.
+COPY:s (<spelled> <W:1> SUGGESTWF VSTR:"$1\ have"S) EXCEPT (SUGGESTWF) TARGET ("<of>"i &word-could-of) - (<not>) - (SUGGESTWF) IF (-1 ("<(.+)>"r)) ;
+COPY:s (<spelled> <W:2> SUGGESTWF VSTR:"$1've"S) EXCEPT (SUGGESTWF) TARGET ("<of>"i &word-could-of) - (<not>) - (SUGGESTWF) IF (-1 ("<(.+)>"r)) ;
 ADDRELATION:s (DELETE1) (&word-could-of) - (<not>) TO (-1 (*)) ;
 APPEND:s ("have" V Aux Inf &word-could-of SUGGEST) TARGET OF IF (0 (&word-could-of)) (0 (<not>)) ;
 

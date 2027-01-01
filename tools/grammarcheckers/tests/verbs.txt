@@ -79,6 +79,7 @@ He did not {went|go} home.
 She didn't {took|take} it.
 It doesn't {works|work}.
 They don't {knows|know} it.
+Don't {smiles|smile} at her.
 Did he {went|go} home?
 Does she {goes|go} to school?
 We did not {knew|know} it.
@@ -157,5 +158,10 @@ I'd've gone home.
 He shouldn't've gone home.
 We shoulda known it.
 I'm gonna go home.
+She wanna go home.
 'Tis true that he went.
 They might've been there.
+
+[verb-after-do]
+Don't dogs bark?
+Why don't cats swim?

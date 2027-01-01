@@ -356,3 +356,7 @@ He took his attention off the road.
 [word-your-youre]
 I hope {your|you're} feeling better.
 I hope your feeling of guilt goes away.
+
+[word-their-there]
+They're gonna go.
+They're gotta be here.

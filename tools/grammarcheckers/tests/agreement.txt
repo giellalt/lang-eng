@@ -219,3 +219,8 @@ Is the sports car new?
 Where are the team?
 How do the pump and the valve work?
 Is the drugs test new?
+
+[agreement-verb]
+Where'd he go?
+What's he want?
+What'll he do?
