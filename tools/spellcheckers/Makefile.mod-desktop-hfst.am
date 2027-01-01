@@ -413,8 +413,9 @@ SWAP_WEIGHT=6.5
 MISSING_HYPHEN_WEIGHT=2.5
 .generated/missing-hyphens.hfst: .generated/words.default.lexicon.hfst \
 				.generated/offensive.unjoined.hfst
-	$(AM_V_RGX2FST)echo "[ [ [ \\\\\" \" ]* %- [ \\\\\" \" ]* ] - @\".generated/offensive.unjoined.hfst\" ] \
-			.o. @\"$<\" .o. [ \\\\%- | %- | %-:0::$(MISSING_HYPHEN_WEIGHT) ]*" \
+	$(AM_V_RGX2FST)printf '%s %s\n' \
+			'[ [ [ \" " ]* %- [ \" " ]* ] - @".generated/offensive.unjoined.hfst" ]' \
+			'.o. @"$<" .o. [ \%- | %- | %-:0::$(MISSING_HYPHEN_WEIGHT) ]*' \
 		| $(HFST_REGEXP2FST) $(HFST_FLAGS) --format=openfst-tropical \
 		| $(HFST_INVERT) -o $@
 
