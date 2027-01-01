@@ -76,7 +76,7 @@ KEYBOARD_LAYOUT_ID=eng
 
 # The mobile speller has the same error model as the desktop spellers:
 .generated/errmodel.default.mobile.hfst: .generated/words.default.mobile.hfst \
-				.generated/editdist.all.default.desktop.hfst
+				.generated/mistakes.hfst
 	$(AM_V_UNION)$(HFST_DISJUNCT) $^ \
 		| $(HFST_PUSH_WEIGHTS) --push=initial \
 		| $(HFST_FST2FST) $(HFST_FLAGS) -f olw -o $@

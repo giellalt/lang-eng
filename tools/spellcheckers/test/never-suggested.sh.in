@@ -17,8 +17,11 @@ while IFS=$'\t' read -r mistake word ; do
     words+=("$word")
 done < <(grep -v '^#' "$MISTAKES")
 
+spellers=(en en-US en-001)
+test -f "@abs_builddir@/../en-mobile.zhfst" && spellers+=(en-mobile)
+
 failed=0
-for speller in en en-US en-001 ; do
+for speller in "${spellers[@]}" ; do
     archive="@abs_builddir@/../$speller.zhfst"
     if "$DIVVUNSPELL" suggest --archive "$archive" -- "${words[@]}" | grep 'INCORRECT' ; then
         echo "$speller does not accept these words"

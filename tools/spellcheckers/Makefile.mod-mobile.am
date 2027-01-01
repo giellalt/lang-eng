@@ -25,7 +25,7 @@ MOB_CORPUS_SIZE=
 
 # The mobile speller has the same words and weights as the desktop speller
 # (see Makefile.mod-desktop-hfst.am), so this generator has no tags.
-generator-mobilespeller-gt-norm.hfst: .generated/words.default.joined.hfst
+generator-mobilespeller-gt-norm.hfst: .generated/words.default.accepted.hfst
 	$(AM_V_CP)cp -f $< $@
 
 #### END: Local build rules: *.hfst: *.tmp.hfst ####

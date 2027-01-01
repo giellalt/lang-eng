@@ -10,10 +10,14 @@ if test "$DIVVUNSPELL" = false ; then
     exit 77
 fi
 
+# The mobile speller is for both spellings, as en is.
+spellers=(en:2 en-US:3 en-001:4)
+test -f "@abs_builddir@/../en-mobile.zhfst" && spellers+=(en-mobile:2)
+
 failed=0
-column=1
-for speller in en en-US en-001 ; do
-    column=$((column + 1))
+for item in "${spellers[@]}" ; do
+    speller=${item%:*}
+    column=${item#*:}
     expected=$(grep -v '^#' "$WORDS" | cut -f 1,$column)
     words=()
     while IFS=$TAB read -r word _ ; do

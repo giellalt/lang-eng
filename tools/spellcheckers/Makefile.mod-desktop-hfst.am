@@ -343,11 +343,14 @@ $(CODES): .generated/codes-%.hfst: $(top_srcdir)/tools/tokenisers/codes.xfscript
 	$(AM_V_at)$(HFST_CONCATENATE) $@ $@.all -o $@.new && mv -f $@.new $@
 	$(AM_V_at)rm -f $@.genitive $@.class $@.all
 
+# All that a speller accepts. The mobile speller is made from words.default.accepted.hfst, too.
+$(EN_VARIANTS:%=.generated/words.%.accepted.hfst): \
+.generated/words.%.accepted.hfst: .generated/words.%.joined.hfst .generated/codes.hfst
+	$(AM_V_UNION)$(HFST_DISJUNCT) $^ -o $@
+
 $(EN_VARIANTS:%=.generated/acceptor.%.hfst): \
-.generated/acceptor.%.hfst: .generated/words.%.joined.hfst .generated/codes.hfst \
-				.generated/easteregg.%.desktop.hfst
-	$(AM_V_UNION)$(HFST_DISJUNCT) $< .generated/easteregg.$*.desktop.hfst \
-		| $(HFST_DISJUNCT) - .generated/codes.hfst \
+.generated/acceptor.%.hfst: .generated/words.%.accepted.hfst .generated/easteregg.%.desktop.hfst
+	$(AM_V_UNION)$(HFST_DISJUNCT) $^ \
 		| $(HFST_PUSH_WEIGHTS) --push=initial \
 		| $(HFST_FST2FST) $(HFST_FLAGS) -f olw -o $@
 
@@ -420,6 +423,12 @@ MISSING_HYPHEN_WEIGHT=2.5
 	$(AM_V_STR2FST)grep -v "^#" $< | $(HFST_STRINGS2FST) $(HFST_FLAGS) -j \
 		--format=openfst-tropical -o $@
 
+# All mistakes, except words.default.txt. The mobile speller has the same.
+.generated/mistakes.hfst: .generated/wordnet-mistakes.hfst .generated/missing-hyphens.hfst \
+				.generated/editdist.all.default.desktop.hfst
+	$(AM_V_UNION)$(HFST_DISJUNCT) $< .generated/missing-hyphens.hfst \
+		| $(HFST_DISJUNCT) - .generated/editdist.all.default.desktop.hfst -o $@
+
 # The spellers of the areas have the same error model, and only differ in the version that
 # they give for the word nuvviDspeller:
 AREA_WORDS_FILES=$(AREAS:%=words.%.txt)
@@ -429,12 +438,9 @@ $(AREA_WORDS_FILES): words.default.txt
 # The rule in giella-core determinises the error model, which makes this one 40 times as large.
 $(EN_VARIANTS:%=.generated/errmodel.%.hfst): \
 .generated/errmodel.%.hfst: .generated/words.%.desktop.hfst $(MAYBE_WORDS2EMOJIS) \
-				.generated/wordnet-mistakes.hfst .generated/missing-hyphens.hfst \
-				.generated/editdist.all.default.desktop.hfst
+				.generated/mistakes.hfst
 	$(AM_V_UNION)$(HFST_DISJUNCT) $< $(MAYBE_WORDS2EMOJIS) \
-		| $(HFST_DISJUNCT) - .generated/wordnet-mistakes.hfst \
-		| $(HFST_DISJUNCT) - .generated/missing-hyphens.hfst \
-		| $(HFST_DISJUNCT) - .generated/editdist.all.default.desktop.hfst \
+		| $(HFST_DISJUNCT) - .generated/mistakes.hfst \
 		| $(HFST_PUSH_WEIGHTS) --push=initial \
 		| $(HFST_FST2FST) $(HFST_FLAGS) -f olw -o $@
 

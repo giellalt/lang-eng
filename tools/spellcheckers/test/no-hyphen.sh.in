@@ -9,8 +9,11 @@ if test "$DIVVUNSPELL" = false ; then
     exit 77
 fi
 
+spellers=(en en-US en-001)
+test -f "@abs_builddir@/../en-mobile.zhfst" && spellers+=(en-mobile)
+
 failed=0
-for speller in en en-US en-001 ; do
+for speller in "${spellers[@]}" ; do
     while IFS=$'\t' read -r word allowed ; do
         if "$DIVVUNSPELL" suggest --always-suggest --archive "@abs_builddir@/../$speller.zhfst" \
                 -- "$word" \
