@@ -57,14 +57,23 @@ semantic tags.
 Known limits:
 
 - A word carries the semantic tags of all its senses, so common words have many.
-- Wordnet does not say which adjectives compare with *-er* and *-est*. The lexicon has some
-  forms that nobody uses, such as *bronzer*.
 - Names of small places, small companies and new products are missing, and so are rare
   surnames. No list of names is complete.
-- Names with `#`, such as the programming language *C#*, are missing, because `#` is a
-  word boundary in the lexicon.
+- Names with `#`, such as the programming language *C#*, are only in the tokenisers and the
+  spellers, because `#` is a word boundary in the lexicon.
 - At the start of a sentence, a name that is also a word is taken as the word: *Reading*
   in *Reading is a town*, *Trump* in *Trump won*.
+
+### Comparison
+
+Wordnet does not say which adjectives compare with *-er* and *-est*. In the lexicon, those of one
+or two syllables do (*wronger*, *sincerest*), and so do their opposites in *un-* (*unluckiest*).
+Longer adjectives, and those in *-ed*, *-ing*, *-ful*, *-less* and *-ous*, have only the forms that
+Google Books has more than 250 times: *tireder*, *winningest*, *curiouser*. `adjectives.rs` in
+`devtools/oewn2lexc` has the list.
+
+*Crueller* is the international form, and *crueler* the American one. For the other adjectives in
+*-l*, British books have both (*loyaller*, *loyaler*), so only the form with two *l* has an area.
 
 Numbers, dates and symbols
 --------------------------
@@ -99,9 +108,17 @@ Spellers
 suggestions as `en`.
 
 The spellers accept known words that are joined with a hyphen (*student-teacher*), but not
-the parts of a common word (*out-side*). They check one word at a time, so they also accept the
-frequent words and the names inside an expression: *vitro* in *in vitro*, *Angeles* in *Los
-Angeles*.
+the parts of a common word (*out-side*), and not a pronoun or a contraction (*it-based*). Such a
+word is only a suggestion if the misspelling has a hyphen itself: *cost-efective* gives
+*cost-effective*, but *shouldntve* does not give *shouldn't-be*. They check one word at a time, so
+they also accept the frequent words and the names inside an expression: *vitro* in *in vitro*,
+*Angeles* in *Los Angeles*.
+
+They also accept names that no lexicon can list, but never suggest them: models (*A320-200*),
+versions (*v1.2.3*), files and paths (*main.rs*, */usr/bin*), identifiers in programs (*foo_bar*,
+*camelCase*), options (*--verbose*) and keys (*Ctrl+C*). `tools/tokenisers/codes.xfscript` defines
+them for the spellers and the tokenisers. A missing space stays a mistake: *note:this*, *page5*,
+*5days*.
 
 `rejected-words.txt` has 50 rare words that the analysers know but the spellers reject, because they
 are more often a mistake: *wether* for *whether*. Obscene words and insults are accepted, but never
@@ -114,6 +131,9 @@ Suggestions are ranked by how common the mistake is and how frequent the word is
   exchanged, and patterns such as *-ible* for *-able* and *f* for *ph*. A misspelling can have
   three of these mistakes. `editdist.default.txt` has the other letters. A misspelling with
   one of those can have two mistakes.
+- `words.wordnet.txt` has the regular form of each irregular verb and noun, with the right form:
+  *drived* and *drove*, *childs* and *children*. The generator `devtools/oewn2lexc` writes it.
+- `words.default.txt` has other mistakes that are whole words.
 - `weights/google-books.tsv` has the counts of the words in books from 2000 on, from
   [Google Books Ngrams](https://storage.googleapis.com/books/ngrams/books/datasetsv3.html).
   `en-US` uses the American counts, `en-001` the British ones, and `en` both.
@@ -125,15 +145,15 @@ fifths of them. These scores are for the other fifth:
 
 | Speller | Accepted | Correction not in lexicon | Correction is first | In the first five | In the first ten |
 |---------|---------:|--------------------------:|--------------------:|------------------:|-----------------:|
-| `en`     | 220 of 740 | 2 | 79 % | 90 % | 93 % |
+| `en`     | 220 of 740 | 2 | 79 % | 90 % | 92 % |
 | `en-US`  | 212 of 740 | 19 | 80 % | 88 % | 92 % |
-| `en-001` | 217 of 740 | 2 | 81 % | 91 % | 92 % |
+| `en-001` | 217 of 740 | 2 | 80 % | 90 % | 92 % |
 
 `en` had 57 %, 77 % and 82 % before it had an English error model and word counts.
 
 *Accepted* are misspellings that are other English words, such as *were* for *where*. A speller
 does not see the sentence, so it cannot find those. The percentages are for the pairs that are
-left. A suggestion takes about 6 ms, and `en.zhfst` is 4.6 MB.
+left. A suggestion takes about 6 ms, and `en.zhfst` is 4.9 MB.
 
 Read these numbers with care. Nobody knows where the list comes from. It looks like it was made
 from texts of British school children, so it has more mistakes that sound like the word, and
@@ -353,7 +373,8 @@ Add words to the files that are written by hand, in `src/fst/morphology/stems`:
 `nouns.lexc`, `verbs.lexc`, `adjectives.lexc`, `adverbs.lexc` and
 `propernouns-wordnet.lexc` are generated; do not edit them. Change the generator in
 `devtools/oewn2lexc` instead, which needs [Rust](https://rustup.rs). Regional spelling is
-decided in its `area.rs` and `pairs.rs`, and names in `names.rs` and `instances.rs`. To
+decided in its `area.rs` and `pairs.rs`, and names in `names.rs` and `instances.rs`. Wordnet also
+lists some common misspellings, such as *publically*. `misspellings.rs` takes them out. To
 generate the files again:
 
 ```sh
@@ -362,9 +383,10 @@ curl -LO https://en-word.net/static/english-wordnet-2026-plus-json.zip
 unzip english-wordnet-2026-json.zip -d /tmp/wordnet
 unzip english-wordnet-2026-plus-json.zip -d /tmp/wordnet-plus
 cd devtools/oewn2lexc
-cargo run --release -- /tmp/wordnet/src/yaml /tmp/wordnet-plus/src/yaml \
-    ../../src/fst/morphology
+cargo run --release -- /tmp/wordnet/src/yaml /tmp/wordnet-plus/src/yaml ../..
 ```
+
+It also writes `tools/spellcheckers/words.wordnet.txt`.
 
 From the 2026+ edition it takes only the names of individuals, those with a link
 `instance_hypernym`. The scientific names of animals and plants, which only that edition
