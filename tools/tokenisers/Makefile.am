@@ -31,10 +31,16 @@ GENRSRCS:=
 #### Add language-specific build rules here: ####
 
 # Both tokenisers include this file:
-tokeniser-disamb-gt-desc.pmhfst tokeniser-gramcheck-gt-desc.pmhfst: \
-	tokeniser-common.pmscript
+CODES=$(addprefix codes-,$(addsuffix .hfst,Model File Path Program Key))
 
-EXTRA_DIST=tokeniser-common.pmscript
+tokeniser-disamb-gt-desc.pmhfst tokeniser-gramcheck-gt-desc.pmhfst: \
+	tokeniser-common.pmscript $(CODES)
+
+$(CODES): codes-%.hfst: codes.xfscript
+	$(AM_V_HXFST)printf "regex $* ;\nsave stack $@\nquit\n" | cat $< - \
+		| $(HFST_XFST) -p $(MORE_VERBOSITY) $(HFST_FORMAT)
+
+EXTRA_DIST=tokeniser-common.pmscript codes.xfscript
 
 ##################################################################
 #### END: Add local processing instructions ABOVE this line ######

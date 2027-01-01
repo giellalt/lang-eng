@@ -1,0 +1,95 @@
+! Names of things in technical text that no lexicon can list: versions, models, files,
+! identifiers in programs, options and keys. The tokenisers read them as names. The spellers
+! accept them, but never suggest them (tools/spellcheckers/Makefile.mod-desktop-hfst.am).
+!
+! A missing space must stay a mistake, as in "note:this", "page5" and "5days".
+!
+! The makefiles take the classes Model, File, Path, Program and Key out of this script, each
+! in a file of its own. One network with all of them would be seven times as large.
+
+define Low    [ a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z ] ;
+define Cap    [ A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z ] ;
+define Digit  [ %0|1|2|3|4|5|6|7|8|9 ] ;
+define Letter [ Low | Cap ] ;
+define Char   [ Letter | Digit ] ;
+
+! ---- Model: A320-200, CFM56-7B, v1.2.3, x86-64, 10k, 5'10, 10:30am ----
+
+! These words come before a number, with a space.
+define BeforeNumber [ {page} | {pages} | {figure} | {figures} | {fig} | {table} | {tables}
+                    | {step} | {steps} | {chapter} | {section} | {sections} | {note} | {notes}
+                    | {item} | {items} | {part} | {parts} | {line} | {lines} | {version}
+                    | {appendix} | {equation} | {example} | {paragraph} | {volume} ] ;
+define MissingSpace [ [ Digit+ Low Low Low+ ]
+                    | [ [ BeforeNumber .o. [ [ Low:? ] Low* ] ].l Digit+ ] ] ;
+! Numerals.lexc has 3rd and 1980s.
+define Numeral [ Digit+ [ {s} | {st} | {nd} | {rd} | {th} ] ] ;
+define Mixed  [ [ Char* Digit Char* ] & [ Char* Letter Char* ] ] - MissingSpace - Numeral ;
+define Part   [ Mixed | Digit+ | Cap^{1,4} | Letter^{1,2} ] ;
+define Number [ Part [ [ %- | %/ ] Part | %. [ Mixed | Digit+ | x | y | z ] ]* ( %+ ) ]
+              & [ ?* Digit ?* ] & [ ?* Letter ?* ] - MissingSpace - Numeral ;
+define Version Digit+ [ %. Digit+ ]+ [ %- | %+ ] Letter Char* [ [ %. | %- ] Char+ ]* ;
+define Feet   Digit+ [ %' | %’ ] Digit+ ;
+define Time   Digit ( Digit ) %: Digit Digit [ {am} | {pm} | {AM} | {PM} ] ;
+
+define Model  [ Number | Version | Feet | Time ] ;
+
+! ---- File: main.rs, README.md, .gitignore ----
+
+define Extension [ {bak} | {bat} | {bib} | {bin} | {bz2} | {c} | {cc} | {cfg} | {cg3} | {conf}
+                 | {cpp} | {cs} | {css} | {csv} | {cxx} | {dll} | {dmg} | {doc} | {docx} | {drb} | {dylib}
+                 | {env} | {exe} | {fst} | {gif} | {go} | {gz} | {h} | {hfst} | {hfstol} | {hpp}
+                 | {hs} | {htm} | {html} | {ico} | {ini} | {ipynb} | {jar} | {java} | {jpeg}
+                 | {jpg} | {js} | {json} | {jsonl} | {jsx} | {kt} | {lexc} | {lib} | {lock}
+                 | {log} | {lua} | {md} | {mjs} | {mp3} | {mp4} | {odt} | {org} | {otf} | {pdf}
+                 | {php} | {pl} | {plist} | {png} | {pptx} | {ps1} | {py} | {rb} | {rs} | {rst}
+                 | {rtf} | {scss} | {sh} | {sql} | {svg} | {swift} | {tar} | {tex} | {tgz} | {toml}
+                 | {ts} | {tsv} | {tsx} | {ttf} | {twolc} | {txt} | {vue} | {wasm} | {wav} | {webp}
+                 | {woff} | {xls} | {xlsx} | {xml} | {yaml} | {yml} | {zhfst} | {zip} | {zsh} ] ;
+define Hidden [ {bash_profile} | {bashrc} | {cache} | {cargo} | {claude} | {config} | {dockerignore}
+              | {editorconfig} | {git} | {gitattributes} | {github} | {gitignore} | {gitlab}
+              | {gitmodules} | {local} | {npmrc} | {profile} | {rustup} | {ssh} | {vscode}
+              | {zshrc} | {NET} ] ;
+define NameChar [ Char | %_ | %- ] ;
+
+define File   [ [ Char | %_ ] NameChar* [ %. NameChar+ ]* %. Extension ]
+              | [ %. [ Extension | Hidden ] ] ;
+
+! ---- Path: /usr/bin, ~/.config/foo, src/main.rs, tools/tokenisers/ ----
+
+define Top    [ {bin} | {boot} | {dev} | {etc} | {home} | {lib} | {media} | {mnt} | {opt} | {proc}
+              | {root} | {run} | {sbin} | {srv} | {sys} | {tmp} | {usr} | {var} ] ;
+define Segment  ( %. ) [ NameChar | %+ | %@ | %* ]+ [ %. NameChar+ ]* ;
+define Relative [ Segment %/ ]+ ( Segment ) ;
+
+! "He/she" and "red/green/blue" are words, so a path that starts with a name must have a full
+! stop or a low line in it, or a slash at the end.
+define Path   [ [ %~ | %. | %. %. ] [ %/ Segment ]+ ( %/ ) ]
+              | [ %/ Top [ %/ Segment ]* ( %/ ) ]
+              | [ %/ Segment [ %/ Segment ]+ ( %/ ) ]
+              | [ Relative & $[ %. | %_ ] & $Letter ]
+              | [ Segment %/ [ Segment %/ ]+ ] ;
+
+! ---- Program: foo_bar, camelCase, std::fs::read, foo(), --verbose, C# ----
+
+define Snake  Char+ [ %_+ Char+ ]+ ;
+define Camel  [ Low Low+ | Cap Low+ ] [ Cap+ Low+ | Cap Cap+ ]+ ;
+define Name   [ Char | %_ ]+ ;
+define Scoped Name [ %: %: Name ]+ ;
+define Call   Name [ [ %. | %: %: ] Name ]* %( %) ;
+define Option %- %- Letter [ Char | %- | %_ ]*
+              ( %= [ Char | %_ | %- | %. | %/ | %+ | %: | %, ]+ ) ;
+define Sharp  [ [ A | C | F | J ] %# ] | [ [ C | G | {Notepad} ] %+ %+ ] ;
+
+define Program [ Snake | Camel | Scoped | Call | Option | Sharp ] ;
+
+! ---- Key: Ctrl, Ctrl+C, Cmd-Shift-P ----
+
+define Modifier [ {Ctrl} | {Control} | {Alt} | {AltGr} | {Shift} | {Cmd} | {Command} | {Option}
+                | {Opt} | {Win} | {Super} | {Meta} | {Fn} ] ;
+define OneKey [ {Backspace} | {CapsLock} | {Del} | {Delete} | {Down} | {End} | {Enter} | {Esc}
+              | {Home} | {Ins} | {Insert} | {Left} | {NumLock} | {PageDown} | {PageUp} | {PgDn}
+              | {PgUp} | {PrtSc} | {Return} | {Right} | {Space} | {Tab} | {Up} | F Digit ( Digit ) ] ;
+
+define Key    [ Modifier | OneKey
+              | Modifier [ [ %+ | %- ] Modifier ]* [ %+ | %- ] [ OneKey | Char ] ] ;

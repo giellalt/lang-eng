@@ -118,6 +118,12 @@ LIST FIXED-ADVERB = "a bit" "a little" "a lot" "a great deal" "again and again" 
 
 SECTION
 
+# ---- Codes ----
+
+# The tokeniser can read JavaScript as a word and as an identifier in a program. The second
+# reading has a weight.
+REMOVE:code (<W>0>) IF (0 (<W=0>)) ;
+
 # ---- Verbs ----
 
 REMOVE:free-verb WHOLE IF (0 V + FREE-VERB) (NOT 0 ("have to")) ;

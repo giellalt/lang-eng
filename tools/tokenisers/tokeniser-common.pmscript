@@ -10,7 +10,11 @@
 !! * A word in capitals gets the readings of the word in lower case.
 !! * The full stop of an abbreviation belongs to it. If it also ends the
 !!   sentence, the abbreviation has the tag `CLBfinal`.
-!! * A unit can follow a number without a space: *5mm*, *30°C*.
+!! * A unit can follow a number without a space: *5mm*, *30°C*, *5pm*.
+!! * A model, a file, a path, an identifier in a program or a key is a name of its own:
+!!   *A320-200*, *main.rs*, */usr/bin*, *foo_bar*, *Ctrl+C*. `codes.xfscript` defines them.
+!! * An unknown word of up to six capitals between words in lower case is an abbreviation:
+!!   *the FFI module*.
 !! * An unknown compound with a hyphen gets the reading of its last part, with
 !!   the tag `Cmp/Hyph`: *power-turbine*, *5-mm*.
 !! * A number, letter or bullet that starts a line is a list marker, `List`.
@@ -80,6 +84,7 @@ Define unitname [ {mm} | {cm} | {m} | {km} | {in} | {ft} | {yd} | {mi}
                 | {A} | {mA} | {Hz} | {kHz} | {MHz} | {GHz} | {dB} | {Ω} | {kΩ}
                 | {°C} | {°F} | {°} | {C} | {F} | {K} | {deg}
                 | {s} | {sec} | {ms} | {min} | {h} | {hr} | {rpm} | {kt} | {kts}
+                | {am} | {pm} | {AM} | {PM}
                 | {B} | {kB} | {KB} | {MB} | {GB} | {TB} | {KiB} | {MiB} | {GiB} | {x} ] ;
 
 !! Units and unit abbreviations that the lexicon does not have:
@@ -90,7 +95,7 @@ Define extraunit [ {Nm} | {N·m} | {N-m} | {lbf-in} | {lbf-ft} | {lbf.in} | {lbf
                  | {kt} | {kts}:{kt} | {sec} | {hr} | {KiB} | {MiB} | {GiB}
                  | {gpm} | {GPM}:{gpm} | {ppm} | {PPM}:{ppm} ] measure ;
 
-Define number   [ [ [ digit | "." | "," | "-" | "−" | "–" | "+" | "±" | "/" ]+
+Define number   [ [ [ digit | "." | "," | ":" | "-" | "−" | "–" | "+" | "±" | "/" ]+
                   ( [ letter letter ] ) ] .o. lexmorph ] ;
 Define numberword number LC([blank | #])
                          RC([blank | # | [ unitname [ blank | # ] ] ]) ;
@@ -145,6 +150,28 @@ Define firstpart [ [ lower | digit | "A":"a" | "B":"b" | "C":"c" | "D":"d" | "E"
 Define decimalpart digit+ "." digit+ "-" ;
 Define compound [  [ firstpart | decimalpart ] NRC(digit) Ins(nodot) 0:" Cmp/Hyph" ] LC([blank | #]) RC([blank | #]) ;
 
+! ---- Codes and abbreviations that are not in the lexicon ----
+
+!! `mwe-dis.cg3` takes out a reading with a weight if the lexicon has another: *McDonald* is a
+!! surname.
+Define genitive [ "'" | "’" ]:0 "s":0 ;
+! A number with its unit is two tokens:
+Define withunit [ digit | "." | "," | ":" ]+ unitname ;
+Define codeword [ [ @bin"codes-Model.hfst" - withunit ]
+                | @bin"codes-File.hfst" | @bin"codes-Path.hfst"
+                | @bin"codes-Program.hfst" | @bin"codes-Key.hfst" ] ;
+Define code [ codeword [ [ 0:" N" 0:" Prop" 0:" Sem/Obj" 0:" Sg" 0:" Nom" ]
+                       | [ genitive 0:" N" 0:" Prop" 0:" Sem/Obj" 0:" Sg" 0:" Gen" ] ]::1000 ]
+            LC([blank | #]) RC([blank | #]) ;
+
+Define capitals [ upper upper ( upper ) ( upper ) ( upper ) ( upper ) ] ;
+Define acronym [ capitals [ "-" capitals ]*
+                 [ [ 0:" N" 0:" ABBR" 0:" Sg" 0:" Nom" ]
+                 | [ "s":0 0:" N" 0:" ABBR" 0:" Pl" 0:" Nom" ]
+                 | [ genitive 0:" N" 0:" ABBR" 0:" Sg" 0:" Gen" ] ]::2000 ] ;
+Define newabbr [ [ acronym LC(lower ( "," ) space) ]
+               | [ acronym RC(( "," ) space lower) ] ] LC([blank | #]) RC([blank | #]) ;
+
 ! ---- List markers ----
 
 Define roman [ "i" | "v" | "x" | "I" | "V" | "X" ] ;
@@ -164,13 +191,12 @@ Define emptyline [ Whitespace:"¶" 0:" CLB" ] LC(#) RC(#) ;
 ! ---- Unknown words ----
 
 Define joiner [ "'" | "’" | "-" | "_" | ":" ] ;
-! Not a number with its unit, which is two tokens:
 ! A full stop before a letter does not end a sentence: .drb, ./target.
-Define alphaword [ ( "." ) wordchar+ [ [ joiner | "." ] wordchar+ ]* ]
-                 - [ [ digit | "." | "," ]+ unitname ] ;
+Define alphaword [ ( "." ) wordchar+ [ [ joiner | "." ] wordchar+ ]* ] - withunit ;
 Define unknownword [alphaword].u 0:" ??"::280284 LC([blank | #]) RC([blank | #]) ;
 
 Define pathstart [ {./} | {../} ] 0:" PUNCT" ;
 
 Define token [ word | numberword | unitword | unitalone | abbreviation | punctuation
-             | pathstart | compound | listmarker | emptyline | unknownword | Ins(urlword) ] EndTag(token) ;
+             | pathstart | compound | code | newabbr | listmarker | emptyline | unknownword
+             | Ins(urlword) ] EndTag(token) ;
