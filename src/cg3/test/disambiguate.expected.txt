@@ -14,7 +14,7 @@ rpm	"rpm" N Sg Nom
 .	"." CLB
 # The valve's closed.
 The	"the" Det Art Def
-valve's	"valve" N Sg Nom Contr Clt/be
+valve's	"valve" N Sg Nom Contr Clt/be | "valve" N Sg Nom Contr Clt/have
 closed	"close" V TV IV PrfPrc | "closed" A
 .	"." CLB
 # The valve's closed position is clear.
@@ -1336,4 +1336,99 @@ Croatia	"Croatia" N Prop Sg Nom
 Bosnia-Herzegovina	"Bosnia-Herzegovina" N Prop Sg Nom
 and	"and" CC
 Serbia	"Serbia" N Prop Sg Nom
+.	"." CLB
+# Her husband's left. Her husband's left hand hurts.
+Her	"her" Det Poss Sg3 Fem | "she" Pron Pers Sg3 Fem Acc
+husband's	"husband" N Sg Nom Contr Clt/have
+left	"leave" V TV IV PrfPrc
+.	"." CLB
+Her	"her" Det Poss Sg3 Fem | "she" Pron Pers Sg3 Fem Acc
+husband's	"husband" N Sg Gen
+left	"left" A
+hand	"hand" N Sg Nom
+hurts	"hurt" V TV IV Ind Prs Sg3
+.	"." CLB
+# My sister's married a doctor. My sister's married name is Jones.
+My	"my" Det Poss Sg1
+sister's	"sister" N Sg Nom Contr Clt/have
+married	"marry" V TV IV PrfPrc
+a	"a" Det Art Indef Sg
+doctor	"doctor" N Sg Nom
+.	"." CLB
+My	"my" Det Poss Sg1
+sister's	"sister" N Sg Gen
+married	"married" A | "married" N Sg Nom | "marry" V TV IV PrfPrc
+name	"name" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+Jones	"Jones" N Prop Sg Nom
+.	"." CLB
+# The dog's run away. The dog's run was long. The dog's broken leg healed.
+The	"the" Det Art Def
+dog's	"dog" N Sg Nom Contr Clt/have
+run away	"run away" V TV IV PrfPrc
+.	"." CLB
+The	"the" Det Art Def
+dog's	"dog" N Sg Gen
+run	"run" N Sg Nom
+was	"be" V TV IV Ind Prt Sg1 | "be" V TV IV Ind Prt Sg3
+long	"long" A
+.	"." CLB
+The	"the" Det Art Def
+dog's	"dog" N Sg Gen
+broken	"break" V TV IV PrfPrc | "broken" A
+leg	"leg" N Sg Nom
+healed	"heal" V TV IV Ind Prt
+.	"." CLB
+# The captain's dead. The shop's closed today. Someone's cut the hedge.
+The	"the" Det Art Def
+captain's	"captain" N Sg Nom Contr Clt/be
+dead	"dead" A
+.	"." CLB
+The	"the" Det Art Def
+shop's	"shop" N Sg Nom Contr Clt/be | "shop" N Sg Nom Contr Clt/have
+closed	"close" V TV IV PrfPrc | "closed" A
+today	"today" Adv | "today" N Sg Nom
+.	"." CLB
+Someone's	"someone" Pron Indef Sg Nom Contr Clt/have
+cut	"cut" V TV IV PrfPrc
+the	"the" Det Art Def
+hedge	"hedge" N Sg Nom
+.	"." CLB
+# Domino's failed the test. Tom's failed the test. We saw the barber's cut.
+Domino's	"Domino's" N Prop Sg Nom
+failed	"fail" V TV IV Ind Prt
+the	"the" Det Art Def
+test	"test" N Sg Nom
+.	"." CLB
+Tom's	"tom" N Sg Nom Contr Clt/have
+failed	"fail" V TV IV PrfPrc
+the	"the" Det Art Def
+test	"test" N Sg Nom
+.	"." CLB
+We	"we" Pron Pers Pl1 Nom
+saw	"saw" V TV Ind Prs
+the	"the" Det Art Def
+barber's	"barber" N Sg Gen
+cut	"cut" A | "cut" N Sg Nom | "cut" V TV IV PrfPrc
+.	"." CLB
+# The cat's caught mice before. The bird's flying away. The company's finished, polished products are good.
+The	"the" Det Art Def
+cat's	"cat" N Sg Nom Contr Clt/have
+caught	"catch" V TV IV PrfPrc
+mice	"mouse" N Pl Nom
+before	"before" Adv
+.	"." CLB
+The	"the" Det Art Def
+bird's	"bird" N Sg Nom Contr Clt/be
+flying	"fly" V TV IV PrsPrc
+away	"away" Adv
+.	"." CLB
+The	"the" Det Art Def
+company's	"company" N Sg Gen
+finished	"finish" V TV IV Ind Prt
+,	"," CLB
+polished	"polish" V TV PrfPrc | "polished" A
+products	"product" N Pl Nom
+are	"be" V TV IV Ind Prs Pl
+good	"good" A
 .	"." CLB

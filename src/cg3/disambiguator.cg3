@@ -206,6 +206,13 @@ SET WORD = LOWER-LEMMA - V ;
 # Where a capital says nothing about the word.
 SET CAPITAL-PLACE = BOS OR (CLB) - COMMA OR LEFT-MARK OR QUOTE OR (List) ;
 
+# Domino's, Lowe's: the lexicon has the name with its 's, so it is no verb.
+LIST NAME-IN-S = (".+['’]s"r Prop) ;
+REMOVE:name-in-s (Contr) IF (0 NAME-IN-S) ;
+REMOVE:name-in-s LOWER-LEMMA IF (0 NAME-IN-S) ;
+SELECT:name-in-s NAME-IN-S IF (NOT 1 N OR A OR Num OR PARTICIPLE) ;
+SELECT:name-in-s NAME-IN-S IF (1 PARTICIPLE) (2 Det OR Num OR Pr OR Adv OR IM OR CLB OR (Pron Acc)) ;
+
 # SET, KEY: a word in capitals, and not an abbreviation like FAA. URI: not the name Uri.
 LIST ONE-CAPITAL-LEMMA = "[A-Z][^A-Z]+"r ;
 LIST CAPITALS-LEMMA = "[A-Z][A-Z]+"r ;
@@ -322,7 +329,7 @@ LIST NEVER-ADJECTIVE = "go" "all" "each" "every" "no" "any" "some" "more" "less"
     "about" "after" "by" "a" "an" "like" "above" "around" "between" "before" "under" "past" "surface" "side"
     "material" "metal" "fluid" "compound" "solvent" "oil" "water" "steel" "wood" "glass" "paper" "leather"
     "here" "none" "incorporate" "rubber" "copper" "cotton" "silk" "brick" "stone" "home" "well" "over" "so" "very" "as"
-    "part" "hand" "arm" "leg" "still" "cable" "cutting" "covering" "opening" "lighting" "landing" "warning"
+    "world" "part" "hand" "arm" "leg" "still" "cable" "cutting" "covering" "opening" "lighting" "landing" "warning"
     "fell" "taking" "making" "operating" "parking" "breathing" "packing" "housing" "bearing" "fitting" "handling" ;
 REMOVE:never-adjective A + NEVER-ADJECTIVE - Comp IF (0 (*) - A) ;
 REMOVE:aft-er ("aft") IF (0 ("after")) ;
@@ -448,23 +455,41 @@ REMOVE:progressive Ger IF (-1C BETWEEN-VERBS) (-2C BE) (0 PrsPrc) ;
 # ---- 's, 'd: possessive, is, has, would, had ----
 
 SET CLITIC = Clt/be OR Clt/have ;
-# After a noun it is the possessive: the pump's housing, the pump's running
-# speed, the valve's closed position. It is a verb only when what follows
-# shows it. The pump's running. The valve's closed. The pump's failed.
-SET PHRASE-END = CLB OR EOS OR CC OR CS OR Pr OR IM OR Adv ;
-REMOVE:s-verb Gen IF (0 N + CLITIC) (1 ING OR PrfPrc) (2C PHRASE-END) (NOT 2 N OR A) (NEGATE *-1C VFIN BARRIER CLB - COMMA OR CS OR CC) ;
-REMOVE:s-verb Gen IF (0 N + CLITIC) (1 ING OR PrfPrc) (2 Det OR (Pron Acc)) ;
-REMOVE:s-verb Gen IF (0 N + CLITIC) (1 A) (2C CLB OR EOS OR CS OR CC OR IM) (NOT 1 N) (NOT 2 N OR A) (NEGATE *-1C VFIN BARRIER CLB - COMMA OR CS OR CC) ;
-REMOVE:s-verb Gen IF (0 N + CLITIC) (1C Det OR Pr OR NOT) ;
-REMOVE:s-verb Gen IF (0 N + CLITIC) (1 Pr) (2 Det OR (Pron Acc) OR Arab) (NOT 1 ING) ;
-REMOVE:s-verb Gen IF (0 N + CLITIC) (1C Adv) (2 A OR PARTICIPLE) (3C PHRASE-END) (NOT 2 N) ;
-# Is or has. It's been, the pump's failed: has.
-LIST HAS-DONE = "be" "become" "get" "have" "fail" "crash" "happen" "occur" "arrive" "fall" "go" "come" "begin" "cease" ;
-REMOVE:s-has Clt/be IF (0 Clt/have) (1 PrfPrc + HAS-DONE) ;
-REMOVE:s-has Clt/be IF (0 Clt/have) (1 ("been") OR ("got") OR ("had")) ;
-REMOVE:s-is Clt/have IF (0 Clt/be) (NOT 1 PrfPrc OR Adv) ;
-REMOVE:s-is Clt/have IF (0 Clt/be) (1 A OR PrfPrc + TV) (NOT 1 PrfPrc + HAS-DONE) ;
-REMOVE:s-is Clt/have IF (0 Clt/be) (1C Adv) (NOT 2 PrfPrc) ;
+# These can stand before the other part of the verb: the dog's never barked.
+LIST MID-WORD = "never" "already" "just" "always" "also" "only" "now" "still" "really" "probably" "finally" "ever" "often" "soon" "not" ("[a-z]+ly"r Adv) ;
+SET NOT-MID = (*) - MID-WORD ;
+SET OBJECT-AFTER = Det OR (Pron Acc) OR (Pron Refl) ;
+LIST TIME = "today" "yesterday" "tomorrow" "tonight" "second" "minute" "hour" "day" "night" "morning" "afternoon" "evening" "week" "weekend" "month" "season" "spring" "summer" "autumn" "winter" "year" "decade" "century" "time" "moment" "while" ;
+# Is or has. It's been, the pump's failed: these verbs have no passive.
+LIST HAS-DONE = "be" "become" "get" "have" "fail" "crash" "happen" "occur" "arrive" "fall" "go" "come" "begin" "cease"
+    "leave" "die" "appear" "disappear" "rise" "sleep" "vanish" "emerge" "last" "belong" "seem" "stay" "remain" "exist"
+    "land" "bark" "howl" "growl" "whine" "cry" "laugh" "smile" "sneeze" "cough" "snore" "yawn" "sob" "weep" "bleed"
+    "sweat" "shiver" "tremble" "faint" "collapse" "explode" "erupt" "evaporate" "rot" "bloom" "thrive" "flourish"
+    "depart" "expire" "hesitate" "kneel" "stand" "sit" "wait" "work" "swim" "jump" "wander" "crawl" "struggle"
+    "suffer" "behave" "complain" "insist" "persist" "react" "respond" "reply" "vomit" "wither" "dwindle"
+    "deteriorate" "fluctuate" "(?:go|come|fall|die|grow|run|arise) .+"r ".+ it"r ;
+# It's called the kernel: a passive with a noun after it. He's given the book: both.
+LIST NAMING = "call" "name" "consider" "elect" "appoint" "deem" "entitle" "title" "dub" ;
+LIST GIVING = "give" "show" "teach" "offer" "pay" "ask" "tell" "send" "award" "deny" ;
+# The valve's closed: it is closed, or it has closed.
+LIST BY-ITSELF = "close" "open" "break" "stop" "start" "finish" "end" "freeze" "melt" "burn" "crack" "burst" "tear"
+    "split" "bend" "dry" "boil" "cool" "heat" "cook" "bake" "move" "turn" "change" "improve" "develop" "increase"
+    "decrease" "expand" "shrink" "grow" "widen" "empty" "fill" "clear" "settle" "sink" "spill" "spread" "jam" "leak"
+    "stick" "separate" "fade" "rust" "ripen" "harden" "soften" "thicken" "dissolve" "lose" "set" "hit" "run" ;
+LIST GOT = "<been>"i "<got>"i "<gotten>"i "<gotta>"i "<had>"i "<become>"i ;
+REMOVE:s-has Clt/be IF (0 Clt/have) (*1 GOT BARRIER NOT-MID) ;
+# It's gone: both. It's gone wrong: has.
+REMOVE:s-has Clt/be IF (0 Clt/have) (*1 PrfPrc + HAS-DONE - ("go") BARRIER NOT-MID) ;
+REMOVE:s-has Clt/be IF (0 Clt/have) (*1 PrfPrc + ("go") BARRIER NOT-MID LINK NOT 1 CLB OR EOS) ;
+# My sister's married a doctor. But: the shop's closed all day.
+REMOVE:s-has Clt/be IF (0 Clt/have) (*1 PrfPrc - NAMING - GIVING BARRIER NOT-MID LINK 1 OBJECT-AFTER OR Num) (NEGATE *1 PrfPrc BARRIER NOT-MID LINK 1 Det OR Num LINK *1 N BARRIER (*) - Det - A - Num LINK 0 TIME) ;
+REMOVE:s-has Clt/be IF (0 Clt/have) (*1 PrfPrc BARRIER NOT-MID LINK 1 (Pron Acc)) ;
+REMOVE:s-has Clt/be IF (0 Clt/have) (*1 PrfPrc - NAMING - GIVING BARRIER NOT-MID LINK NOT 0 A LINK 1 N OR A LINK NOT 0 Pr OR Adv) ;
+REMOVE:s-is Clt/have IF (0 Clt/be) (NEGATE *1 PrfPrc BARRIER NOT-MID) ;
+REMOVE:s-is Clt/have IF (0 Clt/be) (*1 PrfPrc BARRIER NOT-MID LINK 1 ("by")) ;
+REMOVE:s-is Clt/have IF (0 Clt/be) (*1 PrfPrc + NAMING BARRIER NOT-MID) ;
+# He's tired: is. He's acquired new powers: both.
+REMOVE:s-is Clt/have IF (0 Clt/be) (*1 A - HAS-DONE BARRIER NOT-MID LINK NOT 0 PrfPrc + BY-ITSELF OR PrfPrc + HAS-DONE LINK NOT 1 OBJECT-AFTER OR Num) (NEGATE *1 A BARRIER NOT-MID LINK 1 A LINK 1 N OR A) ;
 REMOVE:d-would Clt/have IF (0 Clt/would) (1 Inf OR NOT) ;
 REMOVE:d-had Clt/would IF (0 Clt/have) (1 PrfPrc) (NOT 1 Inf) ;
 # Did. Where'd you go? But: how'd you like to go?
@@ -559,8 +584,62 @@ SECTION
 #   3  Noun, verb or adjective, by the shape of the clause
 # ==================================================================== #
 
+# ---- 's: possessive or verb ----
+
+# It is the possessive if a noun that can belong to it comes next: the pump's housing,
+# the dog's broken leg healed. It is a verb if what comes next cannot be the start of
+# its noun phrase, or if the clause has no other finite verb: the pump's running, my
+# sister's married a doctor, her husband's left.
+SET S-HOST = N + CLITIC OR (Pron Indef) + CLITIC ;
+SET PHRASE-END = CLB OR EOS OR CC OR CS OR Pr OR IM OR Adv ;
+# These can stand between a word and the noun after it: the chewed up and dirty toy.
+LIST PARTICLE = "up" "down" "out" "off" "over" "away" "back" ;
+SET NOT-IN-PHRASE = Det - ("most") - ("more") OR Pron OR Pr - PARTICLE OR IM OR CS OR CLB OR SURE-FINITE ;
+# It's gone home, it's growing fast: seldom a noun or a verb.
+LIST ADVERB-HERE = "home" "fast" "well" ;
+SET ITS-NOUN = N - TIME - ADVERB-HERE ;
+SET OTHER-VERB = VFIN - ADVERB-HERE - NEVER-VERB ;
+# We: the dog's found the bone we hid.
+SET CLAUSE-END = CLB OR CS OR REL-WORD OR CC OR (Pron Nom) - (Pron Acc) ;
+SET CLAUSE-START = CLB - COMMA OR CS OR CC ;
+# A clause follows these, and seldom a noun with 's: I think the dog's run away.
+LIST SAY-VERB = "think" "say" "believe" "hope" "guess" "suppose" "assume" "know" "tell" "mean" "hear" "bet" "reckon" "claim" "fear" ;
+SET NOT-TO-HOST = (*) - Det - A - Num - Adv - (N Gen) - PARTICIPLE ;
+
+REMOVE:s-verb Gen IF (0 S-HOST) (*1 GOT BARRIER NOT-MID) ;
+# After a preposition it is never a verb: a friend of Tom's called, at the grocer's.
+REMOVE:s-after-pr CLITIC IF (0 S-HOST) (*-1 Pr BARRIER NOT-TO-HOST LINK NOT 0 CS) ;
+REMOVE:s-last-year CLITIC IF (0 S-HOST) (0 TIME) (-1 ("last") OR ("next") OR ("this")) (1 Prt) ;
+# The company's finished, polished products.
+REMOVE:s-two-adjectives CLITIC IF (0 S-HOST) (0 Gen) (1 A OR PARTICIPLE) (2 COMMA) (3 A OR PARTICIPLE) (*4 ITS-NOUN BARRIER NOT-IN-PHRASE) ;
+# The pump's failed; the dog's barked all night. But: the dog's chewed up toy.
+REMOVE:s-verb Gen IF (0 S-HOST) (*1 PrfPrc BARRIER NOT-MID LINK NOT 0 N LINK 1 OBJECT-AFTER) ;
+REMOVE:s-verb Gen IF (0 S-HOST) (*1 PrfPrc BARRIER NOT-MID LINK NOT 0 N LINK 1 PHRASE-END OR PARTICLE OR A) (NEGATE *1 PrfPrc BARRIER NOT-MID LINK *1 ITS-NOUN BARRIER NOT-IN-PHRASE LINK NEGATE 0 Pr LINK 1 OBJECT-AFTER)
+    (NEGATE *1 PrfPrc BARRIER NOT-MID LINK **1C OTHER-VERB BARRIER CLAUSE-END) ;
+# The boss's cut our pay. But: the boss's cut this year was large.
+REMOVE:s-verb Gen IF (0 S-HOST) (*1 PrfPrc BARRIER NOT-MID LINK 1 OBJECT-AFTER OR Num) (NEGATE *1 PrfPrc BARRIER NOT-MID LINK *1 OTHER-VERB BARRIER CLAUSE-END) ;
+# The boss's here; the world's a stage; the dog's in the garden; the fault's mine.
+REMOVE:s-verb Gen IF (0 S-HOST) (*1C Det OR Pr BARRIER NOT-MID) (NEGATE *1 OTHER-VERB BARRIER CLAUSE-END) (NEGATE **-1C V BARRIER CLAUSE-START OR SAY-VERB LINK NOT 0 SAY-VERB) ;
+REMOVE:s-verb Gen IF (0 S-HOST) (*1 Pr BARRIER NOT-MID LINK 1 OBJECT-AFTER) (NEGATE *1 OTHER-VERB BARRIER CLAUSE-END) (NEGATE **-1C V BARRIER CLAUSE-START OR SAY-VERB LINK NOT 0 SAY-VERB) ;
+REMOVE:s-verb Gen IF (0 S-HOST) (1 (Pron Poss) LINK 1 CLB OR EOS OR CC OR CS) (NEGATE **-1C V BARRIER CLAUSE-START OR SAY-VERB LINK NOT 0 SAY-VERB) ;
+REMOVE:s-verb Gen IF (0 S-HOST) (1 NOT) (NEGATE **-1C BE BARRIER CLAUSE-START) ;
+# The teacher's helping him. But: he hates the dog's barking; the dog's barking was loud.
+REMOVE:s-verb Gen IF (0 S-HOST) (*1 ING BARRIER NOT-MID LINK 1 OBJECT-AFTER) (NEGATE *1 ING BARRIER NOT-MID LINK *1 OTHER-VERB BARRIER CLAUSE-END) (NEGATE **-1C V BARRIER CLAUSE-START OR SAY-VERB LINK NOT 0 SAY-VERB) ;
+# Her husband's left; the valve's open; the captain's dead; the bird's flying away.
+# But: we saw the barber's cut; her set of tools; the pump's old and noisy motor.
+REMOVE:s-verb Gen IF (0 S-HOST) (*1 PrfPrc OR ING OR A OR (Adv Sem/Plc) BARRIER NOT-MID LINK 1 PHRASE-END OR PARTICLE LINK NOT 0 OF) (NEGATE *1 PrfPrc OR ING OR A OR Adv BARRIER NOT-MID LINK *1 ITS-NOUN BARRIER NOT-IN-PHRASE LINK NEGATE 0 Pr LINK 1 OBJECT-AFTER)
+    (NEGATE *1 PrfPrc OR ING OR A OR Adv BARRIER NOT-MID LINK *1 OTHER-VERB BARRIER CLAUSE-END) (NEGATE *-1 V BARRIER CLAUSE-START LINK NOT 0 SAY-VERB) ;
+# The cat's caught mice before: a sentence needs a finite verb. But: Picasso's elongated faces.
+REMOVE:s-only-verb Gen IF (0 S-HOST) (*1 PrfPrc BARRIER NOT-MID LINK NOT 0 A LINK 1 N OR A) (*1 END-MARK) (NEGATE *1 PrfPrc BARRIER NOT-MID LINK *1 OTHER-VERB BARRIER CLAUSE-END)
+    (NEGATE *-1 V BARRIER CLAUSE-START LINK NOT 0 SAY-VERB) ;
+REMOVE:s-only-verb Gen IF (0 S-HOST) (*1 PrfPrc BARRIER NOT-MID LINK 1 A LINK 1 CLB) (*1 END-MARK) (NEGATE *-1 V BARRIER CLAUSE-START LINK NOT 0 SAY-VERB) (NEGATE *-1 Pr BARRIER NOT-TO-HOST LINK NOT 0 CS) ;
+# What follows the verb. The same as for it's in section 2, which is before this.
+REMOVE:after-s N OR A IF (0 PrsPrc) (-1C S-HOST + Clt/be) (NOT 1 N) ;
+REMOVE:after-s N IF (0 PrfPrc OR A) (-1C S-HOST) (NOT 1 N) ;
+REMOVE:after-s VERBAL IF (0 PrfPrc OR A) (-1C S-HOST) ;
+
 # Nothing after it shows a verb: the possessive.
-SELECT:s-possessive Gen IF (0 N) (0 CLITIC) ;
+SELECT:s-possessive Gen IF (0 S-HOST) ;
 
 # ---- "that" ----
 
