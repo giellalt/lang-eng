@@ -81,7 +81,8 @@ Multichar_Symbols  !!≈ # Definitions for @CODE@
 
 
 !! Semantics are classified with these tags. On nouns and adverbs from Open English
-!! Wordnet they are the lexicographer files of all senses, in sense order:
+!! Wordnet they are the lexicographer files of all senses, in sense order. Countries and
+!! states have +Sem/Plc first.
  +Sem/Act        !!= * @CODE@ = Activity
  +Sem/Ani        !!= * @CODE@ = Animate
  +Sem/Body       !!= * @CODE@ = Bodypart

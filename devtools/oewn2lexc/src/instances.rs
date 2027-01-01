@@ -134,6 +134,30 @@ fn is_word_with_full_stop(lemma: &str, standard: &Wordnet) -> bool {
     })
 }
 
+const PLACE: &str = "+Sem/Plc";
+
+/// Classes whose members are countries, states and continents.
+const COUNTRIES: &[(&str, &str)] = &[
+    ("continent", "noun.object"),
+    ("country", "noun.location"),
+    ("state", "noun.location"),
+];
+
+fn is_country(lemma: &str, synset: &Synset, classes: &[&Synset]) -> bool {
+    // `Kazakh` is another name for Kazakhstan, but mostly a people and a language.
+    let is_people = synset.members.iter().any(|member| {
+        member
+            .strip_prefix(lemma)
+            .is_some_and(|rest| rest.ends_with("stan"))
+    });
+    COUNTRIES
+        .iter()
+        .any(|(class, lexfile)| is_a(classes, class, lexfile))
+        && !is_a(classes, "city", "noun.location")
+        && !is_a(classes, "capital", "noun.location")
+        && !is_people
+}
+
 /// Which forms a name has.
 #[derive(Clone, Copy, Default, PartialEq, Eq, Debug)]
 pub struct Number {
@@ -168,6 +192,9 @@ pub struct Names {
     pub dates: Vec<String>,
     /// Those in both editions, with the tags from the plus edition.
     pub known: Vec<(String, Vec<&'static str>)>,
+    /// Countries, states and continents. They are places before they are anything else, and
+    /// some analysers show only the first semantic tag.
+    pub countries: HashSet<String>,
 }
 
 impl Names {
@@ -181,7 +208,16 @@ impl Names {
             for tag in tags {
                 push_new(known, *tag);
             }
+            if self.countries.contains(lemma) {
+                put_place_first(known);
+            }
         }
+    }
+}
+
+fn put_place_first(tags: &mut [&'static str]) {
+    if let Some(at) = tags.iter().position(|tag| *tag == PLACE) {
+        tags[..=at].rotate_right(1);
     }
 }
 
@@ -284,6 +320,7 @@ pub fn names(
         common: Vec::new(),
         dates: Vec::new(),
         known: Vec::new(),
+        countries: HashSet::new(),
     };
     for (lemma, entry) in &plus.nouns {
         let senses: Vec<&Synset> = entry
@@ -313,12 +350,18 @@ pub fn names(
         let mut found = Number::default();
         for synset in senses {
             let classes = classes(plus, synset);
+            if is_country(lemma, synset, &classes) {
+                out.countries.insert(lemma.clone());
+            }
             if let Some(tag) = tag(synset, &classes, semantic_tag) {
                 push_new(&mut tags, tag);
             }
             let number = number(lemma, synset, &classes, &plurals);
             found.singular |= number.singular;
             found.plural |= number.plural;
+        }
+        if out.countries.contains(lemma) {
+            put_place_first(&mut tags);
         }
         if standard
             .nouns
@@ -449,6 +492,16 @@ mod tests {
         assert_eq!(standard.nouns["Lincoln"].name, None);
         assert_eq!(found.names["Lincoln"].tags, ["+Sem/Plc"]);
         assert!(!found.names.contains_key("Kansas"));
+    }
+
+    #[test]
+    fn a_country_is_a_place_first() {
+        let mut tags = ["+Sem/Hum", "+Sem/Lang", "+Sem/Plc", "+Sem/Org"];
+        put_place_first(&mut tags);
+        assert_eq!(tags, ["+Sem/Plc", "+Sem/Hum", "+Sem/Lang", "+Sem/Org"]);
+        let mut tags = ["+Sem/Hum"];
+        put_place_first(&mut tags);
+        assert_eq!(tags, ["+Sem/Hum"]);
     }
 
     #[test]

@@ -42,7 +42,7 @@ Tests:
     Canada+N+Prop+Sem/Plc+Sg+Nom: Canada
     Cape Verde+N+Prop+Sem/Plc+Sg+Nom: Cape Verde
     Central African Republic+N+Prop+Sem/Plc+Sg+Nom: Central African Republic
-    Chad+N+Prop+Sem/Lang+Sg+Nom: Chad
+    Chad+N+Prop+Sem/Plc+Sg+Nom: Chad
     Chile+N+Prop+Sem/Plc+Sg+Nom: Chile
     China+N+Prop+Sem/Plc+Sg+Nom: China
     Colombia+N+Prop+Sem/Plc+Sg+Nom: Colombia
@@ -199,7 +199,7 @@ Tests:
     Thailand+N+Prop+Sem/Plc+Sg+Nom: Thailand
     Timor-Leste+N+Prop+Sem/Plc+Sg+Nom: Timor-Leste
     Togo+N+Prop+Sem/Plc+Sg+Nom: Togo
-    Tonga+N+Prop+Sem/Lang+Sg+Nom: Tonga
+    Tonga+N+Prop+Sem/Plc+Sg+Nom: Tonga
     Trinidad and Tobago+N+Prop+Sem/Plc+Sg+Nom: Trinidad and Tobago
     Tunisia+N+Prop+Sem/Plc+Sg+Nom: Tunisia
     Turkey+N+Prop+Sem/Plc+Sg+Nom: Turkey
@@ -211,7 +211,7 @@ Tests:
     Ukraine+N+Prop+Sem/Plc+Sg+Nom: Ukraine
     United Arab Emirates+N+Prop+Sem/Plc+Sg+Nom: United Arab Emirates
     United Kingdom+N+Prop+Sem/Plc+Sg+Nom: United Kingdom
-    United States+N+Prop+Sem/Org+Sg+Nom: United States
+    United States+N+Prop+Sem/Plc+Sg+Nom: United States
     United States of America+N+Prop+Sem/Plc+Sg+Nom: United States of America
     Uruguay+N+Prop+Sem/Plc+Sg+Nom: Uruguay
     Uzbekistan+N+Prop+Sem/Plc+Sg+Nom: Uzbekistan
@@ -223,6 +223,18 @@ Tests:
     Yemen+N+Prop+Sem/Plc+Sg+Nom: Yemen
     Zambia+N+Prop+Sem/Plc+Sg+Nom: Zambia
     Zimbabwe+N+Prop+Sem/Plc+Sg+Nom: Zimbabwe
+
+  States and continents:
+    Alabama+N+Prop+Sem/Plc+Sg+Nom: Alabama
+    Delaware+N+Prop+Sem/Plc+Sg+Nom: Delaware
+    Europe+N+Prop+Sem/Plc+Sg+Nom: Europe
+    Hesse+N+Prop+Sem/Plc+Sg+Nom: Hesse
+    Illinois+N+Prop+Sem/Plc+Sg+Nom: Illinois
+    Iowa+N+Prop+Sem/Plc+Sg+Nom: Iowa
+    Kansas+N+Prop+Sem/Plc+Sg+Nom: Kansas
+    Massachusetts+N+Prop+Sem/Plc+Sg+Nom: Massachusetts
+    Missouri+N+Prop+Sem/Plc+Sg+Nom: Missouri
+    USA+N+Prop+Sem/Plc+Sg+Nom: USA
 
   Capitals and seats of government:
     Abidjan+N+Prop+Sem/Plc+Sg+Nom: Abidjan
@@ -436,7 +448,7 @@ Tests:
     Ulan Bator+N+Prop+Sem/Plc+Sg+Nom: Ulan Bator
     Vaduz+N+Prop+Sem/Plc+Sg+Nom: Vaduz
     Valletta+N+Prop+Sem/Plc+Sg+Nom: Valletta
-    Victoria+N+Prop+Sem/Hum+Sg+Nom: Victoria
+    Victoria+N+Prop+Sem/Plc+Sg+Nom: Victoria
     Vienna+N+Prop+Sem/Plc+Sg+Nom: Vienna
     Vientiane+N+Prop+Sem/Plc+Sg+Nom: Vientiane
     Vilnius+N+Prop+Sem/Plc+Sg+Nom: Vilnius

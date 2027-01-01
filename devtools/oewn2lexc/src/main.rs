@@ -450,6 +450,9 @@ fn full_report(
     for lemma in &individuals.dates {
         writeln!(out, "individual, a date\t{lemma}").expect("write to string");
     }
+    for lemma in &individuals.countries {
+        writeln!(out, "country or state\t{lemma}").expect("write to string");
+    }
     for (lemma, tags) in &individuals.known {
         writeln!(out, "name in both\t{lemma}\t{}", tags.concat()).expect("write to string");
     }

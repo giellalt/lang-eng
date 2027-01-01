@@ -26,9 +26,14 @@ Tests:
     Mars+N+Prop+Sem/Plc+Sem/Hum+Sg+Nom: Mars
 
   Names in both editions have the tags of both:
-    Kansas+N+Prop+Sem/Hum+Sem/Lang+Sem/Plc+Sg+Nom: Kansas
-    United States+N+Prop+Sem/Org+Sem/Plc+Sg+Nom: United States
-    Europe+N+Prop+Sem/Org+Sem/Group+Sem/Plc+Sg+Nom: Europe
+    Muskogee+N+Prop+Sem/Hum+Sem/Lang+Sem/Plc+Sg+Nom: Muskogee
+
+  A country, a state and a continent are a place first:
+    Kansas+N+Prop+Sem/Plc+Sem/Hum+Sem/Lang+Sg+Nom: Kansas
+    United States+N+Prop+Sem/Plc+Sem/Org+Sg+Nom: United States
+    Europe+N+Prop+Sem/Plc+Sem/Org+Sem/Group+Sg+Nom: Europe
+    Chad+N+Prop+Sem/Plc+Sem/Lang+Sem/Mal+Sg+Nom: Chad
+    Kazakh+N+Prop+Sem/Hum+Sem/Lang+Sem/Plc+Sg+Nom: Kazakh
 
   Names written by hand:
     Jordan+N+Prop+Sem/Plc+Sem/Mal+Sem/Fem+Sem/Sur+Sg+Nom: Jordan
