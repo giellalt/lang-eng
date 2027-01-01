@@ -104,8 +104,9 @@ Spellers
 | `en-US.zhfst` | *color*, not *colour* |
 | `en-001.zhfst` | *colour*, not *color* |
 
-`--enable-hfst-mobile-speller` also builds `en-mobile.zhfst`, with the same words and
-suggestions as `en`.
+`--enable-hfst-mobile-speller` also builds `en-mobile.zhfst`, `en-US-mobile.zhfst` and
+`en-001-mobile.zhfst`. They are the same spellers in another package for phones, without
+compression.
 
 The spellers accept known words that are joined with a hyphen (*student-teacher*), but not
 the parts of a common word (*out-side*), and not a pronoun or a contraction (*it-based*). Such a
@@ -131,6 +132,9 @@ Suggestions are ranked by how common the mistake is and how frequent the word is
   exchanged, and patterns such as *-ible* for *-able* and *f* for *ph*. A misspelling can have
   three of these mistakes. `editdist.default.txt` has the other letters. A misspelling with
   one of those can have two mistakes.
+- `keyboard.qwerty.txt` has the keys beside each letter on a QWERTY keyboard, on a computer or a
+  phone. A finger can slip to one of them: *stkp* for *stop*. Other keyboards, such as AZERTY and
+  QWERTZ, are not there.
 - `words.wordnet.txt` has the regular form of each irregular verb and noun, with the right form:
   *drived* and *drove*, *childs* and *children*. The generator `devtools/oewn2lexc` writes it.
 - `words.default.txt` has other mistakes that are whole words.
@@ -146,7 +150,7 @@ fifths of them. These scores are for the other fifth:
 | Speller | Accepted | Correction not in lexicon | Correction is first | In the first five | In the first ten |
 |---------|---------:|--------------------------:|--------------------:|------------------:|-----------------:|
 | `en`     | 220 of 740 | 2 | 79 % | 90 % | 92 % |
-| `en-US`  | 212 of 740 | 19 | 80 % | 88 % | 92 % |
+| `en-US`  | 212 of 740 | 19 | 80 % | 88 % | 91 % |
 | `en-001` | 217 of 740 | 2 | 80 % | 90 % | 92 % |
 
 `en` had 57 %, 77 % and 82 % before it had an English error model and word counts.
@@ -159,6 +163,11 @@ Read these numbers with care. Nobody knows where the list comes from. It looks l
 from texts of British school children, so it has more mistakes that sound like the word, and
 fewer slips of the keyboard, than the texts of adults.
 
+`test/typing-slips.tsv` has 300 slips of the keyboard. `speller-score --make-slips` made them
+from common words: the key beside the right one, a key too many, a letter left out or typed
+twice, and two letters that change places. In the fifth that is held back, each of the three spellers
+puts the right word first for 90 %, and among the first five for 98 %.
+
 These scores need a [divvunspell](https://github.com/divvun/divvunspell) from 8 October 2026 or later. An
 older one does not read the settings in the archive (`config.json`), and puts the correction first
 for about ten in a hundred misspellings fewer. `divvunspell --version` gives the date; 1.0.0-beta.13
@@ -169,8 +178,8 @@ cargo install --git https://github.com/divvun/divvunspell divvunspell-cli --feat
 ```
 
 `make check` tests the words in `test/accept-reject.tsv` and the suggestions in
-`test/suggestions.tsv`. It also stops if the scores become worse than in `test/scores.json`. To
-see the scores, or to record better ones:
+`test/suggestions.tsv`. It also stops if the scores become worse than in `test/scores.json` and
+`test/typing-scores.json`. To see the scores, or to record better ones:
 
 ```sh
 cd tools/spellcheckers
@@ -420,7 +429,6 @@ These parts build, but have no rules for English:
 - syntactic functions and dependencies, `functions.cg3` and `dependency.cg3` in `src/cg3`
 - hyphenation, `src/fst/syllabification/hyphenation.xfscript`
 - pronunciation, `src/fst/phonetics/txt2ipa.xfscript` and `tools/tts/text2phontext.regex`
-- slips on a phone keyboard: `en-mobile` has the same error model as `en`
 
 The analyser does not tag dates, years and clock times, so text-to-speech reads 1984 as a
 plain number.
@@ -472,8 +480,8 @@ Download and test speller files
 The speller files downloadable at the top of this page (the `*.bhfst` files) can
 be used with [divvunspell](https://github.com/divvun/divvunspell), to test their
 performance. These files are the exact same ones as installed on users' computers
-and mobile phones. Desktop and mobile speller files differ from each other in the
-error model and should be tested separately — thus also two different downloads.
+and mobile phones. The mobile files are the same spellers in another package, so it
+is enough to test one of them.
 
 Documentation
 -------------
