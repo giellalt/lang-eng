@@ -46,6 +46,7 @@ const NOT_MEN: &[&str] = &[
     "caiman",
     "cayman",
     "ceriman",
+    "doberman",
     "dolman",
     "dragoman",
     "german",
@@ -109,7 +110,6 @@ const SAME_FORM: &[&str] = &[
     "grouse",
     "headquarters",
     "hertz",
-    "hovercraft",
     "means",
     "moose",
     "offspring",
@@ -131,6 +131,7 @@ const SAME_FORM_OR_REGULAR: &[&str] = &[
     "nilgai",
     "cod",
     "elk",
+    "hovercraft",
     "quail",
     "salmon",
     "shrimp",
@@ -233,7 +234,6 @@ const REPLACES_REGULAR: &[&str] = &[
     "louse",
     "man",
     "manservant",
-    "milieu",
     "mitochondrion",
     "mouse",
     "ovum",
@@ -258,6 +258,7 @@ const REGULAR_ALL_THE_SAME: &[&str] = &[
     "alehoof",
     "blouse",
     "calliopsis",
+    "cloverleaf",
     "cocksfoot",
     "coltsfoot",
     "coreopsis",
@@ -349,6 +350,7 @@ const PARTICLE_BY: &[&str] = &["flyby", "goodby", "layby", "standby"];
 
 const F_WITH_REGULAR_TOO: &[&str] = &[
     "beef",
+    "cloverleaf",
     "dwarf",
     "hoof",
     "quarterstaff",
@@ -360,6 +362,7 @@ const F_WITH_REGULAR_TOO: &[&str] = &[
 
 /// Misspellings in the data and forms that belong to another spelling of the lemma.
 const IGNORED_FORMS: &[&str] = &[
+    "Dobermen",
     "andtheridia",
     "araglis",
     "bicennaries",

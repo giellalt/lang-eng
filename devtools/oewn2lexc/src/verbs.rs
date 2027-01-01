@@ -150,6 +150,7 @@ const REGULAR_TOO: &[&str] = &[
     "reeve",
     "shine",
     "shoe",
+    "slink",
     "smell",
     "sneak",
     "speed",
@@ -248,7 +249,11 @@ const DECIDED: &[(&str, &[&str], &[&str])] = &[
     ("strive", &["strove", "strived"], &["striven", "strived"]),
     ("tear", &["tore", "teared"], &["torn", "teared"]),
     ("thrive", &["thrived", "throve"], &["thrived", "thriven"]),
-    ("tread", &["trod"], &["trodden", "trod"]),
+    (
+        "tread",
+        &["trod", "treaded"],
+        &["trodden", "trod", "treaded"],
+    ),
     ("unweave", &["unwove"], &["unwoven"]),
     ("weave", &["wove", "weaved"], &["woven", "weaved"]),
 ];
