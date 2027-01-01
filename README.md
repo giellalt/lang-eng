@@ -268,7 +268,7 @@ echo "It's late, and I gotta go." \
 
 | Name | Marks | Suggests |
 |------|-------|----------|
-| `formal-contraction` | *don't*, *it's*, *I'd*, *shouldn't've*, *let's*, *the pump's running* | The full form for the context: *it is late*, *it has gone wrong*; *I would go*, *I had gone*. Both, if it is not certain. In a question the words move: *Do you not know?* |
+| `formal-contraction` | *don't*, *it's*, *I'd*, *shouldn't've*, *let's*, *the pump's running*, *the dog's barked all night* | The full form for the context: *it is late*, *it has gone wrong*; *I would go*, *I had gone*. Both, if it is not certain. In a question the words move: *Do you not know?* |
 | `formal-informal-form` | *gonna*, *wanna*, *gotta*, *gimme*, *lemme*, *kinda*, *sorta*, *dunno*, *coulda*, *y'all*, *ain't*, *'cause*, *'til* and similar | The full form with the right verb: *I have to*, *she has to*, *he is not* |
 | `formal-word` | *yeah*, *nope*, *guys*, *cops*, *ten bucks*, *asap*, *btw*, *thx*, *pls* and similar | A neutral word, if there is one |
 | `formal-punctuation` | *!!*, *?!*, *???* | One mark |
@@ -284,6 +284,10 @@ divvun-runtime run -p tools/grammarcheckers/bundle.drb -c 'style="style=formal"'
 An editor can do the same, because all the names start with `formal-`. The `.zcheck` has the
 messages, but cannot turn the notes on.
 
+After a noun, the next words show what *'s* is. *The dog's barked all night*, *the train's leaving*,
+*the door's not closed* and *the boss's here* have a note, and *the dog's broken leg*, *the company's
+finished products* and *at the doctor's in town* do not. If both are possible, there is no note.
+
 The notes leave these alone: the genitive (*the pump's cover*), *o'clock*, *ma'am*, names such as
 *O'Brien* and *Domino's*, text in quotation marks, and code between backticks. Code in a block
 between lines of three backticks is not recognised in full.
@@ -292,7 +296,8 @@ In the fifth of Open English Wordnet that was held back (*How good it is*, below
 gives these results:
 
 - 231 of the 242 contractions have a note. Of the other 11, 10 are in quotation marks, and one is
-  *Chok'd*. None of the 250 nouns and names with *'s* has one.
+  *Chok'd*. Of the 250 nouns and names with *'s*, one has a note, and it is a contraction: *a man's
+  gotta*. No genitive has one.
 - All full forms in a fixed sample of 100 suggestions are right. Claude, an AI model, judged them,
   and no person has checked that.
 - The flags for real mistakes are the same with the notes and without them.
@@ -310,11 +315,13 @@ time:
 
 Faults that are known:
 
-- *The dog's barked all night* has no note, because *the dog's* can also be a genitive.
+- There is no note for a noun with *'s* if the next word can be a noun too, *her husband's left*, or
+  if a name or a shop comes before a past form: *Tom's failed the test*, because *Domino's failed the
+  test* is correct. A mistake the other way is possible in a text without full sentences: *an
+  actor's forgetting the lines*.
 - If the subject is far away, *gotta* can get the wrong verb: *many people in the world has to*.
-  *Ain't they got it?* gives *are they not*.
-- A quotation in straight single marks, *'don't go'*, is not recognised. A quotation mark that
-  nobody closes hides the notes up to the end of the paragraph.
+- A quotation in straight single marks is only found if it has at most two sentences. A quotation
+  mark that nobody closes hides the notes up to the end of the paragraph.
 
 ### How good it is
 
