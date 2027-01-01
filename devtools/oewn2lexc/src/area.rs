@@ -82,7 +82,6 @@ const CORRECTIONS: &[(&str, Pos, Option<Area>)] = &[
     ("pedagogue", Pos::Noun, None),
     ("practise", Pos::Verb, Some(Area::International)),
     ("program", Pos::Verb, None),
-    ("publically", Pos::Adverb, None),
     ("satisfice", Pos::Verb, None),
     ("satisfise", Pos::Verb, None),
     ("snicker", Pos::Noun, None),

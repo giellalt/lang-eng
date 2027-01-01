@@ -18,7 +18,8 @@ Open English Wordnet
 
 In src/fst/morphology/stems, nouns.lexc, verbs.lexc, adjectives.lexc and adverbs.lexc are
 generated from Open English Wordnet, 2026 edition, and propernouns-wordnet.lexc from its
-2026+ edition ("2026 Plus"), which also has names (https://en-word.net). Both are by the
+2026+ edition ("2026 Plus"), which also has names (https://en-word.net). So is
+tools/spellcheckers/words.wordnet.txt, from the 2026 edition. Both editions are by the
 Open English Wordnet community. Both are licensed under the Creative Commons Attribution
 4.0 International License (https://creativecommons.org/licenses/by/4.0/) and derived from
 Princeton WordNet (https://wordnet.princeton.edu), Copyright Princeton University, used

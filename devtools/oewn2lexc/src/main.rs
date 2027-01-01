@@ -1,15 +1,18 @@
 //! Generates `stems/{nouns,verbs,adjectives,adverbs}.lexc` from the JSON release
 //! of Open English Wordnet, and `stems/propernouns-wordnet.lexc` from the names in its
-//! "plus" edition.
+//! "plus" edition. It also writes `tools/spellcheckers/words.wordnet.txt`, a part of the error
+//! model of the spellers.
 //!
-//! Usage: `oewn2lexc <standard edition> <plus edition> <src/fst/morphology>`, where an
-//! edition is the directory with its `entries-*.json`.
+//! Usage: `oewn2lexc <standard edition> <plus edition> <lang-eng>`, where an edition is the
+//! directory with its `entries-*.json`, and `lang-eng` is the root of this repository.
 
 mod adjectives;
 mod area;
 mod closed_class;
 mod data;
 mod instances;
+mod misspellings;
+mod mistakes;
 mod names;
 mod nouns;
 mod offensive;
@@ -461,18 +464,17 @@ fn full_report(
 
 fn run() -> Result<(), Box<dyn Error>> {
     let args: Vec<PathBuf> = env::args_os().skip(1).map(PathBuf::from).collect();
-    let [standard, plus, morphology] = args.as_slice() else {
-        return Err(
-            "usage: oewn2lexc <standard edition> <plus edition> <src/fst/morphology>".into(),
-        );
+    let [standard, plus, root] = args.as_slice() else {
+        return Err("usage: oewn2lexc <standard edition> <plus edition> <lang-eng>".into());
     };
     let mut wordnet = Wordnet::load(standard)?;
+    let misspelled = misspellings::remove(&mut wordnet);
     let names = names::assign(&mut wordnet, semantic_tag);
     let individuals = instances::names(&wordnet, &Wordnet::load(plus)?, semantic_tag);
     individuals.complete(&mut wordnet);
     let report = area::assign(&mut wordnet);
     let removed = closed_class::remove(&mut wordnet);
-    let stems = morphology.join("stems");
+    let stems = root.join("src/fst/morphology/stems");
     let by_hand = names_by_hand(&stems.join("propernouns-extra.lexc"))?;
     noun_stems(&wordnet.nouns, &by_hand).finish(&stems.join("nouns.lexc"), wordnet.nouns.len())?;
     verb_stems(&wordnet.verbs).finish(&stems.join("verbs.lexc"), wordnet.verbs.len())?;
@@ -486,6 +488,10 @@ fn run() -> Result<(), Box<dyn Error>> {
             .filter(|lemma| !by_hand.contains(*lemma))
             .count(),
     )?;
+    let mistakes = root.join("tools/spellcheckers/words.wordnet.txt");
+    let wrong = mistakes::write(&wordnet, &STANDARD, &mistakes)?;
+    println!("{}: {wrong} wrong words", mistakes.display());
+    println!("left out as misspelled: {}", misspelled.join(", "));
     println!("left out, covered by the closed-class lexicons:");
     for pos in data::Pos::ALL {
         let lemmas: Vec<&str> = removed
