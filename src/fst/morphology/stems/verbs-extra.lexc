@@ -52,6 +52,9 @@ wet-motor+V+TV:wet-motor                      V_WALK ;
 wire-lock+V+TV:wire-lock                      V_WALK ;
 
 !! Software:
+alias+V+TV:alias                                   V_PASS ;
+vectorize+V+TV:vectorize                           V_BAKE ;
+vectorise+V+Area/001+TV:vectorise                  V_BAKE ;
 allowlist+V+TV:allowlist                           V_WALK ;
 autocomplete+V+TV+IV:autocomplete                  V_BAKE ;
 autoscale+V+TV+IV:autoscale                        V_BAKE ;

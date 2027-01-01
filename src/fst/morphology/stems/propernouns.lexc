@@ -38,6 +38,7 @@ GitHub+N+Prop+Sem/Obj:GitHub                       N_SG ;
 GitLab+N+Prop+Sem/Obj:GitLab                       N_SG ;
 JavaScript+N+Prop+Sem/Lang:JavaScript              N_SG ;
 Linux+N+Prop+Sem/Obj:Linux                         N_SG ;
+Unicode+N+Prop+Sem/Obj:Unicode                     N_SG ;
 PostgreSQL+N+Prop+Sem/Obj:PostgreSQL               N_SG ;
 Rust+N+Prop+Sem/Lang:Rust                          N_SG ;
 SQLite+N+Prop+Sem/Obj:SQLite                       N_SG ;

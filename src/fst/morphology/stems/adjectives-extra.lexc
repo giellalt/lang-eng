@@ -43,6 +43,12 @@ carbon-fiber+A+Area/US:carbon-fiber   A ;
 carbon-fibre+A+Area/001:carbon-fibre   A ;
 
 !! Software:
+appendable+A:appendable                            A ;
+multipart+A:multipart                              A ;
+performant+A:performant                            A ;
+prebuilt+A:prebuilt                                A ;
+precomputed+A:precomputed                          A ;
+versioned+A:versioned                              A ;
 async+A:async                                      A ;
 boolean+A:boolean                                  A ;
 case-insensitive+A:case-insensitive                A ;

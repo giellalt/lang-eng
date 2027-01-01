@@ -13,6 +13,8 @@ yes+Adv:yes   ADV ;
 
 !! Software:
 asynchronously+Adv:asynchronously                  ADV ;
+declaratively+Adv:declaratively                    ADV ;
+losslessly+Adv:losslessly                          ADV ;
 natively+Adv:natively                              ADV ;
 offline+Adv:offline                                ADV ;
 programmatically+Adv:programmatically              ADV ;

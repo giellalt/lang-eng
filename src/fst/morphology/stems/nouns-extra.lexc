@@ -64,6 +64,22 @@ mbar+N+Sem/Measr:mbar    N_SG ;
 °F+N+Sem/Measr:°F        N_SG ;
 
 !! Software:
+backoff+N+Sem/Act:backoff                          N_DOG ;
+bitfield+N+Sem/Obj:bitfield                        N_DOG ;
+decompressor+N+Sem/Obj:decompressor                N_DOG ;
+deserialization+N+Sem/Act:deserialization          N_DOG ;
+deserialisation+N+Area/001+Sem/Act:deserialisation   N_DOG ;
+disassembler+N+Sem/Obj:disassembler                N_DOG ;
+fuzzer+N+Sem/Obj:fuzzer                            N_DOG ;
+fuzzing+N+Sem/Act:fuzzing                          N_SG ;
+initializer+N+Sem/Obj:initializer                  N_DOG ;
+initialiser+N+Area/001+Sem/Obj:initialiser         N_DOG ;
+intrinsic+N+Sem/Obj:intrinsic                      N_DOG ;
+sanitizer+N+Sem/Obj:sanitizer                      N_DOG ;
+sanitiser+N+Area/001+Sem/Obj:sanitiser             N_DOG ;
+timezone+N+Sem/Plc:timezone                        N_DOG ;
+versioning+N+Sem/Act:versioning                    N_SG ;
+webserver+N+Sem/Obj:webserver                      N_DOG ;
 API+N+Sem/Obj:API                                  N_DOG ;
 CI+N+Sem/Act:CI                                    N_SG ;
 CSS+N+Sem/Prod-ling:CSS                            N_SG ;
