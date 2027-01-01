@@ -161,7 +161,7 @@
       <title xml:lang="en">“Of” for “have”</title>
     </header>
     <body>
-      <description xml:lang="en">“Could of” sounds like “could’ve”, but it is written “could have”.</description>
+      <description xml:lang="en">“Could of” sounds like “could’ve”, which is short for “could have”. Write one of those.</description>
     </body>
   </error>
 
@@ -189,6 +189,15 @@
     </header>
     <body>
       <description xml:lang="en">This noun has no plural, and no “a” or “many” before it. Write, for example, “some information” or “much information”.</description>
+    </body>
+  </error>
+
+  <error id="plural-of-mass-noun">
+    <header>
+      <title xml:lang="en">A plural that is seldom correct</title>
+    </header>
+    <body>
+      <description xml:lang="en">“$1” is seldom correct. Most texts write “€1”, for one thing and for many: some information, two pieces of furniture, two aircraft. This plural exists in some subject fields.</description>
     </body>
   </error>
 
@@ -243,6 +252,15 @@
     </header>
     <body>
       <description xml:lang="en">After “do”, “does” and “did” comes the form without an ending: did not go, and not “did not went”.</description>
+    </body>
+  </error>
+
+  <error id="verb-past">
+    <header>
+      <title xml:lang="en">Wrong form for the past</title>
+    </header>
+    <body>
+      <description xml:lang="en">After “I” or “he” the past is “saw” or “did”. “Seen” and “done” need “have”: I have seen it.</description>
     </body>
   </error>
 

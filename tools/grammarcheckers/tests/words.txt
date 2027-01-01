@@ -308,3 +308,51 @@ He could of course help us.
 The might of the army was known.
 We would, of necessity, stop.
 It is more than they could of themselves do.
+
+[word-could-of]
+I could {of|have} gone.
+I {could of|could've} gone.
+You {shouldn't of|shouldn't have} gone.
+You {shouldn't of|shouldn't've} gone.
+He {would of|would have}.
+{I'd of|I'd have} gone.
+{I'd of|I'd've} gone.
+What he would of his own will do is good.
+The best that he could of the kind was made.
+I'd have gone.
+
+[word-its-its]
+Let me know if {its|it's} OK to go.
+{Its|It's} simply beautiful.
+{Its|It's} just a game.
+{Its|It's} ten miles away.
+{Its|It's} better to go now.
+Don't drink it: {its|it's} cold.
+We do not know how {its|it's} going.
+The plan is known for {it's|its} simplicity.
+It gave the town {it's|its} name.
+The best part of the plan is {it's|its} simplicity.
+When {it's|its} owner died, the dog left.
+This pump is at {it's|its} best in summer.
+Its simplest form is small.
+Its just cause was clear.
+The thing is it's Monday.
+We left because it's water that we need.
+It's people who matter.
+More than it's worth.
+Its two owners are here.
+I like how its engine sounds.
+
+[word-of-off]
+The creation {off|of} the plan took a year.
+It consists {off|of} two parts.
+He is aware {off|of} the problem.
+This is a contraction {off|of} two words.
+He got a reduction off the price.
+The entrance off the street is closed.
+The settlement off the coast is small.
+He took his attention off the road.
+
+[word-your-youre]
+I hope {your|you're} feeling better.
+I hope your feeling of guilt goes away.

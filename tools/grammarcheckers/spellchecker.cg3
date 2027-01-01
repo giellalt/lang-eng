@@ -8,7 +8,11 @@ DELIMITERS = "<.>" "<!>" "<?>" "<...>" "<¶>" "<\n\n>" ;
 LIST NO-APOSTROPHE = "<(does|did|is|are|was|were|has|have|had|would|could|should|must|need|do)nt>"ri "<(you|they)(re|ve)>"ri "<(we|i)ve>"ri "<im>" "<Im>" "<(that|what|there|he|she|here|where|how|who)s>"ri ;
 LIST NO-SPACE = "<([a-z][a-z]+)\\.((?:The|It|This|That|These|Those|He|She|We|They|You|There|When|If|However|Also|After|Before|Because|My|His|Her|Our|Their|Its|Your|What|Why|Where|But)\\W?)>"r ;
 
-ADD:spelled (&typo &SUGGESTWF) (<spelled>) - NO-APOSTROPHE - NO-SPACE ;
+# "I knowed" and "aircrafts" too.
+LIST KNOWED = "<(?:know|throw|grow|draw|catch|teach|buy|bring|go|runn|com|tak|giv|eat|writ|break|choos|fall|feel|find|mak|say|think|send|spend|tell|sell|stand|understand|speak|steal|los|keep|sleep|cutt|hitt|shutt)ed>"ri ;
+LIST AIRCRAFTS = "<(?:aircraft|spacecraft|hovercraft|offspring)s>"r ;
+
+ADD:spelled (&typo &SUGGESTWF) (<spelled>) - NO-APOSTROPHE - NO-SPACE - KNOWED - AIRCRAFTS ;
 
 ADD:Err/Orth (&typo) (Err/Orth) (NOT 0 (*) - (Err/Orth)) ;
 COPY:Err/Orth (&SUGGEST) EXCEPT (Ex/N Ex/V Ex/A Ex/IV Ex/TV Err/Orth) TARGET (Err/Orth &typo) ;

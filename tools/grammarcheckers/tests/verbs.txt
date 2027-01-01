@@ -90,3 +90,72 @@ Does it work?
 They did, went home, and slept.
 He doesn't put it there.
 Do the tests again.
+
+[verb-past]
+I {seen|saw} him yesterday.
+He {done|did} it.
+They {been|were} there.
+We {done|did} the test twice.
+He never {given|gave} it to me.
+I {seen|have seen} it before.
+I {knowed|knew} it.
+She has {teached|taught} us well.
+He {goed|went} home.
+Had I seen him, I would have said so.
+Where have you been?
+He has seen it, and so have they.
+Never have I seen this.
+I'm done with it.
+The boat sank, and then it sunk a second one.
+You seen my keys?
+The man seen here is my brother.
+He was seen by them.
+Seen from here, it is small.
+He drawled, and they strung it up.
+They had it done by noon.
+
+[verb-after-have]
+I could've {went|gone} home.
+They'd {went|gone} home.
+He's {went|gone} there.
+I've {took|taken} it.
+You shouldn't've {went|gone} there.
+I could've gone home.
+She'd gone home.
+He's here, and it's done.
+They'd go if they could.
+He'd better go now.
+I've put it there.
+
+[verb-after-modal]
+I'll {went|go} home.
+He'll {goes|go} there.
+She'd {goes|go} if she could.
+He'll go home.
+She'd go if she could.
+
+[verb-after-be]
+He was {call|called} into the office.
+It was {use|used} by all of them.
+The box was {store|stored} in the garden.
+The game was {interrupt|interrupted} by rain.
+This is work by a friend.
+It is fun to play.
+The next step is call the office.
+Our team is down by ten.
+He is home by six.
+That is proof of it.
+
+[verb-after-do]
+I didn't {saw|see} that you were here.
+We did not {saw|see} them.
+He didn't saw the wood.
+
+# Short forms and spoken forms that are correct, or that are no business of these rules.
+[verb-after-have]
+I'd've gone home.
+He shouldn't've gone home.
+We shoulda known it.
+I'm gonna go home.
+'Tis true that he went.
+They might've been there.

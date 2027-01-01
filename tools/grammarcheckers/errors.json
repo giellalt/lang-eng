@@ -104,6 +104,11 @@
       "id": "mass-noun"
     }
   ],
+  "plural-of-mass-noun": [
+    {
+      "id": "plural-of-mass-noun"
+    }
+  ],
   "article-a-an": [
     {
       "id": "article-a-an"
@@ -132,6 +137,11 @@
   "verb-after-do": [
     {
       "id": "verb-after-do"
+    }
+  ],
+  "verb-past": [
+    {
+      "id": "verb-past"
     }
   ],
   "word-twice": [

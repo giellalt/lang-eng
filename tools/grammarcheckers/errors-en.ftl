@@ -52,7 +52,7 @@ word-advice-advise = “Advice” or “advise”
     .desc = “Advice” is the noun: give advice. “Advise” is the verb: advise them. Write “€1” here.
 
 word-could-of = “Of” for “have”
-    .desc = “Could of” sounds like “could’ve”, but it is written “could have”.
+    .desc = “Could of” sounds like “could’ve”, which is short for “could have”. Write one of those.
 
 # ---- Agreement ----
 
@@ -64,6 +64,9 @@ agreement-noun = Singular or plural
 
 mass-noun = A noun that cannot be counted
     .desc = This noun has no plural, and no “a” or “many” before it. Write, for example, “some information” or “much information”.
+
+plural-of-mass-noun = A plural that is seldom correct
+    .desc = “{$1}” is seldom correct. Most texts write “€1”, for one thing and for many: some information, two pieces of furniture, two aircraft. This plural exists in some subject fields.
 
 article-a-an = “A” or “an”
     .desc = Write “an” before a vowel sound, and “a” before all other sounds. The sound decides, not the letter: an hour, a user.
@@ -84,6 +87,9 @@ verb-after-be = Wrong verb form after “be”
 
 verb-after-do = Wrong verb form after “do”
     .desc = After “do”, “does” and “did” comes the form without an ending: did not go, and not “did not went”.
+
+verb-past = Wrong form for the past
+    .desc = After “I” or “he” the past is “saw” or “did”. “Seen” and “done” need “have”: I have seen it.
 
 # ---- The same word twice ----
 

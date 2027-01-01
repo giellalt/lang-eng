@@ -143,3 +143,79 @@ It is a useful thing.
 It was an 11-hour flight.
 Use an nginx server.
 It is a hotel.
+
+[agreement-verb]
+The train {leave|leaves} at six.
+The new dean {call|calls} meetings every week.
+The app {crash|crashes} every time I open it.
+The new version of the app {crash|crashes} every time.
+The man {go|goes} home by train.
+The machine {work|works} well.
+My husband never {help|helps} with it.
+The pumps {needs|need} a new filter.
+The pump and the valve {is|are} broken.
+The pumps and the valve {is|are} broken.
+Both the invoice and the note {was|were} missing.
+Buttons and needles {is|are} cheap.
+My brother and I {was|were} late.
+He and his brother {is|are} here.
+Several of the pumps {is|are} hot.
+Those who {was|were} late had to wait.
+He said that he {were|was} ill.
+There {were|was} criticism of the plan.
+War {are|is} hell.
+The history of the town {are|is} long.
+How {do|does} the pump work?
+It {do|does} not work.
+We know, but the numbers in the report {is|are} wrong.
+Bread and butter is all we had.
+Research and development is the largest cost.
+My friend and colleague is here.
+Each pump and each valve is hot.
+Every man and every woman has a card.
+Fish and chips is my favorite dish.
+Smith and Sons has a shop here.
+Johnson & Johnson is a company.
+The cost of the pump and the valve is high.
+Check the pump, and the valve is next.
+The phone call the teacher made was long.
+The bus stop at the corner is new.
+The bus stop near the house.
+The pump test results are good.
+The oil pressure gauge is broken.
+The phone call at six was short.
+The team are late.
+The company are moving to a new building.
+One of the people who is here knows it.
+The crew of the ship are tired.
+The majority of them are here.
+I wish that he were here.
+Nothing but the pumps is hot.
+Ten miles is a long way.
+The home help here is good.
+There is a pump and two valves in the box.
+
+[plural-of-mass-noun]
+Send me the {informations|information} about it.
+We need new {equipments|equipment} for the lab.
+The office {furnitures|furniture} is old.
+He gave me good {advices|advice}.
+Thank you for the {feedbacks|feedback}.
+We saw two {aircrafts|aircraft}.
+Send me the information about it.
+We need new equipment for the lab.
+The payment advices are in the mail.
+The criminal informations were dropped.
+Two pieces of furniture are broken.
+We saw two aircraft.
+His researches were published.
+
+[agreement-verb]
+{Does|Do} the pumps work?
+{Is|Are} the pumps hot?
+What {are|is} the meaning of this?
+Does the sales staff know?
+Is the sports car new?
+Where are the team?
+How do the pump and the valve work?
+Is the drugs test new?
