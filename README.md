@@ -330,6 +330,64 @@ Faults that are known:
 - A quotation in straight single marks is only found if it has at most two sentences. A quotation
   mark that nobody closes hides the notes up to the end of the paragraph.
 
+### Build on this checker
+
+A checker for one kind of English, such as a house style or a controlled language, can use this one
+as its base. `pipeline.ts` exports `english`, which is the whole checker without its last step. The
+other repository adds its own rules after it, and then `divvun.suggest`. Its `pipeline.ts`:
+
+```ts
+import * as cg3 from "./.divvun-rt/cg3.ts";
+import * as divvun from "./.divvun-rt/divvun.ts";
+import { Command, StringEntry } from "./.divvun-rt/mod.ts";
+import { english } from "./english.ts";
+
+export default function houseStyle(entry: StringEntry): Command {
+  let x = english(entry, ["text-type"]);
+  x = cg3.vislcg3("house", x, { model_path: "house.bin" });
+  return divvun.suggest("suggestions", x, {
+    model_path: "generator-gramcheck-gt-norm.hfstol",
+  });
+}
+```
+
+Its rules, `house.cg3`, see the readings of each word and the tags of the mistakes found so far:
+
+```
+DELIMITERS = "<.>" "<!>" "<?>" ;
+LIST MANUAL = (VAR:text-type=manual) ;
+SECTION
+ADD (&house-utilize) TARGET ("utilize") ;
+COPY ("use" SUGGEST) EXCEPT ("utilize" SUGGEST) TARGET ("utilize" &house-utilize) ;
+ADD (&house-please) TARGET ("please") IF (0 MANUAL) ;
+```
+
+`errors-house.ftl` has its messages, in the form that `errors-en.ftl` has. Build this repository
+first, and then the other one:
+
+```sh
+ENGLISH=../lang-eng/tools/grammarcheckers
+mkdir -p assets
+cp $ENGLISH/assets/* assets/
+cat $ENGLISH/errors-en.ftl errors-house.ftl > assets/errors-en.ftl
+cg-comp house.cg3 assets/house.bin
+ln -sf $ENGLISH/pipeline.ts english.ts
+divvun-runtime bundle
+```
+
+- It needs `pipeline.ts` and all of `assets`. Only the generator can be a different one: put your
+  own in `assets`, and name it in `divvun.suggest`. The files of `assets` must be copies, because
+  the bundle leaves links out.
+- Import `english.ts` from the same directory, by a link or a copy. An import straight from
+  `../lang-eng` gives a bundle without the English steps, and no error, because each directory has
+  its own list of steps.
+- Do not give your files the names that are in `assets` already, such as `grammarchecker.bin`.
+- The second argument of `english` names variables that are set before all the rules:
+  `-c 'text-type="text-type=manual"'`. The switch for formal text works as above.
+
+The bundle of this repository also has `english` as a second pipeline, which prints the words with
+their tags. The checker stays the default one.
+
 ### How good it is
 
 The correct text is the example sentences of Open English Wordnet, 49,920 of them. The rules were
