@@ -16,6 +16,7 @@ that+Det+Dem+Pl:those           # ;
 my+Det+Poss+Sg1:my              # ;
 your+Det+Poss+Sg2:your          # ;
 your+Det+Poss+Pl2:your          # ;
+thy+Det+Poss+Sg2:thy            # ;
 his+Det+Poss+Sg3+Msc:his        # ;
 her+Det+Poss+Sg3+Fem:her        # ;
 its+Det+Poss+Sg3+Neu:its        # ;

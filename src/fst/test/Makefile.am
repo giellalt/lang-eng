@@ -12,6 +12,9 @@ YAML_TEST_RUNNERS=
 
 # Add other local tests here:
 OTHER_TEST_RUNNERS=
+if WANT_MORPHOLOGY
+TESTS+=function-words.sh
+endif # WANT_MORPHOLOGY
 
 if CAN_YAML_TEST
 # Add your shell scripts for running python-based tests below here, so that
@@ -48,6 +51,8 @@ TESTS+=run-dict-gt-desc-anayaml-testcases.sh \
 endif # WANT_DICTIONARIES
 
 endif # CAN_YAML_TEST
+
+EXTRA_DIST=function-words.sh function-words.txt
 
 # List tests that are presently (expected) failures here, ie things that should
 # be fixed *later*, but is not critical at the moment:

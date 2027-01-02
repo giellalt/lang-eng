@@ -1,0 +1,47 @@
+# Function words and common adverbs. function-words.sh stops if the analyser does not know one.
+
+# Pronouns
+I me my mine myself you your yours yourself yourselves he him his himself she her hers herself
+it its itself we us our ours ourselves they them their theirs themselves oneself
+who whom whose which what whoever whomever whatever whichever whosoever that this these those
+one ones someone somebody something anyone anybody anything everyone everybody everything
+nobody nothing none another other others each both either neither all any some few fewer many
+more most much several enough such same less least little half
+
+# Determiners
+a an the every no
+
+# Prepositions
+about above across after against along alongside amid amidst among amongst around as at atop
+before behind below beneath beside besides between beyond by circa concerning considering
+despite down during except excluding following for from given in including inside into like
+minus near notwithstanding of off on onto opposite out outside over past pending per plus
+regarding respecting round sans since than through throughout till to toward towards under
+underneath unlike until up upon versus via with within without worth
+
+# Conjunctions
+and but or nor so yet if unless although though because while whilst whereas whether lest once
+when whenever where wherever provided providing supposing albeit
+
+# Auxiliaries
+be am is are was were been being have has had having do does did can could may might must shall
+should will would ought need dare cannot
+isn't aren't wasn't weren't haven't hasn't hadn't don't doesn't didn't can't couldn't mightn't
+shouldn't won't wouldn't mustn't needn't
+
+# Particles, question words and answers
+not there how why yes else ago apart aside away back forth together ok okay please
+
+# Common adverbs
+again ahead almost alone already also altogether always anyhow anyway anywhere aboard abroad
+afterwards barely certainly clearly currently daily directly early easily elsewhere especially
+even eventually ever everywhere exactly far fast finally first formerly forever forward
+frequently fully further furthermore generally hardly hence henceforth here hereby herein
+however immediately indeed initially instead just last late lately later likewise long mainly
+maybe meanwhile merely moreover mostly namely nearly necessarily never nevertheless next
+nonetheless normally nowadays now nowhere occasionally often only originally otherwise overall
+particularly partly perhaps possibly previously primarily probably quickly quite rarely rather
+really recently respectively seldom shortly simply simultaneously slightly slowly somehow
+sometimes somewhat somewhere soon specifically still subsequently suddenly then thereafter
+thereby therefore therein thereof thus today tomorrow tonight too twice typically ultimately
+undoubtedly unfortunately usually very well whereby wherein yesterday

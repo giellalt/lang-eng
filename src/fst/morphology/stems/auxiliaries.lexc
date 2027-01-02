@@ -34,6 +34,13 @@ need+V+Mod+Ind+Prs:need          # ;
 dare+V+Mod+Ind+Prs:dare          # ;
 ought+V+Mod+Ind+Prs:ought        # ;
 
+!! Old forms, which are lemmas of their own:
+hath+V+Aux+Ind+Prs+Sg3:hath      # ;
+hast+V+Aux+Ind+Prs+Sg2:hast      # ;
+doth+V+Aux+Ind+Prs+Sg3:doth      # ;
+dost+V+Aux+Ind+Prs+Sg2:dost      # ;
+shalt+V+Mod+Ind+Prs+Sg2:shalt    # ;
+
 ought% to+V+Mod+Ind+Prs:ought% to   # ;
 use% to+V+Mod+Ind+Prt:used% to      # ;
 have% to+V+Mod:have% to             V_BASE ;

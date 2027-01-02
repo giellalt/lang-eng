@@ -510,6 +510,12 @@ REMOVE:d-had Clt/would IF (0 Clt/have) (1 PrfPrc) (NOT 1 Inf) ;
 # Did. Where'd you go? But: how'd you like to go?
 SELECT:d-did Clt/do IF (1C (Pron Nom)) (2 Inf) (NOT 2 ("like") OR ("love")) ;
 REMOVE:d-did Clt/do IF (NOT 1 (Pron Nom) OR Det OR (Prop)) ;
+# Someone else's car. Is it someone else's? But: someone else's here.
+SELECT:s-else Gen IF (0 ("else")) (1 N OR A OR CLB OR EOS) (NOT 1 PrsPrc) ;
+REMOVE:s-else Gen IF (0 ("else")) (NOT 1 N OR A) ;
+# Nothing else works.
+REMOVE:else Adv IF (0 (Pron Indef)) (1 ("else")) ;
+SELECT:else V + Sg3 IF (-1 ("else" Adv) - Gen - Contr) (-2 (Pron Indef)) ;
 
 # ---- Continue cleaning the part ----
 

@@ -16,13 +16,26 @@ when+Adv+Rel:when       # ;
 where+Adv+Rel:where     # ;
 why+Adv+Rel:why         # ;
 
+!! *Else* comes after an indefinite pronoun or a question word, and it can have their *'s*:
+!! *someone else's car*. In programs it is the other branch of *if*.
+else+Adv:else           # ;
+else+Adv:else           IS ;
+else+Adv+Gen:else%>'s   # ;
+
 no+Interj:no            # ;
 yes+Interj:yes          # ;
 
+amen+Interj:amen        # ;
+ay+Interj:ay            # ;
+aye+Interj:aye          # ;
+eh+Interj:eh            # ;
+ha+Interj:ha            # ;
+nah+Interj:nah          # ;
 ah+Interj:ah            # ;
 dammit+Interj:dammit    # ;
 goodnight+Interj:goodnight # ;
 gosh+Interj:gosh        # ;
+heck+Interj:heck        # ;
 hey+Interj:hey          # ;
 hmm+Interj:hmm          # ;
 huh+Interj:huh          # ;

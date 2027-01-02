@@ -702,7 +702,7 @@ the	"the" Det Art Def
 folder	"folder" N Sg Nom
 inside	"inside" Pr
 `	"`" PUNCT
-lib	"lib" ? N Guess
+lib	"lib" N Sg Nom
 `	"`" PUNCT
 .	"." CLB
 Use	"use" V TV IV Imprt
@@ -1609,4 +1609,35 @@ it	"it" Pron Pers Sg3 Neu Acc
 Do	"do" V TV IV Imprt
 it	"it" Pron Pers Sg3 Neu Acc
 again	"again" Adv
+.	"." CLB
+# Nothing else works. Someone else's car is here. Is it somebody else's? Someone else's here. If it is true, print it, else stop.
+Nothing	"nothing" Pron Indef Sg Nom
+else	"else" Adv
+works	"work" V TV IV Ind Prs Sg3
+.	"." CLB
+Someone	"someone" Pron Indef Sg Nom
+else's	"else" Adv Gen
+car	"car" N Sg Nom
+is	"be" V TV IV Ind Prs Sg3
+here	"here" Adv
+.	"." CLB
+Is	"be" V Aux Ind Prs Sg3 | "be" V TV IV Ind Prs Sg3
+it	"it" Pron Pers Sg3 Neu Nom
+somebody	"somebody" Pron Indef Sg Nom
+else's	"else" Adv Gen
+?	"?" CLB
+Someone	"someone" Pron Indef Sg Nom
+else's	"else" Adv Contr Clt/be
+here	"here" Adv
+.	"." CLB
+If	"if" CS
+it	"it" Pron Pers Sg3 Neu Nom
+is	"be" V TV IV Ind Prs Sg3
+true	"true" A
+,	"," CLB
+print	"print" V TV IV Imprt
+it	"it" Pron Pers Sg3 Neu Acc
+,	"," CLB
+else	"else" Adv
+stop	"stop" V TV IV Imprt | "stop" V TV IV Ind Prs
 .	"." CLB

@@ -29,7 +29,13 @@ we+Pron+Pers+Pl1+Acc:us          # ;
 they+Pron+Pers+Pl3+Nom:they      # ;
 they+Pron+Pers+Pl3+Acc:them      # ;
 
+!! Old forms. They are lemmas of their own, so that no generator writes them.
+thou+Pron+Pers+Sg2+Nom:thou      # ;
+thou+Pron+Pers+Sg2+Acc:thee      # ;
+ye+Pron+Pers+Pl2+Nom:ye          # ;
+
 LEXICON PossessivePronouns
+thine+Pron+Poss+Sg2:thine        # ;
 mine+Pron+Poss+Sg1:mine          # ;
 yours+Pron+Poss+Sg2:yours        # ;
 yours+Pron+Poss+Pl2:yours        # ;
@@ -40,6 +46,7 @@ ours+Pron+Poss+Pl1:ours          # ;
 theirs+Pron+Poss+Pl3:theirs      # ;
 
 LEXICON ReflexivePronouns
+thyself+Pron+Refl+Sg2:thyself        # ;
 myself+Pron+Refl+Sg1:myself          # ;
 yourself+Pron+Refl+Sg2:yourself      # ;
 himself+Pron+Refl+Sg3+Msc:himself    # ;
@@ -70,6 +77,8 @@ which+Pron+Rel:which                 # ;
 what+Pron+Interr:what                # ;
 what+Pron+Rel:what                   # ;
 that+Pron+Rel:that                   # ;
+whosoever+Pron+Rel+Nom:whosoever     # ;
+whosoever+Pron+Rel+Acc:whomsoever    # ;
 whoever+Pron+Rel+Nom:whoever         # ;
 whoever+Pron+Rel+Acc:whomever        # ;
 whichever+Pron+Rel:whichever         # ;
