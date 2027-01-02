@@ -1481,3 +1481,132 @@ the	"the" Det Art Def
 company's	"company" N Sg Gen
 closed	"close" V TV IV PrfPrc | "closed" A
 stores	"store" N Pl Nom | "store" V TV Ind Prs Sg3
+# You can use it in editors, text threads, the rules library, channel notes, and the terminal panel.
+You	"you" Pron Pers Sg2 Nom
+can	"can" V Mod Ind Prs
+use	"use" V TV IV Inf
+it	"it" Pron Pers Sg3 Neu Acc
+in	"in" Pr
+editors	"editor" N Pl Nom
+,	"," CLB
+text	"text" N Sg Nom | "text" V TV Ind Prs | "text" V TV Inf
+threads	"thread" N Pl Nom
+,	"," CLB
+the	"the" Det Art Def
+rules	"rule" N Pl Nom
+library	"library" N Sg Nom
+,	"," CLB
+channel	"channel" N Sg Nom | "channel" V TV Ind Prs | "channel" V TV Inf
+notes	"note" N Pl Nom
+,	"," CLB
+and	"and" CC
+the	"the" Det Art Def
+terminal	"terminal" A
+panel	"panel" N Sg Nom
+.	"." CLB
+# Support for font changes, code blocks, and image links
+Support	"support" N Sg Nom
+for	"for" Pr
+font	"font" N Sg Nom
+changes	"change" N Pl Nom
+,	"," CLB
+code	"code" N Sg Nom | "code" V TV Ind Prs
+blocks	"block" N Pl Nom
+,	"," CLB
+and	"and" CC
+image	"image" N Sg Nom | "image" V TV IV Imprt
+links	"link" N Pl Nom
+# Removed all em dashes
+Removed	"remove" V TV PrfPrc | "removed" A
+all	"all" Det Indef
+em	"em" N Sg Nom
+dashes	"dash" N Pl Nom
+# The tool reads the file, tests each line, and prints the result. In this mode, the filter drops old events.
+The	"the" Det Art Def
+tool	"tool" N Sg Nom
+reads	"read" V TV IV Ind Prs Sg3
+the	"the" Det Art Def
+file	"file" N Sg Nom
+,	"," CLB
+tests	"test" V TV IV Ind Prs Sg3
+each	"each" Det Indef
+line	"line" N Sg Nom
+,	"," CLB
+and	"and" CC
+prints	"print" N Pl Nom | "print" V TV IV Ind Prs Sg3
+the	"the" Det Art Def
+result	"result" N Sg Nom
+.	"." CLB
+In	"in" Pr
+this	"this" Det Dem Sg
+mode	"mode" N Sg Nom
+,	"," CLB
+the	"the" Det Art Def
+filter	"filter" N Sg Nom
+drops	"drop" V TV IV Ind Prs Sg3
+old	"old" A
+events	"event" N Pl Nom
+.	"." CLB
+# Most directories already contain test files. Tests for higher-ranked trait bounds. The price of gas rises.
+Most	"most" Det Indef
+directories	"directory" N Pl Nom
+already	"already" Adv
+contain	"contain" V TV Imprt | "contain" V TV Ind Prs
+test	"test" N Sg Nom
+files	"file" N Pl Nom
+.	"." CLB
+Tests	"test" N Pl Nom | "test" V TV IV Ind Prs Sg3
+for	"for" Pr
+higher-ranked	"higher-rank" V TV IV PrfPrc Cmp/Hyph | "higher-ranked" A Cmp/Hyph
+trait	"trait" N Sg Nom
+bounds	"bound" N Pl Nom
+.	"." CLB
+The	"the" Det Art Def
+price	"price" N Sg Nom
+of	"of" Pr
+gas	"gas" N Sg Nom
+rises	"rise" V IV Ind Prs Sg3
+.	"." CLB
+# Write the line number in the field. Wait for one second. Do the second step. It takes five arguments.
+Write	"write" V TV IV Imprt
+the	"the" Det Art Def
+line	"line" N Sg Nom
+number	"number" N Sg Nom
+in	"in" Pr
+the	"the" Det Art Def
+field	"field" N Sg Nom
+.	"." CLB
+Wait	"wait" V TV IV Imprt
+for	"for" Pr
+one	"one" Num Card
+second	"second" N Sg Nom
+.	"." CLB
+Do	"do" V TV IV Imprt
+the	"the" Det Art Def
+second	"second" Num Ord
+step	"step" N Sg Nom
+.	"." CLB
+It	"it" Pron Pers Sg3 Neu Nom
+takes	"take" V TV IV Ind Prs Sg3
+five	"five" Num Card
+arguments	"argument" N Pl Nom
+.	"." CLB
+# Where are you going? Is it late? Did you see it? Do it again.
+Where	"where" Adv Interr | "where" CS
+are	"be" V Aux Ind Prs Pl | "be" V Aux Ind Prs Sg2 | "be" V TV IV Ind Prs Pl | "be" V TV IV Ind Prs Sg2
+you	"you" Pron Pers Sg2 Nom
+going	"go" V TV IV Ger | "go" V TV IV PrsPrc | "going" A | "going" N Sg Nom
+?	"?" CLB
+Is	"be" V Aux Ind Prs Sg3 | "be" V TV IV Ind Prs Sg3
+it	"it" Pron Pers Sg3 Neu Nom
+late	"late" A | "late" Adv
+?	"?" CLB
+Did	"do" V Aux Ind Prt
+you	"you" Pron Pers Sg2 Nom
+see	"see" V TV IV Inf
+it	"it" Pron Pers Sg3 Neu Acc
+?	"?" CLB
+Do	"do" V TV IV Imprt
+it	"it" Pron Pers Sg3 Neu Acc
+again	"again" Adv
+.	"." CLB

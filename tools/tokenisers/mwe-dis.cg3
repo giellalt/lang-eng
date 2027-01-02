@@ -144,6 +144,10 @@ REMOVE:free-to WHOLE-V IF (0 ("turn on")) (-1 IM) (*-2 ("free") OR ("able") BARR
 # on the panel.
 REMOVE:compound-before-prep WHOLE-V IF (0 WHOLE-V + BASEFORM) (-1 (N Sg)) (NOT -1 V) (NOT -1 IM OR Pron OR CC OR Adv) (NOT -1 (N Pl)) (1 NP-START) ;
 
+# It takes five arguments: the number belongs to the noun. "Take five" alone is a pause.
+LIST VERB-NUMBER = "[^ ]+ (one|two|three|four|five|six|seven|eight|nine|ten)"r ;
+REMOVE:verb-number V + VERB-NUMBER IF (1 N OR A) ;
+
 # Run up to the first step: "up to" belongs together.
 LIST UP-TO = "add up" "face up" "lead up" "live up" "look up" "match up" "own up" "stand up" ;
 REMOVE:up-to WHOLE-V - UP-TO IF (0 ("[^ ]+ up"r)) (1 ("to")) ;

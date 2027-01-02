@@ -89,3 +89,10 @@ The cat's caught mice before. The bird's flying away. The company's finished, po
 Her son's ten years old. My father's teaching history. What the dog's done is bad. The bill's doubled since June.
 The company's closed stores. The company's closed stores are old. My father's teaching helps him.
 the company's closed stores
+You can use it in editors, text threads, the rules library, channel notes, and the terminal panel.
+Support for font changes, code blocks, and image links
+Removed all em dashes
+The tool reads the file, tests each line, and prints the result. In this mode, the filter drops old events.
+Most directories already contain test files. Tests for higher-ranked trait bounds. The price of gas rises.
+Write the line number in the field. Wait for one second. Do the second step. It takes five arguments.
+Where are you going? Is it late? Did you see it? Do it again.

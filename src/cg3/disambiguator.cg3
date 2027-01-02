@@ -293,6 +293,9 @@ REMOVE:default Imprt + ("default") ;
 # Tools like Git: a preposition, if the clause has a different verb.
 SELECT:like Pr IF (0 ("like")) (-1 N OR Pron) (1 UNKNOWN OR N OR Det OR QUOTE OR Num OR (Pron Acc)) (*-1 V - N BARRIER CLB - COMMA) ;
 REMOVE:save Pr + ("save") ;
+# A line number, the buffer, a trigger: not more numb, buff or trig.
+LIST ODD-COMPARATIVE = "numb" "buff" "trig" "mat" "matt" "matte" ;
+REMOVE:odd-comparative Comp + ODD-COMPARATIVE IF (0 N) ;
 REMOVE:later Comp + ("late") IF (0 ("later")) ;
 REMOVE:later Comp + ("later") IF (0 ("later") - Comp) ;
 # Put, set, cut: the past looks like the base form and is much rarer.
@@ -336,8 +339,13 @@ REMOVE:aft-er ("aft") IF (0 ("after")) ;
 SELECT:number Num IF (0 Num + Card) (NOT 0 ("one") OR ("zero")) (NOT 0 Pl) ;
 # Since you last changed it.
 SELECT:last-changed Adv IF (0 ("last") OR ("first") OR ("next")) (-1 (Pron Nom) OR N) (1C V) ;
-SELECT:first-adverb Adv IF (0 ("first") OR ("second")) (1C CLB OR EOS) (NOT -1 Det) ;
+SELECT:first-adverb Adv IF (0 ("first") OR ("second")) (1C CLB OR EOS) (NOT -1 Det OR ("one") OR ("per")) ;
 SELECT:number Num IF (0 Num + Ord) (NOT 0 ("second")) (NOT 1 CLB) ;
+# One second, once per second: the time. A second monitor: the number.
+SELECT:one-second N IF (0 ("second")) (-1 ("one") OR ("per")) ;
+SELECT:one-second N IF (0 ("second")) (-1 ("every") OR ("each")) (NOT 1 N OR A) ;
+SELECT:second-step (Num Ord) IF (0 ("second")) (-1 DETERMINER - ("every") - ("each")) (1 N OR A OR ("one")) ;
+REMOVE:second-adverb Adv IF (0 ("second")) (-1 DETERMINER) ;
 
 # Never an adverb in this kind of text, although a dictionary has them:
 LIST NEVER-ADVERB = "bolt" "part" "new" "light" "clean" "clear" "close" "all" "each" "right" "left" "flat"
@@ -548,6 +556,9 @@ SELECT:subject Nom IF (0 Pers) (-1 (Adv Interr) OR (Adv Rel)) (1 V) ;
 SELECT:subject Nom IF (0 Pers) (-1C CS) (NOT -1 ("than") OR ("as") OR ("like")) ;
 # Make sure you close it.
 SELECT:subject Nom IF (0 Pers) (-1 ("make sure") OR ("ensure") OR ("think") OR ("know")) (1 Ind) (NOT 1 PARTICIPLE) ;
+# Is it late? Where are you going? Did you see it? The subject comes after the verb.
+SELECT:inverted-subject Nom IF (0 Pers) (-1 BE + Ind) (-2 BOS OR Interr OR REL-WORD) ;
+SELECT:inverted-subject Nom IF (0 Pers) (-1 DO + Ind) (-2 BOS OR Interr OR REL-WORD) (1 Inf) ;
 SELECT:object Acc IF (0 Pers) (-1C Pr) ;
 SELECT:object Acc IF (0 Pers) (-1C V) (-1 TV - Aux OR DO OR BE) (NOT 1 VFIN) ;
 SELECT:object Acc IF (0 Pers) (-1 V) (NOT 1 V OR Adv) (NOT -1 Mod OR Aux) ;
@@ -871,12 +882,50 @@ SELECT:no-that Sg3 IF (0 V) (0 (N Pl)) (-1 SG-SUBJECT) (1C AFTER-VERB OR CS OR (
 SELECT:no-that Prs IF (0 Prs - Sg3) (0 N) (-1 PL-SUBJECT) (1C AFTER-VERB OR CS OR (Adv) - Pr) (*-1 KNOW-VERB BARRIER CLB OR CS OR THAT OR CC OR Pr LINK 1 Det) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) ;
 SELECT:no-that Prs IF (0 Prs - Sg3) (0 N) (-1 PL-SUBJECT) (1 Det OR Pr OR CLB OR Adv OR (Pron Acc) OR A OR PrfPrc) (*-1 ENSURE-VERB BARRIER CLB OR CS OR THAT OR CC OR Pr LINK 1 Det OR N OR A) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) ;
 
+# ---- A plural noun, and not a verb in -s ----
+
+# What a phrase of nouns without a determiner can have: demo functions, two project links.
+SET NOT-BARE = (*) - A - N - PARTICIPLE - Adv - Ger - Num ;
+SET QUESTION = CS OR REL-WORD OR Interr ;
+SET STRONG-START = DETERMINER - ("more") - ("most") OR Pron OR SURE-FINITE ;
+# The clause has its verb: most directories already contain test files.
+SELECT:has-verb N IF (0 (N Pl)) (0 Sg3) (-1 N OR A) (NOT 1 AFTER-VERB) (**-1C VERBAL BARRIER CLAUSE-BORDER LINK NOT -1 DETERMINER OR A OR Ger) (NEGATE *-1 ENSURE-VERB OR KNOW-VERB BARRIER CLAUSE-BORDER) ;
+# In editors, text threads, the library, and channel notes: a series has no verb of its own.
+SELECT:series N IF (0 (N Pl)) (0 Sg3) (-1 N OR A) (1C COMMA) (*-1 COMMA OR CC CBARRIER NOT-BARE) (NEGATE *-1 STRONG-START BARRIER CLB OR CC) ;
+SELECT:series N IF (0 (N Pl)) (0 Sg3) (-1 N OR A) (1 CLB OR CC OR EOS OR Pr OR REL-WORD) (NOT 1 AFTER-VERB) (*-1 COMMA OR CC CBARRIER NOT-BARE) (**-1C VERBAL BARRIER HARD-BORDER) (NEGATE *-1 QUESTION BARRIER CLB - COMMA) (NEGATE *-1 STRONG-START BARRIER CLB OR CC) ;
+# Through your own API keys: the phrase of a preposition, after the verb of the clause.
+SELECT:phrase-plural N IF (0 (N Pl)) (0 Sg3) (-1 N OR A) (*-1 Pr CBARRIER NOT-IN-NP) (NOT 1 AFTER-VERB) (**-1C VERBAL BARRIER HARD-BORDER LINK NOT -1 DETERMINER OR A OR Ger) ;
+# The sheet's actions.
+SELECT:after-genitive N IF (0 (N Pl)) (0 Sg3) (-1C (N Gen)) ;
+# Build times improved: the verb comes after it.
+LIST STAY = "stay" "look" "remain" "seem" "keep" "get" ;
+SELECT:times-improved N IF (0 (N Pl)) (0 Sg3) (NOT 0 STAY) (-1 N) (-2 BOS OR A OR N) (*-1 BOS CBARRIER NOT-BARE) (1 Prt) (2 Det OR Pr OR Adv OR CLB) ;
+# The client, which has to offer user and group records to the system.
+SELECT:series N IF (0 (N Pl)) (0 Sg3) (-1 N OR A) (1 CLB OR CC OR EOS OR Pr OR REL-WORD) (NOT 1 AFTER-VERB) (*-1 CC CBARRIER NOT-BARE) (NEGATE *-1 STRONG-START BARRIER CC) (**-1C VERBAL BARRIER HARD-BORDER OR COMMA) ;
+# Tests for higher-ranked trait bounds. But: the price of gas rises; as time progresses.
+SELECT:phrase-plural N IF (0 (N Pl)) (0 Sg3) (-1 N OR A) (1 CLB OR CC OR EOS OR REL-WORD) (NOT 1 AFTER-VERB) (*-1 Pr - OF CBARRIER NOT-BARE LINK NOT 0 CS LINK NOT -1 BOS) (NEGATE *-1 STRONG-START BARRIER Pr) ;
+# Enabling more generative models. But: writing code helps.
+SELECT:gerund-object N IF (0 (N Pl)) (0 Sg3) (-1 N OR A) (-2 N OR A) (1 CLB OR CC OR EOS OR REL-WORD) (NOT 1 AFTER-VERB) (**-1 Ger CBARRIER NOT-BARE LINK -1 BOS) (NEGATE *-1 STRONG-START BARRIER Ger) ;
+# A heading or an item of a list has no full stop, and often no verb: support for font changes.
+SELECT:fragment N IF (0 (N Pl)) (0 Sg3) (-1 N OR A) (NEGATE -1 Prop OR Guess LINK -1 BOS) (NEGATE *1 END-MARK) (*-1 BOS OR COMMA OR CC OR Pr CBARRIER NOT-BARE) (NOT 1 AFTER-VERB OR DETERMINER OR ING OR THAT) (NEGATE 0 ("need") LINK 1 IM) (NEGATE *-1 QUESTION BARRIER CLB - COMMA) (NEGATE 1 N OR A LINK NOT 0 PrfPrc OR Pr OR Adv LINK -3 BOS) ;
+# Introduction to the developer tools
+SELECT:fragment N IF (0 (N Pl)) (0 Sg3) (-1 N OR A) (1 EOS OR CLB) (NEGATE *1 END-MARK) (*-1 Pr CBARRIER NOT-IN-NP) (NEGATE *-1 QUESTION BARRIER CLB - COMMA) ;
+# Removed all em dashes. Installing more icon themes.
+SELECT:fragment N IF (0 (N Pl)) (0 Sg3) (-1 N OR A) (NEGATE *1 END-MARK) (**-1 PrfPrc OR Prt OR Ger CBARRIER NOT-IN-NP LINK -1 BOS) (NOT 1 AFTER-VERB OR DETERMINER OR ING OR THAT) ;
+SELECT:fragment N IF (0 (N Pl)) (0 Sg3) (-1 Ger) (-2 BOS) (NEGATE *1 END-MARK) (NOT 1 AFTER-VERB OR DETERMINER OR ING OR THAT) ;
+
+# The tool reads the file, tests each line, and prints the result.
+SELECT:verb-series Sg3 IF (0 V) (0 (N Pl)) (-1C COMMA) (1C Det) (**-2C Ind + Sg3 BARRIER HARD-BORDER) (NEGATE *-1 QUESTION BARRIER CLB - COMMA) ;
+
 # Two finite verbs do not stand in one clause.
 REMOVE:one-finite Ind IF (0 N OR A OR PARTICIPLE) (*1C SURE-FINITE BARRIER CLAUSE-BORDER) ;
 REMOVE:one-finite Ind IF (0 N OR A OR PARTICIPLE) (*-1C SURE-FINITE BARRIER CLAUSE-BORDER) ;
 REMOVE:one-finite VFIN IF (0 N OR A OR PARTICIPLE) (*-1C Imprt BARRIER CLAUSE-BORDER) ;
 REMOVE:one-finite VFIN IF (0 N OR A OR PARTICIPLE) (*-1C Ind BARRIER CLAUSE-BORDER) (NEGATE -1 V LINK -1 REL-WORD) ;
 REMOVE:one-finite Ind IF (0 N OR A OR PARTICIPLE) (*1C Ind BARRIER CLAUSE-BORDER) ;
+
+# It also builds the images: an adverb stands before the verb, not before a plural.
+SELECT:adverb-verb Sg3 IF (0 V) (0 (N Pl)) (-1C Adv) (-2 (N Sg) OR (Pron Sg) OR (Pron Sg3)) (1 CLB OR Pr OR Det OR Adv OR (Pron Acc) OR A) ;
 
 # The pump starts. If the pump starts: noun in the singular and verb in -s,
 # with no other finite verb in the clause.
@@ -887,15 +936,13 @@ SET NOUN-OR-VERB = Prs - Sg3 ;
 SELECT:plural-subject Prs IF (0 NOUN-OR-VERB) (0 N) (NOT 0 Adv OR A OR Pr) (-1 (N Pl)) (NOT -1 VERB-FIRST) (1 Pr OR Det OR N OR A OR Adv OR CC OR PrfPrc OR (Pron Acc) OR CLB) (NOT 1 SURE-FINITE)
     (NEGATE *-1C VFIN OR Mod OR IM OR LET BARRIER CLAUSE-BORDER) (NEGATE *1C VFIN BARRIER CLAUSE-BORDER) (*-1 CS OR REL-WORD OR BOS OR LEFT-MARK BARRIER CLB - COMMA) (NEGATE *-1 Pr BARRIER NOT-IN-NP) ;
 SELECT:plural-stay Prs IF (0 NOUN-OR-VERB) (0 N) (-1C (N Pl)) (1 A OR PrfPrc) (NOT 1 N) (NEGATE *-1C VFIN BARRIER CLAUSE-BORDER) ;
-SELECT:causes-damage Sg3 IF (0 VERB-FIRST) (0 (N Pl)) (-1 (N Sg) OR (Pron Sg)) (1 N OR A OR Det OR (Pron Acc) OR THAT) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE -1 Imprt LINK -1 IM) ;
-SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (NOT -1 A) (NEGATE 1C VERBAL) (-1 SG-SUBJECT) (NEGATE -1 Imprt - NEVER-VERB LINK -1 BOS) (NEGATE *1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER OR COMMA) (*-1 CS OR REL-WORD OR BOS OR LEFT-MARK BARRIER CLB - COMMA) (NEGATE *-1 Pr BARRIER NOT-IN-NP LINK -1 BOS OR COMMA OR CLB) (NEGATE 0 (*) LINK NOT 0 VERB-FIRST LINK 1 NOUN-OR-VERB LINK 0 N LINK NOT 0 Adv OR A OR Pr) ;
-SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (NOT -1 A) (NEGATE 1C VERBAL) (-1 SG-SUBJECT) (1 Det OR Adv OR (Pron Acc) OR A) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NOT 1 ("and")) (NEGATE *-1 Pr BARRIER NOT-IN-NP LINK -1 BOS OR COMMA OR CLB) (NEGATE 0 (*) LINK NOT 0 VERB-FIRST LINK 1 NOUN-OR-VERB LINK 0 N LINK NOT 0 Adv OR A OR Pr) ;
+SELECT:causes-damage Sg3 IF (0 VERB-FIRST) (0 (N Pl)) (-1 (N Sg) OR (Pron Sg)) (1 N OR A OR Det OR (Pron Acc) OR THAT) (NEGATE **-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE -1 Imprt LINK -1 IM) ;
+SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (NOT -1 A) (NEGATE 1C VERBAL) (-1 SG-SUBJECT) (NEGATE -1 Imprt - NEVER-VERB LINK -1 BOS) (NEGATE **1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE **-1C VFIN OR Mod BARRIER CLAUSE-BORDER OR COMMA) (*-1 CS OR REL-WORD OR BOS OR LEFT-MARK BARRIER CLB - COMMA) (NEGATE *-1 Pr BARRIER NOT-IN-NP LINK -1 BOS OR COMMA OR CLB) (NEGATE 0 (*) LINK NOT 0 VERB-FIRST LINK 1 NOUN-OR-VERB LINK 0 N LINK NOT 0 Adv OR A OR Pr) ;
+SELECT:third-person Sg3 IF (0 V) (0 (N Pl)) (NOT -1 A) (NEGATE 1C VERBAL) (-1 SG-SUBJECT) (1 Det OR Adv OR (Pron Acc) OR A) (NEGATE **-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NOT 1 ("and")) (NEGATE *-1 Pr BARRIER NOT-IN-NP LINK -1 BOS OR COMMA OR CLB) (NEGATE 0 (*) LINK NOT 0 VERB-FIRST LINK 1 NOUN-OR-VERB LINK 0 N LINK NOT 0 Adv OR A OR Pr) ;
 SELECT:plural-verb Prs IF (0 V + Prs) (0 N) (-1C (N Pl)) (NEGATE *1 VFIN BARRIER CLAUSE-BORDER) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (*-1 CS OR REL-WORD OR BOS OR LEFT-MARK BARRIER CLB - COMMA) ;
 SELECT:plural-verb Prs IF (0C V) (0 Prs) (-1 (N Pl)) (NEGATE *-1 IM OR Mod OR Imprt BARRIER CLAUSE-BORDER) ;
-# An adverb stands before the verb, not before a plural: only applies to.
-SELECT:adverb-verb Sg3 IF (0 V) (0 (N Pl)) (-1C Adv) (-2 (N Sg) OR (Pron Sg) OR (Pron Sg3)) (1 CLB OR Pr OR Det OR Adv OR (Pron Acc) OR A) ;
 # Table 1 shows, bulletin No. 105 changes.
-SELECT:number-verb Sg3 IF (0 V) (0 (N Pl)) (-1 Arab) (-2 N) (1 Det OR CS OR A OR N OR THAT OR (Pron Acc)) (NEGATE *-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE *-1 Pr BARRIER NOT-IN-NP) ;
+SELECT:number-verb Sg3 IF (0 V) (0 (N Pl)) (-1 Arab) (-2 N) (1 Det OR CS OR A OR N OR THAT OR (Pron Acc)) (NEGATE **-1C VFIN OR Mod BARRIER CLAUSE-BORDER) (NEGATE *-1 Pr BARRIER NOT-IN-NP) ;
 # Fuel and water mix.
 SELECT:two-subjects Prs IF (0 Prs - Sg3) (0 N) (-1 N) (-2C CC) (-3 N) (1C CLB OR Pr OR Adv) (NEGATE *-1C VFIN OR Mod BARRIER CLB OR CS) (NEGATE *1C VFIN BARRIER CLAUSE-BORDER) (*-3 CS OR BOS BARRIER CLB - COMMA) ;
 SELECT:last-verb Prs IF (0 ("last")) (-1 (N Pl)) (1 Num) ;
