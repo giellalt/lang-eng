@@ -211,7 +211,9 @@ for i in 0 1 2 3; do
 done
 ```
 
-`make missing-words` with the same `NGRAMS` lists the frequent words that the lexicon lacks.
+`make missing-words` with the same `NGRAMS` lists the frequent words that the lexicon lacks, also
+if the spellers accept them as a part of an expression. `make check` stops if the analyser does not
+know a word in `src/fst/test/function-words.txt`.
 
 Grammar checker
 ---------------

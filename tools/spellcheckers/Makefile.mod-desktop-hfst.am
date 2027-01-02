@@ -102,8 +102,13 @@ NGRAM_INPUTS=.generated/ngrams-analyser.hfstol .generated/ngrams-us.tsv .generat
 google-books: $(NGRAM_INPUTS)
 	$(AM_V_GEN)$(NGRAM_COUNTS) keep $(NGRAM_INPUTS) > .generated/google-books.tsv
 	$(AM_V_at)cp .generated/google-books.tsv $(srcdir)/weights/google-books.tsv
-missing-words: $(NGRAM_INPUTS)
-	$(AM_V_GEN)$(NGRAM_COUNTS) missing $(NGRAM_INPUTS) > .generated/missing-words.tsv
+# Without the words that are only in an expression. The spellers accept them, but the analysers do
+# not have them: else was only in or else.
+.generated/forms.hfstol: .generated/words.default.forms.hfst
+	$(AM_V_FST2FST)$(HFST_FST2FST) $(HFST_FLAGS) -f olw $< -o $@
+MISSING_INPUTS=.generated/forms.hfstol .generated/ngrams-us.tsv .generated/ngrams-gb.tsv
+missing-words: $(MISSING_INPUTS)
+	$(AM_V_GEN)$(NGRAM_COUNTS) missing $(MISSING_INPUTS) > .generated/missing-words.tsv
 .PHONY: google-books missing-words
 
 # The columns are the word, the American count and the British count.
