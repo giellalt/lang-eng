@@ -284,9 +284,12 @@ divvun-runtime run -p tools/grammarcheckers/bundle.drb -c 'style="style=formal"'
 An editor can do the same, because all the names start with `formal-`. The `.zcheck` has the
 messages, but cannot turn the notes on.
 
-After a noun, the next words show what *'s* is. *The dog's barked all night*, *the train's leaving*,
-*the door's not closed* and *the boss's here* have a note, and *the dog's broken leg*, *the company's
-finished products* and *at the doctor's in town* do not. If both are possible, there is no note.
+After a noun or a name, the disambiguator decides what *'s* is. It is a verb if the clause has no
+other one, or if what follows cannot belong to the noun: *her husband's left*, *my sister's married
+a doctor*, *Tom's failed the test*, *the dog's run away*. It is the genitive in *her husband's left
+hand hurts*, *the dog's run was long* and *at the doctor's in town*. A name that the lexicon has with
+its *'s*, such as *Domino's*, is never a verb. If *is* and *has* are both possible, as in *the
+door's closed*, the note has both. *The children's been ill* has no note.
 
 The notes leave these alone: the genitive (*the pump's cover*), *o'clock*, *ma'am*, names such as
 *O'Brien* and *Domino's*, text in quotation marks, and code between backticks. Code in a block
@@ -296,8 +299,9 @@ In the fifth of Open English Wordnet that was held back (*How good it is*, below
 gives these results:
 
 - 231 of the 242 contractions have a note. Of the other 11, 10 are in quotation marks, and one is
-  *Chok'd*. Of the 250 nouns and names with *'s*, one has a note, and it is a contraction: *a man's
-  gotta*. No genitive has one.
+  *Chok'd*. Of the 250 nouns and names with *'s*, two have a note, and both are contractions:
+  *a man's gotta* and *Arthur's taking*. At the first count two genitives had one too, *tomorrow's
+  world* and a noun before *doubtful past*. The rules were changed after that.
 - All full forms in a fixed sample of 100 suggestions are right. Claude, an AI model, judged them,
   and no person has checked that.
 - The flags for real mistakes are the same with the notes and without them.
@@ -307,7 +311,7 @@ time:
 
 | Put in | Tried | Found | Suggestion | Wrong |
 |--------|------:|------:|-----------:|------:|
-| *don't* for *do not*, *it's* for *it is* | 307 | 99 % | 303 of 304 | 2 |
+| *don't* for *do not*, *it's* for *it is* | 307 | 99 % | 302 of 304 | 2 |
 | *he's gone* for *he has gone*, *I'd gone* for *I had gone* | 31 | 100 % | 30 of 31 | 0 |
 | *gonna*, *wanna*, *gotta*, *coulda*, *kinda*, *ain't*, *'cause*, *'til* | 124 | 99 % | 118 of 123 | 0 |
 | *guys*, *cops*, *yeah*, *asap*, *btw*, *pls*, *booze*, *anyways*, *thru* | 139 | 97 % | 135 of 135 | 1 |
@@ -315,10 +319,8 @@ time:
 
 Faults that are known:
 
-- There is no note for a noun with *'s* if the next word can be a noun too, *her husband's left*, or
-  if a name or a shop comes before a past form: *Tom's failed the test*, because *Domino's failed the
-  test* is correct. A mistake the other way is possible in a text without full sentences: *an
-  actor's forgetting the lines*.
+- *My father's teaching history* and *what the dog's done is bad* have no note. Text without full
+  sentences can have a wrong one: *an actor's forgetting the lines*.
 - If the subject is far away, *gotta* can get the wrong verb: *many people in the world has to*.
 - A quotation in straight single marks is only found if it has at most two sentences. A quotation
   mark that nobody closes hides the notes up to the end of the paragraph.
