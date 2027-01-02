@@ -137,6 +137,9 @@ formal-contraction = Informal: short form
 formal-informal-form = Informal: spoken form
     .desc = “{$1}” is how people say it. Formal text writes “€1”.
 
+formal-you = Informal: “you” for anybody
+    .desc = “{$1}” means anybody here, and not the reader. Formal text writes “€1”.
+
 formal-word = Informal: word
     .desc = “{$1}” is not a mistake, but it is an informal word. Formal text has a neutral word here.
 

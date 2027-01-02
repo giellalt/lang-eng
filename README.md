@@ -272,6 +272,7 @@ echo "It's late, and I gotta go." \
 | `formal-informal-form` | *gonna*, *wanna*, *gotta*, *gimme*, *lemme*, *kinda*, *sorta*, *dunno*, *coulda*, *y'all*, *ain't*, *'cause*, *'til* and similar | The full form with the right verb: *I have to*, *she has to*, *he is not* |
 | `formal-word` | *yeah*, *nope*, *guys*, *cops*, *ten bucks*, *asap*, *btw*, *thx*, *pls* and similar | A neutral word, if there is one |
 | `formal-punctuation` | *!!*, *?!*, *???* | One mark |
+| `formal-you` | *you*, *your* and *yourself*, if they mean anybody | *One*, *one's* and *oneself*, with the verb: *you never know* gives *one never knows* |
 
 Each message starts with "Informal", and says that this is not a mistake. To turn one kind off,
 write its name in the `ignore` list:
@@ -290,6 +291,13 @@ a doctor*, *Tom's failed the test*, *the dog's run away*. It is the genitive in 
 hand hurts*, *the dog's run was long* and *at the doctor's in town*. A name that the lexicon has with
 its *'s*, such as *Domino's*, is never a verb. If *is* and *has* are both possible, as in *the
 door's closed*, the note has both. *The children's been ill* has no note.
+
+*You* can also be the reader, and the words are the same. So there is a note only if something shows
+that it means anybody: *can* or *have to*, *never* or *always*, or a clause with *if* or *when*. There
+is none near *I*, *we*, *please* or *thank you*, in a question, beside a command, in the past or the
+future, in a letter that starts with *Dear*, or for a group: *you all*, *both of you*, *you
+engineers*. Of 1,017 sentences with *you* in the open part of Wordnet, 70 have a note. Claude judged
+a fixed sample of 50 of them: in 41 it means anybody.
 
 The notes leave these alone: the genitive (*the pump's cover*), *o'clock*, *ma'am*, names such as
 *O'Brien* and *Domino's*, text in quotation marks, and code between backticks. Code in a block
@@ -323,6 +331,8 @@ time:
 
 Faults that are known:
 
+- *You learn from mistakes* has no note, because nothing but the meaning shows that it is for anybody. *You
+  can bet on that* has one, which is wrong.
 - A full stop makes a sentence, and a sentence needs a verb. So *my father's teaching history.* has a
   note, and so has *the cat's sheathed claws.*, which is wrong if it is a title with a full stop. *An
   actor's forgetting the lines* has one without a full stop too.

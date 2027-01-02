@@ -66,6 +66,72 @@ ADD:quoted (<quoted>) TARGET (*) - TICK IF (0 FORMAL) (*-1 TICK LINK 0 (<open>))
 LIST MISTAKE = &agreement-verb &no-apostrophe &word-its-its &word-their-there &word-your-youre &word-whose-whos &word-could-of &verb-after-have &verb-after-modal &verb-after-be &verb-after-do &verb-past ;
 SET PLAIN = (*) - (<quoted>) - MISTAKE ;
 
+# ---- You, for anybody ----
+#
+# You never know: one never knows. This is only for the "you" that means anybody, and the words are
+# the same when it means the reader. So there is a note only if something shows the first one and
+# nothing the second.
+
+LIST YOU = "<you>"i ;
+LIST YOUR-SELF = "<your>"i "<yourself>"i ;
+# These speak to somebody: I hope you are well. Please send your answer. You can rely on her.
+LIST TO-READER = "<i>"i "<me>"i "<my>"i "<mine>"i "<we>"i "<us>"i "<our>"i "<ours>"i ("please" Adv) ("please" Interj) "<thank>"i "<thanks>"i "<dear>"i "<hi>"i "<hello>"i "<sorry>"i "<let's>"i "<let’s>"i "<yourselves>"i "<he>"i "<she>"i "<him>"i "<her>"i "<his>"i "<this>"i "<these>"i "<those>"i "?" "<today>"i "<tonight>"i "<tomorrow>"i "<yesterday>"i "<again>"i "<just>"i "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday" "<now>"i ;
+LIST YOUR-ORDER = "order" "letter" "email" "e-mail" "message" "request" "account" "booking" "payment" "meeting" "appointment" "application" "invoice" "parcel" "reply" "answer" "question" "brother" "sister" "name" ;
+LIST GROUP = "<all>"i "<both>"i "<two>"i "<three>"i "<four>"i "<guys>"i "<lot>"i "<folks>"i ;
+SET NOT-ADV = (*) - ADV - NOT ;
+ADD:reader (<reader>) TARGET PLAIN + YOU OR PLAIN + YOUR-SELF IF (0 FORMAL) (*-1 TO-READER) ;
+ADD:reader (<reader>) TARGET PLAIN + YOU OR PLAIN + YOUR-SELF IF (0 FORMAL) (*1 TO-READER) ;
+ADD:reader (<reader>) TARGET PLAIN + YOU OR PLAIN + YOUR-SELF IF (0 FORMAL) (*-1W TO-READER BARRIER NEW-PARAGRAPH) ;
+ADD:reader (<reader>) TARGET PLAIN + YOU OR PLAIN + YOUR-SELF IF (0 FORMAL) (*1W TO-READER BARRIER NEW-PARAGRAPH) ;
+ADD:reader (<reader>) TARGET PLAIN + YOU OR PLAIN + YOUR-SELF IF (0 FORMAL) (0 (VAR:letter)) ;
+# Open the cover, and you can see the filter: a command.
+ADD:reader (<reader>) TARGET PLAIN + YOU OR PLAIN + YOUR-SELF IF (0 FORMAL) (**-1C (V Imprt) LINK -1 START OR COMMA) ;
+ADD:reader (<reader>) TARGET PLAIN + YOU OR PLAIN + YOUR-SELF IF (0 FORMAL) (**1C (V Imprt) LINK -1 START OR COMMA) ;
+ADD:reader (<reader>) TARGET PLAIN + YOU OR PLAIN + YOUR-SELF IF (0 FORMAL) (**1 (V Imprt) LINK NOT 0 N LINK -1 ADV LINK -1 COMMA) ;
+# You sent it, you have sent it, you will get it; Tom, you are late; your order.
+ADD:reader (<reader>) TARGET PLAIN + YOU IF (0 FORMAL) (*1 V BARRIER NOT-ADV LINK 0 (V Prt) - MOD OR ("will") OR ("<would>"i) OR ("<could>"i) OR ("<might>"i)) ;
+ADD:reader (<reader>) TARGET PLAIN + YOU IF (0 FORMAL) (*1 HAVE BARRIER NOT-ADV LINK *1 DONE BARRIER NOT-ADV) ;
+ADD:reader (<reader>) TARGET PLAIN + YOU IF (0 FORMAL) (1 (Clt/have) OR (Clt/will) OR (Clt/would)) ;
+ADD:reader (<reader>) TARGET PLAIN + YOU OR PLAIN + YOUR-SELF IF (0 FORMAL) (**0 COMMA LINK 1 PROP LINK 1 CLB) ;
+ADD:reader (<reader>) TARGET PLAIN + YOU OR PLAIN + YOUR-SELF IF (0 FORMAL) (*0 ("<your>"i) LINK *1 YOUR-ORDER BARRIER (*) - A) ;
+# You all, you two, both of you, you engineers.
+ADD:reader (<reader>) TARGET PLAIN + YOU OR PLAIN + YOUR-SELF IF (0 FORMAL) (*0 YOU LINK 1 GROUP OR N-PL) ;
+ADD:reader (<reader>) TARGET PLAIN + YOU OR PLAIN + YOUR-SELF IF (0 FORMAL) (-1 ("<(?:.* )?of>"ri)) ;
+ADD:reader (<reader>) TARGET PLAIN + YOU IF (0 FORMAL) (1 BE) (2 GROUP) ;
+
+ADD:reader (<reader>) TARGET PLAIN + YOU OR PLAIN + YOUR-SELF IF (0 FORMAL) (*-1 (<reader>)) ;
+ADD:reader (<reader>) TARGET PLAIN + YOU OR PLAIN + YOUR-SELF IF (0 FORMAL) (*1 (<reader>)) ;
+
+# You can see the sea; you never know; if you heat water, it boils.
+LIST GENERAL-VERB = "<can>"i "<cannot>"i "<can't>"i "<can’t>"i "<have to>"i ;
+# You must go can be an order, but you must never go, and to get there you must go, are for anybody.
+LIST ORDER-VERB = "<must>"i "<should>"i "<may>"i "<need>"i "<need to>"i ;
+LIST AT-ANY-TIME = "<never>"i "<always>"i "<often>"i "<usually>"i "<sometimes>"i "<seldom>"i "<rarely>"i "<hardly>"i ;
+LIST IN-ANY-CASE = "<if>"i "<when>"i "<whenever>"i "<once>"i "<until>"i "<unless>"i "<before>"i "<after>"i "<as soon as>"i ;
+SET PRESENT = (V Ind Prs) ;
+SET ANY-YOU = PLAIN + YOU - (<reader>) ;
+ADD:you (&formal-you) TARGET ANY-YOU IF (0 FORMAL) (*1 GENERAL-VERB BARRIER NOT-ADV) ;
+ADD:you (&formal-you) TARGET ANY-YOU IF (0 FORMAL) (*1 ORDER-VERB BARRIER NOT-ADV) (*1 ("not") OR AT-ANY-TIME BARRIER NOT-ADV - ORDER-VERB) ;
+ADD:you (&formal-you) TARGET ANY-YOU IF (0 FORMAL) (*1 ORDER-VERB BARRIER NOT-ADV) (*-1 IN-ANY-CASE OR IM) ;
+ADD:you (&formal-you) TARGET ANY-YOU IF (0 FORMAL) (*1 ORDER-VERB BARRIER NOT-ADV LINK *1 IN-ANY-CASE OR IM) ;
+ADD:you (&formal-you) TARGET ANY-YOU IF (0 FORMAL) (1 AT-ANY-TIME) (*2 PRESENT BARRIER NOT-ADV) ;
+ADD:you (&formal-you) TARGET ANY-YOU IF (0 FORMAL) (-1 IN-ANY-CASE) (*1 PRESENT BARRIER NOT-ADV) (*1 CLB LINK *1 PRESENT) ;
+ADD:you (&formal-you) TARGET ANY-YOU IF (0 FORMAL) (-1 IN-ANY-CASE) (*1 PRESENT BARRIER NOT-ADV) (*-2 PRESENT) ;
+# The other ones in the sentence: when you have a monopoly, you can ask any price that you like.
+ADD:you (&formal-you) TARGET ANY-YOU IF (0 FORMAL) (*-1 (&formal-you)) ;
+ADD:you (&formal-you) TARGET ANY-YOU IF (0 FORMAL) (*1 (&formal-you)) ;
+# Your health, one's health: if "you" has a note, or with what everybody has.
+LIST OF-ANYBODY = "health" "life" "body" "mind" "brain" "heart" "habit" "skin" "teeth" "age" "dream" "fear" "past" "future" ;
+ADD:you (&formal-you) TARGET PLAIN + YOUR-SELF - (<reader>) IF (0 FORMAL) (*-1 (&formal-you)) ;
+ADD:you (&formal-you) TARGET PLAIN + YOUR-SELF - (<reader>) IF (0 FORMAL) (*1 (&formal-you)) ;
+ADD:you (&formal-you) TARGET PLAIN + ("<your>"i) - (<reader>) IF (0 FORMAL) (*1 OF-ANYBODY BARRIER (*) - A) (*-1 PRESENT) (NEGATE *-1 YOU) (NEGATE *1 YOU) ;
+ADD:you (&formal-you) TARGET PLAIN + YOU - (<reader>) + (Pron Pers Acc) IF (0 FORMAL) (*-1 (&formal-you)) ;
+ADD:you (&formal-you) TARGET PLAIN + YOUR-SELF - (<reader>) - (&formal-you) IF (0 FORMAL) (*-1 (&formal-you)) ;
+# The verb that goes with it: you are, one is; you never know, one never knows.
+ADD:one-verb (<one-verb>) TARGET (V Ind Prs) - MOD - (Sg3) OR ("have to") IF (0 FORMAL) (*-1 (&formal-you) BARRIER NOT-ADV) ;
+ADD:one-verb (<one-verb>) TARGET ("<need>"i) IF (0 FORMAL) (*-1 (&formal-you) BARRIER NOT-ADV) (NOT 1 NOT) ;
+ADD:one-verb (<one-verb>) TARGET ("<like>"i) IF (0 FORMAL) (-1 (&formal-you)) ;
+
 # ---- Contractions ----
 
 # These can stand between the short verb and the word that shows what it is.
@@ -81,7 +147,8 @@ LIST SIMPLE-FORM = "<(?:.+)['’](?:m|re|ve|ll|d['’]ve)>"ri ;
 LIST IT-FORM = "<['’]t(?:is|was|were|will|would|isn['’]t|wasn['’]t)>"ri ;
 LIST YALL = "<y['’]all.*>"ri ;
 
-ADD:nt (&formal-contraction) TARGET PLAIN + NT-FORM - AINT - IT-FORM IF (0 FORMAL) ;
+# You don't eat: the note about "you" has the verb too.
+ADD:nt (&formal-contraction) TARGET PLAIN + NT-FORM - AINT - IT-FORM - (<one-verb>) IF (0 FORMAL) ;
 ADD:simple (&formal-contraction) TARGET PLAIN + SIMPLE-FORM - YALL IF (0 FORMAL) ;
 ADD:it (&formal-contraction) TARGET PLAIN + IT-FORM IF (0 FORMAL) ;
 ADD:lets (&formal-contraction) TARGET PLAIN + ("<let['’]s>"ri) IF (0 FORMAL) ;
@@ -217,6 +284,10 @@ SETVARIABLE:in-quote (in-single) (1) (<<<) IF (0 FORMAL) (NOT 0 SINGLE-PAIR) (*-
 REMVARIABLE:out-of-quote (in-single) (<<<) IF (0 SINGLE-PAIR) (0 (<close>)) ;
 REMVARIABLE:out-of-quote (in-single) (<<<) IF (*-1 SINGLE-PAIR LINK 0 (<close>)) ;
 REMVARIABLE:out-of-quote (in-single) ("¶") ;
+# Dear Anna, ... Kind regards: everything in a letter is for its reader.
+SETVARIABLE:letter (letter) (1) ("<Dear>") IF (0 FORMAL) (-1 BOS) (*1 COMMA) ;
+SETVARIABLE:letter (letter) (1) ("<Hi>") OR ("<Hello>") IF (0 FORMAL) (-1 BOS) (1 PROP) (2 COMMA) ;
+REMVARIABLE:letter (letter) ("<regards>"i) OR ("<sincerely>"i) OR ("<faithfully>"i) OR ("<wishes>"i) ;
 
 # ---- The full forms ----
 
@@ -321,6 +392,24 @@ COPY:f (SUGGESTWF "until"S) TARGET ("<till?>"r &formal-informal-form) ;
 COPY:f (SUGGESTWF "Until"S) TARGET ("<Till?>"r &formal-informal-form) ;
 COPY:f (SUGGESTWF VSTR:"a$1"S) TARGET ("<(bout)>"ri &formal-informal-form) ;
 ADDRELATION:f (DELETE1) (&formal-informal-form) + CUT TO (-1 APOSTROPHE) ;
+
+# ---- One ----
+
+COPY:f (SUGGESTWF "one"S) TARGET ("<you>" &formal-you) ;
+COPY:f (SUGGESTWF "One"S) TARGET ("<You>" &formal-you) ;
+COPY:f (SUGGESTWF "one's"S) TARGET ("<your>" &formal-you) ;
+COPY:f (SUGGESTWF "One's"S) TARGET ("<Your>" &formal-you) ;
+COPY:f (SUGGESTWF "oneself"S) TARGET ("<yourself>" &formal-you) ;
+ADDRELATION:f (RIGHT) (&formal-you) TO (*1 (<one-verb>) BARRIER NOT-ADV) ;
+COPY:f (SUGGESTWF "is"S co&formal-you) TARGET ("<are>" <one-verb>) ;
+COPY:f (SUGGESTWF "is not"S co&formal-you) TARGET ("<aren['’]t>"r <one-verb>) ;
+COPY:f (SUGGESTWF "has"S co&formal-you) TARGET ("<have>" <one-verb>) ;
+COPY:f (SUGGESTWF "has to"S co&formal-you) TARGET ("have to" <one-verb>) ;
+COPY:f (SUGGESTWF "does"S co&formal-you) TARGET ("<do>" <one-verb>) ;
+COPY:f (SUGGESTWF "does not"S co&formal-you) TARGET ("<don['’]t>"r <one-verb>) ;
+COPY:f (SUGGESTWF "needs"S co&formal-you) TARGET ("<need>" <one-verb>) ;
+COPY:f (SUGGESTWF "likes"S co&formal-you) TARGET ("<like>" <one-verb>) ;
+COPY:f (Sg3 SUGGEST co&formal-you) EXCEPT (Pl) OR (Sg1) OR (Sg2) OR (<one-verb>) TARGET (<one-verb>) - ("be") - ("have") - ("have to") - ("do") - ("<need>") - ("<like>") ;
 
 # ---- Neutral words ----
 

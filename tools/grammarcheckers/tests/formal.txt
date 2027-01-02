@@ -262,3 +262,41 @@ A {man's|man has} got to go.
 The team's away games are hard.
 The starved child's belly protuberated.
 It controls something's value.
+
+# "You" for anybody: one.
+[formal-you]
+{You never know|One never knows} what will happen.
+{You|One} can see the sea from here.
+{You have to|One has to} be careful with fire.
+{You|One} cannot please everybody.
+{You need|One needs} a visa to go there.
+{You|One} must not judge a book by its cover.
+It hurts when {you touch|one touches} it.
+If {you heat|one heats} water, it boils.
+When {you are|one is} old, time goes fast.
+Smoking is bad for {your|one's} health.
+If {you don't|one does not} eat, hunger comes.
+# To the reader.
+Thank you for your order.
+Can you help me?
+Please send your answer by Friday.
+We will contact you tomorrow.
+You will receive the parcel next week.
+I hope you are well.
+As you requested, we have closed your account.
+You sent the wrong form.
+You have been very kind.
+Open the cover, and you can see the filter.
+If you have questions, please call us.
+When you call, always ask for Mary.
+You are late again, Tom.
+Your order is ready.
+# A group.
+You all know the rules.
+You two can go now.
+Both of you must sign.
+Some of you never listen.
+You engineers always complain.
+# The sentences after "Dear" are a letter.
+Dear Anna, you can collect the book on Friday.
+You can also change the date.

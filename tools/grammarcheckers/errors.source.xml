@@ -372,6 +372,15 @@
     </body>
   </error>
 
+  <error id="formal-you">
+    <header>
+      <title xml:lang="en">Informal: “you” for anybody</title>
+    </header>
+    <body>
+      <description xml:lang="en">“$1” means anybody here, and not the reader. Formal text writes “€1”.</description>
+    </body>
+  </error>
+
   <error id="formal-word">
     <header>
       <title xml:lang="en">Informal: word</title>
