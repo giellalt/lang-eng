@@ -77,6 +77,15 @@ Tests:
     cost+V+TV+Ind+Prt: [cost, costed]
     retread+V+TV+Ind+Prt: [retreaded, retrod]
     retread+V+TV+PrfPrc: [retreaded, retrodden]
+    input+V+TV+Ind+Prt: [input, inputted]
+    dial+V+TV+IV+Ind+Prt: [dialed, dialled]
+
+  Verbs whose forms Wordnet does not list, or lists wrong:
+    breastfeed+V+TV+IV+Ind+Prt: breastfed
+    redraw+V+TV+PrfPrc: redrawn
+    arc+V+TV+IV+PrsPrc: arcing
+    resubmit+V+TV+PrsPrc: resubmitting
+    reoccur+V+TV+IV+Ind+Prt: reoccurred
 
   Comparison:
     slow+A+Comp: slower

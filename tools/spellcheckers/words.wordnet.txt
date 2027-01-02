@@ -360,6 +360,7 @@ brakemans:brakemen	-0.01
 brakewomans:brakewomen	-0.01
 breaked:broke	-0.01
 breaked:broken	1
+breastfeeded:breastfed	-0.01
 breeded:bred	-0.01
 bringed:brought	-0.01
 browbeated:browbeat	-0.01

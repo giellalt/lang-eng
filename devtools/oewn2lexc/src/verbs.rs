@@ -5,7 +5,7 @@
 use crate::area::Area;
 use crate::data::{Entry, Lexicon, push_new};
 use crate::spelling::{
-    ends_in_consonant_y, is_doubling_monosyllable, last_char, split_last, syllables,
+    ends_in_consonant_y, has_hiatus, is_doubling_monosyllable, last_char, split_last, syllables,
 };
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -122,7 +122,6 @@ const INVARIANT_OR_REGULAR: &[&str] = &[
 /// one form for each meaning: a rope is `wound`, a runner `winded`.
 const REGULAR_TOO: &[&str] = &[
     "abide",
-    "arc",
     "honey",
     "plead",
     "talc",
@@ -262,6 +261,8 @@ const DECIDED: &[(&str, &[&str], &[&str])] = &[
 const IGNORED_FORMS: &[&str] = &[
     "abye",
     "addrest",
+    "arcked",
+    "arcking",
     "bypast",
     "chevied",
     "chevies",
@@ -293,6 +294,7 @@ const IGNORED_FORMS: &[&str] = &[
 const LIKE: &[(&str, &str)] = &[
     ("babysit", "sit"),
     ("bobsled", "sled"),
+    ("breastfeed", "feed"),
     ("counterstrike", "strike"),
     ("dogsled", "sled"),
     ("finedraw", "draw"),
@@ -485,7 +487,27 @@ fn keeps_single_consonant(lemma: &str, entry: &Entry) -> bool {
 
 /// `traveled`, `travelled`.
 fn doubles_l_outside_america(lemma: &str) -> bool {
-    lemma.ends_with('l') && syllables(lemma) > 1 && !FINAL_STRESS_L.contains(&lemma)
+    let two_syllables =
+        syllables(lemma) > 1 || has_hiatus(lemma) || matches!(lemma, "duel" | "fuel" | "refuel");
+    lemma.ends_with('l') && two_syllables && !FINAL_STRESS_L.contains(&lemma)
+}
+
+/// Forms with a doubled consonant that the data does not list. They show the class.
+const MISSING_FORMS: &[(&str, &[&str])] = &[
+    ("input", &["inputted", "inputting"]),
+    ("readmit", &["readmitted", "readmitting"]),
+    ("remodel", &["remodelled", "remodelling"]),
+    ("resubmit", &["resubmitted", "resubmitting"]),
+];
+
+pub fn add_missing_forms(verbs: &mut Lexicon) {
+    for (lemma, forms) in MISSING_FORMS {
+        if let Some(entry) = verbs.get_mut(*lemma) {
+            for form in *forms {
+                push_new(&mut entry.forms, (*form).to_owned());
+            }
+        }
+    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]

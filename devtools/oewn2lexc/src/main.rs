@@ -477,6 +477,7 @@ fn run() -> Result<(), Box<dyn Error>> {
     };
     let mut wordnet = Wordnet::load(standard)?;
     let misspelled = misspellings::remove(&mut wordnet);
+    verbs::add_missing_forms(&mut wordnet.verbs);
     let names = names::assign(&mut wordnet, semantic_tag);
     let individuals = instances::names(&wordnet, &Wordnet::load(plus)?, semantic_tag);
     individuals.complete(&mut wordnet);
