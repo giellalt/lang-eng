@@ -1432,3 +1432,52 @@ products	"product" N Pl Nom
 are	"be" V TV IV Ind Prs Pl
 good	"good" A
 .	"." CLB
+# Her son's ten years old. My father's teaching history. What the dog's done is bad. The bill's doubled since June.
+Her	"her" Det Poss Sg3 Fem | "she" Pron Pers Sg3 Fem Acc
+son's	"son" N Sg Nom Contr Clt/be
+ten	"ten" Num Card
+years	"year" N Pl Nom
+old	"old" A | "old" N Sg Nom
+.	"." CLB
+My	"my" Det Poss Sg1
+father's	"father" N Sg Nom Contr Clt/be
+teaching	"teach" V TV IV PrsPrc | "teaching" N Sg Nom
+history	"history" N Sg Nom
+.	"." CLB
+What	"what" Pron Interr | "what" Pron Rel
+the	"the" Det Art Def
+dog's	"dog" N Sg Nom Contr Clt/have
+done	"do" V TV IV PrfPrc
+is	"be" V TV IV Ind Prs Sg3
+bad	"bad" A
+.	"." CLB
+The	"the" Det Art Def
+bill's	"bill" N Sg Nom Contr Clt/have
+doubled	"double" V TV IV PrfPrc
+since	"since" Pr
+June	"June" N Prop Sg Nom
+.	"." CLB
+# The company's closed stores. The company's closed stores are old. My father's teaching helps him.
+The	"the" Det Art Def
+company's	"company" N Sg Nom Contr Clt/have
+closed	"close" V TV IV PrfPrc
+stores	"store" N Pl Nom
+.	"." CLB
+The	"the" Det Art Def
+company's	"company" N Sg Gen
+closed	"close" V TV IV PrfPrc | "closed" A
+stores	"store" N Pl Nom
+are	"be" V TV IV Ind Prs Pl
+old	"old" A
+.	"." CLB
+My	"my" Det Poss Sg1
+father's	"father" N Sg Gen
+teaching	"teaching" N Sg Nom
+helps	"help" V TV IV Ind Prs Sg3
+him	"he" Pron Pers Sg3 Msc Acc
+.	"." CLB
+# the company's closed stores
+the	"the" Det Art Def
+company's	"company" N Sg Gen
+closed	"close" V TV IV PrfPrc | "closed" A
+stores	"store" N Pl Nom | "store" V TV Ind Prs Sg3

@@ -208,6 +208,14 @@ The {boss's|boss has} cut our pay.
 The {captain's|captain is} dead.
 The {cat's|cat has} caught mice before.
 The {king's|king has} had enough.
+Her {son's|son is} ten years old.
+My {father's|father is} teaching history.
+I think my {father's|father is} teaching history.
+What the {dog's|dog has} done is bad.
+Her {daughter's|daughter has} read letters to him.
+The {bill's|bill has} doubled since June.
+The {company's|company has} closed stores.
+My {mother's|mother is} writing letters.
 {Nobody's|Nobody has} seen it.
 {Something's|Something is} wrong.
 The dog's broken leg is bad.
@@ -221,6 +229,14 @@ We saw the barber's cut and liked it.
 Tom's failed attempt cost us a lot.
 The children's been ill.
 Nobody's fault is clear.
+My father's teaching helps him.
+The company's closed stores are old.
+The country's leading poet is here.
+the country's leading poet
+the company's closed stores
+We like my father's teaching history.
+Her son's two cars are red.
+What the dog's broken leg needs is rest.
 The company's finished products are good.
 The company's finished, polished products are good.
 The company's finished and polished products are good.

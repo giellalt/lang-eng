@@ -475,7 +475,7 @@ LIST GIVING = "give" "show" "teach" "offer" "pay" "ask" "tell" "send" "award" "d
 LIST BY-ITSELF = "close" "open" "break" "stop" "start" "finish" "end" "freeze" "melt" "burn" "crack" "burst" "tear"
     "split" "bend" "dry" "boil" "cool" "heat" "cook" "bake" "move" "turn" "change" "improve" "develop" "increase"
     "decrease" "expand" "shrink" "grow" "widen" "empty" "fill" "clear" "settle" "sink" "spill" "spread" "jam" "leak"
-    "stick" "separate" "fade" "rust" "ripen" "harden" "soften" "thicken" "dissolve" "lose" "set" "hit" "run" ;
+    "stick" "separate" "fade" "rust" "ripen" "harden" "soften" "thicken" "dissolve" "lose" "set" "hit" "run" "double" "triple" ;
 LIST GOT = "<been>"i "<got>"i "<gotten>"i "<gotta>"i "<had>"i "<become>"i ;
 REMOVE:s-has Clt/be IF (0 Clt/have) (*1 GOT BARRIER NOT-MID) ;
 # It's gone: both. It's gone wrong: has.
@@ -485,6 +485,13 @@ REMOVE:s-has Clt/be IF (0 Clt/have) (*1 PrfPrc + ("go") BARRIER NOT-MID LINK NOT
 REMOVE:s-has Clt/be IF (0 Clt/have) (*1 PrfPrc - NAMING - GIVING BARRIER NOT-MID LINK 1 OBJECT-AFTER OR Num) (NEGATE *1 PrfPrc BARRIER NOT-MID LINK 1 Det OR Num LINK *1 N BARRIER (*) - Det - A - Num LINK 0 TIME) ;
 REMOVE:s-has Clt/be IF (0 Clt/have) (*1 PrfPrc BARRIER NOT-MID LINK 1 (Pron Acc)) ;
 REMOVE:s-has Clt/be IF (0 Clt/have) (*1 PrfPrc - NAMING - GIVING BARRIER NOT-MID LINK NOT 0 A LINK 1 N OR A LINK NOT 0 Pr OR Adv) ;
+# The company's closed shops. It's advanced technology: only after a noun.
+REMOVE:s-has Clt/be IF (0 N + Clt/have) (*1 PrfPrc - NAMING - GIVING BARRIER NOT-MID LINK 1 N LINK NOT 0 Pr OR Adv) ;
+# The bill's doubled since June.
+REMOVE:s-has Clt/be IF (0 Clt/have) (*1 PrfPrc BARRIER NOT-MID LINK 1 ("since") LINK 1 (Sem/Time) OR Num OR ("last") OR ("then") OR CLB) ;
+# What the dog's done is bad. But: what the dog's called; where the car's parked.
+LIST WHAT = "what" "which" "who" "whom" "that" ;
+REMOVE:s-has Clt/be IF (0 N + Clt/have) (*-1 WHAT CBARRIER (*) - Det - A - N) (*1 PrfPrc - NAMING BARRIER NOT-MID LINK 1 SURE-FINITE OR CLB) ;
 REMOVE:s-is Clt/have IF (0 Clt/be) (NEGATE *1 PrfPrc BARRIER NOT-MID) ;
 REMOVE:s-is Clt/have IF (0 Clt/be) (*1 PrfPrc BARRIER NOT-MID LINK 1 ("by")) ;
 REMOVE:s-is Clt/have IF (0 Clt/be) (*1 PrfPrc + NAMING BARRIER NOT-MID) ;
@@ -629,10 +636,34 @@ REMOVE:s-verb Gen IF (0 S-HOST) (*1 ING BARRIER NOT-MID LINK 1 OBJECT-AFTER) (NE
 # But: we saw the barber's cut; her set of tools; the pump's old and noisy motor.
 REMOVE:s-verb Gen IF (0 S-HOST) (*1 PrfPrc OR ING OR A OR (Adv Sem/Plc) BARRIER NOT-MID LINK 1 PHRASE-END OR PARTICLE LINK NOT 0 OF) (NEGATE *1 PrfPrc OR ING OR A OR Adv BARRIER NOT-MID LINK *1 ITS-NOUN BARRIER NOT-IN-PHRASE LINK NEGATE 0 Pr LINK 1 OBJECT-AFTER)
     (NEGATE *1 PrfPrc OR ING OR A OR Adv BARRIER NOT-MID LINK *1 OTHER-VERB BARRIER CLAUSE-END) (NEGATE *-1 V BARRIER CLAUSE-START LINK NOT 0 SAY-VERB) ;
-# The cat's caught mice before: a sentence needs a finite verb. But: Picasso's elongated faces.
-REMOVE:s-only-verb Gen IF (0 S-HOST) (*1 PrfPrc BARRIER NOT-MID LINK NOT 0 A LINK 1 N OR A) (*1 END-MARK) (NEGATE *1 PrfPrc BARRIER NOT-MID LINK *1 OTHER-VERB BARRIER CLAUSE-END)
-    (NEGATE *-1 V BARRIER CLAUSE-START LINK NOT 0 SAY-VERB) ;
-REMOVE:s-only-verb Gen IF (0 S-HOST) (*1 PrfPrc BARRIER NOT-MID LINK 1 A LINK 1 CLB) (*1 END-MARK) (NEGATE *-1 V BARRIER CLAUSE-START LINK NOT 0 SAY-VERB) (NEGATE *-1 Pr BARRIER NOT-TO-HOST LINK NOT 0 CS) ;
+# A text that ends in a full stop is a sentence, and a sentence needs a finite verb: the cat's caught
+# mice before, my father's teaching history, her son's ten years old. Without a full stop it can be
+# a heading.
+LIST FULL-STOP = "<.>" "<!>" "<?>" ;
+SET SENTENCE-START = CLB - COMMA OR CS OR REL-WORD OR Interr ;
+SET SENTENCE-END = CLB OR CS OR REL-WORD OR (Pron Nom) - (Pron Acc) ;
+# As nouns after 's these are very rare: her daughter's read letters to him.
+LIST RARE-NOUN = "read" "chosen" ;
+# These take a clause, and nearly never a noun: I think my father's teaching history.
+LIST CLAUSE-VERB = "think" "say" "hope" "guess" "suppose" "assume" "bet" "reckon" ;
+REMOVE:s-only-verb Gen IF (0 S-HOST) (*1 PrfPrc BARRIER NOT-MID LINK NOT 0 A OR N - RARE-NOUN LINK 1 N OR A) (*1 FULL-STOP) (NEGATE *1 PrfPrc BARRIER NOT-MID LINK 1 N OR A LINK *1 OTHER-VERB BARRIER SENTENCE-END)
+    (NEGATE *-1 V BARRIER SENTENCE-START LINK NOT 0 CLAUSE-VERB) (NEGATE *-1 Pr BARRIER NOT-TO-HOST LINK NOT 0 CS) ;
+REMOVE:s-only-verb Gen IF (0 S-HOST) (*1 ING BARRIER NOT-MID LINK NOT 0 A LINK 1 N OR A) (*1 FULL-STOP) (NEGATE *1 ING BARRIER NOT-MID LINK *1 OTHER-VERB BARRIER SENTENCE-END)
+    (NEGATE *-1 V BARRIER SENTENCE-START LINK NOT 0 CLAUSE-VERB) (NEGATE *-1 Pr BARRIER NOT-TO-HOST LINK NOT 0 CS) ;
+# The company's closed stores. But: the country's leading poet, because a verb would need "a poet".
+LIST NO-ARTICLE = (N Pl) (N Sem/Substnc) (N Sem/Food) (N Sem/Money) (N Sem/Lang) ;
+REMOVE:s-only-verb Gen IF (0 S-HOST) (*1 PrfPrc BARRIER NOT-MID LINK NOT 0 N - RARE-NOUN LINK *1 N BARRIER (*) - A LINK 0 NO-ARTICLE) (*1 FULL-STOP) (NEGATE *1 PrfPrc BARRIER NOT-MID LINK *1 N BARRIER (*) - A LINK *1 OTHER-VERB BARRIER SENTENCE-END)
+    (NEGATE *-1 V BARRIER SENTENCE-START LINK NOT 0 CLAUSE-VERB) (NEGATE *-1 Pr BARRIER NOT-TO-HOST LINK NOT 0 CS) ;
+# My mother's writing letters. But: my mother's writing helps; my mother's writing charms him.
+LIST WHAT-IT-DOES = "help" "hurt" "stop" "start" "end" "matter" "work" "show" "change" "cause" "mean" "need" "make" "take" "look" "sound" "feel" "cost" "last" "run" "tire" "pay" "please" ;
+REMOVE:s-only-verb Gen IF (0 S-HOST) (*1 PrfPrc OR ING BARRIER NOT-MID LINK 1 N LINK 0 NO-ARTICLE LINK NOT 0 WHAT-IT-DOES) (*1 FULL-STOP) (NEGATE *1 PrfPrc OR ING BARRIER NOT-MID LINK 1 OTHER-VERB LINK 1 OBJECT-AFTER) (NEGATE *1 PrfPrc OR ING BARRIER NOT-MID LINK 1 N LINK *1 OTHER-VERB BARRIER SENTENCE-END)
+    (NEGATE *-1 V BARRIER SENTENCE-START LINK NOT 0 CLAUSE-VERB) (NEGATE *-1 Pr BARRIER NOT-TO-HOST LINK NOT 0 CS) ;
+REMOVE:s-only-verb Gen IF (0 S-HOST) (*1 Num BARRIER NOT-MID LINK 1 N LINK 1 A LINK 1 PHRASE-END) (*1 FULL-STOP) (NEGATE *1 Num BARRIER NOT-MID LINK *1 OTHER-VERB BARRIER SENTENCE-END)
+    (NEGATE *-1 V BARRIER SENTENCE-START LINK NOT 0 CLAUSE-VERB) (NEGATE *-1 Pr BARRIER NOT-TO-HOST LINK NOT 0 CS) ;
+REMOVE:s-only-verb Gen IF (0 S-HOST) (*1 Num BARRIER NOT-MID LINK 1 FULL-STOP) (NEGATE *-1 V BARRIER SENTENCE-START LINK NOT 0 CLAUSE-VERB) (NEGATE *-1 Pr BARRIER NOT-TO-HOST LINK NOT 0 CS) ;
+REMOVE:s-only-verb Gen IF (0 S-HOST) (*1 PrfPrc BARRIER NOT-MID LINK 1 A LINK 1 CLB) (*1 END-MARK) (NEGATE *-1 V BARRIER SENTENCE-START LINK NOT 0 CLAUSE-VERB) (NEGATE *-1 Pr BARRIER NOT-TO-HOST LINK NOT 0 CS) ;
+# What the dog's done is bad: the clause before "is" needs a verb too.
+REMOVE:s-what Gen IF (0 S-HOST) (*-1 REL-WORD OR Interr CBARRIER NOT-TO-HOST) (*1 PrfPrc BARRIER NOT-MID LINK NOT 0 N - RARE-NOUN LINK 1 SURE-FINITE) ;
 # What follows the verb. The same as for it's in section 2, which is before this.
 REMOVE:after-s N OR A IF (0 PrsPrc) (-1C S-HOST + Clt/be) (NOT 1 N) ;
 REMOVE:after-s N IF (0 PrfPrc OR A) (-1C S-HOST) (NOT 1 N) ;

@@ -299,9 +299,13 @@ In the fifth of Open English Wordnet that was held back (*How good it is*, below
 gives these results:
 
 - 231 of the 242 contractions have a note. Of the other 11, 10 are in quotation marks, and one is
-  *Chok'd*. Of the 250 nouns and names with *'s*, two have a note, and both are contractions:
-  *a man's gotta* and *Arthur's taking*. At the first count two genitives had one too, *tomorrow's
-  world* and a noun before *doubtful past*. The rules were changed after that.
+  *Chok'd*.
+- 4 of the 250 nouns and names with *'s* have a note. Two are contractions, *a man's gotta* and
+  *Arthur's taking*. Two are wrong: *the Third World's teeming millions* and *the invalid's blanched
+  cheeks*. These are not sentences, but `grammar-score` adds a full stop to each example, because 95
+  in 100 have none. As Wordnet has them, without a full stop, they have no note. At an earlier count
+  two others were wrong, *tomorrow's world* and a noun before *doubtful past*, and the rules were
+  changed after that.
 - All full forms in a fixed sample of 100 suggestions are right. Claude, an AI model, judged them,
   and no person has checked that.
 - The flags for real mistakes are the same with the notes and without them.
@@ -319,8 +323,9 @@ time:
 
 Faults that are known:
 
-- *My father's teaching history* and *what the dog's done is bad* have no note. Text without full
-  sentences can have a wrong one: *an actor's forgetting the lines*.
+- A full stop makes a sentence, and a sentence needs a verb. So *my father's teaching history.* has a
+  note, and so has *the cat's sheathed claws.*, which is wrong if it is a title with a full stop. *An
+  actor's forgetting the lines* has one without a full stop too.
 - If the subject is far away, *gotta* can get the wrong verb: *many people in the world has to*.
 - A quotation in straight single marks is only found if it has at most two sentences. A quotation
   mark that nobody closes hides the notes up to the end of the paragraph.
