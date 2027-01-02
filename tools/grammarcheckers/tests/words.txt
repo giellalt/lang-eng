@@ -443,3 +443,30 @@ I know {whom|who} I am.
 The tenant {whom|who} doesn't pay must leave.
 The man whom I am waiting for is late.
 I do not know {who|whom} to ask.
+
+[word-your-youre]
+{Your|You're} late again.
+{Your|You're} wrong too.
+{Your|You're} sick today.
+I think {your|you're} right about this.
+{Your|You're} late for work.
+Your late wife was kind.
+Your right to vote is safe.
+We know your right to an answer.
+I hope your right to stay is clear.
+{Your|You're} welcome to stay.
+He took your right shoe again.
+Your early work is good too.
+I know your old car now has a new engine.
+
+[word-their-there]
+{Their|They're} late again.
+I think {their|they're} wrong about the price.
+{Their|They're} ready for bed.
+Their late arrival was a problem again.
+Their right about-turn surprised us.
+
+[word-its-its]
+{Its|It's} late again.
+{Its|It's} cold today.
+Its late arrival again caused trouble.

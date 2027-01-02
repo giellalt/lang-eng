@@ -311,6 +311,11 @@ ADD:theyre-going (&word-their-there <theyre>) TARGET THEIR OR THERE IF (-1 PURE-
 # I think their right; we know there late. These can be nouns too, but seldom after "their".
 LIST RIGHT-LATE = "<right>"i "<wrong>"i "<late>"i "<early>"i "<ready>"i "<sick>"i "<ill>"i "<hungry>"i "<tired>"i "<sure>"i "<safe>"i "<alone>"i "<kind>"i "<busy>"i "<happy>"i "<fine>"i "<okay>"i "<ok>"i "<welcome>"i "<here>"i "<afraid>"i "<wet>"i "<old>"i "<dead>"i "<lost>"i "<gone>"i "<married>"i "<nice>"i "<funny>"i ;
 ADD:theyre-right (&word-their-there <theyre>) TARGET THEIR OR THERE IF (-1 CLAUSE-BEFORE) (*1 RIGHT-LATE BARRIER (*) - VERY LINK NEGATE 1 WORD) ;
+# Their late again; I think their right about it; their ready for bed.
+LIST AND-THEN = "<again>"i "<now>"i "<too>"i "<today>"i "<tonight>"i "<already>"i "<anyway>"i ;
+ADD:theyre-right (&word-their-there <theyre>) TARGET THEIR IF (-1 CLAUSE-BEFORE) (*1 RIGHT-LATE BARRIER (*) - VERY LINK 1 AND-THEN LINK NEGATE 1 WORD) (NEGATE 1 ("<right>"i) LINK 1 ("<now>"i)) ;
+ADD:theyre-right (&word-their-there <theyre>) TARGET THEIR IF (-1 CLAUSE-BEFORE) (1 ("<right>"i) OR ("<wrong>"i) OR ("<sure>"i)) (2 ("<about>"i)) ;
+ADD:theyre-right (&word-their-there <theyre>) TARGET THEIR IF (-1 CLAUSE-BEFORE) (1 ("<late>"i) OR ("<early>"i) OR ("<ready>"i)) (2 ("<for>"i)) ;
 # We went to there house; they lost they're way: one thing needs "a" or "their".
 # But: they're family, you're captain.
 SET ONE-NOUN = N-SG - MAY-A - MAY-ADV - MAY-V-ING - MASS - UNKNOWN - ("family") - ("home") - ("fun") - ("history") - ("part") - ("people") - ("folk") - ("king") - ("queen") - ("captain") - ("president") - ("chairman") - ("boss") - ("proof") - ("toast") - ("kind") - ("time") OR OWNED + N-SG - ("family") - ("home") - ("time") - MAY-A ;
@@ -362,7 +367,7 @@ ADD:your-youre (&word-your-youre) TARGET YOUR IF (1 ("not")) (2 WORD) ;
 ADD:your-youre (&word-your-youre) TARGET YOUR IF (1 ("<going>"i)) (2 ("<to>"i)) (3 MAY-V-BASE) ;
 ADD:your-youre (&word-your-youre) TARGET YOUR IF (1 VERY) (2C PREDICATE) (NOT 2 MAY-N) (NEGATE 3 WORD) ;
 ADD:your-youre (&word-your-youre) TARGET YOUR IF (-1 START OR PURE-CS OR ("<that>"i) OR ("<think>"i) OR ("<sure>"i) OR ("<hope>"i) OR ("<afraid>"i)) (1C PREDICATE) (NOT 1 MAY-N) (NEGATE 2 WORD) ;
-ADD:your-youre (&word-your-youre) TARGET YOUR IF (-1 START OR PURE-CS OR ("<think>"i) OR ("<sure>"i) OR ("<hope>"i) OR ("<afraid>"i)) (1 ("<right>"i) OR ("<wrong>"i) OR ("<welcome>"i) OR ("<late>"i) OR ("<early>"i) OR ("<ready>"i) OR ("<sick>"i) OR ("<fired>"i) OR ("<here>"i) OR ("<there>"i) OR ("<out>"i)) (NEGATE 2 WORD - ("<to>"i)) ;
+ADD:your-youre (&word-your-youre) TARGET YOUR IF (-1 START OR PURE-CS OR ("<think>"i) OR ("<sure>"i) OR ("<hope>"i) OR ("<afraid>"i)) (1 ("<right>"i) OR ("<wrong>"i) OR ("<welcome>"i) OR ("<late>"i) OR ("<early>"i) OR ("<ready>"i) OR ("<sick>"i) OR ("<fired>"i) OR ("<here>"i) OR ("<there>"i) OR ("<out>"i)) (NEGATE 2 WORD - ("<to>"i)) (NEGATE 1 ("<right>"i) LINK 1 ("<to>"i)) ;
 ADD:your-youre (&word-your-youre) TARGET YOUR IF (-1 START OR PURE-CS OR WH) (1 MAY-V-ING) (NOT 1 MAY-N OR MAY-A) (NEGATE *1 FINITE BARRIER CLB OR CS OR CC) ;
 ADD:your-youre (&word-your-youre) TARGET YOUR IF (-1 START OR PURE-CS OR WH) (1 ("<looking>"i) OR ("<trying>"i) OR ("<using>"i) OR ("<doing>"i) OR ("<talking>"i) OR ("<saying>"i) OR ("<asking>"i) OR ("<getting>"i) OR ("<taking>"i) OR ("<making>"i) OR ("<kidding>"i) OR ("<joking>"i)) (NEGATE *1 FINITE BARRIER CLB OR CS OR CC) ;
 ADD:your-youre (&word-your-youre) TARGET YOUR IF (-1 PURE-CS OR HOPE) (1 ("<feeling>"i) OR ("<going>"i) OR ("<coming>"i) OR ("<doing>"i) OR ("<leaving>"i) OR ("<staying>"i) OR ("<having>"i) OR ("<getting>"i) OR ("<looking>"i)) (2 ADV OR A OR PR OR IM OR ARTICLE) (NEGATE *1 FINITE BARRIER CLB OR CS OR CC) ;
@@ -374,6 +379,9 @@ ADD:youre-help (&word-your-youre) TARGET YOURE IF (-1 V OR PR) (NOT -1 CLAUSE-VE
 ADD:youre-doing (&word-your-youre) TARGET YOUR IF (-1 ONLY-CLAUSE-BEFORE) (1 MAY-V-ING) (NOT 1 BE) (NOT 2 OWN-NOUN) (NEGATE 1 LOWER LINK 1 CLB) (NEGATE *1 CLAUSE-FINITE BARRIER CLB OR CS OR CC) ;
 ADD:youre-doing (&word-your-youre) TARGET YOUR IF (-1 PURE-CS OR ("<that>"i)) (1 MAY-V-ING) (2 CLB) ;
 ADD:youre-right (&word-your-youre) TARGET YOUR IF (-1 CLAUSE-BEFORE) (*1 RIGHT-LATE BARRIER (*) - VERY LINK NEGATE 1 WORD) ;
+ADD:youre-right (&word-your-youre) TARGET YOUR IF (-1 CLAUSE-BEFORE) (*1 RIGHT-LATE BARRIER (*) - VERY LINK 1 AND-THEN LINK NEGATE 1 WORD) (NEGATE 1 ("<right>"i) LINK 1 ("<now>"i)) ;
+ADD:youre-right (&word-your-youre) TARGET YOUR IF (-1 CLAUSE-BEFORE) (1 ("<right>"i) OR ("<wrong>"i) OR ("<sure>"i)) (2 ("<about>"i)) ;
+ADD:youre-right (&word-your-youre) TARGET YOUR IF (-1 CLAUSE-BEFORE) (1 ("<late>"i) OR ("<early>"i) OR ("<ready>"i)) (2 ("<for>"i)) ;
 
 # ---- its, it's ----
 
@@ -423,6 +431,7 @@ ADD:its-it-s (&word-its-its) TARGET ITS IF (1 ("<neither>"i) OR ("<either>"i LIN
 # Its better to go. I know its cold. If its OK to go.
 LIST FELT = "<cold>"i "<hot>"i "<late>"i "<dark>"i "<OK>"i "<okay>"i "<fine>"i "<free>"i "<true>"i "<right>"i "<wrong>"i "<great>"i "<nice>"i "<bad>"i "<good>"i "<cheap>"i "<over>"i "<done>"i "<ready>"i "<raining>"i "<snowing>"i
     "<better>"i "<easier>"i "<worse>"i "<harder>"i "<cheaper>"i "<faster>"i "<worth>"i "<broken>"i "<contaminated>"i "<closed>"i ;
+ADD:its-it-s (&word-its-its) TARGET ITS IF (-1 CLAUSE-BEFORE) (1 FELT) (2 AND-THEN) (NEGATE 3 WORD) ;
 ADD:its-it-s (&word-its-its) TARGET ITS IF (-1 START OR PURE-CS OR COMMA OR HOPE OR ("—") OR ("–") OR ("-") OR ("<whether>"i) OR ("<that>"i) OR ("say")) (1 FELT OR DONE) (NEGATE 2 WORD - IM - ("<for>"i) - ("<that>"i) - ("<in>"i) - ("<now>"i) - ("<here>"i)) (NOT 2 COMMA) ;
 ADD:its-it-s (&word-its-its) TARGET ITS IF (1 ("<better>"i) OR ("<easier>"i) OR ("<worse>"i) OR ("<harder>"i) OR ("<cheaper>"i) OR ("<faster>"i) OR ("<safer>"i) OR ("<best>"i)) (2 IM) ;
 ADD:its-it-s (&word-its-its) TARGET ITS IF (1 ("<worth>"i)) (2 ING OR ("<it>"i) OR A-AN OR THE) ;
