@@ -28,3 +28,4 @@ Version|v1.2.3|runs|on|an|A320-200|,|a|737-800|and|a|CFM56-7B|.|It|is|10|MB|.|Se
 Press|Ctrl|,|Esc|or|Ctrl+C|.|Open|main.rs|in|/usr/bin|or|src/foo_bar.rs|.|The|camelCase|name|is|set|with|--verbose|.|Call|foo()|in|C#|.
 The|FFI|module|uses|AWS-LC|.|THIS|IS|THE|FFI|MODULE|.
 You|shouldn't've|gone|.|'Twas|late|,|and|they'd've|gone|.|Y'all're|gonna|win|.
+Add|5|µF|,|3|oz|of|oil|,|10|px|,|60|fps|,|5.1|kΩ|and|5|m²|of|cloth|.|Use|2|kWh|at|100|Mbps|.

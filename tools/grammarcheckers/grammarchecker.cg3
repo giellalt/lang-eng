@@ -953,9 +953,12 @@ ADD:this-pumps (&agreement-noun <sg>) TARGET ONLY-PL + LOWER IF (0C ONLY-PL) (NO
 ADD:this-pumps (&agreement-noun <sg>) TARGET ONLY-PL + LOWER IF (0C ONLY-PL) (NOT 0 MAY-NAME) (-1 ("<this>"i)) (1 FOR-MANY OR FOR-ONE OR MOD) (-2 START) ;
 ADD:that-pumps (&agreement-noun <sg>) TARGET ONLY-PL + LOWER IF (0C ONLY-PL) (NOT 0 MAY-V OR MAY-A OR MAY-NAME) (-1 ("<that>"i)) (-2 ("<at>"i) OR ("<of>"i) OR ("<for>"i) OR ("<with>"i) OR ("<from>"i) OR ("<to>"i) OR ("<on>"i)) (NEGATE 1 MORE-NOUN OR V) ;
 # These pump; many pump; two pump.
-SET COUNTED = ONLY-SG + LOWER - CROWD - AMOUNT - QUANTITY - MASS - (".*ics"r) - ("[^<].* .*"r) ;
+# The symbol of a unit has no plural: eight mm, two lb.
+LIST NO-VOWEL = "<[bcdfghjklmnpqrstvwxz]+>"ri ;
+SET UNIT-SYMBOL = (N ABBR Sem/Measr) OR (N Sem/Measr) + NO-VOWEL OR (N Sem/Time) + NO-VOWEL OR ("<(psi|min|atm|mi)>"r) ;
+SET COUNTED = ONLY-SG + LOWER - CROWD - AMOUNT - QUANTITY - MASS - UNIT-SYMBOL - (".*ics"r) - ("[^<].* .*"r) ;
 LIST TIME-NOUN = "year" "month" "week" "day" "hour" "minute" "century" "decade" "man" "woman" "person" "child" "game" "team" "house" "school" ;
-SET COUNTED-TIME = ONLY-SG + LOWER + TIME-NOUN ;
+SET COUNTED-TIME = ONLY-SG + LOWER + TIME-NOUN - UNIT-SYMBOL ;
 ADD:these-pump (&agreement-noun <pl>) TARGET COUNTED IF (0C ONLY-SG) (NOT 0 MAY-V OR MAY-A OR MAY-ADV OR MAY-NAME) (*-1C ("<these>"i) OR ("<those>"i) OR ("<many>"i) OR ("<several>"i) OR ("<various>"i) BARRIER (*) - A) (NEGATE 1 MORE-NOUN OR CC) (NOT 1 MAY-N) ;
 ADD:these-pump (&agreement-noun <pl>) TARGET COUNTED IF (0C ONLY-SG) (NOT 0 MAY-A OR MAY-ADV OR MAY-NAME) (*-1C ("<these>"i) OR ("<those>"i) OR ("<many>"i) OR ("<several>"i) BARRIER (*) - A) (1 FINITE OR PURE-PR OR CLB OR ADV) (NOT 1 COMMA) (NEGATE 1 MAY-N LINK NOT 0 ADV) (NEGATE -1 (Pron)) ;
 LIST TWO = "<two>"i "<three>"i "<four>"i "<five>"i "<six>"i "<seven>"i "<eight>"i "<nine>"i "<ten>"i "<both>"i "<twelve>"i "<twenty>"i ;

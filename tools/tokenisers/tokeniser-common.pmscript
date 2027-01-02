@@ -38,11 +38,12 @@ Define digit           "0-9" ;
 Define lower           "a-z" ;
 Define upper           "A-Z" ;
 
-!! The letters of unknown words:
+!! The letters of unknown words. Those in the symbols of units are not in `Lst`, because a
+!! subtraction does not see what is in it:
 Define letter          lower | upper
        | Lst({àáâãāăȧäảåǎąæǽèéêẽēĕėëẻěęìíîĩīĭïỉǐįòóôõōŏȯöỏőǒǫøœùúûũūŭüủůűǔųýŷỹȳÿÀÁÂÃĀĂȦÄẢÅǍĄÆǼÈÉÊẼĒĔĖËẺĚĘÌÍÎĨĪĬİÏỈǏĮÒÓÔÕŌŎȮÖỎŐǑǪØŒÙÚÛŨŪŬÜỦŮŰǓŲÝŶỸȲŸšžčđðíŋňŧñńçşğłŠŽČĐÐÍŊŇŦÑŃÇŞĞŁß})
        | Lst({ćďęīıœřśșțźżĆĎĘĪŒŘŚȘȚŹŻếễẾỄþÞ})
-       | Lst({αβγδεθλμµπρσφψωΔΣΩ}) ;
+       | Lst({αβγδεθλπρσφψωΔΣ}) | {μ} | {µ} | {Ω} ;
 Define wordchar        letter | digit ;
 
 ! ---- Capitals and apostrophes ----
@@ -77,30 +78,28 @@ Define word [ Ins(nodot) | [ Ins(severalwords) NRC([ "'" | "’" ] letter) ] ]
 
 ! ---- Numbers and units ----
 
-Define unitname [ {mm} | {cm} | {m} | {km} | {in} | {ft} | {yd} | {mi}
-                | {mg} | {g} | {kg} | {t} | {oz} | {lb} | {lbs} | {ml} | {mL} | {l} | {L}
-                | {Pa} | {kPa} | {MPa} | {hPa} | {mbar} | {bar} | {psi} | {psig} | {psia}
-                | {N} | {kN} | {Nm} | {J} | {kJ} | {W} | {kW} | {MW} | {V} | {mV} | {kV}
-                | {A} | {mA} | {Hz} | {kHz} | {MHz} | {GHz} | {dB} | {Ω} | {kΩ}
+!! The symbols that can follow a number without a space:
+Define unitname [ {mm} | {cm} | {dm} | {m} | {km} | {nm} | {µm} | {μm} | {in} | {ft} | {yd} | {mi}
+                | {mm²} | {cm²} | {m²} | {km²} | {in²} | {ft²} | {mm³} | {cm³} | {m³} | {in³} | {ft³}
+                | {mg} | {µg} | {μg} | {g} | {kg} | {t} | {oz} | {lb} | {lbs}
+                | {ml} | {mL} | {µl} | {µL} | {μl} | {μL} | {l} | {L}
+                | {Pa} | {hPa} | {kPa} | {MPa} | {GPa} | {mbar} | {bar} | {psi} | {psig} | {psia} | {psid}
+                | {N} | {kN} | {Nm} | {J} | {kJ} | {W} | {mW} | {kW} | {MW} | {GW} | {hp}
+                | {Wh} | {kWh} | {MWh} | {Ah} | {mAh} | {V} | {mV} | {kV} | {VDC} | {VAC}
+                | {A} | {mA} | {µA} | {μA} | {nF} | {pF} | {µF} | {μF} | {mH} | {µH} | {μH} | {nH}
+                | {Hz} | {kHz} | {MHz} | {GHz} | {dB} | {dBA} | {dBm} | {Ω} | {kΩ} | {MΩ} | {mΩ}
                 | {°C} | {°F} | {°} | {C} | {F} | {K} | {deg}
-                | {s} | {sec} | {ms} | {min} | {h} | {hr} | {rpm} | {kt} | {kts}
-                | {am} | {pm} | {AM} | {PM}
-                | {B} | {kB} | {KB} | {MB} | {GB} | {TB} | {KiB} | {MiB} | {GiB} | {x} ] ;
-
-!! Units and unit abbreviations that the lexicon does not have:
-Define measure 0:" N" 0:" ABBR" 0:" Sem/Measr" ;
-Define extraunit [ {Nm} | {N·m} | {N-m} | {lbf-in} | {lbf-ft} | {lbf.in} | {lbf.ft}
-                 | {in-lb} | {ft-lb} | {in.-lb} | {ft.-lb} | {MPa} | {kPa} | {psig} | {psia}
-                 | {VDC} | {VAC} | {Ω} | {kΩ} | {μm} | {µm} | {deg} | {DEG}:{deg}
-                 | {kt} | {kts}:{kt} | {sec} | {hr} | {KiB} | {MiB} | {GiB}
-                 | {gpm} | {GPM}:{gpm} | {ppm} | {PPM}:{ppm} ] measure ;
+                | {s} | {sec} | {ms} | {µs} | {μs} | {ns} | {min} | {h} | {hr} | {hrs} | {rpm} | {kt} | {kts} | {kn}
+                | {mph} | {km/h} | {m/s} | {am} | {pm} | {AM} | {PM}
+                | {px} | {em} | {rem} | {fps} | {dpi} | {ppi} | {ppm} | {ppb}
+                | {bps} | {kbps} | {Mbps} | {Gbps} | {MB/s} | {GB/s}
+                | {B} | {kB} | {KB} | {MB} | {GB} | {TB} | {PB} | {KiB} | {MiB} | {GiB} | {TiB} | {x} ] ;
 
 Define number   [ [ [ digit | "." | "," | ":" | "-" | "−" | "–" | "+" | "±" | "/" ]+
                   ( [ letter letter ] ) ] .o. lexmorph ] ;
 Define numberword number LC([blank | #])
                          RC([blank | # | [ unitname [ blank | # ] ] ]) ;
-Define unitword [ [ unitname .o. lexmorph ] | extraunit ] LC(digit) RC([blank | #]) ;
-Define unitalone extraunit LC([blank | #]) RC([blank | #]) ;
+Define unitword [ unitname .o. lexmorph ] LC(digit) RC([blank | #]) ;
 
 ! ---- Abbreviations with a full stop ----
 
@@ -197,6 +196,6 @@ Define unknownword [alphaword].u 0:" ??"::280284 LC([blank | #]) RC([blank | #])
 
 Define pathstart [ {./} | {../} ] 0:" PUNCT" ;
 
-Define token [ word | numberword | unitword | unitalone | abbreviation | punctuation
+Define token [ word | numberword | unitword | abbreviation | punctuation
              | pathstart | compound | code | newabbr | listmarker | emptyline | unknownword
              | Ins(urlword) ] EndTag(token) ;
