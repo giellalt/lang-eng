@@ -1,0 +1,17 @@
+{
+  "dialects": null,
+  "areas": [
+    {
+      "code": "US",
+      "has_speller": true,
+      "has_grammar_checker": false
+    },
+    {
+      "code": "001",
+      "has_speller": true,
+      "has_grammar_checker": false
+    }
+  ],
+  "orthographies": null,
+  "writing_systems": null
+}
