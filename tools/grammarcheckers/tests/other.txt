@@ -138,3 +138,7 @@ The company is called Smith Inc. and it is old.
 See fig. 3 for the pump.
 He has a dog, a cat, etc. and they are old.
 The file is called main.rs. It is new.
+The U.S. Navy has ships. They are old.
+He met Gen. Smith and J. Brown at 10 a.m. Monday.
+She left the U.S. They were sad.
+The cable is 5 ft. long and has a 4.7µF capacitor.

@@ -8,8 +8,8 @@
 !! * Entries of several words (*circuit breaker*, *take off*) are given both as
 !!   one token and word by word. `mwe-dis.cg3` chooses, and `cg-mwesplit` splits.
 !! * A word in capitals gets the readings of the word in lower case.
-!! * The full stop of an abbreviation belongs to it. If it also ends the
-!!   sentence, the abbreviation has the tag `CLBfinal`.
+!! * The full stop of an abbreviation belongs to it. If it can also end the
+!!   sentence, there is a second reading with the tag `CLBfinal`. `mwe-dis.cg3` chooses.
 !! * A unit can follow a number without a space: *5mm*, *30°C*, *5pm*.
 !! * A model, a file, a path, an identifier in a program or a key is a name of its own:
 !!   *A320-200*, *main.rs*, */usr/bin*, *foo_bar*, *Ctrl+C*. `codes.xfscript` defines them.
@@ -64,7 +64,8 @@ Define oneword     [ foldword* .o. lexmorph ] ;
 !! Several, with the marks that make hfst-tokenise split them as well:
 Define anyseveral [ [ foldword+ [ " " 0:"@PMATCH_BACKTRACK@" 0:"@PMATCH_INPUT_MARK@" foldword+ ]+ ]
                     .o. [ lexmorph / marks ] ] ;
-Define severalwords  [ [ ?* [ ? - "." ] ] .o. anyseveral ] ;
+!! The name *Dr. J* is left out, for *Dr. J. Brown*:
+Define severalwords  [ [ [ ?* [ ? - "." ] ] - {Dr. J} ] .o. anyseveral ] ;
 !! *Washington D.C.*, *et al.*:
 Define severaldotted [ [ ?* "." ] .o. anyseveral ] ;
 
@@ -103,36 +104,79 @@ Define unitword [ unitname .o. lexmorph ] LC(digit) RC([blank | #]) ;
 
 ! ---- Abbreviations with a full stop ----
 
-!! These never end a sentence:
-Define opentext [ {e.g.} | {i.e.} | {cf.} | {viz.} | {vs.} | {mr.} | {mrs.} | {ms.} | {dr.}
-                | {E.G.} | {I.E.} | {Mr.} | {Mrs.} | {Ms.} | {Dr.} ] ;
-Define openabbr [ opentext .o. oneword ] ;
+!! The full stop of an abbreviation can end the sentence too: *He moved to the
+!! U.S. He likes it*, but *ten U.S. Gallons*. Where the next character shows
+!! that it does not, the token has one reading. In all other places it also has
+!! one with the tag `CLBfinal`, and `mwe-dis.cg3` chooses.
 
-Define dotted   [ [ [ ? - " " ]+ "." ] .o. oneword ] | severaldotted ;
-!! At the end of a sentence "no." is the word "no" and a full stop.
-Define finaldotted [ [ [ [ ? - " " ]+ "." ] - [ [ "n" | "N" ] [ "o" | "O" ] "." ] - opentext ]
-                     .o. oneword ] | severaldotted ;
+!! These never end a sentence:
+Define opentext [ {e.g.} | {i.e.} | {cf.} | {viz.} | {vs.} | {mr.} | {mrs.} | {ms.} | {mx.} | {dr.}
+                | {E.G.} | {I.E.} | {Mr.} | {Mrs.} | {Ms.} | {Mx.} | {Dr.} ] ;
+Define openabbr [ opentext .o. oneword ] ;
+!! Nor do these before a name: *Prof. Jones*, *Lt. Col. Brown*.
+Define titletext [ {Prof.} | {Gen.} | {Col.} | {Lt.} | {Sgt.} | {Capt.} | {Maj.} | {Cpl.} | {Pvt.}
+                 | {Cmdr.} | {Adm.} | {Sen.} | {Rep.} | {Gov.} | {Rev.} | {Hon.} | {Pres.} | {Supt.}
+                 | {Insp.} | {Mme.} | {Mlle.} | {Messrs.} | {Mt.} | {Ft.} ] ;
+Define titleabbr [ titletext .o. lexmorph ] RC(space+ upper) ;
+
+Define small    space+ [ lower | digit ] ;
+Define goeson  [ Lst({,;:)-.!?…}) | small ] ;
+! Do not write the next one as "? - lower - digit - space": with that, hfst-pmatch2fst (0.1.0) makes
+! a tokeniser that skips words such as *Navy* and *A*.
+Define canend  [ # | [ space+ [ # | [ letter - lower ] | punctchar ] ]
+               | [ punctchar - Lst({,;:)-.!?…}) ] ] ;
+
+Define withdot [ [ ? - " " ]* wordchar "." ] ;
+Define noword  [ [ "n" | "N" ] [ "o" | "O" ] "." ] ;
+Define dotted  [ withdot .o. oneword ] | severaldotted ;
+!! At the end of a sentence, and in "(no.)", "no." is the word "no" and a full stop.
+Define enddotted [ [ withdot - noword - opentext - titletext ] .o. oneword ] | severaldotted ;
+Define insideabbr [ dotted RC(Lst({,;:-}) | small) ]
+                | [ [ [ [ withdot - noword ] .o. oneword ] | severaldotted ] RC(Lst({).!?…})) ] ;
+Define finalabbr  [ enddotted ( 0:" CLBfinal" ) ] RC(canend) ;
+
+!! Capitals with full stops that the lexicon does not have: *J.R. Smith*, *the N.T.S.B.*
+Define dottedcapitals [ [ [ upper "." ]^{2,6} 0:" N" 0:" ABBR" 0:" Sg" 0:" Nom" ]::2000 ] ;
+Define newdotted [ dottedcapitals RC(goeson) ]
+               | [ [ dottedcapitals ( 0:" CLBfinal" ) ] RC(canend) ] ;
+
+!! The capital of a name, *John F. Kennedy*, or a word at the end of a sentence,
+!! *Close valve B. Open valve C.* The marks make hfst-tokenise give both.
+Define initial [ upper 0:"@PMATCH_BACKTRACK@" 0:"@PMATCH_INPUT_MARK@" "."
+                 0:" N" 0:" Prop" 0:" ABBR" 0:" Sem/Hum" 0:" Sg" 0:" Nom" ] RC(space+ upper) ;
+
 !! These stand before a number: *No. 1*, *Fig. 3*. Before anything else the
 !! full stop ends the sentence.
 Define refname [ {fig.} | {figs.} | {no.} | {nos.} | {sec.} | {sect.} | {para.} | {paras.}
-               | {ref.} | {refs.} | {ch.} | {chap.} | {vol.} | {p.} | {pp.} | {eq.} | {tab.}
-               | {app.} | {art.} | {item.} | {ser.} | {rev.} | {ver.} ] ;
-Define refabbr [ [ foldword+ .o. refname ] 0:" N" 0:" ABBR" ]
-               RC(space+ ( "(" ) digit) ;
+               | {ref.} | {refs.} | {ch.} | {chap.} | {vol.} | {p.} | {pp.} | {pt.} | {eq.} | {tab.}
+               | {app.} | {art.} | {item.} | {ser.} | {rev.} | {ver.} | {tel.} | {ext.} ] ;
+!! A letter can be a number too, and so can a code: *Fig. A*, *No. A-32*.
+Define reftext [ {Fig.} | {Figs.} | {Sec.} | {Sect.} | {Para.} | {Ref.} | {Ch.} | {Chap.} | {Vol.}
+               | {Pt.} | {Eq.} | {Tab.} | {App.} | {Ser.} | {Rev.} | {Ver.} ] ;
+Define reftag 0:" N" 0:" ABBR" ;
+Define refabbr [ [ [ foldword+ .o. refname ] reftag ]
+                 RC(space+ [ [ ( "(" ) ( upper ( upper ) ( "-" ) ) digit ] | {No.} | {Nos.} ]) ]
+             | [ [ reftext reftag ] RC(space+ upper [ blank | # ]) ] ;
 !! These stand before a number or a lower-case word: *approx. 5 mm*.
 Define measureabbr [ [ foldword+ .o. [ {approx.} | {max.} | {min.} | {incl.} | {excl.}
-                                     | {dia.} | {qty.} | {temp.} | {est.} ] ]
+                                     | {dia.} | {qty.} | {temp.} | {est.} | {avg.} | {std.}
+                                     | {misc.} | {assoc.} | {asst.} | {orig.} | {cont.} ] ]
                      0:" A" 0:" ABBR" ]
                RC(space+ [ digit | lower ]) ;
-!! All others are one token everywhere: *10 a.m.*, *bolts, nuts, etc.* If the full
-!! stop also ends the sentence, the token has the tag `CLBfinal`, and the grammars
-!! end the sentence at it.
-Define endofsentence [ # | [ space+ # ] | [ space+ upper ] | [ punctchar - Lst({,;:)-}) ] ] ;
-Define otherabbr dotted RC([ Lst({,;:)-}) | [ space+ [ lower | digit | "(" ] ] ]) ;
-Define finalabbr [ finaldotted 0:" CLBfinal" ] RC(endofsentence) ;
+!! Months and days: *Jan. 5*, *Mon., Dec. 7*.
+Define dayname [ {Jan.} | {Feb.} | {Mar.} | {Apr.} | {Jun.} | {Jul.} | {Aug.} | {Sep.} | {Sept.}
+               | {Oct.} | {Nov.} | {Dec.} | {Mon.} | {Tue.} | {Tues.} | {Wed.} | {Thu.} | {Thur.}
+               | {Thurs.} | {Fri.} | {Sat.} | {Sun.} ] ;
+Define dayabbr [ dayname 0:" N" 0:" Prop" 0:" ABBR" 0:" Sem/Time" 0:" Sg" 0:" Nom" ]
+               RC("," | [ space+ [ digit | lower ] ]) ;
+!! Units with a full stop, after a number: *5 ft. long*, *5 sq. ft. of cloth*.
+Define dottedunit [ [ {in} | {ft} | {yd} | {mi} | {oz} | {lb} | {lbs} | {gal} | {qt} | {pt}
+                    | {hr} | {hrs} | {min} | {mins} | {sec} | {secs} | {yr} | {yrs} | {sq} | {cu} ]
+                    .o. lexmorph ] ".":0
+                  LC([ digit ( space | "-" ) ] | [ "." space ]) RC(goeson) ;
 
-Define abbreviation [ openabbr | refabbr | measureabbr | otherabbr | finalabbr ]
-                    LC([blank | #]) ;
+Define abbreviation [ openabbr | titleabbr | refabbr | measureabbr | dayabbr | insideabbr | finalabbr
+                    | newdotted | initial | dottedunit ] LC([blank | #]) ;
 
 ! ---- Compounds with a hyphen ----
 

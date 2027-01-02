@@ -7,7 +7,7 @@
 # Rules here link each word to the word that it depends on, with SETPARENT.
 # They use the function tags of functions.cg3.
 
-DELIMITERS = "<.>" "<!>" "<?>" "<...>" "¶" List CLBfinal ;
+DELIMITERS = "<.>" "<!>" "<?>" "¶" List CLBfinal ;
 SOFT-DELIMITERS = "<;>" ;
 
 SECTION

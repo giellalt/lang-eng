@@ -21,7 +21,8 @@
 # that the grammars after this one can see each of them (large number, in
 # operation, is on).
 
-DELIMITERS = "<.>" "<!>" "<?>" "<...>" "¶" List CLBfinal ;
+# The rules in the first part look past a full stop.
+DELIMITERS = "¶" ;
 
 SETS
 
@@ -116,6 +117,71 @@ LIST FIXED-ADVERB = "a bit" "a little" "a lot" "a great deal" "again and again" 
     "too much" "up and down" "up to date" "upside down" "vice versa" "ad hoc" "a priori" "at stake"
     "by mistake" "by accident" "by default" "by hand" "by heart" ;
 
+# ---- Where a sentence ends ----
+
+# An abbreviation with a full stop has a second reading with CLBfinal if the full stop can also
+# end the sentence. A capital with a full stop can be part of a name (John F. Kennedy), or a
+# word at the end of a sentence (Close valve B.), where the reading is "." CLB.
+LIST FINAL = CLBfinal ;
+LIST LIST-MARK = List ;
+LIST INITIAL = "<[A-Z][.]>"r ;
+SET IN-NAME = (N Prop ABBR) + INITIAL ;
+SET AT-END = ("." CLB) + INITIAL ;
+
+LIST SENTENCE-MARK = "<.>" "<!>" "<?>" "¶" ("..." CLBfinal) ("…" CLBfinal) ;
+SET SENTENCE-START = BOS OR SENTENCE-MARK ;
+LIST COMMA = "<,>" ;
+LIST MARK = "<\">" "<“>" "<”>" "<‘>" "<’>" "<'>" "<(>" "<)>" "<[>" "<]>" "<«>" "<»>" "<*>" "<**>" "<_>" "<`>" ;
+SET NOT-MARK = (*) - MARK ;
+LIST CAPITAL = "<[A-ZÀ-ÖØ-Þ].*>"r ;
+SET GOES-ON = (*) - CAPITAL - MARK - LIST-MARK - ("¶") ;
+
+# A word that starts a sentence, and is not the start of a name or a title.
+LIST STARTER = Det Pron CC CS IM Mod Num
+    "in" "on" "at" "for" "from" "to" "with" "without" "by" "after" "before" "during" "under" "until"
+    "since" "through" "between" "among" "within" "as" "then" "now" "here" "there" "however" "also"
+    "when" "where" "why" "how" "not" "please" "yes" "so" "thus" "therefore" "otherwise" "finally"
+    "meanwhile" "once" "only" "always" "never" "sometimes" "usually" "often" "later" "today"
+    "yesterday" "tomorrow" "instead" "maybe" "perhaps" "again" "soon" "still" "even" "just"
+    "be" "do" "have" "let" "see" ;
+LIST NOT-STARTER = "<US>" "<IT>" ;
+TEMPLATE before-starter = (*1 STARTER - NOT-STARTER BARRIER NOT-MARK) ;
+
+LIST TIME = Sem/Time ;
+LIST TIME-ZONE = "<(GMT|UTC|[ECMP][SD]T|CES?T|BST|IST|JST|AE[SD]T|Eastern|Central|Pacific|Mountain|Local)( Time)?>"r ;
+SET NAME-OF-TIME = (Prop Sem/Time) OR TIME-ZONE ;
+
+LIST PERSON = (Prop Sem/Mal) (Prop Sem/Fem) (Prop Sem/Sur) (Prop Sem/Hum) ;
+LIST GIVEN-NAME = (Prop Sem/Mal) (Prop Sem/Fem) ;
+LIST TITLE = "<(Mr|Mrs|Ms|Mx|Dr|Prof|Gen|Col|Lt|Sgt|Capt|Maj|Cpl|Pvt|Cmdr|Adm|Sen|Rep|Gov|Rev|Hon|Pres|Supt|Insp)[.]?>"r
+    "<(Professor|Doctor|General|Colonel|Captain|Major|Senator|Judge|President|Sir)>"r ;
+# What a letter names: valve B, vitamin C.
+SET HUMAN = (N Sem/Hum) - (Sem/Obj) - (Sem/Act) - (Sem/Plc) - (Sem/Prod-ling) ;
+SET LABEL = N - (Prop) - HUMAN ;
+LIST LABEL-WORD = "class" "group" "type" "part" "model" "side" "unit" "case" "figure" "team" "party" "star" "plan" ;
+
+# Always the end of a sentence if a capital follows.
+SET LAST-WORD = ("etc.") OR ("et al.") OR ("ibid.") OR TIME ;
+# An abbreviation that goes before a noun: U.S. Navy, P.O. Box, Ph.D. Students.
+LIST BEFORE-NOUN = "<([A-Z][.]){2,}>"r "<Ph.D.>" ;
+LIST COMPANY-WORD = "<(Inc|Corp|Co|Ltd|Bros)[.]?>"r "<LLC>" "<PLC>" ;
+LIST NAME-WITH-JR = "<(Day|Boulevard|Avenue|Street|Drive|Park|School|High|Library|Memorial|Center|Centre|Hospital|Museum)>"r ;
+
+# A verb that is the verb of a clause. The word after an article or an adjective is a noun.
+LIST SURE-FORM = "<(is|are|was|were|has|had|does|did|can|could|will|would|shall|should|may|might|must|went|came|rose|fell|saw)>"r ;
+SET BEFORE-A-NOUN = Det OR A OR Num OR Pr OR Poss OR Gen ;
+TEMPLATE verb-before = (*-1 V BARRIER SENTENCE-MARK LINK NOT 0 N)
+    OR (*-1 V BARRIER SENTENCE-MARK LINK NOT -1 BEFORE-A-NOUN OR SENTENCE-START)
+    OR (*-1 (Imprt) BARRIER SENTENCE-MARK LINK -1 SENTENCE-START LINK 2 Det OR Poss OR Pron OR Num) ;
+SET CLAUSE-BORDER = SENTENCE-MARK OR COMMA OR CC OR CS OR ("that") OR ("which") OR ("who") OR ("whose") ;
+TEMPLATE verb-after = (*2 SURE-FORM BARRIER CLAUSE-BORDER)
+    OR (*2 (V Ind Prs Sg3) BARRIER CLAUSE-BORDER LINK NOT 0 N)
+    OR (*2 (V Ind Prt) BARRIER CLAUSE-BORDER LINK NOT 0 N OR (PrfPrc))
+    OR (*2 (V Ind Prt) BARRIER CLAUSE-BORDER LINK 1 Det OR Pron OR Poss) ;
+# The U.S. after these can start a clause of its own: he said the U.S. Navy has ships.
+LIST SAY = "say" "think" "know" "believe" "report" "hope" "show" "mean" "hear" "feel" "find" "ensure"
+    "claim" "argue" "suggest" "learn" "expect" "note" "announce" "state" "tell" "read" ;
+
 SECTION
 
 # ---- Codes ----
@@ -123,6 +189,51 @@ SECTION
 # The tokeniser can read JavaScript as a word and as an identifier in a program. The second
 # reading has a weight.
 REMOVE:code (<W>0>) IF (0 (<W=0>)) ;
+
+# ---- Where a sentence ends ----
+
+# He waited ... Then he left. But not "... and left", and not wait(...).
+ADD:dots (CLBfinal) TARGET ("...") OR ("…") IF (NOT -1 ("<(>") OR ("<[>")) (NEGATE *1 GOES-ON BARRIER NOT-MARK) ;
+
+# A capital with a full stop.
+SELECT:letter AT-END IF (-1 LABEL OR LABEL-WORD) (NOT -1 TITLE) ;
+SELECT:list-letter LIST-MARK + INITIAL IF (NOT 1 INITIAL) (1 (V Imprt) OR STARTER) ;
+SELECT:initial IN-NAME IF (1 INITIAL) ;
+SELECT:initial IN-NAME IF (-1 GIVEN-NAME OR TITLE OR INITIAL OR UNKNOWN + CAPITAL) (NOT 1 STARTER) ;
+REMOVE:initial IN-NAME IF (1 STARTER) ;
+SELECT:initial IN-NAME IF (-1 SENTENCE-START OR Pr OR CC OR COMMA OR MARK OR V OR HUMAN) (1 PERSON OR UNKNOWN) ;
+REMOVE:initial IN-NAME ;
+SELECT:list-letter LIST-MARK + INITIAL ;
+
+# What comes after the abbreviation has no capital, or there is nothing.
+REMOVE:goes-on FINAL IF (*1 GOES-ON BARRIER NOT-MARK) ;
+SELECT:at-end FINAL IF (NEGATE *1 CAPITAL BARRIER NOT-MARK) ;
+
+# Ten a.m. Monday, 10 a.m. May 5, 9 a.m. GMT. But "it starts at 10 a.m. Monday is a holiday".
+REMOVE:time FINAL IF (0 TIME) (1 NAME-OF-TIME) (NOT 2 SURE-FORM) ;
+REMOVE:number-after FINAL IF (1 ("<No.>")) ;
+# St. Peter, but "he lives in Main St. John does not".
+REMOVE:saint FINAL IF (0 ("St.")) (NOT -1 CAPITAL) ;
+REMOVE:company FINAL IF (1 COMPANY-WORD) ;
+REMOVE:jr FINAL IF (0 ("jr.") OR ("[^ ]+ .* Jr[.]"r)) (1 NAME-WITH-JR) ;
+
+SELECT:starter FINAL IF (T:before-starter) ;
+# Close the U.S. valve. Check the label: a verb and its object start a sentence.
+SELECT:command FINAL IF (1 (V Imprt)) (2 Det OR Poss) ;
+# In the U.S. (Navy), Acme Inc. (USA): only a word that starts a sentence does so in brackets.
+REMOVE:brackets FINAL IF (1 ("<(>") OR ("<[>")) ;
+SELECT:last-word FINAL IF (0 LAST-WORD) ;
+
+# A sentence has a verb. Without one before the abbreviation this is not its end, and without
+# one after it, no other starts.
+REMOVE:no-verb FINAL IF (NEGATE T:verb-before) ;
+REMOVE:no-verb-after FINAL IF (NEGATE *2 V BARRIER SENTENCE-MARK) ;
+# U.S. Customers, unless the sentence has its verb and another follows: he moved to the U.S.
+# Customers were sad.
+SELECT:person-after FINAL IF (0 BEFORE-NOUN) (1 GIVEN-NAME) (NOT 1 (Sem/Plc)) (2 V) (NOT -1 TITLE) ;
+REMOVE:before-noun FINAL IF (0 BEFORE-NOUN) (NEGATE T:verb-after) ;
+REMOVE:before-noun FINAL IF (0 BEFORE-NOUN) (*-1 CS OR SAY OR ("who") OR ("which") BARRIER SENTENCE-MARK OR COMMA) ;
+SELECT:sentence-end FINAL ;
 
 # ---- Verbs ----
 

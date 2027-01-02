@@ -186,6 +186,82 @@ deg+N+ABBR+Sem/Measr+Use/SpellNoSugg:deg           N_SG ;
 °C+N+ABBR+Sem/Measr+Use/SpellNoSugg:°C             N_SG ;
 °F+N+ABBR+Sem/Measr+Use/SpellNoSugg:°F             N_SG ;
 
+!! Titles and ranks, which stand before a name:
+Prof.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Prof.         N_SG ;
+Gen.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Gen.           N_SG ;
+Col.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Col.           N_SG ;
+Lt.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Lt.             N_SG ;
+Lt+N+ABBR+Sem/Hum+Use/SpellNoSugg:Lt               N_SG ;
+Sgt.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Sgt.           N_SG ;
+Sgt+N+ABBR+Sem/Hum+Use/SpellNoSugg:Sgt             N_SG ;
+Capt.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Capt.         N_SG ;
+Capt+N+ABBR+Sem/Hum+Use/SpellNoSugg:Capt           N_SG ;
+Maj.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Maj.           N_SG ;
+Maj+N+ABBR+Sem/Hum+Use/SpellNoSugg:Maj             N_SG ;
+Cpl.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Cpl.           N_SG ;
+Cpl+N+ABBR+Sem/Hum+Use/SpellNoSugg:Cpl             N_SG ;
+Pvt.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Pvt.           N_SG ;
+Pvt+N+ABBR+Sem/Hum+Use/SpellNoSugg:Pvt             N_SG ;
+Cmdr.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Cmdr.         N_SG ;
+Cmdr+N+ABBR+Sem/Hum+Use/SpellNoSugg:Cmdr           N_SG ;
+Adm.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Adm.           N_SG ;
+Adm+N+ABBR+Sem/Hum+Use/SpellNoSugg:Adm             N_SG ;
+Sen.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Sen.           N_SG ;
+Rep.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Rep.           N_SG ;
+Gov.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Gov.           N_SG ;
+Gov+N+ABBR+Sem/Hum+Use/SpellNoSugg:Gov             N_SG ;
+Rev.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Rev.           N_SG ;
+Hon.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Hon.           N_SG ;
+Hon+N+ABBR+Sem/Hum+Use/SpellNoSugg:Hon             N_SG ;
+Pres.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Pres.         N_SG ;
+Pres+N+ABBR+Sem/Hum+Use/SpellNoSugg:Pres           N_SG ;
+Supt.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Supt.         N_SG ;
+Supt+N+ABBR+Sem/Hum+Use/SpellNoSugg:Supt           N_SG ;
+Insp.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Insp.         N_SG ;
+Insp+N+ABBR+Sem/Hum+Use/SpellNoSugg:Insp           N_SG ;
+Mme.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Mme.           N_SG ;
+Mme+N+ABBR+Sem/Hum+Use/SpellNoSugg:Mme             N_SG ;
+Mlle.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Mlle.         N_SG ;
+Mlle+N+ABBR+Sem/Hum+Use/SpellNoSugg:Mlle           N_SG ;
+Messrs.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Messrs.     N_SG ;
+Mx.+N+ABBR+Sem/Hum+Use/SpellNoSugg:Mx.             N_SG ;
+Messrs+N+ABBR+Sem/Hum+Use/SpellNoSugg:Messrs       N_SG ;
+
+!! Degrees:
+M.D.+N+ABBR+Sem/Prod-ling+Use/SpellNoSugg:M.D.     N_DOG ;
+B.A.+N+ABBR+Sem/Prod-ling+Use/SpellNoSugg:B.A.     N_DOG ;
+M.A.+N+ABBR+Sem/Prod-ling+Use/SpellNoSugg:M.A.     N_DOG ;
+B.S.+N+ABBR+Sem/Prod-ling+Use/SpellNoSugg:B.S.     N_DOG ;
+M.S.+N+ABBR+Sem/Prod-ling+Use/SpellNoSugg:M.S.     N_DOG ;
+B.Sc.+N+ABBR+Sem/Prod-ling+Use/SpellNoSugg:B.Sc.   N_DOG ;
+M.Sc.+N+ABBR+Sem/Prod-ling+Use/SpellNoSugg:M.Sc.   N_DOG ;
+M.B.A.+N+ABBR+Sem/Prod-ling+Use/SpellNoSugg:M.B.A. N_DOG ;
+D.Phil.+N+ABBR+Sem/Prod-ling+Use/SpellNoSugg:D.Phil. N_DOG ;
+Ed.D.+N+ABBR+Sem/Prod-ling+Use/SpellNoSugg:Ed.D.   N_DOG ;
+LL.B.+N+ABBR+Sem/Prod-ling+Use/SpellNoSugg:LL.B.   N_DOG ;
+LL.M.+N+ABBR+Sem/Prod-ling+Use/SpellNoSugg:LL.M.   N_DOG ;
+
+!! Other short forms with a full stop:
+Dept.+N+ABBR+Sem/Org+Use/SpellNoSugg:Dept.         N_SG ;
+Dept+N+ABBR+Sem/Org+Use/SpellNoSugg:Dept           N_SG ;
+dept.+N+ABBR+Sem/Org+Use/SpellNoSugg:dept.         N_SG ;
+dept+N+ABBR+Sem/Org+Use/SpellNoSugg:dept           N_SG ;
+Univ.+N+ABBR+Sem/Org+Use/SpellNoSugg:Univ.         N_SG ;
+Univ+N+ABBR+Sem/Org+Use/SpellNoSugg:Univ           N_SG ;
+Assn.+N+ABBR+Sem/Org+Use/SpellNoSugg:Assn.         N_SG ;
+Assn+N+ABBR+Sem/Org+Use/SpellNoSugg:Assn           N_SG ;
+govt.+N+ABBR+Sem/Org+Use/SpellNoSugg:govt.         N_SG ;
+govt+N+ABBR+Sem/Org+Use/SpellNoSugg:govt           N_SG ;
+Bldg.+N+ABBR+Sem/Plc+Use/SpellNoSugg:Bldg.         N_SG ;
+Bldg+N+ABBR+Sem/Plc+Use/SpellNoSugg:Bldg           N_SG ;
+Hwy.+N+ABBR+Sem/Plc+Use/SpellNoSugg:Hwy.           N_SG ;
+Hwy+N+ABBR+Sem/Plc+Use/SpellNoSugg:Hwy             N_SG ;
+Apt.+N+ABBR+Sem/Plc+Use/SpellNoSugg:Apt.           N_SG ;
+Apt+N+ABBR+Sem/Plc+Use/SpellNoSugg:Apt             N_SG ;
+P.S.+N+ABBR+Sem/Prod-ling+Use/SpellNoSugg:P.S.     N_SG ;
+R.S.V.P.+N+ABBR+Sem/Prod-ling+Use/SpellNoSugg:R.S.V.P. N_SG ;
+R.I.P.+N+ABBR+Sem/Prod-ling+Use/SpellNoSugg:R.I.P. N_SG ;
+
 !! Short forms in messages:
 diy+N+Sem/Act:diy                                  N_SG ;
 faq+N+Sem/Prod-ling:faq                            N_DOG ;

@@ -2,7 +2,7 @@
 # An alternative to grammarchecker.cg3 that just does spelling.
 
 MAPPING-PREFIX = & ;
-DELIMITERS = "<.>" "<!>" "<?>" "<...>" "<¶>" "<\n\n>" ;
+DELIMITERS = "<.>" "<!>" "<?>" CLBfinal "<¶>" "<\n\n>" ;
 
 # "Dont" and "hot.It": grammarchecker.cg3 has rules for them, with a better suggestion.
 LIST NO-APOSTROPHE = "<(does|did|is|are|was|were|has|have|had|would|could|should|must|need|do)nt>"ri "<(you|they)(re|ve)>"ri "<(we|i)ve>"ri "<im>" "<Im>" "<(that|what|there|he|she|here|where|how|who)s>"ri ;

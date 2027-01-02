@@ -20,8 +20,8 @@
 # Real ambiguity stays. A participle after "be" keeps its adjective reading
 # beside the participle: "the seal is damaged" can be either.
 
-# CLBfinal is on an abbreviation whose full stop ends the sentence: 10 a.m.
-DELIMITERS = "<.>" "<!>" "<?>" "<...>" "¶" List CLBfinal ;
+# CLBfinal is on an abbreviation whose full stop ends the sentence, 10 a.m., and on "..." if it does.
+DELIMITERS = "<.>" "<!>" "<?>" "¶" List CLBfinal ;
 SOFT-DELIMITERS = "<;>" ;
 
 SETS

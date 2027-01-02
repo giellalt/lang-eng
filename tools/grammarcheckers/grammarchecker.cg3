@@ -41,7 +41,7 @@
 #
 #   echo "The pumps is hot." | divvun-runtime run -p bundle.drb --break-after gramcheck
 
-DELIMITERS = "<.>" "<!>" "<?>" "<...>" "¶" List CLBfinal ;
+DELIMITERS = "<.>" "<!>" "<?>" "¶" List CLBfinal ;
 SOFT-DELIMITERS = "<;>" ;
 
 MAPPING-PREFIX = & ;

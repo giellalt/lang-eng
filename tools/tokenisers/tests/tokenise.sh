@@ -1,7 +1,8 @@
 #!/bin/sh
 # Compares the tokens of tokenise.input.txt, after mwe-dis.cg3 has chosen
 # between one token and several, with those in tokenise.expected.txt. Each line
-# there holds the tokens of a line of the input, with a | between them.
+# there holds the tokens of a line of the input, with a | between them, and a ¶
+# after an abbreviation whose full stop ends the sentence.
 #
 # To accept new output: ./tokenise.sh --update
 
@@ -26,7 +27,9 @@ tokens() {
             | hfst-tokenise --giella-cg "$tokeniser" 2> /dev/null \
             | vislcg3 -g "$srcdir/$tools/mwe-dis.cg3" 2> /dev/null \
             | cg-mwesplit \
-            | sed -n 's/^"<\(.*\)>"$/\1/p' \
+            | awk '/^"</ { if (n++) print form; form = substr($0, 3, length($0) - 4) }
+                   /^\t"/ && /CLBfinal/ && form !~ /¶$/ { form = form "¶" }
+                   END { print form }' \
             | paste -s -d '|' -
     done < "$srcdir/tokenise.input.txt"
 }

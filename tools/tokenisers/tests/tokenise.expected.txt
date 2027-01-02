@@ -1,13 +1,13 @@
 OPEN|THE|CIRCUIT BREAKERS|.|Don't|touch|the|pump's|housing|.
 The|switch|on|the|wall|is|on|.|Switch on|the|pump|,|then|switch|it|off|.
-Torque|the|bolt|to|25.5|Nm|at|30|°C|(|e.g.|pump|No.|1|)|.|See|Fig.|3|.|It|opens|at|6|p.m.|Wait|5|mm|away|.
+Torque|the|bolt|to|25.5|Nm|at|30|°C|(|e.g.|pump|No.|1|)|.|See|Fig.|3|.|It|opens|at|6|p.m.¶|Wait|5|mm|away|.
 1.|Remove|the|panel|.
 2)|A|large|number|of|files|is|in|the|work|area|.
 -|Go|into|the|area|.|You|have to|stop|,|so that|the|fire extinguisher|works|.
-He|took off|his|mask|,|etc.|The|clean-air|inlet|is|well-made|.
+He|took off|his|mask|,|etc.¶|The|clean-air|inlet|is|well-made|.
 Run|up|to|the|third|step|.|Type checking|is|on|.|Warm up|the|engine|.
 Open|a|pull request|.|The|primary key|is|in|the|open source|tool|.|Set|the|environment variable|.|Merge conflicts|stop|the|unit tests|.|Do|not|type|the|IP address|.
-Do|the|test|at|10|a.m.|Stop|at|6|p.m.|or|later|.|The|answer|is|no|.|Open|the|`|.drb|`|file|in|./target|.|Use|*|.hfst|files|.
+Do|the|test|at|10|a.m.¶|Stop|at|6|p.m.|or|later|.|The|answer|is|no|.|Open|the|`|.drb|`|file|in|./target|.|Use|*|.hfst|files|.
 The|license|is|LGPL-3.0-or-later|.|Drill|a|3.5-mm|hole|.
 The|package|lives|in|`|src|`|and|the|data|is|held|in|Redis|.|The|page|lives|on|GitHub|.|Think|about|SHA-1s|.
 Carry out|the|test|.|Set up|the|tool|.|Take off|the|cover|.|Turn on|a|switch|.|Put on|the|gloves|.|Fill in|the|form|.
@@ -16,16 +16,187 @@ If|the|wheel|locks|,|stop|.|The|wheel|locks|correctly|.|Open|the|wheel locks|.|W
 A|nut|fell|out|of|the|box|.|The|tank|ran out|of|oil|.|Paint|the|outside|of|the|box|.|Stay|outside of|the|area|.
 Do|not|use|too|much|oil|.|Do|not|turn|it|too much|.
 Albert Einstein|went|to|New York|.|New York's|streets|are|wide|.|The|University of Texas at Austin|is|large|.
-He|lives|in|Washington D.C.|The|city|is|big|.|Washington|,|D.C.|is|a|city|.|Martin Luther King Jr.|was|born|in|Atlanta|.
+He|lives|in|Washington D.C.¶|The|city|is|big|.|Washington|,|D.C.|is|a|city|.|Martin Luther King Jr.|was|born|in|Atlanta|.
 Dr.|Bell|met|Mr.|Brown|and|others|,|e.g.|J.R.R. Tolkien|.|Bell|et al.|wrote|it|.
 The|White House|is|white|.|THE|WHITE HOUSE|IS|WHITE|.|The|white|house|is|white|.
 THIS|IS|THE|GROUP|ID|.|FIND|THE|CENTER OF MASS|.|Stop|.
 Pratt & Whitney|and|AT&T|make|engines|and|telephones|.|The|Boeing 737 MAX|flew|to|São Paulo|.|SÃO PAULO|IS|LARGE|.
-It|is|in|C++|and|Objective-C|.|Windows 10|runs|Visual Studio Code|.|He|read|the|New York Times|in|Côte d'Ivoire|.|Ask|Apple Inc.|The|end|.
+It|is|in|C++|and|Objective-C|.|Windows 10|runs|Visual Studio Code|.|He|read|the|New York Times|in|Côte d'Ivoire|.|Ask|Apple Inc.¶|The|end|.
 Restore|the|house|to|it's|original|condition|.|The|dog|lost|it's|collar|.|Take|the|pump's|cover|off|,|the|circuit breaker's|label|too|.
 The|train|leaves|at|9:05|,|14:30|or|10:30|am|.|We|meet|at|5|pm|.|Mix|it|2:1|.|The|scale|is|1:50|.
 Version|v1.2.3|runs|on|an|A320-200|,|a|737-800|and|a|CFM56-7B|.|It|is|10|MB|.|See|note:this|and|page5|.
 Press|Ctrl|,|Esc|or|Ctrl+C|.|Open|main.rs|in|/usr/bin|or|src/foo_bar.rs|.|The|camelCase|name|is|set|with|--verbose|.|Call|foo()|in|C#|.
 The|FFI|module|uses|AWS-LC|.|THIS|IS|THE|FFI|MODULE|.
 You|shouldn't've|gone|.|'Twas|late|,|and|they'd've|gone|.|Y'all're|gonna|win|.
+The|U.S.|Air Force|bought|the|engine|.
+He|left|the|U.S.¶|Two|years|later|he|came back|.
+Most|parts|come|from|the|U.S.¶|Others|come|from|Norway|.
+Prices|in|the|U.S.|Midwest|were|high|.
+The|U.S.|Supreme Court|has|nine|judges|.
+She|lives|in|the|U.S.¶|John|lives|in|the|U.K.¶|Mary|is|in|Norway|.
+U.S.|President|Joe Biden|spoke|first|.
+The|U.K.|Government|is|in|London|.
+He|said|the|U.S.|Navy|has|a|new|ship|.
+The|store|opens|at|9|a.m.¶|Customers|wait|outside|.
+The|store|opens|at|9|a.m.|Eastern Time|.
+The|meeting|is|at|3|p.m.|Tuesday|in|Room|4|.
+The|meeting|is|at|3|p.m.¶|Tuesday|is|a|holiday|.
+The|war|ended|in|44|B.C.¶|Caesar|was|dead|.
+Buy|milk|,|eggs|,|etc.¶|Bread|is|not|necessary|.
+Smith|et al.¶|The|paper|is|old|.
+Apple Inc.|Chairman|Tim Cook|spoke|.
+She|works|for|Apple Inc.¶|Her|brother|works|for|Google|.
+He|worked|at|Warner Bros.|Pictures|.
+The|film|by|Warner Bros.|Pictures|was|good|.
+Ford|Motor|Co.|Ltd.|makes|cars|.
+Sammy|Davis|Jr.|Drive|is|closed|.
+He|met|Sammy|Davis|Jr.¶|They|were|friends|.
+Send|it|to|P.O.|Box|12|.
+Show|your|I.D.|Card|at|the|gate|.
+She|is|a|Ph.D.|Student|in|Oslo|.
+He|got|his|Ph.D.¶|Then|he|left|.
+He|lives|at|5|Main|St.¶|The|house|is|red|.
+He|saw|St. Peter|in|a|dream|.
+Mt. Everest|is|high|.
+We|went|to|Ft.|Worth|by|car|.
+The|office|is|at|12|Park Ave.|South|.
+He|comes|from|Austin|,|Tex.¶|Mary|comes|from|Ohio|.
+Samuel|L.|Jackson|is|an|actor|.
+George W. Bush|was|president|.
+The|book|is|by|J.|Smith|and|R.|Jones|.
+Turn off|valve|A|.|Turn on|valve|B|.|Wait|.
+Take|vitamin C|.|Oranges|have|it|.
+This|is|plan|B|.|Nobody|liked|it|.
+See|Appendix|C|.|Bolts|are|in|Appendix|D|.
+A.|Open|the|valve|.
+B.|Smith|opened|the|valve|.
+Use|type A|.|Use|type B|only|in|the|rain|.
+He|got|a|D|.|Mary|got|an|A|.
+Dr.|J.|Brown|met|Prof.|Green|.
+Sgt.|Pepper|and|Capt.|Cook|are|famous|.
+Rep.|Jones|and|Sen.|Lee|voted|no|.|Gov.|Hill|voted|yes|.
+Refer|to|Fig.|B|and|Sec.|4|.
+The|part|is|No.|B-12|.
+Is|the|answer|no|?|The|answer|is|no|.|Try|again|.
+The|pump|weighs|12|lbs|.|The|motor|weighs|3|kg|.
+It|is|6|ft.|2|in.|tall|.
+The|rope|is|20|ft|.|Cut|it|in|two|.
+The|sale|ends|on|Dec.|24|or|Jan.|2|.
+It|rains|in|Nov.|and|Dec.|in|Bergen|.
+He|(|a|U.S.|Citizen|)|lives|here|.
+The|label|"|Made|in|U.S.A.|"|is|on|the|back|.
+Is|he|from|the|U.S.|?|Yes|.
+Mr.|and|Mrs.|Hill|live|in|Washington|,|D.C.¶|Their|son|lives|in|L.A.¶|He|is|30|.
+The|pump|has|valves|,|seals|,|etc.¶|(|See|Figure|3|.|)
+The|U.S.|Army|sold|the|trucks|.
+Trade|with|the|U.S.|has|grown|.
+Taxes|are|lower|in|the|U.S.¶|Many|firms|moved|there|.
+The|U.S.|Dollar|fell|yesterday|.
+He|wrote|to|the|U.S.|Department of Energy|.
+The|team|flew|to|the|U.S.¶|Anna|stayed|at|home|.
+In|the|U.S. Congress|the|vote|was|close|.
+The|report|says|the|U.S.|Economy|is|strong|.
+We|sell|to|U.S.|Customers|and|to|U.K.|Customers|.
+The|U.N.|Security Council|met|on|Monday|.
+The|train|arrives|at|7|p.m.¶|Passengers|must|wait|.
+The|train|arrives|at|7|p.m.|Sunday|.
+Call|before|5|p.m.|Pacific Time|.
+Lunch|is|at|12|p.m.¶|Dinner|is|at|8|.
+The|city|was|built|in|200|A.D.¶|Romans|lived|there|.
+Clean|the|filter|,|the|pipe|,|etc.¶|Install|the|cover|.
+Use|soap|,|water|,|etc.¶|Water|must|be|warm|.
+Microsoft|Corp.|President|Brad|Smith|wrote|it|.
+The|engine|is|from|Rolls|Ltd.¶|The|gearbox|is|from|Ford|.
+They|sued|Acme|Inc.¶|Acme|lost|.
+The|lawyers|of|Acme|Inc.|Europe|won|.
+Robert|Downey|Jr.|played|the|part|.
+Martin Luther King Jr.|Boulevard|is|long|.
+I|spoke|to|John|Hill|Jr.¶|His|father|was|out|.
+The|M.D.|Program|takes|four|years|.
+She|is|an|M.D.¶|Her|office|is|upstairs|.
+The|shop|is|on|Oak|Ave.¶|Parking|is|free|.
+Turn|left|at|Elm|St.|Station|.
+St.|Mary|is|a|small|town|.
+He|climbed|Mt.|Blanc|last|year|.
+Gen.|Lee|and|Maj.|Grant|met|in|April|.
+Lt.|Gen.|Brown|gave|the|order|.
+The|letter|from|Rev.|Hill|came|today|.
+John D. Rockefeller|was|rich|.
+Franklin D. Roosevelt|died|in|1945|.
+Ask|E.|Jensen|or|K.|L.|Berg|.
+The|author|is|P.|D.|James|.
+Set|the|switch|to|position|B|.|Push|the|button|.
+Connect|pin|A|.|Connect|pin|B|.
+The|patient|has|hepatitis C|.|Doctors|gave|him|a|drug|.
+I|like|plan|A|.|Peter|likes|plan|B|.
+Remove|screw|D|.|Do|not|remove|screw|E|.
+C.|Clean|the|filter|.
+D.|Hansen|cleaned|the|filter|.
+Prof.|K.|Berg|wrote|the|letter|.
+See|Vol.|C|and|Ch.|7|.
+Order|part|No.|AB-100|now|.
+Did|he|say|no|?|He|said|no|.|Nobody|asked|again|.
+The|board|is|8|ft.|long|and|4|in.|wide|.
+Add|3|oz.|of|sugar|.
+The|box|weighs|40|lb|.|Two|men|must|lift|it|.
+The|course|starts|on|Sept.|1|.
+The|N.A.T.O.|Summit|was|in|Oslo|.
+T.S.|Eliot|wrote|the|poem|.
+He|loves|L.A.¶|She|hates|it|.
+The|words|"|in|the|U.S.|"|are|wrong|.
+Was|it|made|in|the|U.K.|?|No|.
+He|moved|from|Trenton|,|N.J.¶|His|wife|moved|too|.
+The|U.S.|-|based|company|makes|pumps|.
+The|U.S.'s|largest|port|is|Los Angeles|.
+The|engine|was|built|in|the|U.S.¶|Norwegian|engineers|tested|it|.
+She|joined|the|U.S.|Coast|Guard|in|2001|.
+The|price|is|40|U.S.|Dollars|per|unit|.
+Sales|fell|in|the|U.S.¶|Sales|rose|in|the|U.K.¶
+The|new|U.K.|Prime Minister|arrived|at|8|a.m.¶|Reporters|waited|outside|.
+The|flight|leaves|at|6|a.m.|Saturday|and|lands|at|9|p.m.|Local Time|.
+We|close|at|5|p.m.¶|Please|leave|before|then|.
+They|sell|tools|,|paint|,|etc.¶|Prices|are|low|.
+Hansen|et al.¶|The|method|is|new|.
+General Motors|Corp.|Chief|Mary|Barra|resigned|.
+He|left|Boeing|Co.¶|Airbus|hired|him|.
+Smith|Bros.|Hardware|is|on|Oak|St.¶|It|opens|at|7|.
+He|flew|to|Boise|,|Ida|.|Then|he|drove|north|.
+The|M.B.A.|Course|is|full|.
+The|firm|hired|two|M.D.s|and|a|Ph.D.¶|Both|are|good|.
+Gov.|T.|Hill|met|Rep.|L.|Moe|.
+Mme.|Curie|and|Prof.|Bohr|wrote|letters|.
+Sir|A.|C.|Doyle|wrote|the|story|.
+We|read|T. S. Eliot|and|W. B. Yeats|.
+Harry S. Truman|dropped|the|plan|.
+Put|the|blood|in|tube|A|.|Label|it|.
+The|best|grade|is|A|.|The|worst|is|F|.|Nobody|got|an|F|.
+Move|lever|C|.|The|light|comes on|.
+Is|this|size|M|?|No|,|it|is|size|L|.|Ask|for|size|S|.
+Use|screw|B|.|Screw|A|is|too|long|.
+F.|Hansen|and|G.|Berg|run|the|shop|.
+B.|Push|the|red|button|.
+See|Sec.|D|for|the|details|,|and|Fig.|2|for|the|parts|.
+Check|Ref.|B|.|It|lists|the|parts|.
+Serial|No.|C-4471|is|broken|.
+Nos.|4|and|5|are|ready|.
+The|dog|weighs|60|lbs|.|Cats|weigh|less|.
+Cut|3|in.|from|the|pipe|,|then|2|ft.|4|in.|from|the|rod|.
+The|tank|holds|20|gal.|of|water|.
+Come on|Fri.|,|Sept.|3|.
+She|was|born|on|Oct.|12|,|1990|.
+He|said|"|wait|...|"|and|left|.
+He|stopped|...¶|Nobody|moved|.
+The|word|is|N.A.S.A.|in|old|books|.
+The|R.A.F.|Museum|is|in|London|.
+Was|he|at|the|U.N.|?|I|do|not|know|.
+He|works|for|the|U.N.¶|She|works|for|the|E.U.¶
+Ask|Dr.|Lee|,|Mr.|Moe|,|etc.¶|They|know|.
+The|cable|is|approx.|5|m|long|and|max.|3|mm|thick|.
+It|costs|5|U.S.|dollars|.
+The|store|is|at|14|King|St.|and|the|bank|is|at|20|Queen|St.¶|Both|are|closed|.
+He|asked|about|St. Olav|and|St. Paul|.
+Drive|to|Ft.|Lauderdale|via|Mt.|Dora|.
+The|U.S.|and|the|U.K.|signed|it|.|France|did|not|.
+Biologist|Béla|H.|Bánáthy|and|I.|P.|Pavlov|wrote|it|.|Materials|(|ref.|No.|2|)|are|equal|.|The|gap|is|0.1|in.|wide|.|Use|..|or|...|here|.
+He|waited|...¶|Then|he|left|.|He|waited|...|and|left|.|Call|wait|(|...|)|to|stop|.|Do|it|.
 Add|5|µF|,|3|oz|of|oil|,|10|px|,|60|fps|,|5.1|kΩ|and|5|m²|of|cloth|.|Use|2|kWh|at|100|Mbps|.

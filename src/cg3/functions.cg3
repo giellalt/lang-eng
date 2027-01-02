@@ -7,7 +7,7 @@
 # Rules here add function tags, such as @SUBJ>, to the output of
 # disambiguator.cg3. dependency.cg3 comes after this file.
 
-DELIMITERS = "<.>" "<!>" "<?>" "<...>" "¶" List CLBfinal ;
+DELIMITERS = "<.>" "<!>" "<?>" "¶" List CLBfinal ;
 SOFT-DELIMITERS = "<;>" ;
 
 SECTION

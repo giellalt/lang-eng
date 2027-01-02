@@ -6,7 +6,7 @@
 # readings of the word are. The rules in grammarchecker.cg3 can then ask two questions:
 # "what is this word here?" (N Sg) and "can it be anything else?" (<may-v>).
 
-DELIMITERS = "<.>" "<!>" "<?>" "<...>" "¶" List CLBfinal ;
+DELIMITERS = "<.>" "<!>" "<?>" "¶" List CLBfinal ;
 
 SECTION
 

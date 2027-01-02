@@ -12443,4 +12443,36 @@ winit+N+Prop+Sem/Tool-it:winit                     N_SG ;
 zsh+N+Prop+Sem/Tool-it+Use/SpellNoSugg:zsh         N_SG ;
 Zulip+N+Prop+Sem/Tool-it:Zulip                     N_SG ;
 
+!! Short forms with a full stop:
+Inc.+N+Prop+ABBR+Sem/Org+Use/SpellNoSugg:Inc.      N_SG ;
+Corp.+N+Prop+ABBR+Sem/Org+Use/SpellNoSugg:Corp.    N_SG ;
+Co.+N+Prop+ABBR+Sem/Org+Use/SpellNoSugg:Co.        N_SG ;
+Bros.+N+Prop+ABBR+Sem/Org+Use/SpellNoSugg:Bros.    N_SG ;
+Inc+N+Prop+ABBR+Sem/Org+Use/SpellNoSugg:Inc        N_SG ;
+Bros+N+Prop+ABBR+Sem/Org+Use/SpellNoSugg:Bros      N_SG ;
+Ltd+N+Prop+ABBR+Sem/Org+Use/SpellNoSugg:Ltd        N_SG ;
+St.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:St.        N_SG ;
+St+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:St          N_SG ;
+Ave.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:Ave.      N_SG ;
+Ave+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:Ave        N_SG ;
+Blvd.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:Blvd.    N_SG ;
+Blvd+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:Blvd      N_SG ;
+Rd.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:Rd.        N_SG ;
+Rd+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:Rd          N_SG ;
+Mt.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:Mt.        N_SG ;
+Ft.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:Ft.        N_SG ;
+U.N.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:U.N.      N_SG ;
+E.U.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:E.U.      N_SG ;
+U.A.E.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:U.A.E.  N_SG ;
+U.S.S.R.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:U.S.S.R. N_SG ;
+N.Z.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:N.Z.      N_SG ;
+Ala.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:Ala.      N_SG ;
+Ariz.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:Ariz.    N_SG ;
+Calif.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:Calif.  N_SG ;
+Conn.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:Conn.    N_SG ;
+Kans.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:Kans.    N_SG ;
+Ky.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:Ky.        N_SG ;
+Nebr.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:Nebr.    N_SG ;
+W.Va.+N+Prop+ABBR+Sem/Plc+Use/SpellNoSugg:W.Va.    N_SG ;
+
 ! vim: set ft=xfst-lexc:

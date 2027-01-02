@@ -315,4 +315,9 @@ pharmaceutically+Adv:pharmaceutically              ADV ;
 proximately+Adv:proximately                        ADV ;
 situationally+Adv:situationally                    ADV ;
 
+!! Short forms:
+ca.+Adv+ABBR+Use/SpellNoSugg:ca.                   ADV ;
+esp.+Adv+ABBR+Use/SpellNoSugg:esp.                 ADV ;
+esp+Adv+ABBR+Use/SpellNoSugg:esp                   ADV ;
+
 ! vim: set ft=xfst-lexc:

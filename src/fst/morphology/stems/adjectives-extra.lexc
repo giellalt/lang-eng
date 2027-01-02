@@ -1764,4 +1764,14 @@ depositional+A:depositional                        A ;
 mega+A:mega                                        A ;
 noir+A:noir                                        A ;
 
+!! Short forms:
+misc+A+ABBR+Use/SpellNoSugg:misc                   A ;
+avg+A+ABBR+Use/SpellNoSugg:avg                     A ;
+assoc+A+ABBR+Use/SpellNoSugg:assoc                 A ;
+asst+A+ABBR+Use/SpellNoSugg:asst                   A ;
+orig+A+ABBR+Use/SpellNoSugg:orig                   A ;
+incl+A+ABBR+Use/SpellNoSugg:incl                   A ;
+excl+A+ABBR+Use/SpellNoSugg:excl                   A ;
+cont+A+ABBR+Use/SpellNoSugg:cont                   A ;
+
 ! vim: set ft=xfst-lexc:
