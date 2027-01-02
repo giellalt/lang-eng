@@ -57,6 +57,15 @@
     </body>
   </error>
 
+  <error id="word-who-whom">
+    <header>
+      <title xml:lang="en">“Who” or “whom”</title>
+    </header>
+    <body>
+      <description xml:lang="en">“Who” does something, and “whom” is the person that something is done to: he called, I called him. Write “€1” here.</description>
+    </body>
+  </error>
+
   <error id="word-then-than">
     <header>
       <title xml:lang="en">“Then” or “than”</title>

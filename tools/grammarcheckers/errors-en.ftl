@@ -18,6 +18,9 @@ word-its-its = “Its” or “it’s”
 word-whose-whos = “Whose” or “who’s”
     .desc = “Whose” shows who owns something, and “who’s” is “who is” or “who has”. Write “€1” here.
 
+word-who-whom = “Who” or “whom”
+    .desc = “Who” does something, and “whom” is the person that something is done to: he called, I called him. Write “€1” here.
+
 word-then-than = “Then” or “than”
     .desc = “Than” compares: bigger than. “Then” is about time or a result. Write “€1” here.
 

@@ -298,6 +298,49 @@ ADD:theyre-their (&word-their-there <their>) TARGET THEYRE IF (-1 V) (NOT -1 (N)
 ADD:theyre-there (&word-their-there <there>) TARGET THEYRE IF (1 BE-HAVE OR MOD) ;
 ADD:theyre-there (&word-their-there <there>) TARGET THEYRE IF (1 SENTENCE-END) (-1 WORD) ;
 
+# Their going home; there coming back; I know there waiting. But: their going home early upset us,
+# because the clause has a verb; their singing teacher.
+SET CLAUSE-BEFORE = START OR PURE-CS OR HOPE OR CLAUSE-VERB OR ("<that>"i) ;
+# We remember their singing: these take a noun too, so not before a word in -ing.
+SET ONLY-CLAUSE-BEFORE = START OR PURE-CS OR HOPE - ("know") - ("believe") OR ("<that>"i) ;
+SET CLAUSE-FINITE = FINITE - MAY-ADV ;
+SET OWN-NOUN = N - MAY-ADV OR A - MAY-ADV ;
+ADD:theyre-going (&word-their-there <theyre>) TARGET THEIR OR THERE IF (-1 ONLY-CLAUSE-BEFORE) (1 MAY-V-ING) (NOT 1 BE) (NOT 2 OWN-NOUN) (NEGATE 1 LOWER LINK 1 CLB) (NEGATE *1 CLAUSE-FINITE BARRIER CLB OR CS OR CC) ;
+# I know that their leaving: a clause needs a verb.
+ADD:theyre-going (&word-their-there <theyre>) TARGET THEIR OR THERE IF (-1 PURE-CS OR ("<that>"i)) (1 MAY-V-ING) (2 CLB) ;
+# I think their right; we know there late. These can be nouns too, but seldom after "their".
+LIST RIGHT-LATE = "<right>"i "<wrong>"i "<late>"i "<early>"i "<ready>"i "<sick>"i "<ill>"i "<hungry>"i "<tired>"i "<sure>"i "<safe>"i "<alone>"i "<kind>"i "<busy>"i "<happy>"i "<fine>"i "<okay>"i "<ok>"i "<welcome>"i "<here>"i "<afraid>"i "<wet>"i "<old>"i "<dead>"i "<lost>"i "<gone>"i "<married>"i "<nice>"i "<funny>"i ;
+ADD:theyre-right (&word-their-there <theyre>) TARGET THEIR OR THERE IF (-1 CLAUSE-BEFORE) (*1 RIGHT-LATE BARRIER (*) - VERY LINK NEGATE 1 WORD) ;
+# We went to there house; they lost they're way: one thing needs "a" or "their".
+# But: they're family, you're captain.
+SET ONE-NOUN = N-SG - MAY-A - MAY-ADV - MAY-V-ING - MASS - UNKNOWN - ("family") - ("home") - ("fun") - ("history") - ("part") - ("people") - ("folk") - ("king") - ("queen") - ("captain") - ("president") - ("chairman") - ("boss") - ("proof") - ("toast") - ("kind") - ("time") OR OWNED + N-SG - ("family") - ("home") - ("time") - MAY-A ;
+ADD:there-house (&word-their-there <their>) TARGET THERE IF (-1 ("<to>"i) OR PURE-PR) (NOT -1 ("<from>"i)) (1 ONE-NOUN) ;
+ADD:there-house (&word-their-there <their>) TARGET THERE IF (-1 V OR ("<to>"i) OR PURE-PR) (NOT -1 BE OR STAY OR MOD OR IM OR ("<from>"i)) (1 A) (2 ONE-NOUN) ;
+ADD:theyre-way (&word-their-there <their>) TARGET THEYRE IF (1 ONE-NOUN) (NOT 2 N OR A) ;
+ADD:theyre-way (&word-their-there <their>) TARGET THEYRE IF (1 OWNED) (1 MAY-N-SG) (NOT 1 MAY-A OR MAY-ADV OR MAY-V-ING OR MAY-V-DONE OR ("home") OR ("family")) ;
+
+# Because of there nature; they use there senses; there secret signal was a wink. After these
+# prepositions no place comes: not "from there people walk".
+LIST THERE-PR = "<of>"i "<by>"i "<with>"i "<without>"i "<for>"i "<at>"i "<before>"i "<after>"i "<despite>"i "<during>"i "<into>"i "<against>"i "<about>"i "<throughout>"i "<behind>"i "<among>"i "<towards>"i "<toward>"i "<because of>"i "<than>"i "<as>"i ;
+SET HELD-THING = N - PROP - AMOUNT - MAY-ADV ;
+SET NOT-HELD = (*) - A - NUM - ("many") ;
+ADD:there-nature (&word-their-there <their>) TARGET THERE IF (-1 THERE-PR) (*1 HELD-THING BARRIER NOT-HELD) (NOT 1 BE-HAVE-DO OR MOD OR (V Ind)) ;
+ADD:there-senses (&word-their-there <their>) TARGET THERE IF (-1C V) (-1 TV-VERB) (NOT -1 STAY OR MOD) (*1 HELD-THING BARRIER NOT-HELD LINK NOT 1 FINITE) (NOT 1 UNKNOWN OR BE OR (V Ind)) ;
+ADD:there-signal (&word-their-there <their>) TARGET THERE IF (-1 START) (NOT 1 V OR MAY-V-S) (*1 HELD-THING BARRIER NOT-HELD LINK *1 CLAUSE-FINITE BARRIER CLB OR CS OR REL) ;
+# They're secret signal was a wink; all they're earnings. But: they're good friends.
+ADD:theyre-signal (&word-their-there <their>) TARGET THEYRE IF (NOT 1 DONE OR ADV) (*1 HELD-THING BARRIER NOT-HELD LINK 1C FINITE) (NEGATE *-1 REL OR WH OR ("<that>"i) OR ("<how>"i) OR ("<way>"i)) ;
+ADD:theyre-earnings (&word-their-there <their>) TARGET THEYRE IF (-1 ("<all>"i) OR ("<both>"i) OR V) (NOT -1 CLAUSE-VERB OR BE) (NOT 1 ING OR DONE OR ADV) (1 HELD-THING) (NEGATE *-1 WH OR REL OR PURE-CS) ;
+# Is their any post for me? Their might be many. She sat their alone. Was they're a storm?
+LIST MODAL-FORM = "<might>"i "<may>"i "<could>"i "<must>"i "<should>"i "<would>"i "<can>"i "<will>"i ;
+ADD:their-any (&word-their-there <there>) TARGET THEIR OR THEYRE IF (-1 BE-FORM OR ("<be>"i)) (1 DET - POSSESSIVE) (NOT 1 ("many") OR ("few") OR ("every") OR ("own")) ;
+ADD:their-might (&word-their-there <there>) TARGET THEIR OR THEYRE IF (1 MODAL-FORM) (*2 ("<be>"i) OR ("<have>"i) BARRIER (*) - ADV) ;
+ADD:their-have-been (&word-their-there <there>) TARGET THEYRE IF (1 HAVE) (2 ("<been>"i)) ;
+ADD:sat-their (&word-their-there <there>) TARGET THEIR OR THEYRE IF (-1 V) (-1 STAY) (1 PR OR CLB OR CC) ;
+ADD:over-theyre (&word-their-there <there>) TARGET THEYRE IF (-1 ("<over>"i) OR ("<was>"i) OR ("<were>"i) OR ("<in>"i) OR ("<out>"i) OR ("<up>"i)) (1 PR OR CLB OR CC) ;
+# There just kids; their rather tired; I think there asleep.
+ADD:there-just (&word-their-there <theyre>) TARGET THEIR OR THERE IF (-1 CLAUSE-BEFORE) (1 ("<just>"i) OR ("<rather>"i) OR ("<very>"i) OR ("<all>"i) OR ("<really>"i) OR ("<always>"i)) (2 MAY-A OR MAY-N-PL OR MAY-V-DONE OR MAY-V-ING) (NOT 2 BE-HAVE-DO OR MOD) (NEGATE *3 CLAUSE-FINITE BARRIER CLB OR CS OR CC) ;
+ADD:there-asleep (&word-their-there <theyre>) TARGET THERE IF (-1 CLAUSE-BEFORE) (1 PREDICATE) (NOT 1 MAY-N) (NEGATE 2 WORD) ;
+
 # ---- your, you're ----
 
 LIST YOUR = "<your>"i ;
@@ -323,6 +366,14 @@ ADD:your-youre (&word-your-youre) TARGET YOUR IF (-1 START OR PURE-CS OR ("<thin
 ADD:your-youre (&word-your-youre) TARGET YOUR IF (-1 START OR PURE-CS OR WH) (1 MAY-V-ING) (NOT 1 MAY-N OR MAY-A) (NEGATE *1 FINITE BARRIER CLB OR CS OR CC) ;
 ADD:your-youre (&word-your-youre) TARGET YOUR IF (-1 START OR PURE-CS OR WH) (1 ("<looking>"i) OR ("<trying>"i) OR ("<using>"i) OR ("<doing>"i) OR ("<talking>"i) OR ("<saying>"i) OR ("<asking>"i) OR ("<getting>"i) OR ("<taking>"i) OR ("<making>"i) OR ("<kidding>"i) OR ("<joking>"i)) (NEGATE *1 FINITE BARRIER CLB OR CS OR CC) ;
 ADD:your-youre (&word-your-youre) TARGET YOUR IF (-1 PURE-CS OR HOPE) (1 ("<feeling>"i) OR ("<going>"i) OR ("<coming>"i) OR ("<doing>"i) OR ("<leaving>"i) OR ("<staying>"i) OR ("<having>"i) OR ("<getting>"i) OR ("<looking>"i)) (2 ADV OR A OR PR OR IM OR ARTICLE) (NEGATE *1 FINITE BARRIER CLB OR CS OR CC) ;
+
+ADD:youre-help (&word-your-youre) TARGET YOURE IF (1 ONE-NOUN) (NOT 2 N OR A) ;
+# Do you're job: after "you're", "job" is read as a verb.
+ADD:youre-help (&word-your-youre) TARGET YOURE IF (1 OWNED) (1 MAY-N-SG) (NOT 1 MAY-A OR MAY-ADV OR MAY-V-ING OR MAY-V-DONE OR ("home") OR ("family")) ;
+ADD:youre-help (&word-your-youre) TARGET YOURE IF (-1 V OR PR) (NOT -1 CLAUSE-VERB OR BE) (1 A) (2 ONE-NOUN) ;
+ADD:youre-doing (&word-your-youre) TARGET YOUR IF (-1 ONLY-CLAUSE-BEFORE) (1 MAY-V-ING) (NOT 1 BE) (NOT 2 OWN-NOUN) (NEGATE 1 LOWER LINK 1 CLB) (NEGATE *1 CLAUSE-FINITE BARRIER CLB OR CS OR CC) ;
+ADD:youre-doing (&word-your-youre) TARGET YOUR IF (-1 PURE-CS OR ("<that>"i)) (1 MAY-V-ING) (2 CLB) ;
+ADD:youre-right (&word-your-youre) TARGET YOUR IF (-1 CLAUSE-BEFORE) (*1 RIGHT-LATE BARRIER (*) - VERY LINK NEGATE 1 WORD) ;
 
 # ---- its, it's ----
 
@@ -393,6 +444,39 @@ ADD:who-s-whose (&word-whose-whos) TARGET WHO-S IF (1C N) (1 OWNED) (NOT 1 ("bos
 ADD:whose-who-s (&word-whose-whos) TARGET WHOSE IF (1 ARTICLE OR POSSESSIVE OR IM OR ("not") OR ("<been>"i) OR ("<going>"i) OR ("<coming>"i) OR ("<got>"i) OR ("<there>"i) OR ("<here>"i)) ;
 ADD:whose-who-s (&word-whose-whos) TARGET WHOSE IF (1 MAY-V-ING) (NOT 1 MAY-N OR MAY-A) ;
 ADD:whose-who-s (&word-whose-whos) TARGET WHOSE IF (1C PREDICATE) (NOT 1 MAY-N) (NEGATE 2 WORD) ;
+
+# Whose ready to go? Whose in the kitchen? I wonder whose calling.
+ADD:whose-ready (&word-whose-whos) TARGET WHOSE IF (*1 RIGHT-LATE BARRIER (*) - VERY LINK NOT 1 N OR A) ;
+ADD:whose-in (&word-whose-whos) TARGET WHOSE IF (1 PR) (2 DET OR PRON OR PROP) ;
+ADD:whose-calling (&word-whose-whos) TARGET WHOSE IF (1 MAY-V-ING) (NOT 2 OWN-NOUN) (NEGATE *1 CLAUSE-FINITE BARRIER CLB OR CS OR CC) ;
+# The girl who's bag was stolen.
+ADD:whos-bag (&word-whose-whos) TARGET WHO-S IF (1 MAY-N-SG) (NOT 1 MAY-A OR MAY-ADV OR MAY-V-ING OR MAY-V-DONE) (2C FINITE) ;
+
+# ---- who, whom ----
+
+# "Who" does something, and "whom" is the person that something is done to.
+#
+# Whom is calling? The man whom called me. But: whom are you calling; the man whom I think called.
+LIST WHOM = "<whom>"i ;
+SET NEW-SUBJECT = SUBJECT OR ("<it>"i) OR ("<you>"i) ;
+ADD:whom-who (&word-who-whom) TARGET WHOM IF (NOT -1 PR) (1 FINITE OR MAY-V-PAST) (NOT 1 DO OR MOD OR N-PL) (NEGATE 1 BE OR HAVE LINK 1 PRON OR DET OR PROP OR N-PL) ;
+ADD:whom-who (&word-who-whom) TARGET WHOM IF (NOT -1 PR) (1 MOD) (2C V) (2 MAY-V-BASE) ;
+ADD:whom-who (&word-who-whom) TARGET WHOM IF (NOT -1 PR) (1 DO) (NOT 2 PRON OR DET OR N OR PROP OR ADV) ;
+# I know whom I am. But: the man whom I am waiting for.
+ADD:whom-who (&word-who-whom) TARGET WHOM IF (1 NEW-SUBJECT) (2 BE) (NOT 3 ING OR DONE OR ADV) ;
+
+LIST WHO = "<who>" "<Who>" ;
+LIST THINK = "think" "say" "believe" "hope" "guess" "suppose" "claim" "assume" "feel" "imagine" "insist" "know" ;
+# Who did you call? Who are you calling? But: who are you; who do you think called.
+ADD:who-whom (&word-who-whom) TARGET WHO IF (NOT -1 THE) (1 DO OR MOD OR HAVE) (2 NEW-SUBJECT) (3 V) (NOT 3 BE) (NEGATE 3 THINK LINK *1 FINITE OR MAY-V-PAST BARRIER CLB) ;
+ADD:who-whom (&word-who-whom) TARGET WHO IF (NOT -1 THE) (1 BE) (2 NEW-SUBJECT) (3 MAY-V-ING) ;
+# The man who you met. But: I know who you are; the man who I think called.
+ADD:who-whom (&word-who-whom) TARGET WHO IF (NOT -1 THE) (1 NEW-SUBJECT) (2 V) (NOT 2 BE) (NEGATE 2 MOD LINK *1 ("be") BARRIER CLB) (NEGATE 2 THINK LINK *1 FINITE OR MAY-V-PAST BARRIER CLB) ;
+# To who did you send it? For who is this letter? But: it depends on who calls.
+ADD:who-whom (&word-who-whom) TARGET WHO IF (-1 PR) (NOT -1 CS) (1 DO OR MOD OR HAVE OR BE) (2 NEW-SUBJECT OR DET) ;
+ADD:who-whom (&word-who-whom) TARGET WHO IF (-1 PR) (NOT -1 CS) (1 CLB) ;
+# I know who to ask.
+ADD:who-whom (&word-who-whom) TARGET WHO IF (NOT -1 THE) (1 IM) (2 MAY-V-BASE) (NOT 2 BE) ;
 
 # ---- then, than ----
 
@@ -1066,7 +1150,7 @@ ADD:twice (&word-twice DELETE) TARGET ("<([a-z][a-z]+[a-z])>"r) - TYPO - UNKNOWN
 
 # ---- I, me ----
 #
-# "It is me" and "taller than me" are correct English, and so is "who" for "whom".
+# "It is me" and "taller than me" are correct English.
 
 LIST CASE-PR = "<between>"i "<for>"i "<to>"i "<with>"i "<from>"i "<of>"i "<about>"i "<by>"i "<at>"i "<against>"i "<behind>"i "<near>"i "<without>"i "<among>"i "<beside>"i "<around>"i "<toward>"i "<towards>"i "<on>"i "<into>"i ;
 SET I-HE-CASE = ("<I>") OR ("<he>"i) OR ("<she>"i) OR ("<we>"i) OR ("<they>"i) ;
@@ -1154,7 +1238,12 @@ APPEND:s ("you" Pron Pers Sg2 Nom Contr Clt/be &word-your-youre SUGGEST) TARGET 
 APPEND:s ("its" Det Poss Sg3 Neu &word-its-its SUGGEST) TARGET IT-S IF (0 (&word-its-its)) ;
 APPEND:s ("it" Pron Pers Sg3 Neu Nom Contr Clt/be &word-its-its SUGGEST) TARGET ITS IF (0 (&word-its-its)) ;
 APPEND:s ("whose" Det Interr &word-whose-whos SUGGEST) TARGET WHO-S IF (0 (&word-whose-whos)) ;
-APPEND:s ("who" Pron Interr Nom Contr Clt/be &word-whose-whos SUGGEST) TARGET WHOSE IF (0 (&word-whose-whos)) ;
+# Who's. After a plural, who're is possible too: the men who're waiting.
+APPEND:s ("who" Pron Interr Nom Contr &word-whose-whos <spelled> <W:1> SUGGESTWF "who's"S) TARGET ("<whose>") IF (0 (&word-whose-whos)) ;
+APPEND:s ("who" Pron Interr Nom Contr &word-whose-whos <spelled> <W:1> SUGGESTWF "Who's"S) TARGET ("<Whose>") IF (0 (&word-whose-whos)) ;
+APPEND:s ("who" Pron Interr Nom Contr &word-whose-whos <spelled> <W:2> SUGGESTWF "who're"S) TARGET ("<whose>") IF (0 (&word-whose-whos)) (-1 N-PL) ;
+APPEND:s ("who" Pron Interr Nom &word-who-whom SUGGEST) TARGET WHOM IF (0 (&word-who-whom)) ;
+APPEND:s ("who" Pron Interr Acc &word-who-whom SUGGEST) TARGET WHO IF (0 (&word-who-whom)) ;
 APPEND:s ("than" CS &word-then-than SUGGEST) TARGET THEN IF (0 (&word-then-than)) ;
 APPEND:s ("then" Adv &word-then-than SUGGEST) TARGET THAN IF (0 (&word-then-than)) ;
 APPEND:s ("too" Adv &word-to-too SUGGEST) TARGET TO IF (0 (&word-to-too)) ;

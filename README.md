@@ -228,7 +228,7 @@ know, and these mistakes, nearly always with the correct form as a suggestion:
 
 | Kind | Mistakes |
 |------|----------|
-| A word for a different word | *were* / *where*, *their* / *there* / *they're*, *your* / *you're*, *its* / *it's*, *whose* / *who's*, *then* / *than*, *to* / *too*, *of* / *off*, *lose* / *loose*, *affect* / *effect*, *accept* / *except*, *quiet* / *quite*, *passed* / *past*, *whether* / *weather*, *lead* / *led*, *advice* / *advise*, *could of* |
+| A word for a different word | *were* / *where*, *their* / *there* / *they're*, *your* / *you're*, *its* / *it's*, *whose* / *who's*, *who* / *whom*, *then* / *than*, *to* / *too*, *of* / *off*, *lose* / *loose*, *affect* / *effect*, *accept* / *except*, *quiet* / *quite*, *passed* / *past*, *whether* / *weather*, *lead* / *led*, *advice* / *advise*, *could of* |
 | Agreement | *the pumps is*, *he don't*, *the train leave at six*, *the pump and the valve is*, *there is many*, *this pumps*, *two pump*, *many information*, *informations*, *a hour*, *an user*, *a FAA rule* |
 | Verb forms | *can runs*, *must to go*, *to went*, *has went*, *could've went*, *is went*, *did not went*, *I seen*, *he done*, *I knowed* |
 | Doubled words | *the the*. Not *had had* or *that that*. |
@@ -236,9 +236,9 @@ know, and these mistakes, nearly always with the correct form as a suggestion:
 | Marks and spaces | a space before a comma or full stop, no space after one, two spaces, a small letter at the start of a sentence |
 
 It says nothing about style, if you do not ask for it (*Formal text*, below). These are not
-mistakes for it: the passive voice, a split infinitive, *they* for one person, *who* for *whom*,
-a sentence that begins with *And*, *it is me*, a crew or a company that *are* late, a double
-negative, *likelier* and *stupider*.
+mistakes for it: the passive voice, a split infinitive, *they* for one person, a sentence that
+begins with *And*, *it is me*, a crew or a company that *are* late, a double negative, *likelier*
+and *stupider*.
 
 *Informations*, *equipments* and similar plurals get a mild message: some subject fields have
 them.
@@ -397,7 +397,7 @@ at that part until the rules of the round were ready:
 | Round | Held back | With a flag | For each 100 | Real mistakes in Wordnet |
 |-------|----------:|------------:|-------------:|-------------------------:|
 | First rules | 9,962 | 9 | 0.09 | 4 |
-| All rules | 9,861 | 4 | **0.04** | 4 |
+| All rules | 9,861 | 5 | **0.05** | 5 |
 
 The fifth of the second round was open during the first one, so it is new only for the rules of
 the second round: *I seen*, *informations*, two subjects with *and*, verbs that are also nouns,
@@ -422,10 +422,11 @@ is the number of flags on other words.
 | Mistake | Tried | Before | Found | Suggestion | Wrong |
 |---------|------:|-------:|------:|-----------:|------:|
 | were / where | 211 | 64 % | 64 % | 136 of 136 | 0 |
-| their / there / they're | 400 | 64 % | 66 % | 260 of 262 | 0 |
-| your / you're | 107 | 66 % | 66 % | 71 of 71 | 0 |
+| their / there / they're | 400 | 64 % | 78 % | 310 of 311 | 0 |
+| your / you're | 107 | 66 % | 76 % | 81 of 81 | 0 |
 | its / it's | 87 | 60 % | 66 % | 57 of 57 | 0 |
-| whose / who's | 8 | 25 % | 25 % | 2 of 2 | 0 |
+| whose / who's | 8 | 25 % | 75 % | 6 of 6 | 0 |
+| who / whom | 48 | 0 % | 77 % | 37 of 37 | 0 |
 | then / than | 59 | 66 % | 68 % | 40 of 40 | 1 |
 | to / too | 400 | 58 % | 58 % | 232 of 232 | 2 |
 | of / off | 400 | 38 % | 52 % | 210 of 210 | 0 |
@@ -438,19 +439,19 @@ is the number of flags on other words.
 | lead / led | 30 | 33 % | 33 % | 10 of 10 | 1 |
 | advice / advise | 4 | 75 % | 75 % | 3 of 3 | 0 |
 | could of | 10 | 90 % | 90 % | 9 of 9 | 0 |
-| be, have, do with the subject | 400 | 50 % | 62 % | 248 of 248 | 0 |
-| other verbs with the subject | 400 | 30 % | 41 % | 163 of 163 | 1 |
+| be, have, do with the subject | 400 | 50 % | 62 % | 248 of 248 | 1 |
+| other verbs with the subject | 400 | 30 % | 43 % | 171 of 171 | 1 |
 | two subjects with and | 9 | 0 % | 33 % | 3 of 3 | 0 |
-| determiner with the noun | 400 | 74 % | 75 % | 283 of 300 | 4 |
+| determiner with the noun | 400 | 74 % | 74 % | 281 of 297 | 4 |
 | a, much, many with the noun | 38 | 100 % | 100 % | 37 of 38 | 0 |
 | a / an | 400 | 98 % | 98 % | 391 of 391 | 1 |
 | verb after can, must | 400 | 66 % | 66 % | 265 of 265 | 1 |
 | verb after to | 400 | 66 % | 66 % | 262 of 263 | 0 |
 | verb after have | 100 | 45 % | 45 % | 45 of 45 | 1 |
-| verb after be | 184 | 35 % | 52 % | 95 of 95 | 1 |
-| verb after do, did | 66 | 92 % | 92 % | 61 of 61 | 1 |
+| verb after be | 186 | 35 % | 52 % | 97 of 97 | 1 |
+| verb after do, did | 74 | 92 % | 89 % | 66 of 66 | 1 |
 | I seen, he done | 400 | 0 % | 90 % | 351 of 362 | 6 |
-| I knowed, she teached | 343 | 0 % | 99 % | 332 of 338 | 0 |
+| I knowed, she teached | 344 | 0 % | 99 % | 333 of 339 | 0 |
 | informations, furnitures | 43 | 0 % | 72 % | 31 of 31 | 6 |
 | the same word twice | 400 | 94 % | 94 % | 375 of 375 | 0 |
 | I / me, he / him | 400 | 78 % | 78 % | 310 of 310 | 5 |

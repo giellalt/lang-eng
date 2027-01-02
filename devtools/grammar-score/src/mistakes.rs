@@ -164,6 +164,11 @@ pub const KINDS: &[Kind] = &[
         make: |s, _| swap(s, &[("whose", "who's"), ("who's", "whose")]),
     },
     Kind {
+        name: "who / whom",
+        id: "word-who-whom",
+        make: |s, _| swap(s, &[("who", "whom"), ("whom", "who")]),
+    },
+    Kind {
         name: "then / than",
         id: "word-then-than",
         make: |s, _| swap(s, &[("then", "than"), ("than", "then")]),

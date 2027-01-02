@@ -360,3 +360,86 @@ I hope your feeling of guilt goes away.
 [word-their-there]
 They're gonna go.
 They're gotta be here.
+
+[word-their-there]
+{Their|They're} going home.
+{There|They're} going home.
+I think {their|they're} right.
+We know that {there|they're} leaving.
+We went to {there|their} house.
+The pilots lost {they're|their} way.
+They found {there|their} old car.
+Because of {there|their} nature, they hide.
+{There|Their} secret signal was a wink.
+{They're|Their} anger died.
+Is {their|there} any post for me?
+{Their|There} might be many.
+{There|They're} just kids.
+I think {there|they're} asleep.
+They're good friends.
+They're family.
+We saw people there.
+There stands a house.
+From there people walk home.
+Their going home early upset us.
+Their singing teacher is kind.
+There is a house there.
+We went there on Monday.
+I think their right wing is damaged.
+We know that their leaving hurts.
+He remembers their meeting in Paris.
+We left their running dog outside.
+The people there work hard.
+
+[word-your-youre]
+Thank you for {you're|your} help.
+We got {you're|your} letter.
+{You're|Your} wish will come true.
+Do {you're|your} job.
+{Your|You're} doing well.
+I am glad {your|you're} here.
+It is true that {your|you're} leaving.
+Your being late is a problem.
+Your running shoes are wet.
+
+[word-whose-whos]
+{Whose|Who's} ready to go?
+{Whose|Who's} in the kitchen?
+I know {whose|who's} coming.
+The girl {who's|whose} bag was stolen cried.
+I know whose it is.
+The woman whose son left is here.
+He is the one who's late.
+
+[word-who-whom]
+{Whom|Who} is calling?
+The man {whom|who} called me left.
+She is the one {whom|who} fixed it.
+{Whom|Who} can help?
+{Who|Whom} did you call?
+{Who|Whom} are you calling?
+The man {who|whom} you met is here.
+To {who|whom} should I send it?
+With {who|whom} are you going?
+You gave it to {who|whom}?
+To whom should I send it?
+Whom did you call?
+The man whom I met left.
+The man whom I think called left.
+The boy whom they say is missing came back.
+It depends on who calls.
+I know who did it.
+The man who I think called left.
+Who do you think called?
+Who is he?
+Who are you?
+I know who you are.
+I do not know who it is.
+Who can help me?
+Who called you?
+The Who played in London.
+The WHO is in Geneva.
+I know {whom|who} I am.
+The tenant {whom|who} doesn't pay must leave.
+The man whom I am waiting for is late.
+I do not know {who|whom} to ask.
