@@ -20,6 +20,23 @@ imho+Adv:imho      ADV ;
 imo+Adv:imo        ADV ;
 tbh+Adv:tbh        ADV ;
 
+!! Old or informal:
+noplace+Adv+Sem/Plc:noplace   ADV ;
+sorta+Adv:sorta    ADV ;
+whereat+Adv:whereat   ADV ;
+whereto+Adv:whereto   ADV ;
+
+!! Words of programmers:
+automagically+Adv:automagically                    ADV ;
+case-insensitively+Adv:case-insensitively          ADV ;
+client-side+Adv:client-side                        ADV ;
+idempotently+Adv:idempotently                      ADV ;
+inline+Adv:inline                                  ADV ;
+lexicographically+Adv:lexicographically            ADV ;
+polymorphically+Adv:polymorphically                ADV ;
+server-side+Adv:server-side                        ADV ;
+unsafely+Adv:unsafely                              ADV ;
+
 !! Software:
 asynchronously+Adv:asynchronously                  ADV ;
 declaratively+Adv:declaratively                    ADV ;
@@ -270,5 +287,32 @@ whereupon+Adv+Rel:whereupon                            ADV ;
 wherewith+Adv+Rel:wherewith                            ADV ;
 whither+Adv+Rel:whither                                ADV ;
 wirelessly+Adv:wirelessly                              ADV ;
+
+!! From books, not in Wordnet:
+dually+Adv:dually                                  ADV ;
+enroute+Adv:enroute                                ADV ;
+etymologically+Adv:etymologically                  ADV ;
+fractionally+Adv:fractionally                      ADV ;
+handedly+Adv:handedly                              ADV ;
+heartedly+Adv:heartedly                            ADV ;
+infinitesimally+Adv:infinitesimally                ADV ;
+irreducibly+Adv:irreducibly                        ADV ;
+mindedly+Adv:mindedly                              ADV ;
+naturedly+Adv:naturedly                            ADV ;
+standardly+Adv:standardly                          ADV ;
+telepathically+Adv:telepathically                  ADV ;
+wetly+Adv:wetly                                    ADV ;
+
+!! Words that Wordnet has only as another part of speech:
+acidly+Adv:acidly                                  ADV ;
+approx+Adv:approx                                  ADV ;
+corporately+Adv:corporately                        ADV ;
+electorally+Adv:electorally                        ADV ;
+elliptically+Adv:elliptically                      ADV ;
+idem+Adv:idem                                      ADV ;
+intraperitoneally+Adv:intraperitoneally            ADV ;
+pharmaceutically+Adv:pharmaceutically              ADV ;
+proximately+Adv:proximately                        ADV ;
+situationally+Adv:situationally                    ADV ;
 
 ! vim: set ft=xfst-lexc:
